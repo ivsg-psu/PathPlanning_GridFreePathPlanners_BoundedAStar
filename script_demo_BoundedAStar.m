@@ -635,6 +635,23 @@
 % - In fcn_BoundedAStar_Astar3d
 %   % * Fixed a missing end that kept MATLAB from reading it (bug B005). It
 %   %   % also stops now when no goal can be reached
+%   % * Fixed the cost with several goals: it could belong to a goal other
+%   %   % than the one reached (bug B007)
+% - In fcn_Visibility_3dGraphGlobal and fcn_Visibility_3dGraphAddPoints
+%   % * Fixed bug where rounding errors blocked some free edges (bug B008)
+%   % * Fixed error when two added points see each other (bug B011)
+% - In fcn_MedialAxis_addPointToAdjacencyMatrixAndTriangleChains
+%   % * Fixed error when a point is nearest to an existing node (bug B009)
+% - In fcn_MedialAxis_replanWrapper
+%   % * Fixed bug where the new route could use the blocked corridor (bug B010)
+% - Added tests for all 11 fcn_MedialAxis_ functions
+% - Sorted the functions by method (names did not change)
+%   % * Functions/ToPlannerHelpers: functions that several planners share
+%   % * Three functions that only the bounded planner uses are beside it now
+%   % * Archive: 23 deprecated functions that no current code calls, off the
+%   %   % path until they are reviewed
+% - Repaired exploratory scripts that stopped with errors
+% - README.md and README3D.md name functions that exist today
 % - In this demo script
 %   % * Removed the folder Functions_CostCalculation from the path list. It
 %   %   % was deleted on 2026_06_23, and the demo stopped with an error

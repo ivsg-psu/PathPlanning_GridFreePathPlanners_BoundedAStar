@@ -20,6 +20,7 @@
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Uses the VGraph library's current function names (fcn_VGraph_)
 % - Leaves the start and finish rows out of the points table, as before
+% - Loads its map with fcn_MapGen_loadTestMap; the map files moved to MapGen
 
 
 % addpath 'C:\Users\sjhar\OneDrive\Desktop\TriangleRayIntersection'
@@ -29,45 +30,20 @@
 % addpath 'C:\Users\sjh6473\Desktop\gif\gif'
 % addpath 'C:\Users\sjh6473\Desktop\TriangleRayIntersection'
 
-%% load test fixtures for polytope map rather than creating it here
-% load distribution north of canyon
-load(strcat(pwd,'\..\Test_Fixtures\shrunk_polytopes1.mat'));
-% this test fixture was made with the following block of code using functions from the MapGen repo
-% tiled_polytopes1 = fcn_MapGen_haltonVoronoiTiling([1,20],[2 1]);
-% % remove the edge polytope that extend past the high and low points
-% % shink the polytopes so that they are no longer tiled
-% des_radius = 0.05; % desired average maximum radius
-% sigma_radius = 0.002; % desired standard deviation in maximum radii
-% min_rad = 0.0001; % minimum possible maximum radius for any obstacle
-% [shrunk_polytopes1,~,~] = fcn_MapGen_polytopesShrinkToRadius(tiled_polytopes1,des_radius,sigma_radius,min_rad);
+%% load the polytope map
+% Two polytope fields with a canyon choke point between them: map 1 of the
+% MapGen library, whose function says how it was made
+% The map files are in the MapGen library, which looks for them in the current folder
+startFolder = cd(fileparts(fileparts(which('fcn_MapGen_loadTestMap'))));
+shrunk_polytopes = fcn_MapGen_loadTestMap(1);
+cd(startFolder);
 
-% load polytopes representing canyon
-load(strcat(pwd,'\..\Test_Fixtures\canyon_polys_without_exterior.mat'));
-% these polytopes were manually defined
-
-% load distribution south of canyon
-load(strcat(pwd,'\..\Test_Fixtures\shrunk_polytopes2.mat'));
-% this test fixture was made with the following block of code using functions from the MapGen repo
-% tiled_polytopes2 = fcn_MapGen_haltonVoronoiTiling([1, 20],[2 1]);
-% % remove the edge polytope that extend past the high and low points
-% % shink the polytopes so that they are no longer tiled
-% [shrunk_polytopes2,~,~] = fcn_MapGen_polytopesShrinkToRadius(tiled_polytopes2,des_radius,sigma_radius,min_rad);
 tic
 
 flag_do_plot = 1;
 flag_do_slow_plot = 0;
 flag_do_animation = 0;
 
-%% move second polytope field north of canyon
-second_field_vertical_translation = 1.5;
-for i = 1:length(shrunk_polytopes2)
-    num_verts_this_poly = length(shrunk_polytopes2(i).yv);
-    shrunk_polytopes2(i).yv = shrunk_polytopes2(i).yv + second_field_vertical_translation;
-    shrunk_polytopes2(i).vertices = shrunk_polytopes2(i).vertices + [zeros(num_verts_this_poly+1,1) second_field_vertical_translation*ones(num_verts_this_poly+1,1)];
-end
-
-%% combine two polytope fields and canyon choke point into one field
-shrunk_polytopes = [shrunk_polytopes1, shrunk_polytopes2, polytopes_manual_canyon];
 
 
 if flag_do_plot

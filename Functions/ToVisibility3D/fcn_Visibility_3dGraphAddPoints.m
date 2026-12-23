@@ -80,6 +80,9 @@ function new_vgraph = fcn_Visibility_3dGraphAddPoints(old_verts, start, finish, 
 %
 % TO DO:
 %
+% -- bug B012: an edge that lies wholly inside an obstacle, such as the
+%    diagonal between two of its corners, is not removed. fcn_Visibility_3dGraphGlobal
+%    does remove it, but needs the polytopes for that, which are no input here
 % -- figure out what's going on with adding points vs adding polytopes
 % -- update header
 

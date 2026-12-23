@@ -25,15 +25,17 @@
 - Using the Claude app instead of Claude Code: paste `Documents/Claude/claude_app_project_instructions.md` into the app project's instructions.
 
 ## Commands
-None of these has been run by Claude yet. Before any MATLAB run: skill `matlab-from-claude`.
-- Demo: `script_demo_BoundedAStar`, from the repo root. It first installs the libraries (it may download them), sets the paths, then runs the 2D and 3D A\* demos. (`script_demo_BoundedAStar.m` lines 651–763, read)
+Claude has run these only in scratch copies. Before any MATLAB run: skill `matlab-from-claude`.
+- Demo: `script_demo_BoundedAStar`, from the repo root. It first installs the libraries (it may download them), sets the paths, then runs the 2D and 3D A\* demos. (run from a fresh copy, with its installer, 2026-12-23: 41 s, 326.9 MB of libraries)
 - Full test suite: `script_test_all_functions`, from the repo root, after the demo has set the paths. It tests only the files directly in `Functions/`, not its subfolders, and writes `script_test_fcn_BoundedAStar_all_stdout.txt`. (`Functions/script_test_all_functions.m` lines 31–32 and 134, read)
 - Rebuild or batch command: none found. (file listing of the repo, 2026-12-22)
 
 ## Layout (only what differs from the profile's standard)
 (Source for this section: file listing, 2026-12-22, unless a line says otherwise.)
 - `Functions/`: the bounded A\* planner, its setup function and its bounding ellipse, with their tests.
-- `Functions/ToAstar/`, `ToStraightPlanner/`, `ToMedialPlanner/`, `ToVisibility3D/`: the other planners, grouped by subject. The names suggest code waiting to move to other repos; that is a guess.
+- `Functions/ToAstar/`, `ToStraightPlanner/`, `ToMedialPlanner/`, `ToVisibility3D/` (timespace): the other planners, each staged in its folder until it moves to a repo of its own. (Sean, 2026-12-23, D009)
+- `Functions/ToPlannerHelpers/`: functions that several planners share; where they go is not decided. (D009)
+- `Archive/`: 23 old functions that no current code calls, off the path, until Sean has reviewed each one. Nothing in it is deleted before that. (D009)
 - `Functions/DEPRECATED/`, `Functions/OLD_code/`: old versions; don't build on them. (deprecation notes in `script_demo_BoundedAStar.m`, revision history)
 - `Test_Fixtures/`, `Data/`, `BoundedAStarData/`: saved maps, wind fields and test cases.
 - `Utilities/`: libraries the demo installs; git-ignored. (`.gitignore` line 39)
@@ -44,7 +46,7 @@ None of these has been run by Claude yet. Before any MATLAB run: skill `matlab-f
 - Planner modes (`legacy`, `through at vertices`, `through or around`, `straight through`): `Functions/fcn_BoundedAStar_AStarBounded.m` lines 187, 310, 370 and 445. The README's four modes match the code. (read)   <!-- Other files point to the list instead of copying it (example: "what never goes to the student repo: README.md, 'What stays in this repo'"). -->
 
 ## Conventions for this repo
-- Units and coordinates: **UNCONFIRMED (Q003, waiting on Sean).** Seen in the code: most plots are labeled `x [km]`, `y [km]`; `Functions/ToAstar/fcn_BoundedAStar_Astar.m` lines 378–379 label the axes X-East and Y-North; some 3D demo titles give speed limits in m/s. (plot labels, read)
+- Units and coordinates: no fixed unit. The planner uses whatever units the map has; km applies only where a plot or map says so. x is East, y is North. (Sean, 2026-12-23, Q003 C)
 - Points tables have one row per point: `[x y point_id obs_id beg_end]`. (header of `Functions/fcn_BoundedAStar_calculateBoundingEllipsePolytope.m` line 60)
 - Names use `AStar`, not `Astar`; older files still mix them. (`script_demo_BoundedAStar.m` line 558)
 - A figure number of -1 as the last input skips input checks and plots, for speed. (header of `Functions/fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes.m` lines 34–38)
@@ -69,11 +71,11 @@ None of these has been run by Claude yet. Before any MATLAB run: skill `matlab-f
 
 ## Gotchas
 (Found by reading, 2026-12-22; none tested by running.)
-- W001: README.md and README3D.md use old function names, now in `Functions/DEPRECATED/`. The replacements are in the revision history of `script_demo_BoundedAStar.m`. (names compared with the file listing)
-- README.md line 2 says the repo holds the visibility graph tools; the 2D ones moved to the VGraph repo. (`script_demo_BoundedAStar.m` line 553)
-- W002: the BoundaryXP functions were removed in commit 0240cdc, but its demo and README remain, and `script_demo_BoundaryXp.m` still lists the removed folder `Functions_CostCalculation`. (`git show --stat`; file listing)
+- MapGen's `fcn_MapGen_loadTestMap` finds maps 1 to 6 only when the current folder is MapGen's own; the scripts here change folder around the call. (run, 2026-12-23; W014)
+- The medial-axis planner keeps its graph and the list of blocked corridors in global variables; clear `denylist_route_chain_ids` before planning on another map. (read, 2026-12-23)
+- W002: the BoundaryXP functions now live in their own repo (Sean, D009). They were removed here in commit 0240cdc, but its demo and README remain, and `script_demo_BoundaryXp.m` still lists the removed folder `Functions_CostCalculation`. (`git show --stat`; file listing)
 - The test suite silently skips a test whose name does not match its function exactly, capitals included. (`Functions/script_test_all_functions.m` line 381; it happened, W003)
-- B001: correct planner routes need the VGraph release after VGraph_v2025_11_21; with that release or older, routes go straight through obstacles. (tested 2026-12-23)
+- B001: correct planner routes need VGraph_v2026_12_23 or newer; with older releases, routes go straight through obstacles. (tested 2026-12-23)
 - The points table given to the planner must not hold the start and finish rows (obstacle ID -1). (header of `Functions/fcn_BoundedAStar_AStarBounded.m` line 20; B001)
 - Running things changes tracked files (D005): the installer overwrites its own copy in `Installer/`; the test suite adds its log to `script_test_fcn_BoundedAStar_all_stdout.txt`; `script_animate_dilation_replan` and `script_test_polytope_canyon_replan_with_dilation` save figures and folders into the current folder; the timespace animation can replace a `timespace_animation.gif`. Search a script for such calls before running it. (`Installer/fcn_DebugTools_autoInstallRepos.m` line 430; `Functions/script_test_all_functions.m` line 32; each script, read)
 - W003: the test suite's "1 m-file in root folder" check should fail: there are two demo scripts. (same file, line 61)

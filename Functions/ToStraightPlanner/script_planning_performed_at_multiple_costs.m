@@ -8,6 +8,10 @@
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Replaced fcn_MapGen_polytopesShrinkFromEdges, which no longer exists, with
 %   % fcn_MapGen_polytopesShrinkToGapSize
+% - Gives start and finish as [x y], as the setup function needs now
+% - Groups the results by cost, not by a fixed count of 120
+% - An error in the loop is shown now, not hidden
+% - No longer saves to a folder of one person's computer
 
 % clear
 % clc
@@ -69,7 +73,7 @@ for Halton_seed = 1%:20:101
             %% begin loop of costs
             for cost_idx=1:length(des_costs)
                 des_cost = des_costs(cost_idx);
-                predicted_N_int = [predicted_N_int, field_stats.linear_density_mean];               
+                predicted_N_int = [predicted_N_int, field_stats.experimental_linear_density_mean];               
                 shrunk_polytopes = fcn_MapGen_polytopesSetCosts(shrunk_polytopes, des_cost, (-1));
 
 
@@ -81,21 +85,21 @@ for Halton_seed = 1%:20:101
                     % axes_limits = [0 1 0 1]; % x and y axes limits
                     % axis_style = 'square'; % plot axes style
                     % fcn_plot_polytopes(shrunk_polytopes,fig,line_spec,line_width,axes_limits,axis_style);
-                    fcn_MapGen_plotPolytopes(polytopes,'b',[1 0 0 0 0.5],figNum);
+                    fcn_MapGen_plotPolytopes(shrunk_polytopes,'b',[1 0 0 0 0.5],fig);
                     
                 end
 
 
                 %% plan path
                 % starting (A) and finish (B) coordinates
-                A.x = 0; A.y = 0.5; B.x = 1; B.y = 0.5;
+                startXY = [0 0.5]; finishXY = [1 0.5];
 
-                [path,cost,err] = fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes(shrunk_polytopes,A,B,'through or around');
+                [path,cost,err] = fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes(shrunk_polytopes,startXY,finishXY,'through or around');
                 % array is gap_idx, cost_idx, r_lc_straight_through_predicted
                 straight_path_costs = [straight_path_costs; Halton_seed, gap_idx, cost_idx, field_avg_r_D, cost];
                 % predict straight path cost
                 r_lc_straight_through = ...
-                    fcn_MapGen_polytopesPredictLengthCostRatioStraightPath(trim_polytopes,shrunk_polytopes,gap_size,A.x,A.y,B.x,B.y);
+                    fcn_MapGen_polytopesPredictLengthCostRatioStraightPath(trim_polytopes,shrunk_polytopes,gap_size,startXY(1),startXY(2),finishXY(1),finishXY(2));
                 % array is gap_idx, cost_idx, r_lc_straight_through_predicted
                 predicted_straight_path_costs = [predicted_straight_path_costs; Halton_seed, gap_idx, cost_idx, field_avg_r_D, r_lc_straight_through];
 
@@ -126,6 +130,8 @@ for Halton_seed = 1%:20:101
 %             plot(des_costs,(obs_through_all+obs_around_all),'Color',colors(gap_idx,1:3));
 %             plot(des_costs,predicted_N_int,'x','Color', colors(gap_idx,1:3));
             close all;
+        catch ME
+            warning('Gap %d stopped: %s',gap_idx,ME.message);
         end
     end
 end
@@ -178,7 +184,7 @@ k = 1;
 % end
 legend(legends);
 
-save('C:\Users\sjhar\OneDrive\Desktop\sive_iters_per_point')
+% save('sive_iters_per_point') % to keep the results
 
 % figure(8787)
 % clf
@@ -205,9 +211,9 @@ ylabel('Length Cost Ratio for Routing Straight Through [r_{LC}]')
 straight_path_costs_by_poly_cost = sortrows(straight_path_costs,3);
 predicted_straight_path_costs_by_poly_cost = sortrows(predicted_straight_path_costs,3);
 
-for i = 1:120:961
-    data_this_poly_cost = straight_path_costs_by_poly_cost(i:i+119,:);
-    predicted_data_this_poly_cost = predicted_straight_path_costs_by_poly_cost(i:i+119,:);
+for i = 1:length(des_costs)
+    data_this_poly_cost = straight_path_costs_by_poly_cost(straight_path_costs_by_poly_cost(:,3)==i,:);
+    predicted_data_this_poly_cost = predicted_straight_path_costs_by_poly_cost(predicted_straight_path_costs_by_poly_cost(:,3)==i,:);
     plot(data_this_poly_cost(:,4),data_this_poly_cost(:,5),'o','Color',colors(data_this_poly_cost(1,3),:));
     plot(predicted_data_this_poly_cost(:,4),predicted_data_this_poly_cost(:,5),'x','Color',colors(predicted_data_this_poly_cost(1,3),:));
 end
@@ -234,9 +240,9 @@ ylabel('Length Cost Ratio for Routing Straight Through [r_{LC}]')
 straight_path_costs_by_poly_cost = sortrows(straight_path_costs,3);
 predicted_straight_path_costs_by_poly_cost = sortrows(predicted_straight_path_costs,3);
 
-for i = 1:120:961
-    data_this_poly_cost = straight_path_costs_by_poly_cost(i:i+119,:);
-    predicted_data_this_poly_cost = predicted_straight_path_costs_by_poly_cost(i:i+119,:);
+for i = 1:length(des_costs)
+    data_this_poly_cost = straight_path_costs_by_poly_cost(straight_path_costs_by_poly_cost(:,3)==i,:);
+    predicted_data_this_poly_cost = predicted_straight_path_costs_by_poly_cost(predicted_straight_path_costs_by_poly_cost(:,3)==i,:);
     plot(data_this_poly_cost(:,4),data_this_poly_cost(:,5),'o','Color',colors(data_this_poly_cost(1,3),:));
     % plot a poly fit to the prediction data instead of a scatter
     coefficients = polyfit(predicted_data_this_poly_cost(:,4), predicted_data_this_poly_cost(:,5), 2);

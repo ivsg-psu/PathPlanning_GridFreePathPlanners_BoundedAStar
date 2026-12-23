@@ -5,6 +5,7 @@
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Replaced fcn_MapGen_polytopesShrinkFromEdges, which no longer exists, with
 %   % fcn_MapGen_polytopesShrinkToGapSize
+% - Gives start and finish as [x y], as the setup function needs now
 
 
 % clear
@@ -68,9 +69,9 @@ for Halton_seed = 1:20:101
 
             %% plan path
             % starting (A) and finish (B) coordinates
-            A.x = 0; A.y = 0.5; B.x = 1; B.y = 0.5;
+            startXY = [0 0.5]; finishXY = [1 0.5];
 
-            [path,cost,err] = fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes(shrunk_polytopes,A,B,'through at vertices');
+            [path,cost,err] = fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes(shrunk_polytopes,startXY,finishXY,'through at vertices');
 
             x = path(:,1);
             y = path(:,2);

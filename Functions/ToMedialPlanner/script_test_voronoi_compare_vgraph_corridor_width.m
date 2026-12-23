@@ -22,6 +22,7 @@
 % - Uses the VGraph library's current function names (fcn_VGraph_)
 % - Replaced fcn_MapGen_polytopesShrinkFromEdges, which no longer exists, with
 %   % fcn_MapGen_polytopesShrinkToGapSize
+% - Uses the current inputs of fcn_MapGen_plotPolytopes
 
 
 % clear; close all; clc
@@ -145,7 +146,9 @@ for left_or_right = [1,2]
     % plot corridor width approximation graph edges
     if flag_do_plot
         fig_num = 123410;
-        fcn_MapGen_plotPolytopes(polytopes,fig_num,'g-',line_width);
+        plotFormat.Color = 'green';
+        plotFormat.LineWidth = line_width;
+        fcn_MapGen_plotPolytopes(polytopes, plotFormat, [], fig_num);
         hold on; box on;
         xlabel('x [km]');
         ylabel('y [km]');

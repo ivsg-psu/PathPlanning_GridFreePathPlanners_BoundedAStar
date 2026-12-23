@@ -68,10 +68,15 @@ function [route_full, route_length, route_choke] = fcn_MedialAxis_replanWrapper(
 % 2025_10_06 - S. Brennan
 % -- removed calls to fcn_check_reachability,
 %    % replaced with fcn_BoundedAStar_checkReachability
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Fixed bug B010: the corridor was not blocked when the old route started
+%   % inside it, so the new route could go back and drive through it
+% - Replanning from a point at an existing node works (bug B009)
 
 % TO DO:
 %
-% -- fill in to-do items here.
+% -- when the finish is ahead in the same corridor, the way straight to it is
+%    not blocked, because the finish is added after the corridor is blocked
     flag_do_plot = 0;
 
     global medial_axis_graph; % grab the global medial axis graph so we don't have to recalculate it
@@ -95,20 +100,43 @@ function [route_full, route_length, route_choke] = fcn_MedialAxis_replanWrapper(
 
     start_xy = replan_point; % the new start is the replanning point
 
+    num_chains_before = size(triangle_chains,1);
     [adjacency_matrix, triangle_chains, nodes, start_closest_tri, start_closest_node] = fcn_MedialAxis_addPointToAdjacencyMatrixAndTriangleChains(start_xy, adjacency_matrix, triangle_chains, nodes, xcc, ycc, max_side_lengths_per_tri);
+    replanning_node = start_closest_node;
 
-    % this line is weird: the last 4 triangle chains  in the cell array will go from the replanning
-    % point to two existing nodes
-    nodes_near_replanning_point_incl_replan_point = unique([triangle_chains{end-3:end,1:2}]);
-    % we can ditch the highest node ID as this is the replanning point, keeping only the two
-    % nodes that were bookending the replanning point
-    nodes_near_replanning_point = nodes_near_replanning_point_incl_replan_point(1:2);
-    replanning_node = nodes_near_replanning_point_incl_replan_point(3);
-    % then we want to prevent planning to that node
-    idx_of_unreached_node_in_route = max(find(ismember(old_route(:,3),nodes_near_replanning_point)));
-    idx_of_departed_node_in_route = min(find(ismember(old_route(:,3),nodes_near_replanning_point)));
-    unreached_node = old_route(idx_of_unreached_node_in_route,3); % node at end of corridor containing replanning point
-    departed_node = old_route(idx_of_departed_node_in_route,3); % node at beginning of corridor containing replanning point
+    if size(triangle_chains,1) == num_chains_before
+        % the replanning point is at an existing node, so the corridor that
+        % failed is the one that the old route takes from this node
+        departed_node = replanning_node;
+        idx_of_departed_node_in_route = find(old_route(1:end-1,3) == departed_node,1);
+        unreached_node = old_route(idx_of_departed_node_in_route+1,3);
+    else
+        % this line is weird: the last 4 triangle chains  in the cell array will go from the replanning
+        % point to two existing nodes
+        nodes_near_replanning_point_incl_replan_point = unique([triangle_chains{end-3:end,1:2}]);
+        % we can ditch the highest node ID as this is the replanning point, keeping only the two
+        % nodes that were bookending the replanning point
+        nodes_near_replanning_point = nodes_near_replanning_point_incl_replan_point(1:2);
+        % then we want to prevent planning to that node
+        idx_of_unreached_node_in_route = max(find(ismember(old_route(:,3),nodes_near_replanning_point)));
+        idx_of_departed_node_in_route = min(find(ismember(old_route(:,3),nodes_near_replanning_point)));
+        unreached_node = old_route(idx_of_unreached_node_in_route,3); % node at end of corridor containing replanning point
+        departed_node = old_route(idx_of_departed_node_in_route,3); % node at beginning of corridor containing replanning point
+
+        if isequal(unreached_node,departed_node) && ~isempty(departed_node)
+            % only one end of the corridor is in the old route, so that route
+            % started or finished inside the corridor
+            other_node = setdiff(nodes_near_replanning_point,departed_node);
+            idx_corridor = find([triangle_chains{:,1}]' == departed_node & [triangle_chains{:,2}]' == other_node);
+            tris_in_corridor = [triangle_chains{idx_corridor,3}]';
+            started_in_corridor = ismember(old_route(1,1:2), [xcc(tris_in_corridor) ycc(tris_in_corridor)],'rows');
+            if started_in_corridor
+                departed_node = other_node; % the end behind the old start
+            else
+                unreached_node = other_node; % the end beyond the old finish
+            end
+        end
+    end
 
     % the edge that we couldn't route is the edge representing the corridor containing the replanning point
     edge_that_failed = find([triangle_chains{:,1}]' == departed_node & [triangle_chains{:,2}]' == unreached_node);

@@ -93,6 +93,8 @@ function vgraph = fcn_Visibility_3dGraphGlobal(verts, start, finish, all_surfels
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Fixed bug B008: some free edges were blocked, because the tolerance for
 %   % "the ray only touches a vertex" was smaller than the rounding error
+% - Fixed bug B011: stopped with an error when time_space_polytopes was empty,
+%   % as fcn_Visibility_3dGraphAddPoints calls it
 
 
 
@@ -289,6 +291,8 @@ close(h_waitBar)
 % first, we need polytopes at intermediate positions
 if ~isempty(time_space_polytopes)
     [~, double_time_space_polytopes] = fcn_BoundedAStar_interpolatePolytopesInTime(time_space_polytopes,dt/2);
+else
+    double_time_space_polytopes = []; % without polytopes, this check is skipped
 end
 
 % for each edge that is allowed

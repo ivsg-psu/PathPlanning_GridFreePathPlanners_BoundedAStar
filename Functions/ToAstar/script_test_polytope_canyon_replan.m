@@ -27,6 +27,7 @@
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Uses the VGraph library's current function names (fcn_VGraph_)
 % - Leaves the start and finish rows out of the points table, as before
+% - Loads its map from the MapGen library's folder, where the maps are now
 
 % clear; close all; clc
 % addpath(strcat(pwd,'\..\..\PathPlanning_PathTools_PathClassLibrary\Functions'));
@@ -43,7 +44,10 @@ navigated_portion = 0.5; % portion of initial path to be completed prior to trig
 random_delete = 0; % toggle on random edge deletion vs length based deletion where long edges are deleted first (assumed to be more likely to be blocked as they cover more ground)
 num_repeats = 1; % since there is random edge deletion, the user may want to run each trial multiple times
 w = 10000; % relative weighting of heuristic cost function, heuristic_cost = dist_to_goal + w*num_visible_nodes + w*num_reachable_nodes
+% The map files are in the MapGen library, which looks for them in the current folder
+startFolder = cd(fileparts(fileparts(which('fcn_MapGen_loadTestMap'))));
 [shrunk_polytopes, start_inits, finish_inits] = fcn_MapGen_loadTestMap(map_idx);
+cd(startFolder);
 
 % map_ID nominal_or_reachable edge_deletion(edge_deletion_idx) pct_edges_removed init_route_length navigated_distance replan_route_length
 data = []; % initialize array for storing results

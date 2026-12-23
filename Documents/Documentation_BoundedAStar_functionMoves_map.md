@@ -2,7 +2,7 @@
 
 Made from the code by `claudeRun_w004DependencyMap.m`; how it works is in `Documentation_BoundedAStar_functionMoves.md`, section 2. Run it again after a move and compare with git.
 
-Files read: 178. Caller-callee pairs: 670. "(text)" marks a name found only inside quotes, such as a warning. "missing" means neither this repo nor the six installed libraries has it.
+Files read: 189. Caller-callee pairs: 691. "(text)" marks a name found only inside quotes, such as a warning. "missing" means neither this repo nor the six installed libraries has it.
 
 ## Functions
 
@@ -190,47 +190,47 @@ Files read: 178. Caller-callee pairs: 670. "(text)" marks a name found only insi
 
 **`fcn_MedialAxis_addCostsToTriangleChains`**
 - calls: nothing
-- called by: `fcn_MedialAxis_plannerWrapper`, `script_test_voronoi_compare_vgraph_corridor_width`, `script_test_voronoi_planning`, `script_test_voronoi_planning_alt_paths`, `script_test_voronoi_planning_alt_paths_from_node`, `script_test_voronoi_planning_alt_paths_local`
+- called by: `fcn_MedialAxis_plannerWrapper`, `script_test_fcn_MedialAxis_addCostsToTriangleChains`, `script_test_fcn_MedialAxis_generateAltRoutesFromNode`, `script_test_voronoi_compare_vgraph_corridor_width`, `script_test_voronoi_planning`, `script_test_voronoi_planning_alt_paths`, `script_test_voronoi_planning_alt_paths_from_node`, `script_test_voronoi_planning_alt_paths_local`
 
 **`fcn_MedialAxis_addPointToAdjacencyMatrixAndTriangleChains`**
 - calls: nothing
-- called by: `fcn_MedialAxis_plannerWrapper`, `fcn_MedialAxis_replanWrapper`, `script_test_voronoi_planning`, `script_test_voronoi_planning_alt_paths`, `script_test_voronoi_planning_alt_paths_from_node`, `script_test_voronoi_planning_alt_paths_local`
+- called by: `fcn_MedialAxis_plannerWrapper`, `fcn_MedialAxis_replanWrapper`, `script_test_fcn_MedialAxis_addPointToAdjacencyMatrixAndTriangle`, `script_test_fcn_MedialAxis_generateAltRoutesFromNode`, `script_test_voronoi_planning`, `script_test_voronoi_planning_alt_paths`, `script_test_voronoi_planning_alt_paths_from_node`, `script_test_voronoi_planning_alt_paths_local`
 
 **`fcn_MedialAxis_generateAltRoutesFromNode`**
 - calls: `fcn_BoundedAStar_checkReachability`, `fcn_MedialAxis_makeCostGraphAndAllPoints`, `fcn_MedialAxis_processRoute`, `fcn_algorithm_Astar`
-- called by: `script_test_voronoi_planning_alt_paths_from_node`
+- called by: `script_test_fcn_MedialAxis_generateAltRoutesFromNode`, `script_test_voronoi_planning_alt_paths_from_node`
 
 **`fcn_MedialAxis_makeAdjacencyMatrixAndTriangleChains`**
 - calls: `fcn_MapGen_polytopesIncreaseVertexCount`
-- called by: `fcn_MedialAxis_plannerWrapper`, `script_test_voronoi_compare_vgraph_corridor_width`, `script_test_voronoi_planning`, `script_test_voronoi_planning_alt_paths`, `script_test_voronoi_planning_alt_paths_from_node`, `script_test_voronoi_planning_alt_paths_local`
+- called by: `fcn_MedialAxis_plannerWrapper`, `script_test_fcn_MedialAxis_generateAltRoutesFromNode`, `script_test_fcn_MedialAxis_makeAdjacencyMatrixAndTriangleChains`, `script_test_voronoi_compare_vgraph_corridor_width`, `script_test_voronoi_planning`, `script_test_voronoi_planning_alt_paths`, `script_test_voronoi_planning_alt_paths_from_node`, `script_test_voronoi_planning_alt_paths_local`
 
 **`fcn_MedialAxis_makeCostGraphAndAllPoints`**
 - calls: nothing
-- called by: `fcn_MedialAxis_generateAltRoutesFromNode`, `fcn_MedialAxis_plannerWrapper`, `fcn_MedialAxis_replanWrapper`, `script_test_voronoi_planning`, `script_test_voronoi_planning_alt_paths`, `script_test_voronoi_planning_alt_paths_from_node`, `script_test_voronoi_planning_alt_paths_local`
+- called by: `fcn_MedialAxis_generateAltRoutesFromNode`, `fcn_MedialAxis_plannerWrapper`, `fcn_MedialAxis_replanWrapper`, `script_test_fcn_MedialAxis_makeCostGraphAndAllPoints`, `script_test_voronoi_planning`, `script_test_voronoi_planning_alt_paths`, `script_test_voronoi_planning_alt_paths_from_node`, `script_test_voronoi_planning_alt_paths_local`
 
 **`fcn_MedialAxis_plannerWrapper`**
 - calls: `fcn_BoundedAStar_checkReachability`, `fcn_MapGen_polytopesFillFieldsFromVertices`, `fcn_MedialAxis_addCostsToTriangleChains`, `fcn_MedialAxis_addPointToAdjacencyMatrixAndTriangleChains`, `fcn_MedialAxis_makeAdjacencyMatrixAndTriangleChains`, `fcn_MedialAxis_makeCostGraphAndAllPoints`, `fcn_MedialAxis_processRoute`, `fcn_MedialAxis_pruneGraph`, `fcn_algorithm_Astar`
-- called by: `fcn_MedialAxis_replanWrapper` (text), `script_test_voronoi_planning_interface`
+- called by: `fcn_MedialAxis_replanWrapper` (text), `script_test_fcn_MedialAxis_plannerWrapper`, `script_test_fcn_MedialAxis_replanWrapper`, `script_test_voronoi_planning_interface`
 
 **`fcn_MedialAxis_processRoute`**
 - calls: nothing
-- called by: `fcn_MedialAxis_generateAltRoutesFromNode`, `fcn_MedialAxis_plannerWrapper`, `fcn_MedialAxis_replanWrapper`, `script_test_voronoi_planning`, `script_test_voronoi_planning_alt_paths`, `script_test_voronoi_planning_alt_paths_from_node`, `script_test_voronoi_planning_alt_paths_local`
+- called by: `fcn_MedialAxis_generateAltRoutesFromNode`, `fcn_MedialAxis_plannerWrapper`, `fcn_MedialAxis_replanWrapper`, `script_test_fcn_MedialAxis_processRoute`, `script_test_voronoi_planning`, `script_test_voronoi_planning_alt_paths`, `script_test_voronoi_planning_alt_paths_from_node`, `script_test_voronoi_planning_alt_paths_local`
 
 **`fcn_MedialAxis_pruneGraph`**
 - calls: `fcn_MedialAxis_removeDeadEnds`, `fcn_MedialAxis_removeThroughNodes`
-- called by: `fcn_MedialAxis_plannerWrapper`, `script_test_voronoi_compare_vgraph_corridor_width`, `script_test_voronoi_planning`, `script_test_voronoi_planning_alt_paths`, `script_test_voronoi_planning_alt_paths_from_node`, `script_test_voronoi_planning_alt_paths_local`
+- called by: `fcn_MedialAxis_plannerWrapper`, `script_test_fcn_MedialAxis_generateAltRoutesFromNode`, `script_test_fcn_MedialAxis_pruneGraph`, `script_test_voronoi_compare_vgraph_corridor_width`, `script_test_voronoi_planning`, `script_test_voronoi_planning_alt_paths`, `script_test_voronoi_planning_alt_paths_from_node`, `script_test_voronoi_planning_alt_paths_local`
 
 **`fcn_MedialAxis_removeDeadEnds`**
 - calls: nothing
-- called by: `fcn_MedialAxis_pruneGraph`
+- called by: `fcn_MedialAxis_pruneGraph`, `script_test_fcn_MedialAxis_removeDeadEnds`
 
 **`fcn_MedialAxis_removeThroughNodes`**
 - calls: nothing
-- called by: `fcn_MedialAxis_pruneGraph`
+- called by: `fcn_MedialAxis_pruneGraph`, `script_test_fcn_MedialAxis_removeThroughNodes`
 
 **`fcn_MedialAxis_replanWrapper`**
 - calls: `fcn_BoundedAStar_checkReachability`, `fcn_MedialAxis_addPointToAdjacencyMatrixAndTriangleChains`, `fcn_MedialAxis_makeCostGraphAndAllPoints`, `fcn_MedialAxis_processRoute`, `fcn_algorithm_Astar`
-- called by: `script_test_voronoi_planning_interface`
+- called by: `script_test_fcn_MedialAxis_replanWrapper`, `script_test_voronoi_planning_interface`
 
 ## Functions/ToPlannerHelpers
 
@@ -296,7 +296,7 @@ Files read: 178. Caller-callee pairs: 670. "(text)" marks a name found only insi
 
 **`fcn_Visibility_3dGraphGlobal`**
 - calls: `TriangleRayIntersection`, `fcn_BoundedAStar_interpolatePolytopesInTime`, `fcn_DebugTools_checkInputsToFunctions`
-- called by: `fcn_Visibility_3dGraphAddPoints`, `fcn_visibility_graph_3d_global` (text), `script_test_3d_polytope`, `script_test_3d_polytope_multiple`, `script_test_fcn_BoundedAStar_animateTimespacePathPlan`, `script_test_fcn_BoundedAStar_checkReachability`, `script_test_fcn_BoundedAStar_createPhantomGoal`, `script_test_fcn_Visibility_3dGraphAddPoints`, `script_test_fcn_Visibility_3dGraphGlobal`
+- called by: `fcn_Visibility_3dGraphAddPoints`, `fcn_visibility_graph_3d_global` (text), `script_test_3d_polytope`, `script_test_3d_polytope_multiple`, `script_test_fcn_BoundedAStar_Astar3d`, `script_test_fcn_BoundedAStar_animateTimespacePathPlan`, `script_test_fcn_BoundedAStar_checkReachability`, `script_test_fcn_BoundedAStar_createPhantomGoal`, `script_test_fcn_Visibility_3dGraphAddPoints`, `script_test_fcn_Visibility_3dGraphGlobal`
 
 **`fcn_animate_timespace_path_plan`**
 - calls: `gif`

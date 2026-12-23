@@ -9,6 +9,9 @@
 %    % * Replaced with fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes
 % -- removed calls to fcn_plot_polytopes
 %    % * Replaced with fcn_MapGen_plotPolytopes(polytopes,'b',[1 0 0 0 0.5],figNum);
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Gives start and finish as [x y], as the setup function needs now
+% - Plots the map it made (it named a variable that did not exist)
 
 
 
@@ -63,10 +66,11 @@ for rep = 1:repetitions
         % line_width = 2; % linewidth of the edge
         % axes_limits = [0 1 0 1]; % x and y axes limits
         % axis_style = 'square'; % plot axes style
-        fcn_MapGen_plotPolytopes(polytopes,'b',[1 0 0 0 0.5],figNum);
+        fcn_MapGen_plotPolytopes(shrunk_polytopes,'b',[1 0 0 0 0.5],figNum);
+        hold on
     end
     %% plan path
-    [path,cost,err] = fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes(shrunk_polytopes,A,B,'legacy');
+    [path,cost,err] = fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes(shrunk_polytopes,[A.x A.y],[B.x B.y],'legacy');
     % path: series of points [x y point_id obs_id beg_end]
     % cost: path length
     % err: marker indicating if there was an error in setup (1) or not (0)

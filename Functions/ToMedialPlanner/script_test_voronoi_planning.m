@@ -16,6 +16,8 @@
 % -- removed calls to fcn_BoundedAStar_loadTestMap, replaced with fcn_MapGen_loadTestMap
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Uses the VGraph library's current function names (fcn_VGraph_)
+% - Loads its map from the MapGen library's folder, where the maps are now
+% - Makes the boundary polytope itself
 
 
 % clear; close all; clc
@@ -29,7 +31,16 @@ flag_do_plot = 1;
 flag_do_animation = 0;
 flag_do_plot_slow = 0;
 num_time_trials = 1; % repeat iterations of map creation to get timing data
-[shrunk_polytopes, start_init, finish_init, resolution_scale] = fcn_MapGen_loadTestMap(map_idx, 1);
+% The map files are in the MapGen library, which looks for them in the current folder
+startFolder = cd(fileparts(fileparts(which('fcn_MapGen_loadTestMap'))));
+[shrunk_polytopes, start_init, finish_init, resolution_scale] = fcn_MapGen_loadTestMap(map_idx);
+cd(startFolder);
+% Add the boundary here: MapGen's own option for it stops with an error on this map
+margin = 2; % [km]
+low  = min([[shrunk_polytopes.xv]' [shrunk_polytopes.yv]']) - margin;
+high = max([[shrunk_polytopes.xv]' [shrunk_polytopes.yv]']) + margin;
+boundary_vertices = [low; low(1) high(2); high; high(1) low(2); low];
+shrunk_polytopes = fcn_MapGen_polytopesFillFieldsFromVertices(struct('vertices',[{boundary_vertices}, {shrunk_polytopes.vertices}]), 1);
 start_init = start_init(2,:);
 finish_init = finish_init(2,:);
 %% for sake of comparisons, do this with a visibility graph as well
