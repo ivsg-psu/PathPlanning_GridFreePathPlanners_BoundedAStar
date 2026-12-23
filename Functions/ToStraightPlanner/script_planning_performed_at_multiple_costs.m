@@ -5,6 +5,9 @@
 % 2025_11_05 - S. Brennan
 % -- removed calls to fcn_algorithm_setup_bound_Astar_for_tiled_polytopes
 %    % * Replaced with fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Replaced fcn_MapGen_polytopesShrinkFromEdges, which no longer exists, with
+%   % fcn_MapGen_polytopesShrinkToGapSize
 
 % clear
 % clc
@@ -35,7 +38,7 @@ for Halton_seed = 1%:20:101
             trim_polytopes = fcn_MapGen_haltonVoronoiTiling([low_pt,high_pt],[1 1]);
             % shink the polytopes so that they are no longer tiled
             gap_size = des_gap_size(gap_idx); % desired average maximum radius
-            shrunk_polytopes = fcn_MapGen_polytopesShrinkFromEdges(trim_polytopes,gap_size);
+            shrunk_polytopes = fcn_MapGen_polytopesShrinkToGapSize(trim_polytopes,gap_size);
 
             %% polytope stats to create inputs for predictor code
             field_stats = fcn_MapGen_statsPolytopes(shrunk_polytopes);

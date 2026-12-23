@@ -1,5 +1,5 @@
 # Work queue: BoundedAStar   (updated 2026-12-23)
-Next IDs: Q023 · S001 · W011 · D009 · T001 · B002 · L001 · R001
+Next IDs: Q023 · S001 · W014 · D009 · T001 · B007 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -14,7 +14,7 @@ Next IDs: Q023 · S001 · W011 · D009 · T001 · B002 · L001 · R001
 - **VGraph** (draft): the separate repo that now holds the 2D visibility graph functions.
 
 ## Priorities
-*As of: 2026-12-23 03:20*
+*As of: 2026-12-23 04:13*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The READMEs name functions that exist today
@@ -76,47 +76,65 @@ Next IDs: Q023 · S001 · W011 · D009 · T001 · B002 · L001 · R001
 - **Why:** Many functions here serve other planning methods; moving them without a plan would break their callers, and the present tests would not show it.
 - **How:** Section 2 of the plan says how the map was made and how to make it again.
 - **Then:** Claude puts the siblings' answers into the plan, Sean reviews it, Claude commits it and reports Done to the Kit. Moves come later, each on Sean's go.
-- **Next by:** Claude
-- **Next:** Add Greedy's answer when it arrives (next card); four of five siblings' answers are in the plan.
+- **Next by:** Sean
+- **Next:** Review section 4 of the plan and answer its three questions; all five siblings' answers are in it.
 - **Sean's part:** Light: three questions (Q015, Q017, Q019), and a look at section 4 of the plan
-- **Duration:** Claude 5 min after Greedy's receipt, Sean 20 min (estimates)
-- **Can start:** when Greedy's receipt arrives; Sean can review now
-- **Waits on:** Greedy's receipt, and Q015, Q017 and Q019
-- **As of:** 2026-12-23 01:01
+- **Duration:** Sean 20 min (estimate)
+- **Can start:** now
+- **Waits on:** Q015, Q017 and Q019
+- **As of:** 2026-12-23 04:00
 - **ID:** W004
 
-### #5 Each sibling repo has checked its own part of the move plan
-*Sean referred the sibling check to the Kit; the Kit answered that each repo's own agent checks its rows, by request, and that this session does not read those repos (D007).*
-- **Status:** Blocked
-- **Goal:** request from _Kit; also G3 (draft)
-- **What:** Waiting on five repos, each with its own `REQ_BoundedAStar_W005`: VGraph (8 functions), AStar (5), Greedy (1), Dijkstra and HighSpeedSteadyState (none planned; asked to confirm). BoundaryXP has no rows, so it was not asked.
-- **Why:** The plan's targets and new names are guesses until the receiving repos have checked them.
-- **How:** Each agent answers in its receipt, read only.
-- **Then:** Claude puts the answers into the plan.
-- **Next by:** Greedy
-- **Next:** Greedy answers when its session opens. The other four have answered (plan, section 4.9).
-- **Sean's part:** Unattended
-- **Duration:** Claude 5 min per receipt (estimate)
-- **Can start:** when the next receipt arrives
-- **Waits on:** the receipt from Greedy
-- **As of:** 2026-12-23 01:01
-- **ID:** W005
+### #5 The documents name the high-speed path code by its new home
+*HighSpeedSteadyState asked for this (request REQ_HighSpeedSteadyState_W006); no code here calls those functions.*
+- **Status:** Paused
+- **Goal:** G1; request from HighSpeedSteadyState
+- **What:** The move plan is updated. Left: one table row in README.md (line 84), and one line in `Documents/steve_harnett_carry_over.md`, a historical text that is better left alone.
+- **Why:** The README points readers to a repo that no longer holds the code.
+- **How:** Change the README row together with the other README names (W001).
+- **Then:** Claude reports Done in the receipt. The sender also asks which planner to call later; that waits on Q015 and Q019.
+- **Next by:** Sean
+- **Next:** Say when W001 may start.
+- **Sean's part:** Light: one go
+- **Duration:** Claude 5 min (estimate)
+- **Can start:** with W001
+- **Waits on:** W001
+- **As of:** 2026-12-23 04:00
+- **ID:** W012
 
 ### #6 No current code calls a name that no longer exists
-*Step 0 of the move plan. Sean lifted the hold on 2026-12-23 (Q021 A). B001, the planner's route through obstacles, came first and is done; the broken calls are left.*
-- **Status:** Now
+*Step 0 of the move plan. Sean lifted the hold on 2026-12-23 (Q021 A). B001 came first and is merged. On branch `claude/2026-12-23-step0-broken-calls`, the functions, their tests, the 2D and 3D demos and 15 exploratory scripts are repaired. One script is left out: its helper exists nowhere (W013).*
+- **Status:** Waiting
 - **Goal:** G2
 - **What:** Repair the calls to missing names in 25 scripts and 1 function (plan, section 3), in small groups: test leftovers from the Laps library; VGraph's renamed functions; MapGen's renamed functions; then the missing demo folder. Added on 2026-12-23: `fcn_geometry_findIntersectionOfSegments`, called by the straight planner, is no longer in a folder that the installer puts on the path, so the modes `straight through` and `through or around` stop with an error.
 - **Why:** Tests that already fail cannot show that a later move broke something.
 - **How:** One group at a time, each checked in the scratch copy against the W003 baseline. DebugTools calls only where needed.
 - **Then:** One merge request when all of it is done; moves come after that, on Sean's go.
-- **Next by:** Claude
-- **Next:** After Sean merges the B001 branch, start a new branch and repair the test leftovers and the straight planner first.
+- **Next by:** Sean
+- **Next:** Review and merge the branch (MRG2).
 - **Sean's part:** Light: one merge
-- **Duration:** Claude 45 min (estimate)
-- **Can start:** after the B001 merge
-- **As of:** 2026-12-23 03:20
+- **Duration:** Sean 10 min (estimate)
+- **Can start:** now
+- **Waits on:** the merge
+- **As of:** 2026-12-23 04:13
 - **ID:** W009
+
+### #7 The exploratory scripts run again, or are retired
+*Found while finishing W009: with the missing names repaired, nine scripts stop at something else, and one cannot be repaired.*
+- **Status:** Paused
+- **Goal:** G2
+- **What:** Ten scripts; what stops each is under Item notes, W009.
+- **Why:** They hold research examples, but no test uses them, so nobody notices when they stop.
+- **How:** Sean says which are worth keeping; Claude repairs those one at a time, and the rest are listed as old code.
+- **Then:** The kept ones run from start to end.
+- **Next by:** Sean
+- **Next:** Say which of the ten are worth keeping.
+- **Sean's part:** Light: one choice
+- **Duration:** Claude 10 to 20 min per script (estimate)
+- **Can start:** after the W009 merge
+- **Waits on:** Sean's choice
+- **As of:** 2026-12-23 04:13
+- **ID:** W013
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
@@ -142,12 +160,42 @@ Next IDs: Q023 · S001 · W011 · D009 · T001 · B002 · L001 · R001
   - **Both fixes together:** tested with a snapshot of VGraph's code (its commit d55aa4f, branch claude/2026-12-23-points-in-polytopes). All planner checks pass, and on 20 of 20 random maps the cost equals an independent shortest path (`scratch\claudeRun_b001Modes.m`). Three sections of the `AStarBounded` test still give errors: leftovers from the Laps library (W009).
   - **Guard:** DEMO case 10001 and TEST case 20001 (one box, known route) in both tests; TEST case 20002 (clear line) in the setup function's test.
 
+- **B005 The 3D planner `fcn_BoundedAStar_Astar3d` cannot run.** Found 2026-12-23 03:52, **repaired on the step 0 branch 2026-12-23 04:00; closes with its merge.** Guard: BUG case 90005 in its test (a straight route, a route through one point, and no route). Seen by reading, not changed: with several goals, `cost` adds the estimate to the nearest goal, which can be wrong when that goal is not the one reached. **Repro:** `script_demo_fcn_BoundedAStar_Astar3d`, the second half of the main demo. **Expected:** a route around a moving wall. **Actual:** MATLAB cannot read the file: the `if` that starts at line 238 has no `end`. **Also, by reading:** when a goal is found, `break` (line 271) leaves only the inner loop, so the search would go on without end; the older `fcn_algorithm_Astar3d` should be compared.
+- **B006 Two 3D tests fail for reasons of their own.** Found 2026-12-23. Not repaired. (1) `script_test_fcn_BoundedAStar_Astar3d` gives 3D obstacles to VGraph's 2D visibility function, which stops with an error. (2) `script_test_fcn_Visibility_3dGraphGlobal` stops on purpose at line 42 with the message that not all vertices see each other when they should.
+
 ## Rules learned (to place into the kit)
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
 - 
 
 ## Item notes
 *Longer records of cards, by ID, when a card would grow too long.*
+
+### W009: state of step 0, 2026-12-23 04:00
+All 25 function test scripts of `Functions/` and its `To…` folders (the animation test is left out: it writes a GIF), run hidden from a snapshot with VGraph's fixed code (`scratch\claudeRun_w009CheckPart1.m` to `Part3.m`, run at the same time): **283 sections pass, 2 do not** (B006). After the first group of repairs it was 275 and 10.
+
+Repaired on the branch, each with a test that has a known answer:
+- The straight planner: a GeomClass function that is no longer on the path, replaced by `fcn_Path_findSensorHitOnWall`.
+- **B002:** the mode `through or around` always stopped with an error.
+- **B003:** `fcn_BoundedAStar_checkReachability` stopped with an error when called with only its 3 required inputs, as nearly every script does.
+- **B004:** `fcn_BoundedAStar_generateCostGraph` refused points with 4 columns, which its own help allows.
+- Ten scripts and one medial-axis function that called missing names. The medial-axis planner now runs its interface script.
+- **B005:** the 3D planner could not be read by MATLAB.
+- The main demo's path list. Its 2D and 3D planning demos both run (04:00). The whole main demo, with its installer, was not run.
+
+**The 15 exploratory scripts** (04:13): current names; the start and finish rows left out of the points table where the script adds them itself; `fcn_MapGen_polytopesShrinkFromEdges` became `fcn_MapGen_polytopesShrinkToGapSize`. Run in snapshots with long loops shortened (`scratch\claudeRun_w009Explore.m`). They have no known answers: "runs" means only that no error came.
+- Run to their end: `script_Path_Planning_testing`, `script_test_alternate_path_generation`, `script_test_polytope_canyon_corridor_width_incentive_weighting`, `script_test_voronoi_planning_hill`. Also `script_animate_dilation_replan` and `script_test_polytope_canyon`, but only with map files that moved to the MapGen library put where they look for them.
+
+**What stops the others (W013):**
+- `script_test_polytope_canyon_replan` (line 265) and `..._replan_with_dilation` (line 535): too few points for an outline in the result plots. Probably caused by the check's shortened loops; not tested with full loops. Both planned routes before that. The second also reads the statistics field `linear_density_mean`, which no longer exists, and the first needs the moved maps.
+- `script_test_concave_visibility_and_planning` (line 122) and `script_test_vgraph_compression` (line 60): MapGen now refuses concave obstacles unless told to accept them.
+- `script_test_voronoi_compare_vgraph_corridor_width` (line 148): old way of calling the MapGen plot function.
+- `script_generate_through_at_vertices_data` (line 73): index error inside `fcn_BoundedAStar_polytopePointsInPolytopes`; probably the old `A.x, A.y` form of start and finish.
+- `script_planning_performed_at_multiple_costs` (line 205): nothing to sort; its `try` hides the first error, so its repaired line is not proven.
+- `script_test_linear_occupancy` (line 70): uses a variable that is never set.
+- `script_test_voronoi_planning`: `fcn_MapGen_loadTestMap` (MapGen library) stops on map 6 when its second input is given.
+- `script_planning_performed_on_drawn_map`: calls `script_ui_manuallyDefineMapLayers`, which exists nowhere. Not changed.
+
+The repaired lines of `script_test_vgraph_compression` and `script_test_voronoi_planning` were not reached either.
 
 ### W003: baseline of the test suite, 2026-12-22 23:23
 Run hidden in `Project_BoundedAStar\scratch\w003_copy\BoundedAStar`, code as in commit 406ef29, MATLAB R2025b, with DebugTools_2026_12_14, MapGenClass_v2025_11_21, VGraph_v2025_11_21, PathClass_v2026_06_01, PlotRoad_v2026_12_20, GeometryClass_v2026_06_01 (326.7 MB on disk). Failures are recorded, not fixed (D006).
@@ -174,6 +222,8 @@ The sections that do not pass; the first five are the same before and after:
 - The check "1 m-file in root folder" fails both times: 2 were found.
 
 ## Finished (newest first)
+- 2026-12-23 W011 VGraph's request REQ_VGraph_W016 answered (receipt in VGraph's mailbox).
+- 2026-12-23 W005 All five sibling repos have answered; Greedy came last. The answers are in the move plan, section 4.9.
 - 2026-12-23 W010 VGraph told, by REQ_BoundedAStar_W010, that its fix and the B001 repair work together. Its release is still to come (B001 stays open until then).
 - 2026-12-23 W008 VGraph's requests REQ_VGraph_W009 and REQ_VGraph_W014 answered (receipts in VGraph's mailbox); the check found the cause of B001.
 - 2026-12-23 W007 Answers sent to VGraph and HighSpeedSteadyState, to questions in their receipts (REQ_BoundedAStar_W007; no reply needed).

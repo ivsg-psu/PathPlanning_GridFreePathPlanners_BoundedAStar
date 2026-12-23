@@ -2,6 +2,9 @@
 % 2025_10_06 - S. Brennan
 % -- removed addpath calls
 % -- fixed calls to fcn_MapGen_polytopesStatistics, replaced with fcn_MapGen_statsPolytopes
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Replaced fcn_MapGen_polytopesShrinkFromEdges, which no longer exists, with
+%   % fcn_MapGen_polytopesShrinkToGapSize
 
 % % add necessary directories
 % addpath([pwd '\..\Example_Map_Generation_Code'])
@@ -43,7 +46,7 @@ est_d_eff7 = [];
     for gap_idx = 1:14%length(des_gap_size)
         % shink the polytopes so that they are no longer tiled
         gap_size = des_gap_size(gap_idx); % desired average maximum radius
-        shrunk_polytopes = fcn_MapGen_polytopesShrinkFromEdges(trim_polytopes,gap_size);
+        shrunk_polytopes = fcn_MapGen_polytopesShrinkToGapSize(trim_polytopes,gap_size);
 
         %% polytope stats to create inputs for predictor code
         field_stats = fcn_MapGen_statsPolytopes(shrunk_polytopes);
@@ -100,7 +103,7 @@ for gap_idx = 1:1:14%1:length(des_gap_size)
         trim_polytopes = fcn_MapGen_haltonVoronoiTiling([low_pt,high_pt],[1 1]);
         % shink the polytopes so that they are no longer tiled
         gap_size = des_gap_size(gap_idx); % desired average maximum radius
-        shrunk_polytopes = fcn_MapGen_polytopesShrinkFromEdges(trim_polytopes,gap_size);
+        shrunk_polytopes = fcn_MapGen_polytopesShrinkToGapSize(trim_polytopes,gap_size);
 
 
         %% polytope stats to create inputs for predictor code

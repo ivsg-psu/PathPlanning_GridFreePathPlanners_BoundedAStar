@@ -24,6 +24,8 @@
 %    % to fcn_Visibility_polytopesGenerateAllPtsTable
 %    % WARNING: inputs/outputs to this changed slightly. Function needs to 
 %    % be rechecked
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the VGraph library's current function names (fcn_VGraph_)
 
 
 % clear; close all; clc
@@ -63,10 +65,10 @@ for nominal_or_width_based = [1, 2]
     if 1==1
         % NEW:
         % pointsWithData array creation
-        [pointsWithData, start, finish] = fcn_Visibility_polytopesGenerateAllPtsTable(shrunk_polytopes, startXY_init, finishXY_init);
+        [pointsWithData, start, finish] = fcn_VGraph_polytopesGenerateAllPtsTable(shrunk_polytopes, startXY_init, finishXY_init);
 
         % find vgraph
-        [vgraph, visibility_results_all_pts] = fcn_Visibility_clearAndBlockedPointsGlobal(shrunk_polytopes, pointsWithData, pointsWithData,1);
+        [vgraph, visibility_results_all_pts] = fcn_VGraph_clearAndBlockedPointsGlobal(shrunk_polytopes, pointsWithData, pointsWithData,1);
         orig_vgraph = vgraph; % note the original to compare it to the reduced vgraph
         polyPointsWithData = pointsWithData(1:end-2,:);
     else
@@ -92,7 +94,7 @@ for nominal_or_width_based = [1, 2]
 
     % make dilation robustness matrix
     mode = '2d';
-    dilation_robustness_tensor = fcn_Visibility_generateDilationRobustnessMatrix(polyPointsWithData, start, finish, vgraph, mode, shrunk_polytopes);
+    dilation_robustness_tensor = fcn_VGraph_generateDilationRobustnessMatrix(polyPointsWithData, start, finish, vgraph, mode, shrunk_polytopes);
     dilation_robustness_matrix = min(dilation_robustness_tensor(:,:,1), dilation_robustness_tensor(:,:,2)); % combine the left and right sides as a max
     dilation_robustness_matrix_for_variance = dilation_robustness_matrix(:)'; % extract vector of all values
     dilation_robustness_matrix_for_variance(dilation_robustness_matrix_for_variance == 0) = []; % remove 0s
@@ -126,7 +128,7 @@ for nominal_or_width_based = [1, 2]
         % make vgraph again
         finishes_tp = [all_pts_tp; start_tp; finish_tp];
         starts_tp = [all_pts_tp; start_tp; finish_tp];
-        [vgraph_tp, visibility_results_tp] = fcn_Visibility_clearAndBlockedPointsGlobal(shrunk_polytopes, starts_tp, finishes_tp,1);
+        [vgraph_tp, visibility_results_tp] = fcn_VGraph_clearAndBlockedPointsGlobal(shrunk_polytopes, starts_tp, finishes_tp,1);
         % make rgraph again
         [is_reachable_tp, num_steps_tp, rgraph_tp] = fcn_BoundedAStar_checkReachability(vgraph_tp,start_tp(3),finish_tp(3));
         if ~is_reachable_tp
@@ -178,10 +180,10 @@ for nominal_or_width_based = [1, 2]
     %% plan the new path
     if 1==1
         % pointsWithData array creation
-        [pointsWithData, start, finish] = fcn_Visibility_polytopesGenerateAllPtsTable(enlarged_polytopes, start_midway, finishXY_init);
+        [pointsWithData, start, finish] = fcn_VGraph_polytopesGenerateAllPtsTable(enlarged_polytopes, start_midway, finishXY_init);
 
         % find vgraph
-        [new_vgraph, visibility_results_all_pts_new] = fcn_Visibility_clearAndBlockedPointsGlobal(enlarged_polytopes, pointsWithData, pointsWithData,1);
+        [new_vgraph, visibility_results_all_pts_new] = fcn_VGraph_clearAndBlockedPointsGlobal(enlarged_polytopes, pointsWithData, pointsWithData,1);
         polyPointsWithData_new = pointsWithData(1:end-2,:);
     else
         % OLD: 

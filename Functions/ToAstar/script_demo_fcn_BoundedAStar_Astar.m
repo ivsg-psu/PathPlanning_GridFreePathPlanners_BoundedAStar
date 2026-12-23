@@ -16,6 +16,8 @@
 % 2025_10_07 - S. Brennan
 % -- removed calls to fcn_algorithm_generate_cost_graph,
 %    % replaced with fcn_BoundedAStar_generateCostGraph
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Calls fcn_VGraph_clearAndBlockedPointsGlobal, the present name
 
 clear
 clc
@@ -129,7 +131,7 @@ for rep = 1:repetitions
 
     % Calculate the visibility graph
     % TO-DO - put into a visibility library later?
-    [vgraph, visibility_results_all_pts] = fcn_Visibility_clearAndBlockedPointsGlobal(shrunk_polytopes, starts, finishes, [], -1);
+    [vgraph, visibility_results_all_pts] = fcn_VGraph_clearAndBlockedPointsGlobal(shrunk_polytopes, starts, finishes, [], -1);
 
     % Generate the cost graph. Flag the cost type (using a string) to
     % calculate cost based on XY spatial distance only (not energy)

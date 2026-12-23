@@ -55,7 +55,7 @@ function [adjacency_matrix, triangle_chains, nodes, xcc, ycc, tr] = fcn_MedialAx
 %
 % DEPENDENCIES:
 %
-%  -  fcn_MapGen_increasePolytopeVertexCount
+%  -  fcn_MapGen_polytopesIncreaseVertexCount
 %
 % EXAMPLES:
 %
@@ -77,6 +77,10 @@ function [adjacency_matrix, triangle_chains, nodes, xcc, ycc, tr] = fcn_MedialAx
 %
 % 2024, Spring by Steve Harnett
 % -- first write of function
+%
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Calls fcn_MapGen_polytopesIncreaseVertexCount, the present name of
+%   % fcn_MapGen_increasePolytopeVertexCount
 %
 % TO DO:
 %
@@ -109,7 +113,7 @@ function [adjacency_matrix, triangle_chains, nodes, xcc, ycc, tr] = fcn_MedialAx
     distances = diff([[polytopes.xv]',[polytopes.yv]']); % find side lengths in whole field
     min_distance_between_verts = min(sqrt(sum(distances.*distances,2))); % the min of this is the smallest space between features
     resolution = resolution_scale*min_distance_between_verts/2; % want even the smallest feature to be bisected
-    polytopes = fcn_MapGen_increasePolytopeVertexCount(polytopes, resolution); % interpolate sides
+    polytopes = fcn_MapGen_polytopesIncreaseVertexCount(polytopes, resolution); % interpolate sides
 
     C = []; % initialize constriant matrix
     P = []; % initialize points matrix

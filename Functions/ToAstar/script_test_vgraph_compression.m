@@ -17,6 +17,8 @@
 %    % replaced with fcn_BoundedAStar_generateCostGraph
 % -- removed calls to fcn_MapGen_fillPolytopeFieldsFromVertices,
 %    % replaced with fcn_MapGen_polytopesFillFieldsFromVertices
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the VGraph library's current function names (fcn_VGraph_)
 
 % addpath(strcat(pwd,'\..\..\PathPlanning_PathTools_PathClassLibrary\Functions'));
 % addpath(strcat(pwd,'\..\..\PathPlanning_MapTools_MapGenClassLibrary\Functions'));
@@ -75,7 +77,7 @@ start = [start_init size(all_pts,1)+1 -1 1];
 finish = [finish_init size(all_pts,1)+2 -1 1];
 finishes = [all_pts; start; finish];
 starts = [all_pts; start; finish];
-[vgraph, visibility_results_all_pts] = fcn_Visibility_clearAndBlockedPointsGlobal(shrunk_polytopes, starts, finishes,1);
+[vgraph, visibility_results_all_pts] = fcn_VGraph_clearAndBlockedPointsGlobal(shrunk_polytopes, starts, finishes,1);
 orig_vgraph_without_eye = vgraph - eye(size(vgraph));
 
 %% plan original path

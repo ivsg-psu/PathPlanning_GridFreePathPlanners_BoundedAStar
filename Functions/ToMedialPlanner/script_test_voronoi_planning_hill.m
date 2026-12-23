@@ -10,6 +10,8 @@
 %    % replaced with fcn_BoundedAStar_checkReachability
 % 2025_11_01 - S. Brennan
 % -- removed calls to fcn_BoundedAStar_loadTestMap, replaced with fcn_MapGen_loadTestMap
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the new name fcn_MapGen_polytopesIncreaseVertexCount
 
 % clear; close all; clc
 % addpath(strcat(pwd,'\..\..\PathPlanning_PathTools_PathClassLibrary\Functions'));
@@ -26,7 +28,7 @@ flag_do_plot_slow = 0;
 distances = diff([[shrunk_polytopes.xv]',[shrunk_polytopes.yv]']); % find side lengths in whole field
 min_distance_between_verts = min(sqrt(sum(distances.*distances,2))); % the min of this is the smallest space between features
 resolution = resolution_scale*min_distance_between_verts/2; % want even the smallest feature to be bisected
-shrunk_polytopes = fcn_MapGen_increasePolytopeVertexCount(shrunk_polytopes, resolution); % interpolate sides
+shrunk_polytopes = fcn_MapGen_polytopesIncreaseVertexCount(shrunk_polytopes, resolution); % interpolate sides
 
 %% constrained delaunay triangulation
 C = []; % initialize constriant matrix

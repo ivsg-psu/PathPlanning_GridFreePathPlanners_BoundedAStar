@@ -75,6 +75,10 @@ function [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, fin
 %    follow library conventions
 % 2025_08_06 - K. Hayes
 % -- updated fcn header and formatting
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Fixed bug B004: the input check refused points with 4 columns (x,y,t,id),
+%   % which this help describes and the 3D planner uses
+% - Input checks now use MATLAB's own functions
 %
 % TO DO:
 %
@@ -130,18 +134,19 @@ if 0==flag_max_speed
         % Are there the right number of inputs?
         narginchk(4,MAX_NARGIN);
 
-        % Check the start input, make sure it has 5 columns
-        fcn_DebugTools_checkInputsToFunctions(...
-            start, '5column_of_numbers');
+        % Check the start, finish and all_pts inputs, make sure they are
+        % numbers with the same 3 (x,y,id), 4 (x,y,t,id) or 5
+        % (x,y,id,obs_id,beg_end) columns
+        if ~isnumeric(start) || ~any(size(start,2)==[3 4 5]) || any(isnan(start),'all')
+            error('BoundedAStar:generateCostGraph:start','The start input must have 3, 4 or 5 columns of numbers.');
+        end
+        if ~isnumeric(finish) || size(finish,2)~=size(start,2) || any(isnan(finish),'all')
+            error('BoundedAStar:generateCostGraph:finish','The finish input must be numbers, with as many columns as start.');
+        end
+        if ~isnumeric(all_pts) || size(all_pts,2)~=size(start,2) || any(isnan(all_pts),'all')
+            error('BoundedAStar:generateCostGraph:allPts','The all_pts input must be numbers, with as many columns as start.');
+        end
 
-        % Check the finish input, make sure it has 5 columns
-        fcn_DebugTools_checkInputsToFunctions(...
-            finish, '5column_of_numbers');
-        
-        % Check the all_pts input, make sure it has 5 columns
-        fcn_DebugTools_checkInputsToFunctions(...
-            all_pts, '5column_of_numbers');
-        
     end
 end
 

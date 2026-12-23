@@ -10,6 +10,13 @@
 %    % to fcn_Visibility_polytopesGenerateAllPtsTable
 %    % WARNING: inputs/outputs to this changed slightly. Function needs to 
 %    % be rechecked
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In DEMO case 10001
+%   % * Calls fcn_VGraph_polytopesGenerateAllPtsTable, the present name
+%   % * Leaves the start and finish out of the points table
+%   % * Sets obstacle costs, and checks the distances and the cost
+% - Added TEST case 20001, five paths with known answers
+% - Added TEST case 20002, bad inputs
 
 
 % TO DO:
@@ -59,13 +66,13 @@ point_tot = length(xvert);
 start_xy = [0 50];
 finish_xy = [100 50];
 
-if 1==1
-    warning('The function fcn_Visibility_polytopesGenerateAllPtsTable is not a direct replacement for the BoundedAStar version. The function needs to be updated from this point onward.')
-    [all_pts, start, finish] = fcn_Visibility_polytopesGenerateAllPtsTable(shrunk_polytopes, start_xy, finish_xy, (fig_num));
-else
-    % % OLD:
-    % [all_pts, start, finish] = fcn_BoundedAStar_polytopesGenerateAllPtsTable(shrunk_polytopes, start_xy, finish_xy, (fig_num));
-end
+% Make the table of all points. The planner wants it without the start and
+% finish, which have obstacle ID -1.
+[all_pts, start, finish] = fcn_VGraph_polytopesGenerateAllPtsTable(shrunk_polytopes, start_xy, finish_xy, (-1));
+all_pts = all_pts(all_pts(:,4)>0,:);
+
+% Give every obstacle a cost: crossing it is 10 percent harder than free space
+shrunk_polytopes = fcn_MapGen_polytopesSetCosts(shrunk_polytopes, 0.1, (-1));
 
 % Call function to plan a straight line path
 [cost,distance_in_polys,distance_outside_polys,num_polys_traversed] = ...
@@ -81,7 +88,14 @@ assert(isnumeric(num_polys_traversed));
 
 % Check variable sizes
 Npolys = 100;
-assert(isequal(Npolys,length(polytopes))); 
+assert(isequal(Npolys,length(polytopes)));
+
+% Check variable values
+% The inside and outside distances add up to the straight line, and the
+% inside distance costs 10 percent more
+assert(num_polys_traversed>0);
+assert(abs(distance_in_polys + distance_outside_polys - 100)<1e-6);
+assert(abs(cost - (100 + 0.1*distance_in_polys))<1e-6);
 
 % Make sure plot opened up
 assert(isequal(get(gcf,'Number'),fig_num));
@@ -106,11 +120,61 @@ assert(isequal(get(gcf,'Number'),fig_num));
 close all;
 fprintf(1,'Figure: 2XXXXXX: TEST mode cases\n');
 
-%% TEST case: zero gap between polytopes
+%% TEST case: paths with known answers through, beside and along one obstacle
 fig_num = 20001;
-titleString = sprintf('TEST case: zero gap between polytopes');
+titleString = sprintf('TEST case: paths with known answers through, beside and along one obstacle');
 fprintf(1,'Figure %.0f: %s\n',fig_num, titleString);
 figure(fig_num); clf;
+
+% All paths go from (0,50) to (100,50). Each row of testCases holds the
+% obstacle's vertices, the distance inside it, and how many are traversed
+testCases = {...
+    [40 45; 60 45; 60 70; 40 70; 40 45], 20, 1; ... % box in the way
+    [50 40; 60 50; 50 60; 40 50; 50 40], 20, 1; ... % diamond, crossed corner to corner
+    [40 50; 60 50; 60 70; 40 70; 40 50],  0, 0; ... % box, path along its lower side
+    [50 50; 60 60; 50 70; 40 60; 50 50],  0, 0; ... % diamond, path touches one corner
+    [40 60; 60 60; 60 80; 40 80; 40 60],  0, 0};    % box beside the path
+
+for ith_case = 1:size(testCases,1)
+    clear obstacle
+    obstacle.vertices = testCases{ith_case,1};
+    obstacle = fcn_MapGen_polytopesFillFieldsFromVertices(obstacle);
+    obstacle.cost = 0.1;
+
+    [all_pts, start, finish] = fcn_VGraph_polytopesGenerateAllPtsTable(obstacle, [0 50], [100 50], (-1));
+    all_pts = all_pts(all_pts(:,4)>0,:); % leave out the start and finish
+
+    [cost,distance_in_polys,distance_outside_polys,num_polys_traversed] = ...
+        fcn_BoundedAStar_straightPlanner(start,finish,all_pts,obstacle,(-1));
+
+    % Check variable values
+    assert(abs(distance_in_polys - testCases{ith_case,2})<1e-6);
+    assert(abs(distance_outside_polys - (100-testCases{ith_case,2}))<1e-6);
+    assert(abs(cost - (100+0.1*testCases{ith_case,2}))<1e-6);
+    assert(isequal(num_polys_traversed, testCases{ith_case,3}));
+end
+
+%% TEST case: bad inputs are refused
+fig_num = 20002;
+titleString = sprintf('TEST case: bad inputs are refused');
+fprintf(1,'Figure %.0f: %s\n',fig_num, titleString);
+figure(fig_num); clf;
+
+goodRow = [0 50 1 -1 1];
+badRows = {[0 50], 'text', [0 NaN 1 -1 1]}; % too few columns, not numbers, NaN
+for ith_input = 1:3
+    for ith_bad = 1:length(badRows)
+        inputs = {goodRow, goodRow, goodRow}; % start, finish, all_pts
+        inputs{ith_input} = badRows{ith_bad};
+        flagWasRefused = false;
+        try
+            fcn_BoundedAStar_straightPlanner(inputs{1},inputs{2},inputs{3},struct);
+        catch ME
+            flagWasRefused = startsWith(ME.identifier,'BoundedAStar:straightPlanner:');
+        end
+        assert(flagWasRefused);
+    end
+end
 
 
 %% Fast Mode Tests

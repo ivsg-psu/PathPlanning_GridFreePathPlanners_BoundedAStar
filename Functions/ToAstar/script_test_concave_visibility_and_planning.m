@@ -24,6 +24,9 @@
 %    % to fcn_Visibility_polytopesGenerateAllPtsTable
 %    % WARNING: inputs/outputs to this changed slightly. Function needs to 
 %    % be rechecked
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the VGraph library's current function names (fcn_VGraph_)
+% - Leaves the start and finish rows out of the points table, as before
 
 
 % TO DO:
@@ -65,8 +68,8 @@ end
 
 % all_pts array creation
 if 1==1
-    warning('The function fcn_Visibility_polytopesGenerateAllPtsTable is not a direct replacement for the BoundedAStar version. The function needs to be updated from this point onward.')
-    [all_pts, ~, ~] = fcn_Visibility_polytopesGenerateAllPtsTable(polytopes, [0 0], [0 0], (-1));
+    [all_pts, ~, ~] = fcn_VGraph_polytopesGenerateAllPtsTable(polytopes, [0 0], [0 0], (-1));
+    all_pts = all_pts(all_pts(:,4)>0,:); % leave out the start and finish rows (obstacle ID -1)
 else
     % % OLD:
     % [all_pts, ~, ~] = fcn_BoundedAStar_polytopesGenerateAllPtsTable(polytopes, [0 0], [0 0], (-1));
@@ -75,7 +78,7 @@ end
 
 % calculate vibility graph
 tic
-[vgraph, visibility_results] = fcn_Visibility_clearAndBlockedPointsGlobal(polytopes,all_pts,all_pts);
+[vgraph, visibility_results] = fcn_VGraph_clearAndBlockedPointsGlobal(polytopes,all_pts,all_pts);
 toc
 % plot visibility graph edges
 if flag_do_plot
@@ -155,7 +158,7 @@ all_pts = [[polytopes.xv];[polytopes.yv];1:point_tot;obs_id;beg_end]'; % all poi
 
 % calculate vibility graph
 tic
-[vgraph, visibility_results] = fcn_Visibility_clearAndBlockedPointsGlobal(polytopes,all_pts,all_pts);
+[vgraph, visibility_results] = fcn_VGraph_clearAndBlockedPointsGlobal(polytopes,all_pts,all_pts);
 toc
 % plot visibility graph edges
 if flag_do_plot
@@ -235,7 +238,7 @@ all_pts = [[polytopes.xv];[polytopes.yv];1:point_tot;obs_id;beg_end]'; % all poi
 
 % calculate vibility graph
 tic
-[vgraph, visibility_results] = fcn_Visibility_clearAndBlockedPointsGlobal(polytopes,all_pts,all_pts);
+[vgraph, visibility_results] = fcn_VGraph_clearAndBlockedPointsGlobal(polytopes,all_pts,all_pts);
 toc
 % plot visibility graph edges
 if flag_do_plot

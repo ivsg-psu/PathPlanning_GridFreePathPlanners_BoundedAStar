@@ -47,8 +47,8 @@ function [cost,distance_in_polys,distance_outside_polys,num_polys_traversed] = .
 %
 % DEPENDENCIES:
 %   fcn_BoundedAStar_polytopesNearLine
-%   fcn_BoundedAStar_plotPolytopes
-%   fcn_geometry_findIntersectionOfSegments
+%   fcn_MapGen_plotPolytopes
+%   fcn_Path_findSensorHitOnWall
 %
 % EXAMPLES:
 %
@@ -68,6 +68,13 @@ function [cost,distance_in_polys,distance_outside_polys,num_polys_traversed] = .
 % 2025_08_05 - K. Hayes
 % -- updated fcn header and formatting
 % -- added debug plotting capabilities to fcn
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Replaced fcn_geometry_findIntersectionOfSegments, which GeomClass no
+%   % longer puts on the path, with fcn_Path_findSensorHitOnWall
+% - A path through a corner, touching a corner, or along one side no longer
+%   % stops with an error; only paths through the inside are counted
+% - Input checks now use MATLAB's own functions
+% - Debug flags are now this repo's own (they were MapGen's)
 
 % TO DO
 % (none)
@@ -86,11 +93,11 @@ else
     % Check to see if we are externally setting debug mode to be "on"
     flag_do_debug = 0; %     % Flag to plot the results for debugging
     flag_check_inputs = 1; % Flag to perform input checking
-    MATLABFLAG_MAPGEN_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_MAPGEN_FLAG_CHECK_INPUTS");
-    MATLABFLAG_MAPGEN_FLAG_DO_DEBUG = getenv("MATLABFLAG_MAPGEN_FLAG_DO_DEBUG");
-    if ~isempty(MATLABFLAG_MAPGEN_FLAG_CHECK_INPUTS) && ~isempty(MATLABFLAG_MAPGEN_FLAG_DO_DEBUG)
-        flag_do_debug = str2double(MATLABFLAG_MAPGEN_FLAG_DO_DEBUG);
-        flag_check_inputs  = str2double(MATLABFLAG_MAPGEN_FLAG_CHECK_INPUTS);
+    MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS");
+    MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG = getenv("MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG");
+    if ~isempty(MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS) && ~isempty(MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG)
+        flag_do_debug = str2double(MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG);
+        flag_check_inputs  = str2double(MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS);
     end
 end
 
@@ -122,17 +129,17 @@ if 0==flag_max_speed
         % Are there the right number of inputs?
         narginchk(4,MAX_NARGIN);
         
-        % Check the all_pts input, make sure it has 5 columns
-        fcn_DebugTools_checkInputsToFunctions(...
-            all_pts, '5column_of_numbers');
-
-        % Check the start input, make sure it has 5 columns
-        fcn_DebugTools_checkInputsToFunctions(...
-            start, '5column_of_numbers');
-
-        % Check the finish input, make sure it has 5 columns
-        fcn_DebugTools_checkInputsToFunctions(...
-            finish, '5column_of_numbers');
+        % Check the all_pts, start and finish inputs, make sure they have 5
+        % columns of numbers
+        if ~isnumeric(all_pts) || size(all_pts,2)~=5 || any(isnan(all_pts),'all')
+            error('BoundedAStar:straightPlanner:allPts','The all_pts input must have 5 columns of numbers.');
+        end
+        if ~isnumeric(start) || size(start,2)~=5 || any(isnan(start),'all')
+            error('BoundedAStar:straightPlanner:start','The start input must have 5 columns of numbers.');
+        end
+        if ~isnumeric(finish) || size(finish,2)~=5 || any(isnan(finish),'all')
+            error('BoundedAStar:straightPlanner:finish','The finish input must have 5 columns of numbers.');
+        end
 
     end
 end
@@ -179,22 +186,38 @@ for i = 1:length(close_polytopes)
     % determine if the straight path crosses the side
     wall_starts_xy = close_polytopes(i).vertices(1:end-1,1:2);
     wall_ends_xy = close_polytopes(i).vertices(2:end,1:2);
-    % search using option 2 of findIntersectionOfSegments to find all intersections
-    [dists_to_crossings,locations_of_crossings,~] = ...
-        fcn_geometry_findIntersectionOfSegments(wall_starts_xy,wall_ends_xy,...
-        start(1:2),finish(1:2),2);
-    % there should always be 0 or 2 crossings
-    assert(size(locations_of_crossings,1) == 2 || size(locations_of_crossings,1) == 0);
-    % note the distance between intersection points
+    % find all intersections (option 1), only where the path and side overlap (option 0)
+    [~,locations_of_crossings] = ...
+        fcn_Path_findSensorHitOnWall(wall_starts_xy,wall_ends_xy,...
+        start(1:2),finish(1:2),(1),(0),([]),(-1));
+    % no crossing is returned as a row of NaN values
+    locations_of_crossings = locations_of_crossings(~any(isnan(locations_of_crossings),2),:);
+    % a crossing at a corner is found once for each of the two sides
+    if size(locations_of_crossings,1) > 1
+        locations_of_crossings = uniquetol(locations_of_crossings,1e-9,'ByRows',true);
+    end
+    % there are 0 crossings, 1 (the path touches a corner), or 2
+    assert(size(locations_of_crossings,1) <= 2);
 
+    distance_through_poly = 0;
     if size(locations_of_crossings,1) == 2
-        % figure(111111); hold on;
-        % plot(locations_of_crossings(:,1),locations_of_crossings(:,2),"cx");
-        distance_through_poly = sum((locations_of_crossings(1,:) - locations_of_crossings(2,:)).^2,2).^0.5;
-        % increment traversed polytope counter
-        num_polys_traversed = num_polys_traversed + 1;
-    elseif size(locations_of_crossings,1) == 0
-        distance_through_poly = 0;
+        % the path goes through the polytope if the point halfway between the
+        % crossings is inside it. If not, the path only runs along one side
+        midpoint = mean(locations_of_crossings,1);
+        [flag_is_in,flag_is_on] = inpolygon(midpoint(1),midpoint(2),...
+            close_polytopes(i).vertices(:,1),close_polytopes(i).vertices(:,2));
+        if flag_is_in && ~flag_is_on
+            % note the distance between intersection points
+            distance_through_poly = sum((locations_of_crossings(1,:) - locations_of_crossings(2,:)).^2,2).^0.5;
+            % increment traversed polytope counter
+            num_polys_traversed = num_polys_traversed + 1;
+        end
+    elseif size(locations_of_crossings,1) == 1
+        % one crossing is also what a path gives that starts or ends inside a
+        % polytope, which this function does not handle
+        [flags_are_in,flags_are_on] = inpolygon([start(1) finish(1)],[start(2) finish(2)],...
+            close_polytopes(i).vertices(:,1),close_polytopes(i).vertices(:,2));
+        assert(~any(flags_are_in & ~flags_are_on));
     end
 
     % add to total distance_in_polys

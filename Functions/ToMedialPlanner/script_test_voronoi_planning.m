@@ -14,6 +14,8 @@
 %    % replaced with fcn_BoundedAStar_checkReachability
 % 2025_11_01 - S. Brennan
 % -- removed calls to fcn_BoundedAStar_loadTestMap, replaced with fcn_MapGen_loadTestMap
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the VGraph library's current function names (fcn_VGraph_)
 
 
 % clear; close all; clc
@@ -66,7 +68,7 @@ all_pts = [[polytopes.xv];[polytopes.yv];1:point_tot;obs_id;beg_end]'; % all poi
 vgraph_times = [];
 for i = 1:num_time_trials % get timing data for repeat iterations
     create_vgraph_timer = tic;
-    [vgraph, visibility_results] = fcn_Visibility_clearAndBlockedPointsGlobal(polytopes,all_pts,all_pts);
+    [vgraph, visibility_results] = fcn_VGraph_clearAndBlockedPointsGlobal(polytopes,all_pts,all_pts);
     vgraph_time = toc(create_vgraph_timer)
     vgraph_times = [vgraph_times vgraph_time]
 end
