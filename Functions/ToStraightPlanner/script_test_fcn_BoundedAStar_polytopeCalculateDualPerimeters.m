@@ -4,6 +4,9 @@
 % Revision history
 % 2025_08_25 - K. Hayes, kxh1031@psu.edu
 % -- first write of script
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Replaced the FAST mode cases, which tested the Laps library, with cases
+%   % that test this function
 
 %% Set up the workspace
 close all
@@ -243,45 +246,18 @@ fig_num = 80001;
 fprintf(1,'Figure: %.0f: FAST mode, empty fig_num\n',fig_num);
 figure(fig_num); close(fig_num);
 
-dataSetNumber = 9;
+% An 8-sided polytope, with a path that enters at (-2,0) and leaves at (2,1)
+clear polytope
+polytope.vertices = [2 1; 1 2; -1 2; -2 1; -2 -1; -1 -2; 1 -2; 2 -1; 2 1];
+polytope = fcn_MapGen_polytopesFillFieldsFromVertices(polytope);
+xing1 = [-2 0];
+xing2 = [2 1];
 
-% Load some test data 
-tempXYdata = fcn_INTERNAL_loadExampleData(dataSetNumber);
-
-start_definition = [10 3 0 0]; % Radius 10, 3 points must pass near [0,0]
-end_definition = [30 3 0 -60]; % Radius 30, 3 points must pass near [0,-60]
-excursion_definition = []; % empty
-
-[cell_array_of_lap_indices, ...
-    cell_array_of_entry_indices, cell_array_of_exit_indices] = ...
-    fcn_Laps_breakDataIntoLapIndices(...
-    tempXYdata,...
-    start_definition,...
-    end_definition,...
-    excursion_definition,...
-    ([]));
-
-% Check variable types
-assert(iscell(cell_array_of_lap_indices));
-assert(iscell(cell_array_of_entry_indices));
-assert(iscell(cell_array_of_exit_indices));
-
-% Check variable sizes
-Nlaps = 3;
-assert(isequal(Nlaps,length(cell_array_of_lap_indices))); 
-assert(isequal(Nlaps,length(cell_array_of_entry_indices))); 
-assert(isequal(Nlaps,length(cell_array_of_exit_indices))); 
+[perimeter1,perimeter2] = fcn_BoundedAStar_polytopeCalculateDualPerimeters(polytope,xing1,xing2,([]));
 
 % Check variable values
-% Are the laps starting at expected points?
-assert(isequal(2,min(cell_array_of_lap_indices{1})));
-assert(isequal(102,min(cell_array_of_lap_indices{2})));
-assert(isequal(215,min(cell_array_of_lap_indices{3})));
-
-% Are the laps ending at expected points?
-assert(isequal(88,max(cell_array_of_lap_indices{1})));
-assert(isequal(199,max(cell_array_of_lap_indices{2})));
-assert(isequal(293,max(cell_array_of_lap_indices{3})));
+assert(isequal(round(perimeter1,4), 7.8284));
+assert(isequal(round(perimeter2,4), 5.8284));
 
 % Make sure plot did NOT open up
 figHandles = get(groot, 'Children');
@@ -293,96 +269,50 @@ fig_num = 80002;
 fprintf(1,'Figure: %.0f: FAST mode, fig_num=-1\n',fig_num);
 figure(fig_num); close(fig_num);
 
-dataSetNumber = 9;
+% An 8-sided polytope, with a path that enters at (-2,0) and leaves at (2,1)
+clear polytope
+polytope.vertices = [2 1; 1 2; -1 2; -2 1; -2 -1; -1 -2; 1 -2; 2 -1; 2 1];
+polytope = fcn_MapGen_polytopesFillFieldsFromVertices(polytope);
+xing1 = [-2 0];
+xing2 = [2 1];
 
-% Load some test data 
-tempXYdata = fcn_INTERNAL_loadExampleData(dataSetNumber);
-
-start_definition = [10 3 0 0]; % Radius 10, 3 points must pass near [0,0]
-end_definition = [30 3 0 -60]; % Radius 30, 3 points must pass near [0,-60]
-excursion_definition = []; % empty
-
-[cell_array_of_lap_indices, ...
-    cell_array_of_entry_indices, cell_array_of_exit_indices] = ...
-    fcn_Laps_breakDataIntoLapIndices(...
-    tempXYdata,...
-    start_definition,...
-    end_definition,...
-    excursion_definition,...
-    (-1));
-
-% Check variable types
-assert(iscell(cell_array_of_lap_indices));
-assert(iscell(cell_array_of_entry_indices));
-assert(iscell(cell_array_of_exit_indices));
-
-% Check variable sizes
-Nlaps = 3;
-assert(isequal(Nlaps,length(cell_array_of_lap_indices))); 
-assert(isequal(Nlaps,length(cell_array_of_entry_indices))); 
-assert(isequal(Nlaps,length(cell_array_of_exit_indices))); 
+[perimeter1,perimeter2] = fcn_BoundedAStar_polytopeCalculateDualPerimeters(polytope,xing1,xing2,(-1));
 
 % Check variable values
-% Are the laps starting at expected points?
-assert(isequal(2,min(cell_array_of_lap_indices{1})));
-assert(isequal(102,min(cell_array_of_lap_indices{2})));
-assert(isequal(215,min(cell_array_of_lap_indices{3})));
-
-% Are the laps ending at expected points?
-assert(isequal(88,max(cell_array_of_lap_indices{1})));
-assert(isequal(199,max(cell_array_of_lap_indices{2})));
-assert(isequal(293,max(cell_array_of_lap_indices{3})));
+assert(isequal(round(perimeter1,4), 7.8284));
+assert(isequal(round(perimeter2,4), 5.8284));
 
 % Make sure plot did NOT open up
 figHandles = get(groot, 'Children');
 assert(~any(figHandles==fig_num));
 
 
-%% Compare speeds of pre-calculation versus post-calculation versus a fast variant
+%% Compare speeds of normal mode versus fast mode
 fig_num = 80003;
 fprintf(1,'Figure: %.0f: FAST mode comparisons\n',fig_num);
 figure(fig_num);
 close(fig_num);
 
-dataSetNumber = 9;
+% An 8-sided polytope, with a path that enters at (-2,0) and leaves at (2,1)
+clear polytope
+polytope.vertices = [2 1; 1 2; -1 2; -2 1; -2 -1; -1 -2; 1 -2; 2 -1; 2 1];
+polytope = fcn_MapGen_polytopesFillFieldsFromVertices(polytope);
+xing1 = [-2 0];
+xing2 = [2 1];
 
-% Load some test data 
-tempXYdata = fcn_INTERNAL_loadExampleData(dataSetNumber);
-
-start_definition = [10 3 0 0]; % Radius 10, 3 points must pass near [0,0]
-end_definition = [30 3 0 -60]; % Radius 30, 3 points must pass near [0,-60]
-excursion_definition = []; % empty
-
- 
 Niterations = 50;
 
-% Do calculation without pre-calculation
+% Do calculation in normal mode
 tic;
 for ith_test = 1:Niterations
-    % Call the function
-    [cell_array_of_lap_indices, ...
-        cell_array_of_entry_indices, cell_array_of_exit_indices] = ...
-        fcn_Laps_breakDataIntoLapIndices(...
-        tempXYdata,...
-        start_definition,...
-        end_definition,...
-        excursion_definition,...
-        ([]));
+    [perimeter1,perimeter2] = fcn_BoundedAStar_polytopeCalculateDualPerimeters(polytope,xing1,xing2,([]));
 end
 slow_method = toc;
 
-% Do calculation with pre-calculation, FAST_MODE on
+% Do calculation with FAST_MODE on
 tic;
 for ith_test = 1:Niterations
-    % Call the function
-    [cell_array_of_lap_indices, ...
-        cell_array_of_entry_indices, cell_array_of_exit_indices] = ...
-        fcn_Laps_breakDataIntoLapIndices(...
-        tempXYdata,...
-        start_definition,...
-        end_definition,...
-        excursion_definition,...
-        (-1));
+    [perimeter1,perimeter2] = fcn_BoundedAStar_polytopeCalculateDualPerimeters(polytope,xing1,xing2,(-1));
 end
 fast_method = toc;
 
@@ -400,11 +330,6 @@ X = reordercats(X,{'Normal mode','Fast mode'}); % Forces bars to appear in this 
 Y = [slow_method fast_method ]*1000/Niterations;
 bar(X,Y)
 ylabel('Execution time (Milliseconds)')
-
-
-% Make sure plot did NOT open up
-figHandles = get(groot, 'Children');
-assert(~any(figHandles==fig_num));
 
 
 %% BUG cases

@@ -11,6 +11,10 @@
 % -- changed fcn_BoundedAStar_polytopesGenerateAllPtsTable 
 %    % to fcn_Visibility_polytopesGenerateAllPtsTable
 % -- then confirmed this script still works
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Replaced the FAST mode cases, which tested the Laps library, with cases
+%   % that test this function
+% - Calls the VGraph functions by their present names (fcn_VGraph_...)
 
 
 %% Set up the workspace
@@ -192,45 +196,19 @@ fig_num = 80001;
 fprintf(1,'Figure: %.0f: FAST mode, empty fig_num\n',fig_num);
 figure(fig_num); close(fig_num);
 
-dataSetNumber = 9;
+% One box between start and finish; the shortest route goes under it
+clear box
+box.vertices = [40 45; 60 45; 60 70; 40 70; 40 45];
+box = fcn_MapGen_polytopesFillFieldsFromVertices(box);
+all_pts = fcn_VGraph_polytopesGenerateAllPtsTable(box, [0 50], [100 50], -1);
+vgraph = fcn_VGraph_clearAndBlockedPointsGlobal(box, all_pts, all_pts, [], -1);
+[cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts(1:end-2,:), all_pts(end-1,:), all_pts(end,:), 'xy spatial only', -1);
 
-% Load some test data 
-tempXYdata = fcn_INTERNAL_loadExampleData(dataSetNumber);
-
-start_definition = [10 3 0 0]; % Radius 10, 3 points must pass near [0,0]
-end_definition = [30 3 0 -60]; % Radius 30, 3 points must pass near [0,-60]
-excursion_definition = []; % empty
-
-[cell_array_of_lap_indices, ...
-    cell_array_of_entry_indices, cell_array_of_exit_indices] = ...
-    fcn_Laps_breakDataIntoLapIndices(...
-    tempXYdata,...
-    start_definition,...
-    end_definition,...
-    excursion_definition,...
-    ([]));
-
-% Check variable types
-assert(iscell(cell_array_of_lap_indices));
-assert(iscell(cell_array_of_entry_indices));
-assert(iscell(cell_array_of_exit_indices));
-
-% Check variable sizes
-Nlaps = 3;
-assert(isequal(Nlaps,length(cell_array_of_lap_indices))); 
-assert(isequal(Nlaps,length(cell_array_of_entry_indices))); 
-assert(isequal(Nlaps,length(cell_array_of_exit_indices))); 
+[cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts(1:end-2,:), all_pts(end-1,:), all_pts(end,:), box, ([]));
 
 % Check variable values
-% Are the laps starting at expected points?
-assert(isequal(2,min(cell_array_of_lap_indices{1})));
-assert(isequal(102,min(cell_array_of_lap_indices{2})));
-assert(isequal(215,min(cell_array_of_lap_indices{3})));
-
-% Are the laps ending at expected points?
-assert(isequal(88,max(cell_array_of_lap_indices{1})));
-assert(isequal(199,max(cell_array_of_lap_indices{2})));
-assert(isequal(293,max(cell_array_of_lap_indices{3})));
+assert(isequal(4,size(route,1)));
+assert(abs(cost-(2*sqrt(40^2+5^2)+20))<1e-6);
 
 % Make sure plot did NOT open up
 figHandles = get(groot, 'Children');
@@ -242,96 +220,52 @@ fig_num = 80002;
 fprintf(1,'Figure: %.0f: FAST mode, fig_num=-1\n',fig_num);
 figure(fig_num); close(fig_num);
 
-dataSetNumber = 9;
+% One box between start and finish; the shortest route goes under it
+clear box
+box.vertices = [40 45; 60 45; 60 70; 40 70; 40 45];
+box = fcn_MapGen_polytopesFillFieldsFromVertices(box);
+all_pts = fcn_VGraph_polytopesGenerateAllPtsTable(box, [0 50], [100 50], -1);
+vgraph = fcn_VGraph_clearAndBlockedPointsGlobal(box, all_pts, all_pts, [], -1);
+[cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts(1:end-2,:), all_pts(end-1,:), all_pts(end,:), 'xy spatial only', -1);
 
-% Load some test data 
-tempXYdata = fcn_INTERNAL_loadExampleData(dataSetNumber);
-
-start_definition = [10 3 0 0]; % Radius 10, 3 points must pass near [0,0]
-end_definition = [30 3 0 -60]; % Radius 30, 3 points must pass near [0,-60]
-excursion_definition = []; % empty
-
-[cell_array_of_lap_indices, ...
-    cell_array_of_entry_indices, cell_array_of_exit_indices] = ...
-    fcn_Laps_breakDataIntoLapIndices(...
-    tempXYdata,...
-    start_definition,...
-    end_definition,...
-    excursion_definition,...
-    (-1));
-
-% Check variable types
-assert(iscell(cell_array_of_lap_indices));
-assert(iscell(cell_array_of_entry_indices));
-assert(iscell(cell_array_of_exit_indices));
-
-% Check variable sizes
-Nlaps = 3;
-assert(isequal(Nlaps,length(cell_array_of_lap_indices))); 
-assert(isequal(Nlaps,length(cell_array_of_entry_indices))); 
-assert(isequal(Nlaps,length(cell_array_of_exit_indices))); 
+[cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts(1:end-2,:), all_pts(end-1,:), all_pts(end,:), box, (-1));
 
 % Check variable values
-% Are the laps starting at expected points?
-assert(isequal(2,min(cell_array_of_lap_indices{1})));
-assert(isequal(102,min(cell_array_of_lap_indices{2})));
-assert(isequal(215,min(cell_array_of_lap_indices{3})));
-
-% Are the laps ending at expected points?
-assert(isequal(88,max(cell_array_of_lap_indices{1})));
-assert(isequal(199,max(cell_array_of_lap_indices{2})));
-assert(isequal(293,max(cell_array_of_lap_indices{3})));
+assert(isequal(4,size(route,1)));
+assert(abs(cost-(2*sqrt(40^2+5^2)+20))<1e-6);
 
 % Make sure plot did NOT open up
 figHandles = get(groot, 'Children');
 assert(~any(figHandles==fig_num));
 
 
-%% Compare speeds of pre-calculation versus post-calculation versus a fast variant
+%% Compare speeds of normal mode versus fast mode
 fig_num = 80003;
 fprintf(1,'Figure: %.0f: FAST mode comparisons\n',fig_num);
 figure(fig_num);
 close(fig_num);
 
-dataSetNumber = 9;
+% One box between start and finish; the shortest route goes under it
+clear box
+box.vertices = [40 45; 60 45; 60 70; 40 70; 40 45];
+box = fcn_MapGen_polytopesFillFieldsFromVertices(box);
+all_pts = fcn_VGraph_polytopesGenerateAllPtsTable(box, [0 50], [100 50], -1);
+vgraph = fcn_VGraph_clearAndBlockedPointsGlobal(box, all_pts, all_pts, [], -1);
+[cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts(1:end-2,:), all_pts(end-1,:), all_pts(end,:), 'xy spatial only', -1);
 
-% Load some test data 
-tempXYdata = fcn_INTERNAL_loadExampleData(dataSetNumber);
-
-start_definition = [10 3 0 0]; % Radius 10, 3 points must pass near [0,0]
-end_definition = [30 3 0 -60]; % Radius 30, 3 points must pass near [0,-60]
-excursion_definition = []; % empty
-
- 
 Niterations = 50;
 
-% Do calculation without pre-calculation
+% Do calculation in normal mode
 tic;
 for ith_test = 1:Niterations
-    % Call the function
-    [cell_array_of_lap_indices, ...
-        cell_array_of_entry_indices, cell_array_of_exit_indices] = ...
-        fcn_Laps_breakDataIntoLapIndices(...
-        tempXYdata,...
-        start_definition,...
-        end_definition,...
-        excursion_definition,...
-        ([]));
+    [cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts(1:end-2,:), all_pts(end-1,:), all_pts(end,:), box, ([]));
 end
 slow_method = toc;
 
-% Do calculation with pre-calculation, FAST_MODE on
+% Do calculation with FAST_MODE on
 tic;
 for ith_test = 1:Niterations
-    % Call the function
-    [cell_array_of_lap_indices, ...
-        cell_array_of_entry_indices, cell_array_of_exit_indices] = ...
-        fcn_Laps_breakDataIntoLapIndices(...
-        tempXYdata,...
-        start_definition,...
-        end_definition,...
-        excursion_definition,...
-        (-1));
+    [cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts(1:end-2,:), all_pts(end-1,:), all_pts(end,:), box, (-1));
 end
 fast_method = toc;
 
@@ -349,11 +283,6 @@ X = reordercats(X,{'Normal mode','Fast mode'}); % Forces bars to appear in this 
 Y = [slow_method fast_method ]*1000/Niterations;
 bar(X,Y)
 ylabel('Execution time (Milliseconds)')
-
-
-% Make sure plot did NOT open up
-figHandles = get(groot, 'Children');
-assert(~any(figHandles==fig_num));
 
 
 %% BUG cases

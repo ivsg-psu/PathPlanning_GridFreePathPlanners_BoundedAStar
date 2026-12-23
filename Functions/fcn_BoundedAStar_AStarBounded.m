@@ -49,11 +49,18 @@ function [cost,route] = fcn_BoundedAStar_AStarBounded(start,finish,polytopes,all
 %
 % DEPENDENCIES:
 %
-% fcn_DebugTools_checkInputsToFunctions
+% fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath
+% fcn_BoundedAStar_calculateBoundingEllipsePolytope
+% fcn_BoundedAStar_polytopesNearLine
+% fcn_BoundedAStar_straightPlanner
+% fcn_Visibility_linePolytopeIntersections
+% fcn_VGraph_clearAndBlockedPoints
+% fcn_VGraph_selfBlockedPoints
+% fcn_MapGen_plotPolytopes
 %
 % EXAMPLES:
 %
-% See the script: script_test_fcn_BoundedAStar_AStar3d
+% See the script: script_test_fcn_BoundedAStar_AStarBounded
 % for a full test suite.
 %
 % This function was written on 2020_02_05 by Seth Tau
@@ -80,6 +87,11 @@ function [cost,route] = fcn_BoundedAStar_AStarBounded(start,finish,polytopes,all
 % -- fixed file naming error
 %    % * from fcn_BoundedAStar_AstarBounded
 %    % * to fcn_BoundedAStar_AStarBounded
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Fixed bug B002: the "through or around" comparison ran inside the search
+%   % loop, before a route existed, and stopped with an error. It now runs
+%   % after the loop. (fcn_algorithm_bound_Astar has it inside the loop too)
+% - Input checks now use MATLAB's own functions
 
 % TO DO:
 % (none)
@@ -133,17 +145,17 @@ if 0==flag_max_speed
         % Are there the right number of inputs?
         narginchk(6,MAX_NARGIN);
 
-        % Check the all_points input, make sure it has 5 columns
-        fcn_DebugTools_checkInputsToFunctions(...
-            all_pts, '5column_of_numbers');
-
-        % Check the start input, make sure it has 5 columns
-        fcn_DebugTools_checkInputsToFunctions(...
-            start, '5column_of_numbers');
-
-        % Check the finish input, make sure it has 5 columns
-        fcn_DebugTools_checkInputsToFunctions(...
-            finish, '5column_of_numbers');
+        % Check the all_pts, start and finish inputs, make sure they have 5
+        % columns of numbers
+        if ~isnumeric(all_pts) || size(all_pts,2)~=5 || any(isnan(all_pts),'all')
+            error('BoundedAStar:AStarBounded:allPts','The all_pts input must have 5 columns of numbers.');
+        end
+        if ~isnumeric(start) || size(start,2)~=5 || any(isnan(start),'all')
+            error('BoundedAStar:AStarBounded:start','The start input must have 5 columns of numbers.');
+        end
+        if ~isnumeric(finish) || size(finish,2)~=5 || any(isnan(finish),'all')
+            error('BoundedAStar:AStarBounded:finish','The finish input must have 5 columns of numbers.');
+        end
 
     end
 end
@@ -442,20 +454,17 @@ else
             end
 
         end
-        if planner_mode == "through or around"
-            [through_cost,distance_in_polys,distance_outside_polys,num_polys_traversed] = fcn_BoundedAStar_straightPlanner(start,finish,all_pts,polytopes);
-            x = route(:,1);
-            y = route(:,2);
-            d = diff([x(:) y(:)]);
-            total_route_length = sum(sqrt(sum(d.*d,2)));
-            if through_cost <= total_route_length
-                cost = through_cost;
-                route = [start; finish];
-            end
-        end
-
-
     end % Ends while loop
+
+    % The route around the obstacles is now complete. Go straight through
+    % instead if that costs less, or if there is no route around
+    if planner_mode == "through or around"
+        through_cost = fcn_BoundedAStar_straightPlanner(start,finish,all_pts,polytopes);
+        if isempty(route) || through_cost <= cost
+            cost = through_cost;
+            route = [start; finish];
+        end
+    end
 end % Ends if statement
 
 %% Plot the results (for debugging)?

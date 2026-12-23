@@ -1,9 +1,14 @@
-% script_test_fcn_BoundedAStar_polytopeCalculateDualPerimeters
-% tests fcn_BoundedAStar_polytopeCalculateDualPerimeters
+% script_test_fcn_BoundedAStar_polytopePointGapLocation
+% tests fcn_BoundedAStar_polytopePointGapLocation
 
 % Revision history
 % 2025_08_25 - K. Hayes, kxh1031@psu.edu
 % -- first write of script
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Corrected the header, which named another script
+% - Each TEST case now sets the vertices itself; cases run separately
+% - Replaced the FAST mode cases, which tested the Laps library, with cases
+%   % that test this function
 
 %% Set up the workspace
 close all
@@ -73,6 +78,7 @@ titleString = sprintf('TEST case: Entry and exit are on the same edge of the pol
 fprintf(1,'Figure %.0f: %s\n',fig_num, titleString);
 figure(fig_num); clf;
 
+vertices = [2 1; 1 2; -1 2; -2 1; -2 -1; -1 -2; 1 -2; 2 -1; 2 1];
 cross2 = [2 0];
 gap2 = fcn_BoundedAStar_polytopePointGapLocation(cross2,vertices,fig_num)
 
@@ -95,6 +101,7 @@ titleString = sprintf('TEST case: Entry and exit are on the same edge of the pol
 fprintf(1,'Figure %.0f: %s\n',fig_num, titleString);
 figure(fig_num); clf;
 
+vertices = [2 1; 1 2; -1 2; -2 1; -2 -1; -1 -2; 1 -2; 2 -1; 2 1];
 cross3 = [-2 0.75];
 gap3 = fcn_BoundedAStar_polytopePointGapLocation(cross3,vertices,fig_num)
 
@@ -115,13 +122,14 @@ titleString = sprintf('TEST case: Entry and exit are on the same edge of the pol
 fprintf(1,'Figure %.0f: %s\n',fig_num, titleString);
 figure(fig_num); clf;
 
+vertices = [2 1; 1 2; -1 2; -2 1; -2 -1; -1 -2; 1 -2; 2 -1; 2 1];
 cross4 = [2 1];
 gap4 = fcn_BoundedAStar_polytopePointGapLocation(cross4,vertices,fig_num)
 
 sgtitle(titleString, 'Interpreter','none');
 
 % Check variable types
-assert(isnumeric(gap3));
+assert(isnumeric(gap4));
 
 % Check variable values
 assert(isequal(gap4, 1));
@@ -152,45 +160,14 @@ fig_num = 80001;
 fprintf(1,'Figure: %.0f: FAST mode, empty fig_num\n',fig_num);
 figure(fig_num); close(fig_num);
 
-dataSetNumber = 9;
+% An 8-sided polytope, and a point on its left side
+vertices = [2 1; 1 2; -1 2; -2 1; -2 -1; -1 -2; 1 -2; 2 -1; 2 1];
+cross1 = [-2 0];
 
-% Load some test data 
-tempXYdata = fcn_INTERNAL_loadExampleData(dataSetNumber);
-
-start_definition = [10 3 0 0]; % Radius 10, 3 points must pass near [0,0]
-end_definition = [30 3 0 -60]; % Radius 30, 3 points must pass near [0,-60]
-excursion_definition = []; % empty
-
-[cell_array_of_lap_indices, ...
-    cell_array_of_entry_indices, cell_array_of_exit_indices] = ...
-    fcn_Laps_breakDataIntoLapIndices(...
-    tempXYdata,...
-    start_definition,...
-    end_definition,...
-    excursion_definition,...
-    ([]));
-
-% Check variable types
-assert(iscell(cell_array_of_lap_indices));
-assert(iscell(cell_array_of_entry_indices));
-assert(iscell(cell_array_of_exit_indices));
-
-% Check variable sizes
-Nlaps = 3;
-assert(isequal(Nlaps,length(cell_array_of_lap_indices))); 
-assert(isequal(Nlaps,length(cell_array_of_entry_indices))); 
-assert(isequal(Nlaps,length(cell_array_of_exit_indices))); 
+gap1 = fcn_BoundedAStar_polytopePointGapLocation(cross1,vertices,([]));
 
 % Check variable values
-% Are the laps starting at expected points?
-assert(isequal(2,min(cell_array_of_lap_indices{1})));
-assert(isequal(102,min(cell_array_of_lap_indices{2})));
-assert(isequal(215,min(cell_array_of_lap_indices{3})));
-
-% Are the laps ending at expected points?
-assert(isequal(88,max(cell_array_of_lap_indices{1})));
-assert(isequal(199,max(cell_array_of_lap_indices{2})));
-assert(isequal(293,max(cell_array_of_lap_indices{3})));
+assert(isequal(gap1, 4));
 
 % Make sure plot did NOT open up
 figHandles = get(groot, 'Children');
@@ -202,96 +179,43 @@ fig_num = 80002;
 fprintf(1,'Figure: %.0f: FAST mode, fig_num=-1\n',fig_num);
 figure(fig_num); close(fig_num);
 
-dataSetNumber = 9;
+% An 8-sided polytope, and a point on its left side
+vertices = [2 1; 1 2; -1 2; -2 1; -2 -1; -1 -2; 1 -2; 2 -1; 2 1];
+cross1 = [-2 0];
 
-% Load some test data 
-tempXYdata = fcn_INTERNAL_loadExampleData(dataSetNumber);
-
-start_definition = [10 3 0 0]; % Radius 10, 3 points must pass near [0,0]
-end_definition = [30 3 0 -60]; % Radius 30, 3 points must pass near [0,-60]
-excursion_definition = []; % empty
-
-[cell_array_of_lap_indices, ...
-    cell_array_of_entry_indices, cell_array_of_exit_indices] = ...
-    fcn_Laps_breakDataIntoLapIndices(...
-    tempXYdata,...
-    start_definition,...
-    end_definition,...
-    excursion_definition,...
-    (-1));
-
-% Check variable types
-assert(iscell(cell_array_of_lap_indices));
-assert(iscell(cell_array_of_entry_indices));
-assert(iscell(cell_array_of_exit_indices));
-
-% Check variable sizes
-Nlaps = 3;
-assert(isequal(Nlaps,length(cell_array_of_lap_indices))); 
-assert(isequal(Nlaps,length(cell_array_of_entry_indices))); 
-assert(isequal(Nlaps,length(cell_array_of_exit_indices))); 
+gap1 = fcn_BoundedAStar_polytopePointGapLocation(cross1,vertices,(-1));
 
 % Check variable values
-% Are the laps starting at expected points?
-assert(isequal(2,min(cell_array_of_lap_indices{1})));
-assert(isequal(102,min(cell_array_of_lap_indices{2})));
-assert(isequal(215,min(cell_array_of_lap_indices{3})));
-
-% Are the laps ending at expected points?
-assert(isequal(88,max(cell_array_of_lap_indices{1})));
-assert(isequal(199,max(cell_array_of_lap_indices{2})));
-assert(isequal(293,max(cell_array_of_lap_indices{3})));
+assert(isequal(gap1, 4));
 
 % Make sure plot did NOT open up
 figHandles = get(groot, 'Children');
 assert(~any(figHandles==fig_num));
 
 
-%% Compare speeds of pre-calculation versus post-calculation versus a fast variant
+%% Compare speeds of normal mode versus fast mode
 fig_num = 80003;
 fprintf(1,'Figure: %.0f: FAST mode comparisons\n',fig_num);
 figure(fig_num);
 close(fig_num);
 
-dataSetNumber = 9;
+% An 8-sided polytope, and a point on its left side
+vertices = [2 1; 1 2; -1 2; -2 1; -2 -1; -1 -2; 1 -2; 2 -1; 2 1];
+cross1 = [-2 0];
 
-% Load some test data 
-tempXYdata = fcn_INTERNAL_loadExampleData(dataSetNumber);
-
-start_definition = [10 3 0 0]; % Radius 10, 3 points must pass near [0,0]
-end_definition = [30 3 0 -60]; % Radius 30, 3 points must pass near [0,-60]
-excursion_definition = []; % empty
-
- 
 Niterations = 50;
 
-% Do calculation without pre-calculation
+% Do calculation in normal mode
 tic;
 for ith_test = 1:Niterations
-    % Call the function
-    [cell_array_of_lap_indices, ...
-        cell_array_of_entry_indices, cell_array_of_exit_indices] = ...
-        fcn_Laps_breakDataIntoLapIndices(...
-        tempXYdata,...
-        start_definition,...
-        end_definition,...
-        excursion_definition,...
-        ([]));
+    gap1 = fcn_BoundedAStar_polytopePointGapLocation(cross1,vertices,([]));
 end
 slow_method = toc;
 
-% Do calculation with pre-calculation, FAST_MODE on
+% Do calculation with FAST_MODE on
 tic;
 for ith_test = 1:Niterations
-    % Call the function
-    [cell_array_of_lap_indices, ...
-        cell_array_of_entry_indices, cell_array_of_exit_indices] = ...
-        fcn_Laps_breakDataIntoLapIndices(...
-        tempXYdata,...
-        start_definition,...
-        end_definition,...
-        excursion_definition,...
-        (-1));
+    gap1 = fcn_BoundedAStar_polytopePointGapLocation(cross1,vertices,(-1));
 end
 fast_method = toc;
 
@@ -309,11 +233,6 @@ X = reordercats(X,{'Normal mode','Fast mode'}); % Forces bars to appear in this 
 Y = [slow_method fast_method ]*1000/Niterations;
 bar(X,Y)
 ylabel('Execution time (Milliseconds)')
-
-
-% Make sure plot did NOT open up
-figHandles = get(groot, 'Children');
-assert(~any(figHandles==fig_num));
 
 
 %% BUG cases
