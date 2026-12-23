@@ -27,6 +27,8 @@
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Uses the VGraph library's current function names (fcn_VGraph_)
 % - Leaves the start and finish rows out of the points table, as before
+% - Tells MapGen that the two changed obstacles are concave, and closes the
+%   % first of them
 
 
 % TO DO:
@@ -118,8 +120,9 @@ polytopes(2).vertices = [0.5717    0.3059;
     0.9375    0.4032;
     0.9375    0.6633;
     0.7       0.42;
-    0.7598    0.6233];
-polytopes(2) = fcn_MapGen_polytopesFillFieldsFromVertices(polytopes(2));
+    0.7598    0.6233;
+    0.5717    0.3059];
+polytopes(2) = fcn_MapGen_polytopesFillFieldsFromVertices(polytopes(2), 1);
 
 
 if flag_do_plot
@@ -197,7 +200,7 @@ polytopes(5).vertices = [
     0.4878    0.4096;
     0.6374    0.6620];
 
-polytopes(5) = fcn_MapGen_polytopesFillFieldsFromVertices(polytopes(5));
+polytopes(5) = fcn_MapGen_polytopesFillFieldsFromVertices(polytopes(5), 1);
 
 
 if flag_do_plot

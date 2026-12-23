@@ -65,6 +65,7 @@ function [adjacency_matrix, triangle_chains, nodes, point_closest_tri, point_clo
 %        - k-j
 %        - k-i
 %        - j-k
+%      If the point is closest to an existing node, nothing is added and that node is returned.
 %
 %    nodes: same as the input but with an additional triangle added as a node, selected such that
 %      it is added along an existing edge at the location on the
@@ -98,6 +99,9 @@ function [adjacency_matrix, triangle_chains, nodes, point_closest_tri, point_clo
 %
 % 2024, Spring by Steve Harnett
 % -- first write of function
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Fixed bug B009: a point closest to an existing node made a second node of
+%   % the same triangle, and the planner stopped with an error
 %
 % TO DO:
 %
@@ -117,6 +121,12 @@ function [adjacency_matrix, triangle_chains, nodes, point_closest_tri, point_clo
         if ismember(point_closest_tri, chain_of_note)
             idx_chains_containing_point = [idx_chains_containing_point i];
         end
+    end
+    % if the closest triangle is a node already, there is nothing to add
+    existing_node = find(nodes == point_closest_tri,1);
+    if ~isempty(existing_node)
+        point_closest_node = existing_node;
+        return
     end
     % make point closest tri a node
     nodes = [nodes; point_closest_tri];

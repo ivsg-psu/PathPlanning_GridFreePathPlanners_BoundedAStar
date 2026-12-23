@@ -8,6 +8,10 @@
 %    % script_test_fcn_Visibility_addObstacle as a starter
 % 2025_10_03 - K. Hayes
 % -- fixed bug causing assertion failure in DEMO case 1
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - DEMO case 1 runs again: what it called an error is the speed limit
+% - TEST case 20001 checks every edge against an independent calculation
+%   % (bug B008)
 
 % TO DO:
 % -- set up fast mode tests
@@ -39,7 +43,10 @@ titleString = sprintf('DEMO case: generate a 3d visibility graph');
 fprintf(1,'Figure %.0f: %s\n',fig_num, titleString);
 figure(fig_num); clf;
 
-error('This demo case shows a clear error. In top view, not all vertices are visible to each other, when they should be.')
+% Seen from the top, not all vertices are joined, and that is right: an edge
+% needs a later time at its end, and no more speed than the speed limit. Two
+% vertices at the same time are never joined. TEST case 20001 checks every edge.
+
 % NOTE: basic structure of this demo lifted from
 % script_test_3d_polytope_multiple
 
@@ -108,11 +115,36 @@ assert(isequal(get(gcf,'Number'),fig_num));
 close all;
 fprintf(1,'Figure: 2XXXXXX: TEST mode cases\n');
 
-%% TEST case: zero gap between polytopes
+%% TEST case: every edge agrees with an independent calculation
 fig_num = 20001;
-titleString = sprintf('TEST case: zero gap between polytopes');
+titleString = sprintf('TEST case: every edge agrees with an independent calculation');
 fprintf(1,'Figure %.0f: %s\n',fig_num, titleString);
-figure(fig_num); clf;
+
+% Three obstacles from a map of 100 by 100, so that rounding errors matter
+rng(1);
+polytopes = fcn_MapGen_generatePolysFromSeedGeneratorNames('haltonset', [1 25],[], ([100 100]), (-1));
+polytopes = fcn_MapGen_polytopesDeleteByAABB( polytopes, [0.1 0.1 99.9 99.9], (-1));
+polytopes = fcn_MapGen_polytopesShrinkEvenly(polytopes, 2.5, (-1));
+polytopes = polytopes(1:3);
+
+final_time = 20;
+dt = 5;
+start  = [0 0.5 0];
+finish = [70 20 20];
+for max_translation_distance = [0 5] % standing still, then moving
+    time_space_polytopes = fcn_BoundedAStar_makeTimespacePolyhedrafromPolygons(polytopes, max_translation_distance, final_time);
+    time_space_polytopes = fcn_BoundedAStar_makeFacetsFromVerts(time_space_polytopes);
+    all_surfels = fcn_BoundedAStar_makeTriangularSurfelsFromFacets(time_space_polytopes);
+    [verts, dense_polytopes] = fcn_BoundedAStar_interpolatePolytopesInTime(time_space_polytopes,dt);
+    verts = verts(:,1:3);
+    for speed_limit = [1 5]
+        vgraph = fcn_Visibility_3dGraphGlobal(verts, start, finish, all_surfels, speed_limit, dense_polytopes, dt, (-1));
+        expected = fcn_INTERNAL_visibilityByClipping([verts; start; finish], time_space_polytopes, final_time, speed_limit);
+        notSelf = ~eye(size(expected,1));
+        assert(any(expected & notSelf,'all')); % the comparison is not empty
+        assert(isequal(vgraph==1 & notSelf, expected & notSelf));
+    end
+end
 
 
 %% Fast Mode Tests
@@ -224,3 +256,47 @@ end
 %
 % See: https://patorjk.com/software/taag/#p=display&f=Big&t=Functions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%§
+
+function isVisible = fcn_INTERNAL_visibilityByClipping(points, moving_polytopes, final_time, speed_limit)
+% The same answer in another way, without triangles. For each obstacle, the
+% edge is seen from the obstacle, which then stands still. The part of the edge
+% inside a convex obstacle is found by cutting it at each side.
+Npoints = size(points,1);
+isVisible = false(Npoints);
+for ith = 1:Npoints
+    for jth = 1:Npoints
+        a = points(ith,:);
+        d = points(jth,:) - a;
+        if d(3)<=0 || norm(d(1:2))/d(3) >= speed_limit, continue, end
+        isBlocked = false;
+        for kth = 1:length(moving_polytopes)
+            vertices = moving_polytopes(kth).vertices; % first at time 0, then at the final time
+            Nsides   = size(vertices,1)/2;
+            velocity = (vertices(Nsides+1,1:2) - vertices(1,1:2))/final_time;
+            seen_a = a(1:2) - a(3)*velocity;
+            seen_d = d(1:2) - d(3)*velocity;
+            enters = 0; leaves = 1; % portions of the edge
+            corners = vertices(1:Nsides,1:2);
+            next    = corners([2:Nsides 1],:);
+            normals = [corners(:,2)-next(:,2), next(:,1)-corners(:,1)]; % point inside
+            normals = normals./vecnorm(normals,2,2);
+            depth_a = sum((seen_a - corners).*normals,2); % depth at the start of the edge
+            depth_d = normals*seen_d';                    % change of depth along it
+            for side = 1:Nsides
+                if abs(depth_d(side))<1e-12
+                    if depth_a(side)<=0, leaves = -1; end % beside this side all along
+                elseif depth_d(side)>0
+                    enters = max(enters, -depth_a(side)/depth_d(side));
+                else
+                    leaves = min(leaves, -depth_a(side)/depth_d(side));
+                end
+            end
+            % Touching a corner or a side is allowed; going inside is not
+            if leaves>enters && min(depth_a + (enters+leaves)/2*depth_d)>1e-7
+                isBlocked = true;
+            end
+        end
+        isVisible(ith,jth) = ~isBlocked;
+    end
+end
+end % Ends fcn_INTERNAL_visibilityByClipping

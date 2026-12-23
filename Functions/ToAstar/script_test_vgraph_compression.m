@@ -19,6 +19,8 @@
 %    % replaced with fcn_MapGen_polytopesFillFieldsFromVertices
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Uses the VGraph library's current function names (fcn_VGraph_)
+% - Loads its map from the MapGen library's folder, where the maps are now
+% - Tells MapGen that obstacles may be concave
 
 % addpath(strcat(pwd,'\..\..\PathPlanning_PathTools_PathClassLibrary\Functions'));
 % addpath(strcat(pwd,'\..\..\PathPlanning_MapTools_MapGenClassLibrary\Functions'));
@@ -30,7 +32,8 @@ flag_do_animation = 0;
 flag_do_plot_slow = 1;
 
 %% load map
-load(strcat(pwd,'\..\Test_Fixtures\flood_plains\flood_plain_5.mat'));
+mapGenFolder = fileparts(fileparts(which('fcn_MapGen_loadTestMap'))); % the map files moved to the MapGen library
+load(fullfile(mapGenFolder,'Data','DATA_fcn_MapGen_loadTestMap_flood_plain_5.mat'),'flood_plain_5');
 shrunk_polytopes = flood_plain_5;
 start_init = [-78.01 41.06];
 finish_init = [-77.75 40.93];
@@ -57,7 +60,7 @@ for i = 1:length(shrunk_polytopes)
     end
     new_polytopes(i).vertices = wgs_verts;
 end
-shrunk_polytopes = fcn_MapGen_polytopesFillFieldsFromVertices(new_polytopes);
+shrunk_polytopes = fcn_MapGen_polytopesFillFieldsFromVertices(new_polytopes, 1);
 
 %% all_pts array creation
 point_tot = length([shrunk_polytopes.xv]); % total number of vertices in the polytopes

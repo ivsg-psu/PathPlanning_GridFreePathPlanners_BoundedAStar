@@ -6,6 +6,11 @@
 % -- updated polytope generation to fcn_MapGen_generatePolysFromSeedGeneratorNames
 % 2025_10_06 - S. Brennan
 % -- removed addpath calls
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Gives start and finish as [x y], as the setup function needs now
+% - Plots the map it made (it named variables that did not exist), and gives
+%   % the stretch [1 1] in the right place
+% - Finds the nearer neighbor from the two neighbors, as the repeated version does
 
 % TO DO: 'through or around' planner is broken. Pseudocode is in the
 % bounded Astar function for future implementation
@@ -19,7 +24,7 @@
 % generate Voronoi tiling from Halton points
 low_pt = 1; high_pt = 100; % range of Halton points to use to generate the tiling
 tiled_polytopes_legacy = fcn_MapGen_generatePolysFromSeedGeneratorNames('haltonset', [low_pt,high_pt],[],[],-1);
-tiled_polytopes = fcn_MapGen_generatePolysFromSeedGeneratorNames('haltonset', [low_pt,high_pt],[1 1],[],-1);
+tiled_polytopes = fcn_MapGen_generatePolysFromSeedGeneratorNames('haltonset', [low_pt,high_pt],[],[1 1],-1);
 % remove the edge polytope that extend past the high and low points
 % shink the polytopes so that they are no longer tiled
 des_radius = 0.05; % desired average maximum radius
@@ -36,12 +41,14 @@ min_rad = 0.0001; % minimum possible maximum radius for any obstacle
 % axis_style = 'square'; % plot axes style
 % fcn_MapGen_plotPolytopes(shrunk_polytopes,fig,line_spec,line_width,axes_limits,axis_style);
 % NEW:
-fcn_MapGen_plotPolytopes(polytopes,'b',[1 0 0 0 0.5],figNum);
+figNum = 99; % figure to plot on
+fcn_MapGen_plotPolytopes(shrunk_polytopes,'b',[1 0 0 0 0.5],figNum);
+hold on
 
 %% plan path
 % starting (A) and finish (B) coordinates
 A.x = 0; A.y = 0.5; B.x = 1; B.y = 0.5;
-[path,cost,err] = fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes(shrunk_polytopes,A,B,'legacy');
+[path,cost,err] = fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes(shrunk_polytopes,[A.x A.y],[B.x B.y],'legacy');
 % path: series of points [x y point_id obs_id beg_end]
 % cost: path length
 % err: marker indicating if there was an error in setup (1) or not (0)
@@ -92,7 +99,7 @@ for app = 1:size(appex_x,1)
     else
         pt1 = all_pts(pt(3)-1,1:2);
         pt2 = all_pts(pt(3)+1,1:2);
-        dist = sum((ones(2,1)*prev_pt - [other_beg_end_pt(1:2); other_pt]).^2,2).^0.5;
+        dist = sum((ones(2,1)*prev_pt - [pt1; pt2]).^2,2).^0.5;
         if dist(1) < dist(2) % pt1 closer
             appex_x(app,2:3) = [pt1(1), pt2(1)];
             appex_y(app,2:3) = [pt1(2), pt2(2)];

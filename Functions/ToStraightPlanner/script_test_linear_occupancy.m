@@ -5,6 +5,8 @@
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Replaced fcn_MapGen_polytopesShrinkFromEdges, which no longer exists, with
 %   % fcn_MapGen_polytopesShrinkToGapSize
+% - Gives start and finish as [x y], as the setup function needs now
+% - Sets two variables that were used but never given a value
 
 % % add necessary directories
 % addpath([pwd '\..\Example_Map_Generation_Code'])
@@ -61,13 +63,13 @@ est_d_eff7 = [];
         %% find measured occupancy
         % set polytope traversal cost. it doesn't matter what this is, as long as it's known.
         des_cost = 0.2;        
-        shrunk_polytopes = fcn_MapGen_polytopesSetCosts(shrunk_polytopes, des_cost, (-1));
+        shrunk_polytopes_known_cost = fcn_MapGen_polytopesSetCosts(shrunk_polytopes, des_cost, (-1));
 
         % find measured occupancy at different heights
         for height_of_path = 0.1:0.2:0.9
             %% plan path
-            A.x = 0; A.y = height_of_path; B.x = 1; B.y = height_of_path;
-            [path,cost,err] = fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes(shrunk_polytopes_known_cost,A,B,"straight through");
+            startXY = [0 height_of_path]; finishXY = [1 height_of_path];
+            [path,cost,err] = fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes(shrunk_polytopes_known_cost,startXY,finishXY,"straight through");
             % total_path_cost = dist_outside + dist_inside * (1+traversal_cost)
             % => total_path_cost = (path_length - dist_inside) + dist_inside * (1+traversal_cost)
             % => if path_length = 1: (total_path_cost - 1)/traversal_cost = dist_inside
@@ -99,6 +101,7 @@ for gap_idx = 1:1:14%1:length(des_gap_size)
 %     est_d_eff_this_rd7 = [];
     rd_this_rd = [];
     % for halton_seeds = 0:2000:10000
+        halton_seeds = 0; % only the first of them
         low_pt = 1+halton_seeds; high_pt = 1000+halton_seeds; % range of Halton points to use to generate the tiling
         trim_polytopes = fcn_MapGen_haltonVoronoiTiling([low_pt,high_pt],[1 1]);
         % shink the polytopes so that they are no longer tiled

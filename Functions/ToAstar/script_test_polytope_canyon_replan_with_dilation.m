@@ -33,6 +33,7 @@
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Uses the VGraph library's current function names (fcn_VGraph_)
 % - Leaves the start and finish rows out of the points table, as before
+% - Uses the new name of a statistics field, experimental_linear_density_mean
 
 
 % clear; close all; clc
@@ -56,7 +57,7 @@ for map_idx = [7, 8, 9] % Halton maps
 
     %% get stats for this map to find gap size
     poly_map_stats = fcn_MapGen_statsPolytopes(shrunk_polytopes);
-    N_int = poly_map_stats.linear_density_mean;
+    N_int = poly_map_stats.experimental_linear_density_mean;
     figure; hold on; box on;
     xlabel('x [km]')
     ylabel('y [km]')

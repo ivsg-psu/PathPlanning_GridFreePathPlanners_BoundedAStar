@@ -10,6 +10,8 @@
 % -- moved plotting into fcn_Visibility_3dGraphAddPoints
 % 2025_10_03 - K. Hayes
 % -- fixed bug with failed assertions in DEMO case 1
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Added BUG case 90011: two added points that see each other (bug B011)
 
 % TO DO:
 % -- set up fast mode tests
@@ -209,7 +211,34 @@ close(fig_num);
 
 % close all;
 
-%% BUG
+%% BUG case: two added points that see each other (B011)
+fig_num = 90011;
+fprintf(1,'Figure: %.0f: BUG case, two added points that see each other\n',fig_num);
+
+% One square box that stands still for 20 seconds
+box_vertices = [40 40; 60 40; 60 60; 40 60; 40 40];
+box_polytope = fcn_MapGen_polytopesFillFieldsFromVertices(struct('vertices',box_vertices));
+moving_box = fcn_BoundedAStar_makeTimespacePolyhedrafromPolygons(box_polytope, 0, 20);
+moving_box = fcn_BoundedAStar_makeFacetsFromVerts(moving_box);
+all_surfels = fcn_BoundedAStar_makeTriangularSurfelsFromFacets(moving_box);
+[old_verts, dense_box] = fcn_BoundedAStar_interpolatePolytopesInTime(moving_box,5);
+old_verts = old_verts(:,1:3);
+start  = [0 50 0];
+finish = [100 50 20];
+speed_limit = 1000;
+old_vgraph = fcn_Visibility_3dGraphGlobal(old_verts, start, finish, all_surfels, speed_limit, dense_box, 5, (-1));
+
+% Both points are left of the box, one a second after the other
+new_pts = [10 50 1; 10 20 2];
+new_vgraph = fcn_Visibility_3dGraphAddPoints(old_verts, start, finish, all_surfels, speed_limit, new_pts, old_vgraph, (-1));
+
+Nold = size(old_vgraph,1);
+assert(isequal(size(new_vgraph),[Nold+2 Nold+2]));
+assert(new_vgraph(Nold+1,Nold+2)==1);        % they see each other ...
+assert(new_vgraph(Nold+2,Nold+1)==0);        % ... but nothing goes back in time
+finish_id = size(old_verts,1)+2;
+assert(new_vgraph(Nold+1,finish_id)==0);     % the box hides the finish from the first
+assert(new_vgraph(Nold+2,finish_id)==1);     % the second sees it, past the box
 
 %% Fail conditions
 if 1==0

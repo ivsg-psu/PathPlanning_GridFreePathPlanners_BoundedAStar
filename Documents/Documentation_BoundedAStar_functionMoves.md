@@ -1,13 +1,14 @@
 # Design: moving BoundedAStar's supporting functions to the method repos
 
-*A plan on paper only (W004, answering the Kit's request REQ__Kit_W097). Nothing has been moved, renamed or fixed.*
+*The plan for W004, answering the Kit's request REQ__Kit_W097. Nothing has moved to another repo. On 2026-12-23 the functions were sorted into staging folders inside this repo (section 6); no name changed.*
 
-**Status:** DESIGN, drafted by Claude 2026-12-22, not yet reviewed by Sean.
+**Status:** DESIGN, drafted by Claude 2026-12-22; Sean answered its questions on 2026-12-23. The move table itself is not yet reviewed.
 
 ## Review now
 
 1. Section 4, the move table: are the target repos right?
-2. "Open questions": Q015, Q017 and Q019. (Q014 and Q018 are answered; Q019 replaces Q016.)
+2. Section 5: Claude's advice on the shared functions, which Sean asked for.
+3. `Archive/README.md`: the review list of the 23 old functions.
 
 ## 1. What it is for
 
@@ -182,7 +183,9 @@ Each answer is that repo's agent reading its own code; nothing was run.
 
 ## 5. Functions that two or more methods use
 
-One home each, not copies (Q019).
+One home each, not copies. Until it is decided, five of them are together in `Functions/ToPlannerHelpers/` (Q019: "For now, please keep them in a folder while we make this decision").
+
+**Claude's advice, as asked ("Please use judgement"):** no new repo for them yet. Only five functions are shared by nature, and four of those have a library that fits their subject, which every planner here installs already. A new repo would be one more release to wait for. What would change this advice: if AStar, Greedy or Dijkstra also need three or more of them, or if MapGen or GeomClass say no.
 
 | Function | Used by | Proposed home |
 |---|---|---|
@@ -196,11 +199,17 @@ One home each, not copies (Q019).
 | `countObstaclesInPath` | straight scripts; its test uses the greedy planner | stays here for now: it judges a finished path, which is planner work (VGraph's advice) |
 | the timespace functions | the timespace scripts, and the tests of `Astar3d`, `createPhantomGoal` and `checkReachability` | the timespace home |
 
-## 6. Methods with no repo yet
+## 6. Methods with no repo yet: staged in this repo
 
-1. **Straight planner:** 1 function of its own; the other three in its table are shared.
-2. **Medial axis:** 11 functions.
-3. **Timespace (moving obstacles):** 7 functions, and an older copy of one.
+Sean, 2026-12-23 (Q015): "Stage each into folders within this repo, and when ready, they will be moved into their own repo."
+
+| Method | Folder | Holds | Still missing for a repo of its own |
+|---|---|---|---|
+| Straight planner | `Functions/ToStraightPlanner/` | 1 function, its test, 3 study scripts | a demo; the shared `polytopesNearLine` must have a home first |
+| Medial axis | `Functions/ToMedialPlanner/` | 11 functions, a test for each (new, 2026-12-23), 7 scripts | a demo; `fcn_algorithm_Astar` (deprecated) replaced by the current A\*; `checkReachability` must have a home first; blocked corridors are kept in a global variable |
+| Timespace | `Functions/ToVisibility3D/` | 7 functions and an older copy of one, the two 3D visibility functions, 9 tests, 8 scripts | the scripts still call the old names; the older copy retired; the animation test must stop writing into the repo; the license of `TriangleRayIntersection` settled |
+
+The bounded planner's three own helpers are back beside it in `Functions/`. `Astar3d` stays with the A\* functions, as AStar's agent agreed (section 4.9).
 
 ## 7. How each move is checked
 
@@ -251,6 +260,7 @@ AStar and VGraph now have the kit and an agent of their own (both answered on 20
 - (A) *Recommended.* They stay in BoundedAStar until the A\* and shared moves are done, then Sean decides. Fewer new repos at once, and the medial axis has no tests yet.
 - (B) Each gets its own repo now.
 - (C) Medial axis and timespace get repos; the straight planner stays, since bounded A\* calls it.
+- (Answered, Sean, 2026-12-23: "Stage each into folders within this repo, and when ready, they will be moved into their own repo.")
 
 **Q016.** Where do the functions that several methods share go (section 5)?
 - (A) *Recommended.* Into repos that already exist and that the planners already install: VGraph for graph and obstacle questions, GeomClass for plain geometry.
@@ -262,10 +272,12 @@ AStar and VGraph now have the kit and an agent of their own (both answered on 20
 - (A) *Recommended.* Into libraries the planners already install, each by its subject: `checkReachability` and `linePolytopeIntersections` to VGraph, `calculatePointToLineDistSquared` to GeomClass, `polytopesNearLine` to MapGen. `countObstaclesInPath` stays here.
 - (B) Into one new shared repo for planner tools.
 - (C) A copy in each method's repo. Simple at first, but the copies drift apart.
+- (Answered, Sean, 2026-12-23: "Please use judgement. If it makes sense, the helper functions for all planners could go into their own repo. For now, please keep them in a folder while we make this decision." Claude's advice is in section 5.)
 
 **Q017.** May the 23 deprecated functions that no current code reaches be retired (section 4.7)?
 - (A) *Recommended.* Yes, as the last step, after the siblings are checked too. Git history keeps them.
 - (B) Keep them.
+- (Answered, Sean, 2026-12-23: "A, but each are reviewed by Sean at end. Suggest keeping them in an Archive folder during interim." They are in `Archive/` now.)
 
 **Q018.** Should the calls to missing names and the route through obstacles be repaired before any move (step 0)?
 - (A) *Recommended.* Yes. Tests that already fail cannot show that a move broke something.
@@ -283,6 +295,7 @@ AStar and VGraph now have the kit and an agent of their own (both answered on 20
 - 2026-12-23 03:20, Claude: B001 repaired; Q018 answered (repair first); one more broken call found.
 - 2026-12-23 03:52, Claude: Greedy's answer added. Step 0 is under way (W009 in the work queue holds its state; section 3 describes the state before it).
 - 2026-12-23 04:13, Claude: step 0 is done on its branch, except one script whose missing helper exists nowhere (W013). The replacement for `fcn_MapGen_polytopesShrinkFromEdges` is corrected in section 3.
+- 2026-12-23 05:22, Claude: Q015, Q017 and Q019 answered (Sean). Sorted into staging folders and `Archive/`; sections 5 and 6 rewritten. The folder names and test counts in sections 2 and 4 describe the state before the sorting; the map file is up to date. VGraph's fix is released (VGraph_v2026_12_23), so step 2 no longer waits for it.
 
 ## Sources
 

@@ -113,7 +113,7 @@ The following are the top level directories within the repository:
     <li>/Documents folder: Descriptions of the functionality and usage of the various MATLAB functions and scripts in the repository.</li>
     <li>/Functions folder: The majority of the code functionalities are implemented in this directory. All functions as well as test scripts are provided.</li>
     <!--TODO uncomment this when dependency management is added to this repo: <li>/Utilities folder: Dependencies that are utilized but not implemented in this repository are placed in the Utilities directory. These can be single files but are most often folders containing other cloned repositories.</li>-->
-  <li>/testFixtures folder: This includes .mat workspace files that some test scripts use as inputs so that they can opperate on a known workspace without having to run numerous preprocessing steps and other functions.  This saves time and prevents test flaking.</li>
+  <li>/Test_Fixtures folder: This includes .mat workspace files that some test scripts use as inputs so that they can opperate on a known workspace without having to run numerous preprocessing steps and other functions.  This saves time and prevents test flaking.</li>
 </ul>
 
 <a href="#3d_(xyt)_grid_free_path_planning">Back to top</a>
@@ -143,11 +143,11 @@ The following are the top level directories within the repository:
 
 The following are the core algorithms that make 3D planning possible:
 
-`fcn_algorithm_Astar3d.m` : The main path planner.  A simple implementation of the A* graph search algorithm.  It is easy to change the cost functions or heuristic costs inside this function.
+`fcn_BoundedAStar_Astar3d.m` : The main path planner.  A simple implementation of the A* graph search algorithm.  It is easy to change the cost functions or heuristic costs inside this function.
 
-`fcn_algorithm_Astar.m` : A 2D implementation of the above.
+`fcn_BoundedAStar_Astar.m` : A 2D implementation of the above.
 
-`fcn_visibility_graph_3d_global` : Forms the 3D visibility graph, the edges of which connect nodes that are connected by straight, collision-free path segments.  This leverages the Moller-Trumbore algorithm to check potential graph edges for intersections with the 3D obstacles.  The visibility graph can also take in a speed limit, which in the case of XYT rather than XYZ is useful for pruning edges that would go backwards in time or traverse too much distance in too short of a time.
+`fcn_Visibility_3dGraphGlobal` : Forms the 3D visibility graph, the edges of which connect nodes that are connected by straight, collision-free path segments.  This leverages the Moller-Trumbore algorithm to check potential graph edges for intersections with the 3D obstacles.  The visibility graph can also take in a speed limit, which in the case of XYT rather than XYZ is useful for pruning edges that would go backwards in time or traverse too much distance in too short of a time.
 
 <pre align="center">
 <img src=".\Images\intersection_check.png">
@@ -164,11 +164,11 @@ The following are the core algorithms that make 3D planning possible:
 <figcaption>An example of a speed limit being enforced on edges leaving a single node.  The black edges have been pruned while the green ones are still valid.  The speed limit is shown as a rainbow cone that the edges must fall within to avoid pruning.</figcaption>
 </pre>
 
-`fcn_algorithm_generate_cost_graph` : The visibility graph indicates which points can be reached from which other points.  The cost graph indicates the cost of going from each point to each other point.  This function generates these costs based on a user input to indicate if cost should be x-y spatial distance, t or z distance only, or both.  In addition to producing the cost from each point to each other point as a matrix, this function also produces the heuristic cost from each point to the lowest cost finish point as a vector.  This heuristic cost is what A* uses to search more quickly.  Running A* with the heuristic cost set to 0 is equivalent to running Dijkstra's algorithm.
+`fcn_BoundedAStar_generateCostGraph` : The visibility graph indicates which points can be reached from which other points.  The cost graph indicates the cost of going from each point to each other point.  This function generates these costs based on a user input to indicate if cost should be x-y spatial distance, t or z distance only, or both.  In addition to producing the cost from each point to each other point as a matrix, this function also produces the heuristic cost from each point to the lowest cost finish point as a vector.  This heuristic cost is what A* uses to search more quickly.  Running A* with the heuristic cost set to 0 is equivalent to running Dijkstra's algorithm.
 
-`fcn_check_reachability.m` : Raises the visibility graph to the powers 1 through N where N is the number of nodes.  The visibility graph raised to the Nth power describes nodes reachable in N steps.  Thus this function can tell whether or not the goal is reachable from the start, and the minimum number of steps to perform this mission.
+`fcn_BoundedAStar_checkReachability.m` : Raises the visibility graph to the powers 1 through N where N is the number of nodes.  The visibility graph raised to the Nth power describes nodes reachable in N steps.  Thus this function can tell whether or not the goal is reachable from the start, and the minimum number of steps to perform this mission.
 
-`fcn_algorithm_create_phantom_goal.m` : Connects all input finishes to a single "phantom goal" point and outputs a new modified vgraph, cost matrix, heuristic vector, points table, and finish point for use with `fcn_algorithm_Astar3d.m`.  The phantom goal transforms the multi-goal problem to a single goal problem. See function docstring for citations to relevant literature.
+`fcn_BoundedAStar_createPhantomGoal.m` : Connects all input finishes to a single "phantom goal" point and outputs a new modified vgraph, cost matrix, heuristic vector, points table, and finish point for use with `fcn_BoundedAStar_Astar3d.m`.  The phantom goal transforms the multi-goal problem to a single goal problem. See function docstring for citations to relevant literature.
 
 <pre align="center">
 <img src=".\Images\phantom_goal_distance.png">
@@ -179,23 +179,23 @@ The following are the core algorithms that make 3D planning possible:
 
 The following are more basic functions that support the above functions:
 
-`fcn_make_timespace_polyhedra_from_polygons` : Takes an array of polytopes as an input and gives them random, bounded velocities, thus forming dynamic polytopes in timespace.
+`fcn_BoundedAStar_makeTimespacePolyhedrafromPolygons` : Takes an array of polytopes as an input and gives them random, bounded velocities, thus forming dynamic polytopes in timespace.
 
-`fcn_make_facets_from_verts` : Takes a timespace or 3D polytope, defined by its vertices, and associates these vertices into facets (the 2D faces of the 3D shape) so it is clear how the vertices should be connected by plane segments.
+`fcn_BoundedAStar_makeFacetsFromVerts` : Takes a timespace or 3D polytope, defined by its vertices, and associates these vertices into facets (the 2D faces of the 3D shape) so it is clear how the vertices should be connected by plane segments.
 
 <pre align="center">
 <img src=".\Images\facets.png">
 <figcaption>An example of a triangular polytope moving in time, shown as individual facets which can be "flat" representing the triangular polytope at different times or "side walls" representing the translation of the polytope in time.</figcaption>
 </pre>
 
-`fcn_make_triangular_surfels_from_facets` : Decomposes timespace polytopes into triangular surface elements (surfels) which are necessary for performing intersection checking between possible visibity graph edges and polytope obstacles.
+`fcn_BoundedAStar_makeTriangularSurfelsFromFacets` : Decomposes timespace polytopes into triangular surface elements (surfels) which are necessary for performing intersection checking between possible visibity graph edges and polytope obstacles.
 
 <pre align="center">
 <img src=".\Images\surfels.png">
 <figcaption>An example of the flat and side wall facets shown for the timespace obstacle above, now broken down into triangular surface elements.</figcaption>
 </pre>
 
-`fcn_interpolate_polytopes_in_time.m` : Adds nodes to the input polytopes to increase the density of nodes in the time (z) dimension so that the planner has more options of where to route.
+`fcn_BoundedAStar_interpolatePolytopesInTime.m` : Adds nodes to the input polytopes to increase the density of nodes in the time (z) dimension so that the planner has more options of where to route.
 
 <pre align="center">
 <img src=".\Images\interpolated.png">
@@ -208,9 +208,9 @@ The following are more basic functions that support the above functions:
 </pre>
 
 
-`fcn_interpolate_route_in_time.m` : Adds waypoints to the input route to increase the density of points according to the input time step.  This is useful prior to crafting an animation to get the route and polytopes to have the same time step.
+`fcn_BoundedAStar_interpolateRouteInTime.m` : Adds waypoints to the input route to increase the density of points according to the input time step.  This is useful prior to crafting an animation to get the route and polytopes to have the same time step.
 
-`fcn_animate_timepace_path_plan.m` : Uses the `gif` library to plot the vehicle position, route progress, and polytope positions at each time step, then creating a gif frame from this plot, and saving all plotted frames as a gif for animating timespace (XYZ) routes and obstalces as a series of 2D (XY) plots.  See examples below.
+`fcn_BoundedAStar_animateTimespacePathPlan.m` : Uses the `gif` library to plot the vehicle position, route progress, and polytope positions at each time step, then creating a gif frame from this plot, and saving all plotted frames as a gif for animating timespace (XYZ) routes and obstalces as a series of 2D (XY) plots.  See examples below.
 
 Additionally, each of the functions includes a docstring that explains inputs and outputs. These are supported by MATLAB's help style so that one can type:
 
@@ -233,7 +233,7 @@ also link to more resources. -->
 
 The following are scripts that demonstrate 3D planning capabilites
 
-#### script_test_3d
+#### script_demo_fcn_BoundedAStar_Astar3d
 
 This script sets up a timespace map consisting of a two point moving wall in between the start and the goal.  It runs the planner on this map and plots the results.
 <pre align="center">
@@ -260,7 +260,7 @@ This script sets up a timespace map consisting of a three point moving polytope 
 <figcaption>Route around a three point moving polytope shown in 2D space as an animation.</figcaption>
 </pre>
 
-#### script_test_3d_polytopes_multiple
+#### script_test_3d_polytope_multiple
 
 This script sets up a timespace map consisting of a many moving polytopes with random bounded velocities in between the start and the goal.  It runs the planner on this map and plots the results.
 
@@ -274,7 +274,7 @@ This script sets up a timespace map consisting of a many moving polytopes with r
 <figcaption>Route through dynamic polytope field shown in 2D space as an animation.</figcaption>
 </pre>
 
-#### script_test_3d_polytope_canyon
+#### script_test_polytope_canyon
 
 
 This script sets up a timespace map consisting of a polytope field with a canyon-like bottle neck in the middle representing the obvious path between the start and the goal.  It runs the planner on this map and plots the results.  This map is useful for highlighting what happens if visibility and reachability are prioritized in the cost function as the chokepoint will be avoided.
