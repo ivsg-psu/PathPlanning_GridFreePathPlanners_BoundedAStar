@@ -27,3 +27,18 @@ Affects: CLAUDE.md, CLAUDE.local.md, work_queue.md (W001, W002, Q002 to Q009), h
 "Q009: yes, commit with git commit -F on claude/2026-12-20-kit-add and push. No merge request yet. Q005: G1 and G2 are confirmed. Keep G3 marked as a draft; which planners stay here is not decided yet. Before the commit, record your two test-suite findings (the skipped test and the root-folder check) as one W-item. Do not fix them yet. Everything else I have not answered stays marked "waiting on Sean" or UNCONFIRMED."  ← Q005, Q009
 Why: which planners stay here is not decided yet (G3); otherwise not stated.
 Affects: G1, G2, G3, W003, Q010 (the open part of Q005).
+
+## D004 · 2026-12-22 22:46 ET · Sean Brennan (sbrennan@psu.edu)
+"First, the never-open answer: there are no restrictions on opening items presently in this repo. Next, go for W003 test-suite"  ← Q002
+Why: not stated.
+Affects: CLAUDE.md ("Never open" section removed), W003.
+
+## D005 · 2026-12-22 22:48 ET · Sean Brennan (sbrennan@psu.edu)
+"Before running the demo or the test suite, search script_demo_BoundedAStar.m and the test scripts for calls that change files in the repo (string replace over a folder, saving images over tracked files). Greedy's demo has such calls. If you find any, do not run that part; tell me what it would change. If it has already run, check git status and tell me which files changed. Do not restore anything yet."  (sent in place of an answer to Q011)
+Why: another repo's demo changes files in its repo.
+Affects: W003, Q011 (not answered; replaced by Q012), CLAUDE.md Gotchas.
+
+## D006 · 2026-12-22 23:19 ET · Sean Brennan (sbrennan@psu.edu)
+"Q012: yes, run W003 in the copy, including the library downloads from github.com/ivsg-psu into that copy only. Report their total size. 1. First commit your current notes with git commit -F and push. No merge request. 2. Before the first run, use which to show that a repo function and a library function both resolve inside the copy, not the real repo. 3. Run the suite before and after the rename in the copy, hidden. Report pass, fail and error for each test, both times. 4. Do not fix failures; record them as the baseline in W003. 5. Make the rename in the real repo with git mv only after I have seen the results. 6. Also tell me: how many functions are in Functions/, and how many have a test that the suite runs?"  ← Q012
+Why: not stated.
+Affects: W003.
