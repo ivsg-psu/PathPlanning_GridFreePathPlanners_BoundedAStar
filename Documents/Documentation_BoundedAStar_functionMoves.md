@@ -15,7 +15,7 @@ Many functions in BoundedAStar serve other path-planning methods. Each should li
 
 As the Kit's request reports Sean's decision of 2026-12-20 (KIT-D065; not checked with Sean in this repo's chat): BoundedAStar plans, each repo's own agent later makes its own changes, and BoundedAStar keeps the old names as wrappers until every receiving repo reports Done.
 
-**The weakest point of this plan:** nothing has been run. The siblings' agents checked their rows by reading (section 4.9), Greedy has not answered yet, and MapGen and GeomClass have not been asked.
+**The weakest point of this plan:** nothing has been run. The siblings' agents checked their rows by reading (section 4.9), and MapGen and GeomClass have not been asked.
 
 ## 2. The dependency map
 
@@ -158,7 +158,7 @@ Two have already moved, by their own deprecation messages: the greedy planner to
 
 ### 4.8 Siblings that receive nothing
 
-No function here was found that belongs to Dijkstra, HighSpeedSteadyState or BoundaryXP. The README mentions a high-speed path smoother, but as code in another repo (PathKinematicsClass).
+No function here was found that belongs to Dijkstra, HighSpeedSteadyState or BoundaryXP. The README mentions a high-speed path smoother, but as code in another repo; that code is now in HighSpeedSteadyState, under `fcn_HISSS_` names (its request W006, 2026-12-23).
 
 ### 4.9 What the siblings answered (W005)
 
@@ -170,7 +170,7 @@ Each answer is that repo's agent reading its own code; nothing was run.
 | AStar | Has none of the five and calls nothing of BoundedAStar. `Astar` and `Astar3d` fit; `generateCostGraph` probably, though its cost matrix is not particular to A\*; `createPhantomGoal` follows it; the potential field does not fit. No name clashes. Sean's answer on its role, as AStar reports it from the Kit: still developed, and the home for plain A\* functions from here | section 4.2 |
 | VGraph | Has none of the seven and calls none. Fits: `checkReachability`, `linePolytopeIntersections`; the 3D pair by subject, but not yet. Does not fit: `countObstaclesInPath`, `polytopesNearLine`, `calculatePointToLineDistSquared`. No name clashes | sections 4.3 and 5; Q019 replaces Q016 |
 | HighSpeedSteadyState | Nothing to receive, and no calls found. Provisional: the 24 functions its README describes are not in its repo | none for now |
-| Greedy | receipt not here yet | |
+| Greedy | Has `fcn_Greedy_greedyPlanner(cGraph, pointsWithData, (figNum))`, rewritten in November 2025, with other inputs (a cost graph, not a visibility graph) and a `route` of 2 columns, not 5. It also keeps an older copy with the call line of the one here. It calls nothing of BoundedAStar | step 1: a one-line wrapper would be wrong; changing the few callers and retiring the copy looks simpler. Compare both planners on the same maps first |
 
 **`polytopePointsInPolytopes`:** the copy here and the one in VGraph's release do the same calculation with the same inputs and outputs (compared line by line, 2026-12-23, not run). VGraph suspects two faults in it, so they would be in both.
 
@@ -281,6 +281,7 @@ AStar and VGraph now have the kit and an agent of their own (both answered on 20
 - 2026-12-23 01:01, Claude: answers of AStar, VGraph and HighSpeedSteadyState added. Changed: the potential field no longer goes to AStar; `countObstaclesInPath` stays; `polytopesNearLine` is proposed for MapGen; the 3D visibility pair cannot go first; Q019 replaces Q016.
 - 2026-12-23 02:59, Claude: the cause of the route through obstacles added (B001); VGraph's W001 is settled.
 - 2026-12-23 03:20, Claude: B001 repaired; Q018 answered (repair first); one more broken call found.
+- 2026-12-23 03:52, Claude: Greedy's answer added. Step 0 is under way (W009 in the work queue holds its state; section 3 describes the state before it).
 
 ## Sources
 

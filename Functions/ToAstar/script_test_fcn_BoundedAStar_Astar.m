@@ -84,12 +84,12 @@ shrunk_polytopes = fcn_MapGen_polytopesSetCosts(shrunk_polytopes, des_cost, (-1)
 if 1==1
     % NEW: 
     % create all_pts matrix
-    all_pts = fcn_Visibility_polytopesGenerateAllPtsTable(shrunk_polytopes, startPoint, endPoint, -1);
+    all_pts = fcn_VGraph_polytopesGenerateAllPtsTable(shrunk_polytopes, startPoint, endPoint, -1);
 
     % Calculate the visibility graph
     % TO-DO - put into a visibility library later?
     [vgraph, visibility_results_all_pts] = ...
-        fcn_Visibility_clearAndBlockedPointsGlobal(shrunk_polytopes, all_pts, all_pts, [], 8383);
+        fcn_VGraph_clearAndBlockedPointsGlobal(shrunk_polytopes, all_pts, all_pts, [], -1);
 
     % Generate the cost graph. Flag the cost type (using a string) to
     % calculate cost based on XY spatial distance only (not energy)

@@ -13,6 +13,8 @@
 % -- reformatted script
 % 2025_10_03 - K. Hayes
 % -- fixed bug causing assertion in DEMO case 1 to fail
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the VGraph library's current function name (fcn_VGraph_)
 
 % TO DO:
 % -- set up fast mode tests
@@ -68,7 +70,7 @@ start = [0 0 point_tot+1 -1 0];
 finish = [8 8 point_tot+2 0 0];
 
 % Find clear and blocked points
-[clear_pts,blocked_pts,D,di,dj,num_int,xiP,yiP,xiQ,yiQ,xjP,yjP,xjQ,yjQ]=fcn_Visibility_clearAndBlockedPoints(polytopes,start,finish,[],-1);
+[clear_pts,blocked_pts,D,di,dj,num_int,xiP,yiP,xiQ,yiQ,xjP,yjP,xjQ,yjQ]=fcn_VGraph_clearAndBlockedPoints(polytopes,start,finish,[],-1);
 xings = fcn_Visibility_linePolytopeIntersections(xiP,yiP,xiQ,yiQ,xjP,yjP,D,di,num_int,polytopes,([xjQ; yjQ]),([start; finish]),(fig_num));
 
 sgtitle(titleString, 'Interpreter','none');

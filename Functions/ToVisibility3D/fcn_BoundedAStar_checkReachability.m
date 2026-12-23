@@ -80,6 +80,10 @@ function [flagsIsReachable, numSteps, rgraphTotal] = fcn_BoundedAStar_checkReach
 %    % * From rgraph_total to rgraphTotal
 % -- fixed docstrings (variables out of order, wrong names, etc)
 % -- fixed plotting to preallocate plotting data, do plot in one command
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Fixed bug B003: a call with only the 3 required inputs stopped with an
+%   % error, because the 4th input was read whenever there were 2 or more
+% - The progress window stays hidden in hidden runs
 
 % TO DO:
 % -- fill in to-do items here.
@@ -148,7 +152,7 @@ end
 
 % Does user want to specify pointsWithData?
 pointsWithData = []; % Default is to NOT show plots
-if 2 <= nargin
+if 4 <= nargin
     temp = varargin{1};
     if ~isempty(temp) % Did the user NOT give an empty figure number?
         pointsWithData = temp;
@@ -185,7 +189,12 @@ flagsIsReachable = 0; % initialize assuming not reachable
 rgraphTotal = zeros(num_pts);
 % only want to check for paths with up to n steps because that is a path that uses every point once
 
-h_waitBar = waitbar(0, 'Processing intersections...');
+if usejava('desktop')
+    h_waitBar = waitbar(0, 'Processing intersections...');
+else
+    % hidden runs (matlab -batch): keep the progress window hidden too
+    h_waitBar = waitbar(0, 'Processing intersections...','Visible','off');
+end
 updateInterval = round(num_pts/100);
 nextUpdate = updateInterval;
 for numSteps = 1:1:num_pts

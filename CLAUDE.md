@@ -71,7 +71,7 @@ None of these has been run by Claude yet. Before any MATLAB run: skill `matlab-f
 (Found by reading, 2026-12-22; none tested by running.)
 - W001: README.md and README3D.md use old function names, now in `Functions/DEPRECATED/`. The replacements are in the revision history of `script_demo_BoundedAStar.m`. (names compared with the file listing)
 - README.md line 2 says the repo holds the visibility graph tools; the 2D ones moved to the VGraph repo. (`script_demo_BoundedAStar.m` line 553)
-- W002: the BoundaryXP functions were removed in commit 0240cdc, but its demo and README remain, and both demo scripts still list the removed folder `Functions_CostCalculation`. (`git show --stat`; file listing)
+- W002: the BoundaryXP functions were removed in commit 0240cdc, but its demo and README remain, and `script_demo_BoundaryXp.m` still lists the removed folder `Functions_CostCalculation`. (`git show --stat`; file listing)
 - The test suite silently skips a test whose name does not match its function exactly, capitals included. (`Functions/script_test_all_functions.m` line 381; it happened, W003)
 - B001: correct planner routes need the VGraph release after VGraph_v2025_11_21; with that release or older, routes go straight through obstacles. (tested 2026-12-23)
 - The points table given to the planner must not hold the start and finish rows (obstacle ID -1). (header of `Functions/fcn_BoundedAStar_AStarBounded.m` line 20; B001)

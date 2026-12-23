@@ -4,6 +4,9 @@
 % Revision history
 % 2025_08_18 - K. Hayes, kxh1031@psu.edu
 % -- initial write of script
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the visibility function's new name, fcn_VGraph_clearAndBlockedPointsGlobal
+% - Added BUG case 90005: known routes (bug B005)
 
 %% Set up the workspace
 close all
@@ -69,7 +72,7 @@ for poly = 1:length(time_space_polytopes)
 end
 
 % create vgraph
-[vgraph, vres] = fcn_Visibility_clearAndBlockedPointsGlobal(time_space_polytopes, starts, finish, -1);
+[vgraph, vres] = fcn_VGraph_clearAndBlockedPointsGlobal(time_space_polytopes, starts, finish, -1);
 
 % create cost graph and heuristic vector
 mode = 'xyz or xyt';
@@ -323,7 +326,33 @@ figure(fig_num); close(fig_num);
 
 % close all;
 
-%% BUG 
+%% BUG case: the planner finds known routes, and stops when there is none (B005)
+fig_num = 90005;
+fprintf(1,'Figure: %.0f: BUG case, known 3D routes\n',fig_num);
+
+% Start (ID 2) to finish (ID 3) is 10 long, with point 1 halfway (3-4-5)
+all_pts = [3 4 0 1];
+start   = [0 0 0 2];
+finish  = [6 8 0 3];
+[cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, finish, 'xyz or xyt', -1);
+
+% The finish is seen from the start: go straight, and plot it
+vgraph = ones(3);
+[cost, route] = fcn_BoundedAStar_Astar3d(vgraph, cgraph, hvec, all_pts, start, finish, fig_num);
+assert(abs(cost-10)<1e-9);
+assert(isequal(route,[start; finish]));
+
+% The finish is seen only from point 1: go through it
+vgraph = [1 1 1; 1 1 0; 1 0 1];
+[cost, route] = fcn_BoundedAStar_Astar3d(vgraph, cgraph, hvec, all_pts, start, finish, -1);
+assert(abs(cost-10)<1e-9);
+assert(isequal(route,[start; all_pts; finish]));
+
+% The finish is seen from nowhere: stop, with no route
+vgraph = [1 1 0; 1 1 0; 0 0 1];
+[cost, route] = fcn_BoundedAStar_Astar3d(vgraph, cgraph, hvec, all_pts, start, finish, -1);
+assert(isinf(cost));
+assert(isempty(route));
 
 %% Fail conditions
 if 1==0

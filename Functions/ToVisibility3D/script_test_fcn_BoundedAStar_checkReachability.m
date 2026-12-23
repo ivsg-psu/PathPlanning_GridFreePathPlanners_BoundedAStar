@@ -20,6 +20,8 @@
 % -- updated variable naming
 %    % * from fig_num to figNum
 % -- created a load/save structure for testing (very slow without this)
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Added BUG case 90003: a call with only the 3 required inputs (bug B003)
 
 % TO DO:
 % -- set up fast mode tests
@@ -366,7 +368,18 @@ assert(~any(figHandles==figNum));
 
 % close all;
 
-%% BUG
+%% BUG case: a call with only the 3 required inputs (B003)
+figNum = 90003;
+fprintf(1,'Figure: %.0f: BUG case, only the 3 required inputs\n',figNum);
+
+% Four points: 1 sees 2, 2 sees 3, and 4 sees only itself
+vgraph = [1 1 0 0; 1 1 1 0; 0 1 1 0; 0 0 0 1];
+
+flagIsReachable = fcn_BoundedAStar_checkReachability(vgraph, 1, 3);
+assert(isequal(flagIsReachable,1)); % 3 is reached from 1 through 2
+[flagIsReachable, ~, rgraphTotal] = fcn_BoundedAStar_checkReachability(vgraph, 1, 4);
+assert(isequal(flagIsReachable,0)); % 4 is cut off
+assert(isequal(rgraphTotal, logical([1 1 1 0; 1 1 1 0; 1 1 1 0; 0 0 0 1])));
 
 %% Fail conditions
 if 1==0

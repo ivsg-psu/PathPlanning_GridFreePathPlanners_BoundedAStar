@@ -12,6 +12,10 @@
 %    % to fcn_Visibility_polytopesGenerateAllPtsTable
 %    % WARNING: inputs/outputs to this changed slightly. Function needs to 
 %    % be rechecked
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the VGraph library's current function names (fcn_VGraph_)
+% - Leaves the start and finish rows out of the points table (rechecked: the
+%   % new function adds them, the old one did not)
 
 
 %% Set up the workspace
@@ -79,19 +83,15 @@ shrunk_polytopes = fcn_MapGen_polytopesSetCosts(shrunk_polytopes, des_cost, (-1)
 % info needed for further work
 % gather data on all the points
 
-if 1==1
-    warning('The function fcn_Visibility_polytopesGenerateAllPtsTable is not a direct replacement for the BoundedAStar version. The function needs to be updated from this point onward.')
-    [all_pts,start,finish] = fcn_Visibility_polytopesGenerateAllPtsTable(shrunk_polytopes,start_xy,finish_xy,-1);
-else
-    % % OLD:
-    % [all_pts,start,finish] = fcn_BoundedAStar_polytopesGenerateAllPtsTable(shrunk_polytopes,start_xy,finish_xy,-1);
-end
-
+% The table is wanted without the start and finish (obstacle ID -1); they are
+% added at its end just below
+[all_pts,start,finish] = fcn_VGraph_polytopesGenerateAllPtsTable(shrunk_polytopes,start_xy,finish_xy,-1);
+all_pts = all_pts(all_pts(:,4)>0,:);
 
 % Generate visibility graph
 finishes = [all_pts; start; finish];
 starts = [all_pts; start; finish];
-[vgraph, visibility_results_all_pts] = fcn_Visibility_clearAndBlockedPointsGlobal(shrunk_polytopes, starts, finishes);
+[vgraph, visibility_results_all_pts] = fcn_VGraph_clearAndBlockedPointsGlobal(shrunk_polytopes, starts, finishes);
 
 % Plan path through field using greedy planner
 % Could also change this to be Astar. The important part is that a path is

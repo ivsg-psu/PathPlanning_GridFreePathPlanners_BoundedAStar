@@ -73,7 +73,11 @@ function [cost, route] = fcn_BoundedAStar_Astar3d(vgraph, cgraph, hvec, all_pts,
 % 2025_07_25 by K. Hayes, kxh1031@psu.edu
 % -- fixed formatting and function header details
 % 2025_08_18 by K. Hayes
-% -- added debug plotting 
+% -- added debug plotting
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Fixed bug B005: MATLAB could not read this file (a missing end)
+% - The search now stops when it finds a goal, and also when no goal can be
+%   % reached (cost is then inf and the route is empty)
 
 % TO DO:
 % -- fill in to-do items here.
@@ -203,11 +207,18 @@ end
     nodes_explored = 0;
     % while the open list is not empty
     % the condition implies at least one nan
-    while (sum(isnan(open_set)) > 0)
+    flagFoundGoal = false;
+    while ~flagFoundGoal && (sum(isnan(open_set)) > 0)
         % find the node with the least f on
         % the open list, call it "q"
         nodes_expanded = nodes_expanded + 1;
         [f_of_q, idx_of_q] = min(open_set_fs);
+
+        % no open nodes left: no goal can be reached
+        if isinf(f_of_q)
+            cost = inf;
+            break
+        end
         q = all_pts_plus_start_and_fin(idx_of_q,:);
 
         % pop q off the open list
@@ -253,22 +264,22 @@ end
                 % at that nodes ID (i.e. parents(5) = 3 implies the best way to reach 5 is through 3,
                 % thus you could then look at parents(3) to find the best way to reach 3 until you have
                 % reached the start and therefore recovered the optimal path)
-                if cur_pt_idx == start(4)
-                    return
-                end
-                while parents(cur_pt_idx) ~= start(4)
-                    % add cur_pt's parent to the path
-                    parent = all_pts_plus_start_and_fin(parents(cur_pt_idx),:);
-                    route = [parent; route];
-                    % set current point to the current point's parent
-                    cur_pt_idx = parents(cur_pt_idx);
-                end
+                if cur_pt_idx ~= start(4)
+                    while parents(cur_pt_idx) ~= start(4)
+                        % add cur_pt's parent to the path
+                        parent = all_pts_plus_start_and_fin(parents(cur_pt_idx),:);
+                        route = [parent; route];
+                        % set current point to the current point's parent
+                        cur_pt_idx = parents(cur_pt_idx);
+                    end
 
-                % return the route
-                route = [start; route];
+                    % return the route
+                    route = [start; route];
+                end
                 sprintf('total nodes expanded: \n %0f',nodes_expanded)
                 sprintf('total nodes explored: \n %0f',nodes_explored)
-                break
+                flagFoundGoal = true;
+                break % leaves only the for loop; the flag ends the while loop
             else
                 % if the finish is not a successor of q, find the cost of reaching the successor via q
                 % this is the cost to reach q + the cost from q to successor
@@ -283,6 +294,7 @@ end
                     open_set_fs(successor(4)) = tentative_cost + hs(successor(4));
                     open_set(successor(4)) = successor(4);
                 end % end tentative cost comparison check
+            end % end check if the successor is a goal
 
         end % end looping through successors
 
@@ -308,8 +320,9 @@ if flag_do_plots
     view(3);
     INTERNAL_fcn_format_timespace_plot();
 
-    plot3(route(:,1),route(:,2),route(:,3),'-b','LineWidth',2);
-    
+    if ~isempty(route)
+        plot3(route(:,1),route(:,2),route(:,3),'-b','LineWidth',2);
+    end
 
 end
 

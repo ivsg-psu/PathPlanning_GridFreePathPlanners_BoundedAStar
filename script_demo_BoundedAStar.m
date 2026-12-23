@@ -619,6 +619,24 @@
 %   % script_test_fcn_BoundedAStar_AStarBounded
 % - In script_test_fcn_BoundedAStar_calculateBoundingEllipsePolytope
 %   % * Left the start and finish out of the points table
+% - In fcn_BoundedAStar_AStarBounded
+%   % * Fixed bug in the mode "through or around", which always stopped with
+%   %   % an error (bug B002)
+% - In fcn_BoundedAStar_straightPlanner
+%   % * Replaced a GeomClass function that is no longer on the path with
+%   %   % fcn_Path_findSensorHitOnWall
+% - Replaced test cases copied from the Laps library, and calls to functions
+%   % that were renamed in VGraph and MapGen (fcn_Visibility_ to fcn_VGraph_)
+% - In fcn_BoundedAStar_checkReachability
+%   % * Fixed error when called with only the 3 required inputs (bug B003)
+% - In fcn_BoundedAStar_generateCostGraph
+%   % * Accepts points with 4 columns, as its help says (bug B004)
+% - In fcn_BoundedAStar_Astar3d
+%   % * Fixed a missing end that kept MATLAB from reading it (bug B005). It
+%   %   % also stops now when no goal can be reached
+% - In this demo script
+%   % * Removed the folder Functions_CostCalculation from the path list. It
+%   %   % was deleted on 2026_06_23, and the demo stopped with an error
 
 % TO-DO:
 % 2025_07_28 - Sean Brennan
@@ -706,7 +724,6 @@ if ~exist('flag_BoundAStar_Folders_Initialized','var')
     this_project_folders = {...
         'Functions',...
         'Data',...
-        'Functions_CostCalculation',...
         'Test_Fixtures',...
         'Utilities_gif',...
         'Utilities_TriangleRayIntersection',...

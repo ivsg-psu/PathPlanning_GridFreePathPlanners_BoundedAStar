@@ -15,6 +15,11 @@
 %    % to fcn_Visibility_polytopesGenerateAllPtsTable
 %    % WARNING: inputs/outputs to this changed slightly. Function needs to 
 %    % be rechecked
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Calls fcn_VGraph_polytopesGenerateAllPtsTable, the present name, and
+%   % leaves the start and finish out of the points table
+% - Checks sizes and three known values
+% - Added BUG case 90004: points with 4 columns (bug B004)
 
 
 % TO DO:
@@ -65,13 +70,10 @@ start_xy = [0 50];
 finish_xy = [100 50];
 mode = 'xy spatial only';
 
-if 1==1
-    warning('The function fcn_Visibility_polytopesGenerateAllPtsTable is not a direct replacement for the BoundedAStar version. The function needs to be updated from this point onward.')
-    [all_pts, start, finish] = fcn_Visibility_polytopesGenerateAllPtsTable(shrunk_polytopes, start_xy, finish_xy, -1);
-else
-    % % OLD:
-    % [all_pts, start, finish] = fcn_BoundedAStar_polytopesGenerateAllPtsTable(shrunk_polytopes, start_xy, finish_xy, -1);
-end
+% Make the table of all points. The cost graph wants it without the start and
+% finish, which have obstacle ID -1.
+[all_pts, start, finish] = fcn_VGraph_polytopesGenerateAllPtsTable(shrunk_polytopes, start_xy, finish_xy, -1);
+all_pts = all_pts(all_pts(:,4)>0,:);
 
 % Find cost graph
 [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, finish, mode);
@@ -84,7 +86,16 @@ assert(isnumeric(hvec));
 
 % Check variable sizes
 Npolys = 100;
-assert(isequal(Npolys,length(polytopes))); 
+assert(isequal(Npolys,length(polytopes)));
+Npoints = point_tot + 2; % all vertices, the start and the finish
+assert(isequal([Npoints Npoints],size(cgraph)));
+assert(isequal(Npoints,length(hvec)));
+
+% Check variable values
+% The start and finish are the last two points, 100 apart
+assert(abs(cgraph(end-1,end)-100)<1e-6);
+assert(abs(hvec(end-1)-100)<1e-6);
+assert(abs(hvec(end))<1e-6);
 
 % Make sure plot opened up
 assert(isequal(get(gcf,'Number'),fig_num));
@@ -206,7 +217,31 @@ close(fig_num);
 
 % close all;
 
-%% BUG
+%% BUG case: points with a time, 4 columns (B004)
+fig_num = 90004;
+fprintf(1,'Figure: %.0f: BUG case, points with 4 columns (x,y,t,id)\n',fig_num);
+
+all_pts = [3 4 0 1];
+start   = [0 0 0 2];
+finish  = [0 0 12 3];
+[cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, finish, 'xyz or xyt');
+
+% Distances: point 1 to start is 5 (3-4-5), start to finish is 12, and point 1
+% to finish is 13 (5-12-13)
+assert(max(abs(cgraph - [0 5 13; 5 0 12; 13 12 0]),[],'all')<1e-9);
+assert(max(abs(hvec - [13 12 0]))<1e-9);
+
+% Points of different widths, or with NaN, are still refused
+badCalls = {[0 0], finish, all_pts; start, [0 0 1], all_pts; start, finish, [3 4 NaN 1]};
+for ith_bad = 1:size(badCalls,1)
+    flagWasRefused = false;
+    try
+        fcn_BoundedAStar_generateCostGraph(badCalls{ith_bad,3}, badCalls{ith_bad,1}, badCalls{ith_bad,2}, 'xyz or xyt');
+    catch ME
+        flagWasRefused = startsWith(ME.identifier,'BoundedAStar:generateCostGraph:');
+    end
+    assert(flagWasRefused);
+end
 
 %% Fail conditions
 if 1==0
