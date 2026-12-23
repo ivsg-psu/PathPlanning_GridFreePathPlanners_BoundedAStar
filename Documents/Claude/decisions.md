@@ -1,0 +1,29 @@
+# Decisions: BoundedAStar
+<!-- Kit v0.9. Append-only: add entries at the bottom; never edit an old one. To change a decision, add a new entry that says "supersedes D###". Decisions in the words of the person who made them. -->
+
+## Entry format
+
+```
+## D### · YYYY-MM-DD HH:MM ET · <who decided>
+<What was decided.>  ← <Q-ID or S-ID it answers, if any>
+Why: <reason>
+Affects: <W-IDs, files, skills>
+```
+
+---
+
+## D001 · 2026-12-20 · Sean Brennan (sbrennan@psu.edu)
+Set up this repo from Claude_BrennanStarterKit with profiles core, matlab.
+Why: uniform behavior across projects.
+Affects: CLAUDE.md, .claude/, Documents/Claude/.
+
+## D002 · 2026-12-22 20:46 ET · Sean Brennan (sbrennan@psu.edu)
+"Q001: yes. Draft section 2 from the repo, mark each line with its source, and check the README's claims against the code. Mark units and axes as unconfirmed. Fix 3.1 and 3.2. Untrack the Word lock file (3.5) with git rm --cached. Leave 3.3 and 3.4 as they are, and record each as a W-item. Leave 1.1 to 1.4 marked "waiting on Sean", and draft 1.5 for me to confirm. Show me the drafts before you commit."  ← Q001
+(What the numbers mean, from Claude's message of 5:39 PM that day: section 2 is the blanks in CLAUDE.md that Claude can draft; 3.1 the decision counter; 3.2 the handoff's "uncommitted: none"; 3.3 the README's old function names; 3.4 the BoundaryXP leftovers; 1.1 to 1.4 the Never-open list, the LargeData backup place, the MATLAB version and path, and the related-repo folders; 1.5 the goals and names.)
+Why: not stated.
+Affects: CLAUDE.md, CLAUDE.local.md, work_queue.md (W001, W002, Q002 to Q009), handoff.md, .gitignore's lock-file rule.
+
+## D003 · 2026-12-22 22:40 ET · Sean Brennan (sbrennan@psu.edu)
+"Q009: yes, commit with git commit -F on claude/2026-12-20-kit-add and push. No merge request yet. Q005: G1 and G2 are confirmed. Keep G3 marked as a draft; which planners stay here is not decided yet. Before the commit, record your two test-suite findings (the skipped test and the root-folder check) as one W-item. Do not fix them yet. Everything else I have not answered stays marked "waiting on Sean" or UNCONFIRMED."  ← Q005, Q009
+Why: which planners stay here is not decided yet (G3); otherwise not stated.
+Affects: G1, G2, G3, W003, Q010 (the open part of Q005).
