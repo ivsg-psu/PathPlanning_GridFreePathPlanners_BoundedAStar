@@ -18,6 +18,10 @@
 % 2025_11_01 - S. Brennan
 % -- replaced fcn_BoundedAStar_generateDilationRobustnessMatrix, 
 %    % with fcn_Visibility_generateDilationRobustnessMatrix
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the VGraph library's current function names (fcn_VGraph_)
+% - Replaced fcn_MapGen_polytopesShrinkFromEdges, which no longer exists, with
+%   % fcn_MapGen_polytopesShrinkToGapSize
 
 
 % clear; close all; clc
@@ -60,7 +64,7 @@ stretched_polytopes = fcn_MapGen_polytopesFillFieldsFromVertices(stretched_polyt
 %% shrink based on gap size so we know the exact corridor width
 des_gap_size = 1;
 polytopes=...
-    fcn_MapGen_polytopesShrinkFromEdges(...
+    fcn_MapGen_polytopesShrinkToGapSize(...
     stretched_polytopes,des_gap_size);
 
 clear Halton_range
@@ -111,13 +115,13 @@ obs_id = [polytopes.obs_id];
 point_tot = length([polytopes.xv]); % need to recheck total points
 beg_end = beg_end(1:point_tot); % remove any extra points
 all_pts = [[polytopes.xv];[polytopes.yv];1:point_tot;obs_id;beg_end]'; % all points [x y point_id obs_id beg_end]
-[vgraph, visibility_results] = fcn_Visibility_clearAndBlockedPointsGlobal(polytopes,all_pts,all_pts);
+[vgraph, visibility_results] = fcn_VGraph_clearAndBlockedPointsGlobal(polytopes,all_pts,all_pts);
 
 %% generate vgraph corridor width estimate
 start = [start_init size(all_pts,1)+1 -1 1];
 finish = [finish_init size(all_pts,1)+2 -1 1];
 mode = '2d';
-dilation_robustness_matrix = fcn_Visibility_generateDilationRobustnessMatrix(all_pts, start, finish, vgraph, mode, polytopes);
+dilation_robustness_matrix = fcn_VGraph_generateDilationRobustnessMatrix(all_pts, start, finish, vgraph, mode, polytopes);
 finishes = [all_pts; start; finish];
 starts = [all_pts; start; finish];
 

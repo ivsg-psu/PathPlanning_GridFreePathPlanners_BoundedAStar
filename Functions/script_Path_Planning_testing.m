@@ -33,6 +33,9 @@
 %    % be rechecked
 % 2025_11_13 - S. Brennan
 % - Removed cl+c and c+lear commands
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the VGraph library's current function names (fcn_VGraph_)
+% - Leaves the start and finish rows out of the points table, as before
 
 %% Prep the workspace
 close all
@@ -72,8 +75,8 @@ yvert = [shrunk_polytopes.yv];
 % [x-vertices, y-vertices, vertex id, obstacle id, beginning or end indicator]
 start_xy = [0 50];
 finish_xy = [100 50];
-[all_pts, start, finish] = fcn_Visibility_polytopesGenerateAllPtsTable(shrunk_polytopes, start_xy, finish_xy, -1);
-warning('Outputs on fcn_Visibility_polytopesGenerateAllPtsTable need to be checked on this function')
+[all_pts, start, finish] = fcn_VGraph_polytopesGenerateAllPtsTable(shrunk_polytopes, start_xy, finish_xy, -1);
+all_pts = all_pts(all_pts(:,4)>0,:); % leave out the start and finish rows (obstacle ID -1)
 
 
 % The bound points indicates which points are considered at each step of
@@ -87,7 +90,7 @@ bound_pts = all_pts;
 % (D,di,dj,num_int) and potentially intersecting line information
 % (xiP,yiP,xiQ,yiQ,xjP,yjP,xjQ,yjQ) for use in later functions.
 [clear_pts,blocked_pts,D,di,dj,num_int,xiP,yiP,xiQ,yiQ,xjP,yjP,xjQ,yjQ] = ...
-    fcn_Visibility_clearAndBlockedPoints(shrunk_polytopes,start,finish, -1);
+    fcn_VGraph_clearAndBlockedPoints(shrunk_polytopes,start,finish, -1);
 % plot the results showing which points are clear (green circles) and which
 % points are not (red x's) from the starting point (black x)
 fig = 9999;

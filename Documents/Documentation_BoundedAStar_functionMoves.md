@@ -53,7 +53,7 @@ These calls fail today, whatever is moved. They matter here because a test that 
 | `fcn_Visibility_generateDilationRobustnessMatrix` | 5 scripts | `fcn_VGraph_generateDilationRobustnessMatrix` |
 | `fcn_Visibility_clearAndBlockedPoints` | 2 scripts | `fcn_VGraph_clearAndBlockedPoints` |
 | `fcn_Visibility_plotVGraph` | deprecated code only | `fcn_VGraph_plotVGraph` |
-| `fcn_MapGen_polytopesShrinkFromEdges` | 4 scripts | `fcn_MapGen_polytopesShrinkEvenly` |
+| `fcn_MapGen_polytopesShrinkFromEdges` | 4 scripts | `fcn_MapGen_polytopesShrinkToGapSize` (corrected 2026-12-23: `ShrinkEvenly` takes the cut per edge, so it would double the gaps) |
 | `fcn_MapGen_increasePolytopeVertexCount` | `fcn_MedialAxis_makeAdjacencyMatrixAndTriangleChains` and 1 script | `fcn_MapGen_polytopesIncreaseVertexCount` |
 | `fcn_Laps_breakDataIntoLapIndices` | 4 test scripts | none: code left over from another repo's test |
 
@@ -282,6 +282,7 @@ AStar and VGraph now have the kit and an agent of their own (both answered on 20
 - 2026-12-23 02:59, Claude: the cause of the route through obstacles added (B001); VGraph's W001 is settled.
 - 2026-12-23 03:20, Claude: B001 repaired; Q018 answered (repair first); one more broken call found.
 - 2026-12-23 03:52, Claude: Greedy's answer added. Step 0 is under way (W009 in the work queue holds its state; section 3 describes the state before it).
+- 2026-12-23 04:13, Claude: step 0 is done on its branch, except one script whose missing helper exists nowhere (W013). The replacement for `fcn_MapGen_polytopesShrinkFromEdges` is corrected in section 3.
 
 ## Sources
 

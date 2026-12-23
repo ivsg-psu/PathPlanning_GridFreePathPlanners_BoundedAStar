@@ -626,7 +626,8 @@
 %   % * Replaced a GeomClass function that is no longer on the path with
 %   %   % fcn_Path_findSensorHitOnWall
 % - Replaced test cases copied from the Laps library, and calls to functions
-%   % that were renamed in VGraph and MapGen (fcn_Visibility_ to fcn_VGraph_)
+%   % that were renamed in VGraph and MapGen (fcn_Visibility_ to fcn_VGraph_),
+%   % also in 15 exploratory scripts
 % - In fcn_BoundedAStar_checkReachability
 %   % * Fixed error when called with only the 3 required inputs (bug B003)
 % - In fcn_BoundedAStar_generateCostGraph

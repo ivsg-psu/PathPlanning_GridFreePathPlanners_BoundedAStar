@@ -1,5 +1,5 @@
 # Work queue: BoundedAStar   (updated 2026-12-23)
-Next IDs: Q023 · S001 · W013 · D009 · T001 · B007 · L001 · R001
+Next IDs: Q023 · S001 · W014 · D009 · T001 · B007 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -14,7 +14,7 @@ Next IDs: Q023 · S001 · W013 · D009 · T001 · B007 · L001 · R001
 - **VGraph** (draft): the separate repo that now holds the 2D visibility graph functions.
 
 ## Priorities
-*As of: 2026-12-23 03:52*
+*As of: 2026-12-23 04:13*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The READMEs name functions that exist today
@@ -103,20 +103,38 @@ Next IDs: Q023 · S001 · W013 · D009 · T001 · B007 · L001 · R001
 - **ID:** W012
 
 ### #6 No current code calls a name that no longer exists
-*Step 0 of the move plan. Sean lifted the hold on 2026-12-23 (Q021 A). B001 came first and is merged. On branch `claude/2026-12-23-step0-broken-calls`, the functions, their tests, and the 2D and 3D demos are repaired; 16 exploratory scripts are left.*
-- **Status:** Now
+*Step 0 of the move plan. Sean lifted the hold on 2026-12-23 (Q021 A). B001 came first and is merged. On branch `claude/2026-12-23-step0-broken-calls`, the functions, their tests, the 2D and 3D demos and 15 exploratory scripts are repaired. One script is left out: its helper exists nowhere (W013).*
+- **Status:** Waiting
 - **Goal:** G2
 - **What:** Repair the calls to missing names in 25 scripts and 1 function (plan, section 3), in small groups: test leftovers from the Laps library; VGraph's renamed functions; MapGen's renamed functions; then the missing demo folder. Added on 2026-12-23: `fcn_geometry_findIntersectionOfSegments`, called by the straight planner, is no longer in a folder that the installer puts on the path, so the modes `straight through` and `through or around` stop with an error.
 - **Why:** Tests that already fail cannot show that a later move broke something.
 - **How:** One group at a time, each checked in the scratch copy against the W003 baseline. DebugTools calls only where needed.
 - **Then:** One merge request when all of it is done; moves come after that, on Sean's go.
-- **Next by:** Claude
-- **Next:** Repair the 16 scripts (list under Item notes, W009).
-- **Sean's part:** Light: one merge at the end
-- **Duration:** Claude 45 min (estimate)
+- **Next by:** Sean
+- **Next:** Review and merge the branch (MRG2).
+- **Sean's part:** Light: one merge
+- **Duration:** Sean 10 min (estimate)
 - **Can start:** now
-- **As of:** 2026-12-23 03:52
+- **Waits on:** the merge
+- **As of:** 2026-12-23 04:13
 - **ID:** W009
+
+### #7 The exploratory scripts run again, or are retired
+*Found while finishing W009: with the missing names repaired, nine scripts stop at something else, and one cannot be repaired.*
+- **Status:** Paused
+- **Goal:** G2
+- **What:** Ten scripts; what stops each is under Item notes, W009.
+- **Why:** They hold research examples, but no test uses them, so nobody notices when they stop.
+- **How:** Sean says which are worth keeping; Claude repairs those one at a time, and the rest are listed as old code.
+- **Then:** The kept ones run from start to end.
+- **Next by:** Sean
+- **Next:** Say which of the ten are worth keeping.
+- **Sean's part:** Light: one choice
+- **Duration:** Claude 10 to 20 min per script (estimate)
+- **Can start:** after the W009 merge
+- **Waits on:** Sean's choice
+- **As of:** 2026-12-23 04:13
+- **ID:** W013
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
@@ -164,10 +182,20 @@ Repaired on the branch, each with a test that has a known answer:
 - **B005:** the 3D planner could not be read by MATLAB.
 - The main demo's path list. Its 2D and 3D planning demos both run (04:00). The whole main demo, with its installer, was not run.
 
-Left, 16 scripts:
-- VGraph names: `script_animate_dilation_replan`, `script_test_alternate_path_generation`, `script_test_concave_visibility_and_planning`, `script_test_polytope_canyon`, `script_test_polytope_canyon_corridor_width_incentive_weighting`, `script_test_polytope_canyon_replan`, `script_test_polytope_canyon_replan_with_dilation`, `script_test_vgraph_compression`, `script_test_voronoi_compare_vgraph_corridor_width`, `script_test_voronoi_planning`, `script_Path_Planning_testing`. After the new call for the points table, leave out the start and finish rows (`all_pts = all_pts(all_pts(:,4)>0,:);`), since these scripts add them again.
-- MapGen names: `script_test_voronoi_planning_hill`, `script_generate_through_at_vertices_data`, `script_planning_performed_at_multiple_costs`, `script_test_linear_occupancy`.
-- No such file anywhere: `script_planning_performed_on_drawn_map` calls `script_ui_manuallyDefineMapLayers`.
+**The 15 exploratory scripts** (04:13): current names; the start and finish rows left out of the points table where the script adds them itself; `fcn_MapGen_polytopesShrinkFromEdges` became `fcn_MapGen_polytopesShrinkToGapSize`. Run in snapshots with long loops shortened (`scratch\claudeRun_w009Explore.m`). They have no known answers: "runs" means only that no error came.
+- Run to their end: `script_Path_Planning_testing`, `script_test_alternate_path_generation`, `script_test_polytope_canyon_corridor_width_incentive_weighting`, `script_test_voronoi_planning_hill`. Also `script_animate_dilation_replan` and `script_test_polytope_canyon`, but only with map files that moved to the MapGen library put where they look for them.
+
+**What stops the others (W013):**
+- `script_test_polytope_canyon_replan` (line 265) and `..._replan_with_dilation` (line 535): too few points for an outline in the result plots. Probably caused by the check's shortened loops; not tested with full loops. Both planned routes before that. The second also reads the statistics field `linear_density_mean`, which no longer exists, and the first needs the moved maps.
+- `script_test_concave_visibility_and_planning` (line 122) and `script_test_vgraph_compression` (line 60): MapGen now refuses concave obstacles unless told to accept them.
+- `script_test_voronoi_compare_vgraph_corridor_width` (line 148): old way of calling the MapGen plot function.
+- `script_generate_through_at_vertices_data` (line 73): index error inside `fcn_BoundedAStar_polytopePointsInPolytopes`; probably the old `A.x, A.y` form of start and finish.
+- `script_planning_performed_at_multiple_costs` (line 205): nothing to sort; its `try` hides the first error, so its repaired line is not proven.
+- `script_test_linear_occupancy` (line 70): uses a variable that is never set.
+- `script_test_voronoi_planning`: `fcn_MapGen_loadTestMap` (MapGen library) stops on map 6 when its second input is given.
+- `script_planning_performed_on_drawn_map`: calls `script_ui_manuallyDefineMapLayers`, which exists nowhere. Not changed.
+
+The repaired lines of `script_test_vgraph_compression` and `script_test_voronoi_planning` were not reached either.
 
 ### W003: baseline of the test suite, 2026-12-22 23:23
 Run hidden in `Project_BoundedAStar\scratch\w003_copy\BoundedAStar`, code as in commit 406ef29, MATLAB R2025b, with DebugTools_2026_12_14, MapGenClass_v2025_11_21, VGraph_v2025_11_21, PathClass_v2026_06_01, PlotRoad_v2026_12_20, GeometryClass_v2026_06_01 (326.7 MB on disk). Failures are recorded, not fixed (D006).

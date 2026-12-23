@@ -25,6 +25,9 @@
 %    % to fcn_Visibility_polytopesGenerateAllPtsTable
 %    % WARNING: inputs/outputs to this changed slightly. Function needs to 
 %    % be rechecked
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the VGraph library's current function names (fcn_VGraph_)
+% - Leaves the start and finish rows out of the points table, as before
 
 
 % clear; close all; clc
@@ -48,8 +51,8 @@ for mission_idx = 1:size(start_inits,1)
 
     % all_pts array creation
     if 1==1
-        warning('The function fcn_Visibility_polytopesGenerateAllPtsTable is not a direct replacement for the BoundedAStar version. The function needs to be updated from this point onward.')
-        [all_pts, start, finish] = fcn_Visibility_polytopesGenerateAllPtsTable(shrunk_polytopes, start_init, finish_init);
+        [all_pts, start, finish] = fcn_VGraph_polytopesGenerateAllPtsTable(shrunk_polytopes, start_init, finish_init);
+        all_pts = all_pts(all_pts(:,4)>0,:); % leave out the start and finish rows (obstacle ID -1)
     else
         % % OLD:
         % [all_pts, start, finish] = fcn_BoundedAStar_polytopesGenerateAllPtsTable(shrunk_polytopes, start_init, finish_init);
@@ -59,7 +62,7 @@ for mission_idx = 1:size(start_inits,1)
     % make vgraph
     finishes = [all_pts; start; finish];
     starts = [all_pts; start; finish];
-    [vgraph, visibility_results_all_pts] = fcn_Visibility_clearAndBlockedPointsGlobal(shrunk_polytopes, starts, finishes,1);
+    [vgraph, visibility_results_all_pts] = fcn_VGraph_clearAndBlockedPointsGlobal(shrunk_polytopes, starts, finishes,1);
     orig_vgraph = vgraph;
     % make rgraph
     [is_reachable, num_steps, rgraph] = fcn_BoundedAStar_checkReachability(vgraph,start(3),finish(3));
@@ -72,7 +75,7 @@ for mission_idx = 1:size(start_inits,1)
 
     % make dilation robustness matrix
     mode = '2d';
-    dilation_robustness_tensor = fcn_Visibility_generateDilationRobustnessMatrix(all_pts, start, finish, vgraph, mode, shrunk_polytopes);
+    dilation_robustness_tensor = fcn_VGraph_generateDilationRobustnessMatrix(all_pts, start, finish, vgraph, mode, shrunk_polytopes);
     dilation_robustness_matrix = max(dilation_robustness_tensor(:,:,1) , dilation_robustness_tensor(:,:,2)); % combine the left and right sides as a max
     dilation_robustness_matrix_for_variance = dilation_robustness_matrix(:)'; % extract vector of all values
     dilation_robustness_matrix_for_variance(dilation_robustness_matrix_for_variance == 0) = []; % remove 0s
@@ -175,9 +178,9 @@ for enlarge_idx = 1:(num_paths)
 
     % generate all_pts array for enlarged polytopes
     if 1==1
-        warning('The function fcn_Visibility_polytopesGenerateAllPtsTable is not a direct replacement for the BoundedAStar version. The function needs to be updated from this point onward.')
         % all_pts array creation
-        [all_pts_new, start, finish] = fcn_Visibility_polytopesGenerateAllPtsTable(enlarged_polytopes, start_init, finish_init);
+        [all_pts_new, start, finish] = fcn_VGraph_polytopesGenerateAllPtsTable(enlarged_polytopes, start_init, finish_init);
+        all_pts_new = all_pts_new(all_pts_new(:,4)>0,:); % leave out the start and finish rows (obstacle ID -1)
     else
         % % OLD:
         % % all_pts array creation
@@ -188,7 +191,7 @@ for enlarge_idx = 1:(num_paths)
     % make vgraph for enlarged map
     finishes = [all_pts_new; start; finish];
     starts = [all_pts_new; start; finish];
-    [new_vgraph, visibility_results_all_pts_new] = fcn_Visibility_clearAndBlockedPointsGlobal(enlarged_polytopes, starts, finishes,1);
+    [new_vgraph, visibility_results_all_pts_new] = fcn_VGraph_clearAndBlockedPointsGlobal(enlarged_polytopes, starts, finishes,1);
     reduced_vgraph = new_vgraph;
     % make rgraph for enlarged map
     [is_reachable, num_steps, rgraph] = fcn_BoundedAStar_checkReachability(new_vgraph,start(3),finish(3));

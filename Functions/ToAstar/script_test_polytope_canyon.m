@@ -17,6 +17,9 @@
 %    % to fcn_Visibility_polytopesGenerateAllPtsTable
 %    % WARNING: inputs/outputs to this changed slightly. Function needs to 
 %    % be rechecked
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the VGraph library's current function names (fcn_VGraph_)
+% - Leaves the start and finish rows out of the points table, as before
 
 
 % addpath 'C:\Users\sjhar\OneDrive\Desktop\TriangleRayIntersection'
@@ -85,8 +88,8 @@ finish = [2 1.25];
 
 %% all_pts array creation
 if 1==1
-    warning('The function fcn_Visibility_polytopesGenerateAllPtsTable is not a direct replacement for the BoundedAStar version. The function needs to be updated from this point onward.')
-    all_pts = fcn_Visibility_polytopesGenerateAllPtsTable(shrunk_polytopes, start, finish,-1);
+    all_pts = fcn_VGraph_polytopesGenerateAllPtsTable(shrunk_polytopes, start, finish,-1);
+    all_pts = all_pts(all_pts(:,4)>0,:); % leave out the start and finish rows (obstacle ID -1)
 else
     % % OLD:
     % all_pts = fcn_BoundedAStar_polytopesGenerateAllPtsTable(shrunk_polytopes, start, finish,-1);
@@ -98,7 +101,7 @@ start = [start size(all_pts,1)+1 -1 1]
 finish = [finish size(all_pts,1)+2 -1 1]
 finishes = [all_pts; start; finish];
 starts = [all_pts; start; finish];
-[vgraph, visibility_results_all_pts] = fcn_Visibility_clearAndBlockedPointsGlobal(shrunk_polytopes, starts, finishes);
+[vgraph, visibility_results_all_pts] = fcn_VGraph_clearAndBlockedPointsGlobal(shrunk_polytopes, starts, finishes);
 
 [is_reachable, num_steps, rgraph] = fcn_BoundedAStar_checkReachability(vgraph,start(3),finish(3));
 
