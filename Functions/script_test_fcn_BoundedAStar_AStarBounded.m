@@ -21,6 +21,13 @@
 % -- fixed file naming error
 %    % * from fcn_BoundedAStar_AstarBounded
 %    % * to fcn_BoundedAStar_AStarBounded
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In DEMO case 10001
+%   % * The points table now leaves out the start and finish rows, as the
+%   %   % planner's header asks (bug B001)
+%   % * Added checks that the route crosses no obstacle, and that its cost
+%   %   % is longer than the straight line
+% - Added TEST case 20001, a route around one box with a known length
 
 
 % TO DO:
@@ -63,17 +70,11 @@ start = [0 0.5];
 finish = [1 0.5];
 
 
-% Loop through polytopes to assign obstacle ID and beginning/end flags to
-% vertices
-if 1==1
-    warning('The function fcn_VGraph_polytopesGenerateAllPtsTable is not a direct replacement for the BoundedAStar version. The function needs to be updated from this point onward.')
-    [all_pts, start, finish] = fcn_VGraph_polytopesGenerateAllPtsTable(polytopes, start(1:2), finish(1:2), -1);
-else
-    % % OLD:
-    % [all_pts, start, finish] = fcn_BoundedAStar_polytopesGenerateAllPtsTable(polytopes, start(1:2), finish(1:2), -1);
-
-end
-
+% Make the table of all points, with point IDs, obstacle IDs and
+% beginning/end flags. The planner wants the table without the start and
+% finish, which have obstacle ID -1.
+[all_pts, start, finish] = fcn_VGraph_polytopesGenerateAllPtsTable(polytopes, start(1:2), finish(1:2), -1);
+all_pts = all_pts(all_pts(:,4)>0,:);
 
 % Create set of bound_pts
 bound_pts = all_pts;
@@ -93,7 +94,12 @@ assert(isnumeric(route));
 
 % Check variable sizes
 Npoints = 9;
-assert(isequal(Npoints,length(route))); 
+assert(isequal(Npoints,size(route,1)));
+
+% Check variable values
+% The route goes around the obstacles, so it is longer than a straight line
+assert(isequal(0,fcn_INTERNAL_countObstaclesCrossed(route, polytopes)));
+assert(cost > 1);
 
 % Make sure plot opened up
 assert(isequal(get(gcf,'Number'),fig_num));
@@ -117,11 +123,32 @@ assert(isequal(get(gcf,'Number'),fig_num));
 close all;
 fprintf(1,'Figure: 2XXXXXX: TEST mode cases\n');
 
-%% TEST case: This one returns nothing since there is no portion of the path in criteria
+%% TEST case: shortest route around one box, with a known length
 fig_num = 20001;
-titleString = sprintf('TEST case: This one returns nothing since there is no portion of the path in criteria');
+titleString = sprintf('TEST case: shortest route around one box, with a known length');
 fprintf(1,'Figure %.0f: %s\n',fig_num, titleString);
 figure(fig_num); clf;
+
+% One box between start and finish. Its lower edge (y = 45) is nearer to the
+% straight line (y = 50) than its upper edge (y = 70), so the shortest route
+% goes under it, through the corners (40,45) and (60,45).
+clear box
+box.vertices = [40 45; 60 45; 60 70; 40 70; 40 45];
+box = fcn_MapGen_polytopesFillFieldsFromVertices(box);
+
+[all_pts, start, finish] = fcn_VGraph_polytopesGenerateAllPtsTable(box, [0 50], [100 50], -1);
+all_pts = all_pts(all_pts(:,4)>0,:); % leave out the start and finish
+
+[cost,route] = fcn_BoundedAStar_AStarBounded(start,finish,box,all_pts,all_pts,'legacy',([]),(fig_num));
+
+% Check variable sizes
+assert(isequal([4 5],size(route)));
+
+% Check variable values
+expectedXY = [0 50; 40 45; 60 45; 100 50];
+expectedCost = 2*sqrt(40^2+5^2) + 20;
+assert(max(abs(route(:,1:2)-expectedXY),[],'all')<1e-6);
+assert(abs(cost-expectedCost)<1e-6);
 
 
 
@@ -348,3 +375,22 @@ end
 %
 % See: https://patorjk.com/software/taag/#p=display&f=Big&t=Functions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%§
+
+%% fcn_INTERNAL_countObstaclesCrossed
+function Ncrossed = fcn_INTERNAL_countObstaclesCrossed(route, polytopes)
+% Counts the obstacles that the route passes through. Each piece of the route
+% is sampled at 2001 points; an obstacle counts when more than 5 samples of one
+% piece lie strictly inside it. Touching a corner or an edge does not count.
+Ncrossed = 0;
+fractions = linspace(0,1,2001)';
+for ith_poly = 1:length(polytopes)
+    flagIsCrossed = false;
+    for ith_piece = 1:size(route,1)-1
+        pieceX = route(ith_piece,1) + fractions*(route(ith_piece+1,1)-route(ith_piece,1));
+        pieceY = route(ith_piece,2) + fractions*(route(ith_piece+1,2)-route(ith_piece,2));
+        [flagsIn,flagsOn] = inpolygon(pieceX, pieceY, polytopes(ith_poly).xv, polytopes(ith_poly).yv);
+        flagIsCrossed = flagIsCrossed || sum(flagsIn & ~flagsOn)>5;
+    end
+    Ncrossed = Ncrossed + flagIsCrossed;
+end
+end % Ends fcn_INTERNAL_countObstaclesCrossed

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Bash(git push)",
+      "Bash(git push * main*)",
+      "Bash(git push * HEAD:main*)",
+      "Bash(git push * *:main*)",
+      "Bash(git switch main*)",
+      "Bash(git checkout main*)",
+      "Bash(git merge*)",
+      "Bash(git branch -d*)",
+      "Bash(git branch -D*)",
+      "Bash(git push * --delete*)",
+      "Bash(git tag*)",
+      "Bash(git switch -c *)",
+      "Bash(*git.exe* push * main*)",
+      "Bash(*git.exe* merge*)"
+    ],
+    "allow": [
+      "Bash(git push -u origin claude/*)",
+      "Bash(git push origin claude/*)",
+      "Bash(git switch --no-track -c claude/*)",
+      "Bash(git fetch*)",
+      "Bash(git commit -F *)",
+      "Bash(*git.exe* commit -F *)",
+      "Read(~/Desktop/Claude/Project_BoundedAStar/**)",
+      "Write(~/Desktop/Claude/Project_BoundedAStar/**)",
+      "Edit(~/Desktop/Claude/Project_BoundedAStar/**)"
+    ],
+    "defaultMode": "acceptEdits"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/hooks/kit_session_start.sh\" ] || echo \"=== KIT NOT INSTALLED (or too old) on this computer: this repo uses Claude_BrennanStarterKit. Claude: tell the user before relying on global rules or skills, and read Documents/Claude/handoff.md and work_queue.md yourself. ===\""
+          }
+        ]
+      }
+    ]
+  }
+}

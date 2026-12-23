@@ -9,6 +9,10 @@
 %    % to fcn_Visibility_polytopesGenerateAllPtsTable
 %    % WARNING: inputs/outputs to this changed slightly. Function needs to 
 %    % be rechecked
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In DEMO case 10001
+%   % * The points table now leaves out the start and finish rows. Their
+%   %   % obstacle ID of -1 cannot be used as an index (bug B001)
 
 
 %% Set up the workspace
@@ -50,13 +54,10 @@ figure(fig_num); clf;
  start = [0 50 point_tot+1 0 0];
  finish = [100 50 point_tot+2 -1 0];
 
- if 1==1
-     warning('The function fcn_VGraph_polytopesGenerateAllPtsTable is not a direct replacement for the BoundedAStar version. The function needs to be updated from this point onward.')
-     all_pts = fcn_VGraph_polytopesGenerateAllPtsTable(shrunk_polytopes, start(1:2), finish(1:2), -1);
- else
-     % % OLD:
-     %  all_pts = fcn_BoundedAStar_polytopesGenerateAllPtsTable(shrunk_polytopes, start(1:2), finish(1:2), -1);
- end
+ % The table holds the obstacle points only. The start and finish have
+ % obstacle ID -1, so they are left out.
+ all_pts = fcn_VGraph_polytopesGenerateAllPtsTable(shrunk_polytopes, start(1:2), finish(1:2), -1);
+ all_pts = all_pts(all_pts(:,4)>0,:);
 
 
  % Create bounded region

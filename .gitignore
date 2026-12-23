@@ -37,3 +37,14 @@ PathPlanning_GeomTools_GeomClassLibrary/
 
 #Utilities folder
 Utilities/
+
+# --- Claude_BrennanStarterKit (core) ---
+# Personal Claude notes and settings for this repo (one per computer and person)
+CLAUDE.local.md
+.claude/settings.local.json
+# Office lock files of documents open in Word/PowerPoint/Excel
+~$*
+# Large data: over 20 MB, never committed (KIT-D006)
+LargeData/
+# Permission-prompt log (KIT-D048): commands as typed, kept on this computer
+Documents/Claude/permission_requests.tsv
