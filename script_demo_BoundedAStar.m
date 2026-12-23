@@ -606,6 +606,19 @@
 % - removed deprecated functions and scripts for clean-up into subfolder
 % - fixed minor errors in testing scripts. All pass currently.
 % (new release)
+%
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes
+%   % * Fixed bug where the planner returned a route straight through
+%   %   % obstacles, or stopped with an index error (bug B001). Needs the
+%   %   % VGraph release after VGraph_v2025_11_21 to give correct routes
+%   % * Turned off a leftover debug plot (figure 9999)
+% - Renamed script_test_fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes
+%   % (Astar to AStar), so that script_test_all_functions runs it
+% - Added test cases with known routes to it and to
+%   % script_test_fcn_BoundedAStar_AStarBounded
+% - In script_test_fcn_BoundedAStar_calculateBoundingEllipsePolytope
+%   % * Left the start and finish out of the points table
 
 % TO-DO:
 % 2025_07_28 - Sean Brennan

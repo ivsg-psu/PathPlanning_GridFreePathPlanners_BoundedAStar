@@ -13,6 +13,14 @@
 % - variable name cleaning:
 %    % from fig_num to figNum
 %    % from planner_mode to plannerMode
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Renamed this file (Astar to AStar) to match its function, so that
+%   % script_test_all_functions runs it
+% - In DEMO case 10001
+%   % * Added checks that the route crosses no obstacle, and that its cost
+%   %   % is longer than the straight line (bug B001)
+% - Added TEST case 20001, a route around one box with a known length
+% - Added TEST case 20002, a clear straight route beside one box
 
 % TO DO:
 % (none)
@@ -72,7 +80,12 @@ assert(isnumeric(route));
 
 % Check variable sizes
 Npoints = 8;
-assert(isequal(Npoints,length(route))); 
+assert(isequal(Npoints,size(route,1)));
+
+% Check variable values
+% The route goes around the obstacles, so it is longer than a straight line
+assert(isequal(0,fcn_INTERNAL_countObstaclesCrossed(route, polytopes)));
+assert(cost > 100);
 
 % Make sure plot opened up
 assert(isequal(get(gcf,'Number'),figNum));
@@ -96,11 +109,51 @@ assert(isequal(get(gcf,'Number'),figNum));
 close all;
 fprintf(1,'Figure: 2XXXXXX: TEST mode cases\n');
 
-%% TEST case: This one returns nothing since there is no portion of the path in criteria
+%% TEST case: shortest route around one box, with a known length
 figNum = 20001;
-titleString = sprintf('TEST case: This one returns nothing since there is no portion of the path in criteria');
+titleString = sprintf('TEST case: shortest route around one box, with a known length');
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 figure(figNum); clf;
+
+% One box between start and finish. Its lower edge (y = 45) is nearer to the
+% straight line (y = 50) than its upper edge (y = 70), so the shortest route
+% goes under it, through the corners (40,45) and (60,45).
+clear box
+box.vertices = [40 45; 60 45; 60 70; 40 70; 40 45];
+box = fcn_MapGen_polytopesFillFieldsFromVertices(box);
+
+[route,cost,err] = fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes(box, [0 50], [100 50], 'legacy', ([]), (figNum));
+
+% Check variable sizes
+assert(isequal([4 5],size(route)));
+
+% Check variable values
+expectedXY = [0 50; 40 45; 60 45; 100 50];
+expectedCost = 2*sqrt(40^2+5^2) + 20;
+assert(max(abs(route(:,1:2)-expectedXY),[],'all')<1e-6);
+assert(abs(cost-expectedCost)<1e-6);
+assert(~any(err)); % Neither the start nor the finish is inside the box
+
+%% TEST case: clear straight route beside one box
+figNum = 20002;
+titleString = sprintf('TEST case: clear straight route beside one box');
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+figure(figNum); clf;
+
+% The box is above the straight line, so nothing is in the way
+clear box
+box.vertices = [40 60; 60 60; 60 80; 40 80; 40 60];
+box = fcn_MapGen_polytopesFillFieldsFromVertices(box);
+
+[route,cost,err] = fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes(box, [0 50], [100 50], 'legacy', ([]), (figNum));
+
+% Check variable sizes
+assert(isequal([2 5],size(route)));
+
+% Check variable values
+assert(max(abs(route(:,1:2)-[0 50; 100 50]),[],'all')<1e-6);
+assert(abs(cost-100)<1e-6);
+assert(~any(err));
 
 
 
@@ -327,3 +380,22 @@ end
 %
 % See: https://patorjk.com/software/taag/#p=display&f=Big&t=Functions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%§
+
+%% fcn_INTERNAL_countObstaclesCrossed
+function Ncrossed = fcn_INTERNAL_countObstaclesCrossed(route, polytopes)
+% Counts the obstacles that the route passes through. Each piece of the route
+% is sampled at 2001 points; an obstacle counts when more than 5 samples of one
+% piece lie strictly inside it. Touching a corner or an edge does not count.
+Ncrossed = 0;
+fractions = linspace(0,1,2001)';
+for ith_poly = 1:length(polytopes)
+    flagIsCrossed = false;
+    for ith_piece = 1:size(route,1)-1
+        pieceX = route(ith_piece,1) + fractions*(route(ith_piece+1,1)-route(ith_piece,1));
+        pieceY = route(ith_piece,2) + fractions*(route(ith_piece+1,2)-route(ith_piece,2));
+        [flagsIn,flagsOn] = inpolygon(pieceX, pieceY, polytopes(ith_poly).xv, polytopes(ith_poly).yv);
+        flagIsCrossed = flagIsCrossed || sum(flagsIn & ~flagsOn)>5;
+    end
+    Ncrossed = Ncrossed + flagIsCrossed;
+end
+end % Ends fcn_INTERNAL_countObstaclesCrossed

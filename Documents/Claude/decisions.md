@@ -42,3 +42,16 @@ Affects: W003, Q011 (not answered; replaced by Q012), CLAUDE.md Gotchas.
 "Q012: yes, run W003 in the copy, including the library downloads from github.com/ivsg-psu into that copy only. Report their total size. 1. First commit your current notes with git commit -F and push. No merge request. 2. Before the first run, use which to show that a repo function and a library function both resolve inside the copy, not the real repo. 3. Run the suite before and after the rename in the copy, hidden. Report pass, fail and error for each test, both times. 4. Do not fix failures; record them as the baseline in W003. 5. Make the rename in the real repo with git mv only after I have seen the results. 6. Also tell me: how many functions are in Functions/, and how many have a test that the suite runs?"  ← Q012
 Why: not stated.
 Affects: W003.
+
+## D007 · 2026-12-23 00:21 ET (when Claude read the answers) · Sean Brennan (sbrennan@psu.edu)
+On Q014 (may Claude read the sibling repos?): "Please contact Kit who is coordinating activity between each of the repos."  ← Q014
+On Q018 (repair broken calls before any move?): "Let's hold on this until setup of work is more clear across repos."  ← Q018, on hold
+On Q013 (the rename): "Can the skipped test file be linked here for Sean to test? (the file name is cut off in the Q panel, so Sean cannot check)"  ← Q013, still open
+Why: the Kit coordinates the repos; the rest is in the words above.
+Affects: W003, W004, W005. The Kit's answer (2026-12-23, information from another session, not Sean's decision): each sibling's own agent checks its rows by request; this session does not read the siblings.
+
+## D008 · 2026-12-23 03:10 ET · Sean Brennan (sbrennan@psu.edu)
+Clicked: Q021 "A. Yes, B001 and step 0"; Q022 "B. Read Sean's folder"; Q013 "A. Yes, rename and push". Then gave the path of the VGraph folder (recorded in CLAUDE.local.md; read only).  ← Q021, Q022, Q013
+The hold of D007 (Q018) is lifted: B001 first, then the broken calls in small tested groups, on the claude/ branch; Sean merges. No functions move between repos.
+Why: not stated.
+Affects: B001, W003, W009, the move plan's step 0.

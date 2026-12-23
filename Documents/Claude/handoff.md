@@ -1,10 +1,10 @@
-# Handoff — 2026-12-22 23:19 ET
-Was doing: W003, the test suite (D006); state: about to run the suite in a scratch copy, before and after the rename. Nothing in this repo's code has changed.
-Files touched (uncommitted): none expected after the commit that holds this file; check with git status
-Running now: nothing when this was written; the copy goes in Project_BoundedAStar\scratch\w003_copy\
-Next step: prove with `which` that functions resolve inside the copy, run the suite before and after the rename there, record the baseline in W003, show Sean. The rename here (git mv) only after Sean has seen the results.
-Open questions: Q003, Q004, Q006, Q007, Q008, Q010 (work_queue.md, Waiting on the user)
-Waiting on the user: the same questions, and a go for W001 and W002
+# Handoff — 2026-12-23 03:20 ET
+Was doing: B001 (the planner's route through obstacles); state: repaired and proven together with VGraph's fixed code; this file is part of that commit on claude/2026-12-20-kit-add. Check with git status and git log.
+Files touched (uncommitted): none expected after that commit
+Running now: nothing. The scratch copy with the libraries is in Project_BoundedAStar\scratch\w003_copy\
+Next step: after Sean merges the branch, start a new branch from origin/main for W009 (step 0): first the Laps leftovers in script_test_fcn_BoundedAStar_AStarBounded, and the straight planner's missing GeomClass function. No functions move between repos.
+Open questions: Q003, Q004, Q006, Q007, Q008, Q015, Q017, Q019 (work_queue.md, Waiting on the user)
+Waiting on the user: the merge; the same questions; a go for W001 and W002. Waiting on repos: Greedy (W005), VGraph's release (B001)
 Gotchas found this session: in CLAUDE.md, Gotchas
 Commit message ready: none pending once the commit is made
 Context not carried over: none

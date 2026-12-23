@@ -95,6 +95,13 @@ function [path,cost,flagsAtLeastOnePointIsInPoly] = fcn_BoundedAStar_AStarBounde
 %    % * from start to startPointData for vertex vector of start point
 %    % * from finish to finishPointData for vertex vector of finish point
 % - fixed header strings
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Fixed bug B001: the start and finish rows are now left out of the points
+%   % table given to the planner. With them, the planner stopped with an index
+%   % error, or (with VGraph releases up to VGraph_v2025_11_21) returned a
+%   % route straight through obstacles
+% - Turned off a leftover debug plot (figure 9999) that opened on every call,
+%   % also in fast mode, and could take the route line meant for figNum
 
 % TO DO:
 % -- input checking and description in header for polytopes
@@ -198,7 +205,7 @@ flagEdgeCheck = 1; % checks for start or finish on polytope edges
 
  % check that start and end are outside of obstacles
 [flagsAtLeastOnePointIsInPoly, startPolys, finishPolys] = ...
-    fcn_BoundedAStar_polytopePointsInPolytopes(startXY, finishXY, polytopes, flagThrowError, flagEdgeCheck, 9999); 
+    fcn_BoundedAStar_polytopePointsInPolytopes(startXY, finishXY, polytopes, flagThrowError, flagEdgeCheck, -1);
 
 % flagsAtLeastOnePointIsInPoly = 0; 
 
@@ -230,7 +237,11 @@ if ~any(flagsAtLeastOnePointIsInPoly)
     % Generate all point information for path planning
     [pointsWithData, startPointData, finishPointData]  = ...
         fcn_VGraph_polytopesGenerateAllPtsTable(polytopes, startXY, finishXY);
-    
+
+    % The planner wants a table of all points EXCEPT the start and finish.
+    % Those two rows have obstacle ID -1; every obstacle point has 1 or more.
+    pointsWithData = pointsWithData(pointsWithData(:,4)>0,:);
+
     %%%%%
     % Commented out this section on 2025_11_14 - no idea why it's needed
     %%%%%
