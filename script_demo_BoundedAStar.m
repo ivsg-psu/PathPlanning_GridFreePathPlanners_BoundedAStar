@@ -640,6 +640,10 @@
 % - In fcn_Visibility_3dGraphGlobal and fcn_Visibility_3dGraphAddPoints
 %   % * Fixed bug where rounding errors blocked some free edges (bug B008)
 %   % * Fixed error when two added points see each other (bug B011)
+% - In fcn_Visibility_3dGraphAddPoints
+%   % * Fixed bug where an edge could go through the inside of an obstacle
+%   %   % (bug B012). Needs the new optional last input, time_space_polytopes;
+%   %   % without it, a warning is shown
 % - In fcn_MedialAxis_addPointToAdjacencyMatrixAndTriangleChains
 %   % * Fixed error when a point is nearest to an existing node (bug B009)
 % - In fcn_MedialAxis_replanWrapper
