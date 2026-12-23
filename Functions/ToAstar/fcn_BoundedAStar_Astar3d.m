@@ -78,6 +78,8 @@ function [cost, route] = fcn_BoundedAStar_Astar3d(vgraph, cgraph, hvec, all_pts,
 % - Fixed bug B005: MATLAB could not read this file (a missing end)
 % - The search now stops when it finds a goal, and also when no goal can be
 %   % reached (cost is then inf and the route is empty)
+% - Fixed bug B007: with several goals, the cost could belong to a goal other
+%   % than the one reached
 
 % TO DO:
 % -- fill in to-do items here.
@@ -248,9 +250,10 @@ end
             % check if this successor is the goal, if so we're done
             if ismember(successor(4), finish(:,4))
                 %% execute code to recover path
-                % total path cost is the cost so far to reach q, plus the distance
-                % from q to the goal
-                cost = open_set_gs(idx_of_q) + hs(idx_of_q);
+                % total path cost is the cost so far to reach q, plus the cost
+                % from q to this goal (not the heuristic: with several goals,
+                % that belongs to the nearest one)
+                cost = open_set_gs(idx_of_q) + possible_gs(q(4),successor(4));
 
                 % in the multiple finish case, we need to know which finish was selected
                 selected_finish_idx = find(successor(4) == finish(:,4));

@@ -55,3 +55,20 @@ Clicked: Q021 "A. Yes, B001 and step 0"; Q022 "B. Read Sean's folder"; Q013 "A. 
 The hold of D007 (Q018) is lifted: B001 first, then the broken calls in small tested groups, on the claude/ branch; Sean merges. No functions move between repos.
 Why: not stated.
 Affects: B001, W003, W009, the move plan's step 0.
+
+## D009 · 2026-12-23 04:47 ET (when Claude recorded them) · Sean Brennan (sbrennan@psu.edu)
+"Squashed and merged. Please prep for running unattended the rest of the night. Ask questions if needed, no more than 20, and be sure to ask for permission requests". Then answered twelve questions.
+- Work for the night, all four: README names (W001, W012), exploratory scripts (W013), the two 3D tests (B006), tests for untested code.  ← Q023
+- Exploratory scripts: "A. All that can be" (nine; the drawn-map script stays as it is).  ← Q024
+- Wrong planner results may be repaired: "A. Yes, with a test" that fails first; each recorded as a bug.  ← Q025
+- The whole main demo with its installer may run in a fresh scratch copy, with its downloads from github.com/ivsg-psu: "A. Yes, in the copy".  ← Q026
+- Keep the PC awake: "A. Yes, tonight only".  ← Q027
+- MATLAB for this PC: R2025b.  ← Q007
+- Units: "C. No fixed unit": the planner uses whatever units the map has; km only where a plot or map says so; x East, y North.  ← Q003
+- BoundaryXP: "A. In their own repo" (no repo name given). Claude lists the leftovers; nothing is removed before Sean has seen the list.  ← Q004
+- Straight planner, medial axis, timespace: "Stage each into folders within this repo, and when ready, they will be moved into their own repo."  ← Q015
+- Staging tonight: "A. Yes, sort the files" (git mv within this repo; function names do not change; all tests before and after).  ← Q028
+- Shared functions: "Please use judgement. If it makes sense, the helper functions for all planners could go into their own repo. For now, please keep them in a folder while we make this decision."  ← Q019
+- The 23 unreached deprecated functions: "A, but each are reviewed by Sean at end. Suggest keeping them in an Archive folder during interim."  ← Q017
+Why: Sean is away for the night; otherwise in the words above.
+Affects: W001, W002, W003, W004, W012, W013, B006, G3, CLAUDE.md (units), CLAUDE.local.md, the move plan.

@@ -74,6 +74,9 @@ function new_vgraph = fcn_Visibility_3dGraphAddPoints(old_verts, start, finish, 
 % -- added input and debug capabilities
 % 2025_08_05 - K. Hayes
 % -- moved plotting into function debug section
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Fixed bug B008: the tolerance for "the ray only touches a vertex" was
+%   % smaller than the rounding error, which blocked some free edges
 %
 % TO DO:
 %
@@ -200,6 +203,9 @@ end
     % now we can do the vectorized call to TriangleRayIntersection to check all rays against each surfel
     [intersects, ts, us, vs, xcoors] = TriangleRayIntersection (new_ray_starts_repeated(:,1:3), new_ray_dirs_repeated(:,1:3), all_surfels_repeated(:,1:3),all_surfels_repeated(:,4:6),all_surfels_repeated(:,7:9),'lineType','segment','border','normal');
 
+    % Rounding errors grow with the size of the coordinates, so the tolerance does too
+    vertexTolerance = 1e-9*max(1,max(abs(all_pts(:,1:3)),[],'all'));
+
     new_rows = ones(num_new_pts,num_pts_old); % initialize vgraph as ones, remove edges when intersection occurs
     intersects_idx = find(intersects);
     for k = 1:1:length(intersects_idx)
@@ -215,7 +221,7 @@ end
         % thus if one intersection location minus vertex location is approximately zero, the intersection is at a vertex and should not count
         diff_intersect_and_verts = abs([verts_x - intersect_x, verts_y - intersect_y, verts_t - intersect_t]);
         total_diffs = sum(diff_intersect_and_verts,2);
-        small_diffs_bool = total_diffs < 10e-14; % this is just a tolerance based on the precision of MATLAB.  Numbers less than 10e-14 are effectively 0 as matlab cannot tell the difference between them and zero.
+        small_diffs_bool = total_diffs < vertexTolerance; % closer than this, the intersection is at the vertex
         % if an intersection occurred and was not at a vertex, we want to set the ray start to ray end and ray end to ray start as 0 in the vgraph (invalid for traversal)
         if sum(small_diffs_bool) == 0
             % plot3([all_ray_starts_repeated(i,1), all_ray_ends_repeated(i,1)],[all_ray_starts_repeated(i,2), all_ray_ends_repeated(i,2)],[all_ray_starts_repeated(i,3), all_ray_ends_repeated(i,3)],'Color',[1 0 0],'LineWidth',1)

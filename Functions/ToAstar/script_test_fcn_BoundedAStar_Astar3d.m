@@ -5,8 +5,10 @@
 % 2025_08_18 - K. Hayes, kxh1031@psu.edu
 % -- initial write of script
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - Uses the visibility function's new name, fcn_VGraph_clearAndBlockedPointsGlobal
-% - Added BUG case 90005: known routes (bug B005)
+% - DEMO case 1 uses the 3D visibility graph (it gave 3D obstacles to the 2D
+%   % function, which stopped with an error), and checks the route it gets
+% - Added BUG cases 90005 (known routes, bug B005) and 90007 (cost with two
+%   % goals, bug B007)
 
 %% Set up the workspace
 close all
@@ -53,26 +55,26 @@ time_space_polytopes = fcn_BoundedAStar_makeFacetsFromVerts(time_space_polytopes
 all_surfels = fcn_BoundedAStar_makeTriangularSurfelsFromFacets(time_space_polytopes);
 
 
-% define start and finish
-start = [0 0.5 0];
-finish = [1 0.5 0; 0.7 0.2 20]; % moving finish
+% define start and finish: cross the map, and arrive at any time from 10 to 20
+start = [0 50 0];
+finish = [100 50 10; 100 50 20];
 dt = 5;
 finish = fcn_BoundedAStar_interpolateRouteInTime(finish,dt);
 num_finish_pts = size(finish,1);
-starts = [start(1)*ones(num_finish_pts,1) start(2)*ones(num_finish_pts,1) start(3)*ones(num_finish_pts,1)];
 
-% interpolate vertices in time and form all_pts matrix
+% interpolate vertices in time
 [verts, time_space_polytopes] = fcn_BoundedAStar_interpolatePolytopesInTime(time_space_polytopes,dt);
-
-% all_pts = fcn_BoundedAStar_polytopesGenerateAllPtsTable(time_space_polytopes, start_xy, finish_xy);
-
-all_pts = [];
-for poly = 1:length(time_space_polytopes)
-    all_pts = [all_pts; time_space_polytopes(poly).dense_vertices];
-end
+verts = verts(:,1:3);
 
 % create vgraph
-[vgraph, vres] = fcn_VGraph_clearAndBlockedPointsGlobal(time_space_polytopes, starts, finish, -1);
+speed_limit = 20;
+vgraph = fcn_Visibility_3dGraphGlobal(verts, start, finish, all_surfels, speed_limit, time_space_polytopes, dt, (-1));
+
+% add the point IDs: vertices first, then start, then finish points
+num_verts = size(verts,1);
+all_pts = [verts (1:num_verts)'];
+start   = [start num_verts+1];
+finish  = [finish num_verts+1+(1:num_finish_pts)'];
 
 % create cost graph and heuristic vector
 mode = 'xyz or xyt';
@@ -91,6 +93,14 @@ assert(isnumeric(route));
 % Check variable sizes
 % Npoly = 10;
 % assert(isequal(Npoly,length(time_space_polytopes))); 
+
+% Check variable values
+assert(isequal(route(1,:),start));
+assert(ismember(route(end,:),finish,'rows'));
+for ith_leg = 1:size(route,1)-1
+    assert(vgraph(route(ith_leg,4),route(ith_leg+1,4))==1); % every leg is free
+end
+assert(abs(cost - sum(vecnorm(diff(route(:,1:3)),2,2)))<1e-9);
 
 % Make sure plot opened up
 assert(isequal(get(gcf,'Number'),fig_num));
@@ -353,6 +363,21 @@ vgraph = [1 1 0; 1 1 0; 0 0 1];
 [cost, route] = fcn_BoundedAStar_Astar3d(vgraph, cgraph, hvec, all_pts, start, finish, -1);
 assert(isinf(cost));
 assert(isempty(route));
+
+%% BUG case: the cost belongs to the goal that is reached (B007)
+fig_num = 90007;
+fprintf(1,'Figure: %.0f: BUG case, cost with two goals\n',fig_num);
+
+% Goal 3 is nearer, but nothing sees it. Goal 4 is reached through point 1, and
+% that route is 5 + 5 long
+all_pts = [3 4 0 1];
+start   = [0 0 0 2];
+finish  = [0 1 0 3; 6 8 0 4];
+[cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, finish, 'xyz or xyt', -1);
+vgraph = [1 1 0 1; 1 1 0 0; 0 0 1 0; 1 0 0 1];
+[cost, route] = fcn_BoundedAStar_Astar3d(vgraph, cgraph, hvec, all_pts, start, finish, -1);
+assert(isequal(route,[start; all_pts; finish(2,:)]));
+assert(abs(cost-10)<1e-9);
 
 %% Fail conditions
 if 1==0
