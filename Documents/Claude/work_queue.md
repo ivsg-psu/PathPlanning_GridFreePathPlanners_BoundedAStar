@@ -14,7 +14,7 @@ Next IDs: Q029 · S001 · W017 · D010 · T001 · B013 · L001 · R001
 - **VGraph** (draft): the separate repo that now holds the 2D visibility graph functions.
 
 ## Priorities
-*As of: 2026-12-23 05:28*
+*As of: 2026-12-23 05:33*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 Sean has a plan for moving the supporting functions to the repos of their methods
@@ -68,24 +68,7 @@ Next IDs: Q029 · S001 · W017 · D010 · T001 · B013 · L001 · R001
 - **As of:** 2026-12-23 05:28
 - **ID:** W003
 
-### #4 HighSpeedSteadyState knows that its new names are in the README
-*Its request REQ_HighSpeedSteadyState_W006 is done on the night branch; the receipt says Done once Sean has merged it.*
-- **Status:** Waiting
-- **Goal:** G1; request from HighSpeedSteadyState
-- **What:** Write "Done" with the commit into the receipt.
-- **Why:** The sender closes its item on it.
-- **How:** One line in the receipt.
-- **Then:** Finished. Which planner it should call later depends on W004.
-- **Next by:** Claude
-- **Next:** After the merge, write the line.
-- **Sean's part:** Unattended
-- **Duration:** Claude 1 min (estimate)
-- **Can start:** after the merge
-- **Waits on:** the merge
-- **As of:** 2026-12-23 05:28
-- **ID:** W012
-
-### #5 MapGen repairs three small faults that stop scripts here
+### #4 MapGen repairs three small faults that stop scripts here
 *Found while repairing the exploratory scripts. Request REQ_BoundedAStar_W014 is in MapGen's mailbox.*
 - **Status:** Blocked
 - **Goal:** G2
@@ -102,7 +85,7 @@ Next IDs: Q029 · S001 · W017 · D010 · T001 · B013 · L001 · R001
 - **As of:** 2026-12-23 05:28
 - **ID:** W014
 
-### #6 The last exploratory scripts run, or are retired
+### #5 The last exploratory scripts run, or are retired
 *Seen while trying the scripts that were not on Sean's list of 2026-12-23. None was changed.*
 - **Status:** Someday
 - **Goal:** G2
@@ -136,7 +119,7 @@ Next IDs: Q029 · S001 · W017 · D010 · T001 · B013 · L001 · R001
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
 - **B012 `fcn_Visibility_3dGraphAddPoints` can let an edge pass through an obstacle.** Found 2026-12-23 05:24. Not repaired: it needs a new input, the polytopes, so Sean decides. **Repro:** add the corner (40, 40) of a box as a new point (`Project_BoundedAStar\scratch\claudeRun_b007Old.m`). **Expected:** no edge to the opposite corner, as `fcn_Visibility_3dGraphGlobal` says. **Actual:** an edge. Only its own test calls this function.
-- (B006 to B011 are repaired on the night branch and close with its merge; see Item notes.)
+- (B006 to B011 closed 2026-12-23 05:33, merged as 928ae33; see Item notes.)
 
 ## Rules learned (to place into the kit)
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
@@ -202,6 +185,8 @@ Run hidden in `Project_BoundedAStar\scratch\w003_copy\BoundedAStar`, code as in 
 The sections that did not pass, and why, are in this file's version of commit c178482. All of them are repaired since (B001, W009).
 
 ## Finished (newest first)
+- 2026-12-23 W012 HighSpeedSteadyState's request REQ_HighSpeedSteadyState_W006 is Done (receipt in its mailbox). Which planner it should call later depends on W004.
+- 2026-12-23 MRG3, the night branch, merged as 928ae33; "night branch" below means this commit.
 - 2026-12-23 W015 First tests for all 11 medial-axis functions, with answers worked out by hand (night branch). They found B009 and B010.
 - 2026-12-23 W013 Nine exploratory scripts repaired (night branch); two of them wait for MapGen (W014).
 - 2026-12-23 W001 README.md and README3D.md name functions, folders and libraries that exist today; every name was looked up (night branch).
