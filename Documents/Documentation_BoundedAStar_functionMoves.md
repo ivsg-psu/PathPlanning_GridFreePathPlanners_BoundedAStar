@@ -207,7 +207,7 @@ Sean, 2026-12-23 (Q015): "Stage each into folders within this repo, and when rea
 |---|---|---|---|
 | Straight planner | `Functions/ToStraightPlanner/` | 1 function, its test, 3 study scripts | a demo; the shared `polytopesNearLine` must have a home first |
 | Medial axis | `Functions/ToMedialPlanner/` | 11 functions, a test for each (new, 2026-12-23), 7 scripts | a demo; `fcn_algorithm_Astar` (deprecated) replaced by the current A\*; `checkReachability` must have a home first; blocked corridors are kept in a global variable |
-| Timespace | `Functions/ToVisibility3D/` | 7 functions and an older copy of one, the two 3D visibility functions, 9 tests, 8 scripts | the scripts still call the old names; the older copy retired; the animation test must stop writing into the repo; the license of `TriangleRayIntersection` settled |
+| Timespace | `Functions/ToVisibility3D/` | 7 functions and an older copy of one, the three 3D visibility functions, 10 tests, 8 scripts | the scripts still call the old names; the older copy retired; the animation test must stop writing into the repo; the license of `TriangleRayIntersection` settled |
 
 The bounded planner's three own helpers are back beside it in `Functions/`. `Astar3d` stays with the A\* functions, as AStar's agent agreed (section 4.9).
 

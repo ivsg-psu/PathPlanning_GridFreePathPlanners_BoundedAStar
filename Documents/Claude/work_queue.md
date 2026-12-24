@@ -1,5 +1,5 @@
 # Work queue: BoundedAStar   (updated 2026-12-23)
-Next IDs: Q029 · S001 · W017 · D010 · T001 · B015 · L001 · R001
+Next IDs: Q030 · S001 · W018 · D010 · T001 · B015 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -14,103 +14,118 @@ Next IDs: Q029 · S001 · W017 · D010 · T001 · B015 · L001 · R001
 - **VGraph** (draft): the separate repo that now holds the 2D visibility graph functions.
 
 ## Priorities
-*As of: 2026-12-23 05:33*
+*As of: 2026-12-23 21:45*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
-### #1 Sean has a plan for moving the supporting functions to the repos of their methods
-*The Kit asked for this plan (request REQ__Kit_W097). Sean answered its questions on 2026-12-23 (D009); the functions are now sorted into staging folders in this repo. Nothing has moved to another repo.*
-- **Status:** Waiting
-- **Goal:** request from _Kit; also G3 (draft)
-- **What:** `Documents/Documentation_BoundedAStar_functionMoves.md`, with the generated map beside it.
-- **Why:** Many functions here serve other planning methods; moving them without a plan would break their callers.
-- **How:** Section 6 says what each staged method still lacks; section 5 has Claude's advice on the shared functions (no new repo yet).
-- **Then:** Claude reports Done to the Kit. Moves come later, each on Sean's go.
+### #1 The 3D demo and the 3D scripts plan with the repaired visibility function
+*The function that builds the 3D visibility graph was repaired and merged on 2026-12-23. The 3D demo and five scripts still call its deprecated older copy, which can let a route into an obstacle through a corner. The rank is Claude's proposal.*
+- **Status:** Now
+- **Goal:** G2
+- **What:** Bug B014 (under Bugs). In six files, call `fcn_Visibility_3dGraphGlobal` instead of `fcn_visibility_graph_3d_global`: the 3D demo, `script_test_3d_rectangle`, two `script_test_3d_polytope_multiple_…` scripts and two potential-field scripts. The inputs are the same.
+- **Why:** The main demo is what a new group member runs first, and it shows a function with a known fault.
+- **How:** On branch `claude/2026-12-23-b014-3d-demo`. Compare the demo's route and cost (11.193) before and after. Only the demo and the rectangle script can be shown to work from start to end; the other four stop or gave no result for other reasons (last card).
+- **Then:** Sean merges it. No current code calls the deprecated copy any more.
 - **Next by:** Sean
-- **Next:** Look at sections 4, 5 and 6; say whether the shared functions follow Claude's advice.
+- **Next:** Say go.
+- **Sean's part:** Light: one go, then one merge
+- **Duration:** Claude 5 min, Sean 5 min (estimates)
+- **Can start:** now
+- **As of:** 2026-12-23 21:45
+- **ID:** W017
+
+### #2 Sean has a plan for moving the supporting functions to the repos of their methods
+*The Kit asked for this plan. Sean answered its questions on 2026-12-23, and the functions are sorted into staging folders in this repo. Nothing has moved to another repo.*
+- **Status:** Now
+- **Goal:** request from _Kit; also G3 (draft)
+- **What:** Review `Documents/Documentation_BoundedAStar_functionMoves.md`: section 4 (which repo gets which function), section 5 (Claude's advice: no new repo for the shared functions yet) and section 6 (what each staged method still lacks).
+- **Why:** Many functions here serve other planning methods; moving them without a plan would break their callers.
+- **How:** Sean reads the three sections and says what to change.
+- **Then:** Claude tells the Kit that the plan is done (request REQ__Kit_W097). Each move comes later, on Sean's go.
+- **Next by:** Sean
+- **Next:** Read section 5 first; say whether the shared functions follow Claude's advice.
 - **Sean's part:** Light: one review
 - **Duration:** Sean 20 min (estimate)
 - **Can start:** now
-- **Waits on:** Sean's review
-- **As of:** 2026-12-23 05:28
+- **As of:** 2026-12-23 21:45
 - **ID:** W004
 
-### #2 Nothing left over from BoundaryXP is here by accident
-*Sean, 2026-12-23: BoundaryXP lives in its own repo. Claude has listed what is left here; nothing is removed.*
-- **Status:** Waiting
+### #3 Nothing left over from BoundaryXP is here by accident
+*BoundaryXP lives in its own repo (Sean, 2026-12-23). Claude has listed what is left of it here; nothing is removed.*
+- **Status:** Now
 - **Goal:** G3 (draft)
-- **What:** The file list is under Item notes, W002: 27 files that belong to BoundaryXP, and 24 that nothing here uses.
-- **Why:** The BoundaryXP demo sets up functions that are no longer here, and its place in the root folder makes the test suite's check fail (W003).
-- **How:** Sean marks the list; Claude removes only those files, in a commit Sean reviews. First someone checks that the BoundaryXP repo has them.
-- **Then:** The root folder holds one demo again.
+- **What:** Mark the file list under Item notes, W002: 27 files that look like BoundaryXP's by name, and 24 that nothing here uses.
+- **Why:** The BoundaryXP demo sets up functions that are no longer here, and because it sits in the root folder, the test suite's check for one demo fails.
+- **How:** Sean marks the list. Before anything is removed, someone checks that the BoundaryXP repo has the files.
+- **Then:** Claude removes only the marked files, in a commit that Sean reviews. The root folder holds one demo again.
 - **Next by:** Sean
 - **Next:** Mark the list: remove, keep, or ask BoundaryXP first.
 - **Sean's part:** Light: one look at the list
 - **Duration:** Sean 5 min, Claude 5 min (estimates)
 - **Can start:** now
-- **Waits on:** Sean's choice
-- **As of:** 2026-12-23 05:28
+- **As of:** 2026-12-23 21:45
 - **ID:** W002
 
-### #3 The test suite runs every test it should, and its root-folder check passes
-*The skipped test was renamed and runs. Since 2026-12-23 the suite also finds the tests of the three functions that moved back to `Functions/`. The root-folder check is left.*
+### #4 The test suite runs every test it should, and its root-folder check passes
+*Five of the six functions directly in `Functions/` have a test that the suite finds. One test and one check are left.*
 - **Status:** Blocked
 - **Goal:** G2
-- **What:** The check for exactly one m-file in the root folder fails while `script_demo_BoundaryXp.m` is there. Also, the test of `calculateBoundingEllipseMinPerimPath` has a shortened name (MATLAB's old limit of 63 characters), so the suite does not match it to its function.
+- **What:** (1) The test of `fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath` has a shortened name, so the suite does not find it. (2) The suite's check for exactly one m-file in the root folder fails while `script_demo_BoundaryXp.m` is there.
 - **Why:** A test that is skipped looks like a test that passes.
-- **How:** The first ends with W002. For the second: teach the suite the shortened name, or shorten the function's name; to be proposed.
-- **Then:** Claude runs the full suite in a scratch copy and reports.
+- **How:** (1) Rename one file, as Sean answers Q029. (2) Ends when the BoundaryXP demo leaves.
+- **Then:** Claude runs the whole suite in a scratch copy and reports. It has not been run since 2026-12-22; its tests were run one by one.
 - **Next by:** Sean
-- **Next:** Settle W002.
-- **Sean's part:** Light: none beyond W002
+- **Next:** Answer Q029 (one click).
+- **Sean's part:** Light: one answer, and the BoundaryXP list
 - **Duration:** Claude 5 min (estimate)
-- **Can start:** when W002 is settled
-- **Waits on:** W002
-- **As of:** 2026-12-23 05:28
+- **Can start:** part 1 when Q029 is answered; part 2 after the BoundaryXP leftovers are gone
+- **Waits on:** Q029, and Sean's marks on the BoundaryXP list (W002)
+- **As of:** 2026-12-23 21:45
 - **ID:** W003
 
-### #4 MapGen repairs three small faults that stop scripts here
-*Found while repairing the exploratory scripts. Request REQ_BoundedAStar_W014 is in MapGen's mailbox.*
+### #5 MapGen repairs three small faults that stop scripts here
+*Found while repairing the exploratory scripts. The request went to MapGen on 2026-12-23; there is no receipt yet.*
 - **Status:** Blocked
 - **Goal:** G2
-- **What:** Waiting on MapGenClassLibrary: a renamed statistics field, map files that are found only from MapGen's own folder, and map 6 with a boundary.
+- **What:** Waiting for a MapGen release that repairs a renamed statistics field, map files that are found only from MapGen's own folder, and map 6 with a boundary (request REQ_BoundedAStar_W014).
 - **Why:** `script_planning_performed_at_multiple_costs` and `script_test_linear_occupancy` stop until the first is fixed. With patched copies both run.
 - **How:** MapGen's session answers in a receipt; the fix comes in a release.
 - **Then:** Claude removes the workarounds here (search for `startFolder` in `Functions/`).
 - **Next by:** MapGenClassLibrary
 - **Next:** Take the request.
-- **Sean's part:** Unattended
+- **Sean's part:** Light: open a MapGen session some day, so that it sees the request
 - **Duration:** Claude 5 min after the release (estimate)
 - **Can start:** after MapGen's release
 - **Waits on:** MapGenClassLibrary
-- **As of:** 2026-12-23 05:28
+- **As of:** 2026-12-23 21:45
 - **ID:** W014
 
-### #5 The last exploratory scripts run, or are retired
-*Seen while trying the scripts that were not on Sean's list of 2026-12-23. None was changed.*
+### #6 The last exploratory scripts run, or are retired
+*Claude tried the scripts that were not on Sean's list of 2026-12-23. None was changed.*
 - **Status:** Someday
 - **Goal:** G2
-- **What:** Four scripts stop with an error, one asks a question that a hidden run cannot answer, and two gave no result yet. List under Item notes, W013.
-- **Why:** They hold research examples, but no test uses them.
+- **What:** Seven scripts: four stop with an error, one asks a question that a hidden run cannot answer, and two gave no result. The list is under Item notes, W013.
+- **Why:** They hold research examples, but no test uses them, so nobody notices when they stop.
 - **How:** Sean says which to keep; Claude repairs those.
-- **Then:** The kept ones run from start to end.
+- **Then:** The kept ones run from start to end; the others go to the Archive folder.
 - **Next by:** Sean
 - **Next:** Say whether these are worth repairing.
 - **Sean's part:** Light: one choice
 - **Duration:** Claude 20 min (estimate)
-- **Can start:** when Sean says so
-- **Waits on:** Sean's choice
-- **As of:** 2026-12-23 05:28
+- **Can start:** someday
+- **As of:** 2026-12-23 21:45
 - **ID:** W016
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
+- **Q029** May the test of `fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath` get its full name, 65 characters, so that the suite finds it (W003)? A: yes. It works in R2025b (limit 2048 characters), but MATLAB versions with the old limit of 63 cannot run that one test. B: teach the suite the shortened name; works in every version, but the suite then has a special case. C: leave it; the test is run by hand.
 - **Q006** Where does Sean back up `LargeData/`? The folder does not exist yet, so this can wait until it does.
 - **Q008** Which related repos may Claude read on this PC, and at which full paths? Candidates: MapGenClassLibrary, PathClassLibrary, PlotRoad, GeomClassLibrary, DebugTools. Goes in CLAUDE.local.md. Not needed so far: the installed releases in the scratch copy were enough.
 
 ### Reviews
 - `Archive/README.md`: 23 old functions, one row each, for Sean's review (Q017, D009). Nothing is deleted before that.
+- `Project_BoundedAStar\delete_ready.txt`: 53 of Claude's old test copies, about 1.7 GB, all still there. Sean runs the kit's clean-up script when it suits.
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
@@ -118,10 +133,8 @@ Next IDs: Q029 · S001 · W017 · D010 · T001 · B015 · L001 · R001
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
-- **B014 The 3D demo and five 3D scripts still use the deprecated `fcn_visibility_graph_3d_global`, which has the fault of B013.** Found 2026-12-23 21:15 (`Project_BoundedAStar\scratch\claudeRun_b013Timing.m`): the edge in through a corner is there. By reading, it also has B008. Not repaired; Sean decides. **Likely fix:** let the six scripts call `fcn_Visibility_3dGraphGlobal`; the inputs are the same. The demo's obstacle is a wall without an inside, so its route should not change; to be checked.
-- **B013 `fcn_Visibility_3dGraphGlobal` could let an edge into an obstacle through a corner, and stopped on some times.** Found 2026-12-23 06:05, while repairing B012, **closed 2026-12-23 21:41, merged as d736cd9.** Both 3D functions now share one check, `fcn_Visibility_3dEdgesThroughObstacles`, which has its own test (also moving and concave obstacles). **Guard:** BUG case 90013, which failed with the old code. **Same answers otherwise:** on three maps of up to 252 points, old and new graphs are equal edge for edge. **Speed:** 1.7 s instead of 3.6 s for 252 points. Two 3D scripts and several tests call this function; the 3D demo and the other 3D scripts call its deprecated older copy, `fcn_visibility_graph_3d_global` (B014). **Repro:** `Project_BoundedAStar\scratch\claudeRun_b012Global.m`, a standing box from (40,40) to (60,60). (1) Edge from (20,20) at time 0 to (60,60) at time 10, which meets the corner at exactly time 5, a time step. **Expected:** no edge. **Actual:** an edge. (2) A start at time 1.3, between the time steps, on the corner. **Expected:** a graph. **Actual:** an error at line 339. **Cause:** it tested only the middle of an edge, and found an obstacle only at times that are on its own grid.
-- **B012 `fcn_Visibility_3dGraphAddPoints` could let an edge pass through an obstacle.** Found 2026-12-23 05:24, **closed 2026-12-23 21:41, merged as d736cd9.** The obstacles are a new optional last input. Older calls still work, but they stay unsafe and show a warning. **Guard:** TEST case 20001 and BUG case 90012 in its test; both failed with the old function. **Independent check:** 9,212 edges of points at random places and times on four maps, none unsafe, none wrongly blocked (`scratch\claudeRun_b012Independent.m`).
-- (B006 to B011 closed 2026-12-23 05:33, merged as 928ae33; see Item notes.)
+- **B014 The 3D demo and five 3D scripts still use the deprecated `fcn_visibility_graph_3d_global`, which can let an edge into an obstacle through a corner (as B013 did).** Found 2026-12-23 21:15 (`Project_BoundedAStar\scratch\claudeRun_b013Timing.m`). By reading, it also blocks some free edges (as B008 did). Not repaired; the work is the first card (W017). The demo's obstacle is a wall without an inside, so its route should not change; to be checked.
+- (B001 to B013 are closed; see Item notes.)
 
 ## Rules learned (to place into the kit)
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
@@ -143,6 +156,8 @@ Each bug below has a test that failed with the old code and passes now:
 - **B009** The medial-axis planner stopped with an error when the start, finish or replanning point was nearest to a junction of corridors.
 - **B010** `fcn_MedialAxis_replanWrapper` did not block the corridor when the first route had started inside it: the new route went back to the junction and through the blocked corridor.
 - **B011** `fcn_Visibility_3dGraphAddPoints` stopped with an error when two of the added points could see each other. (Seen failing in a run before the repair; the test was written after it.)
+- **B013 `fcn_Visibility_3dGraphGlobal` could let an edge into an obstacle through a corner, and stopped on some times.** Found 2026-12-23 06:05, while repairing B012, **closed 2026-12-23 21:41, merged as d736cd9.** Both 3D functions now share one check, `fcn_Visibility_3dEdgesThroughObstacles`, which has its own test (also moving and concave obstacles). **Guard:** BUG case 90013, which failed with the old code. **Same answers otherwise:** on three maps of up to 252 points, old and new graphs are equal edge for edge. **Speed:** 1.7 s instead of 3.6 s for 252 points. Two 3D scripts and several tests call this function; the 3D demo and the other 3D scripts call its deprecated older copy, `fcn_visibility_graph_3d_global` (B014). **Repro:** `Project_BoundedAStar\scratch\claudeRun_b012Global.m`, a standing box from (40,40) to (60,60). (1) Edge from (20,20) at time 0 to (60,60) at time 10, which meets the corner at exactly time 5, a time step. **Expected:** no edge. **Actual:** an edge. (2) A start at time 1.3, between the time steps, on the corner. **Expected:** a graph. **Actual:** an error at line 339. **Cause:** it tested only the middle of an edge, and found an obstacle only at times that are on its own grid.
+- **B012 `fcn_Visibility_3dGraphAddPoints` could let an edge pass through an obstacle.** Found 2026-12-23 05:24, **closed 2026-12-23 21:41, merged as d736cd9.** The obstacles are a new optional last input. Older calls still work, but they stay unsafe and show a warning. **Guard:** TEST case 20001 and BUG case 90012 in its test; both failed with the old function. **Independent check:** 9,212 edges of points at random places and times on four maps, none unsafe, none wrongly blocked (`scratch\claudeRun_b012Independent.m`).
 
 Seen, not changed:
 - With several goals, `Astar3d` takes the first goal it can reach, which need not be the best one. (read) README3D.md describes the phantom goal as the way around this.
