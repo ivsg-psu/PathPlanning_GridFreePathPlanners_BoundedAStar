@@ -84,9 +84,9 @@ New names are proposals; the sibling repos' own naming decides (Q014). "Callers"
 | Function (`fcn_BoundedAStar_…`) | Proposed name | Test | Callers | Old name still called by |
 |---|---|---|---|---|
 | `Astar` | `fcn_AStar_planPath` | yes, calls missing names | 2 scripts | `fcn_algorithm_Astar`: 3 medial-axis functions, the app, 12 scripts |
-| `Astar3d` | `fcn_AStar_planPath3d` | yes, calls a missing name | 4 scripts | `fcn_algorithm_Astar3d`: 6 scripts |
-| `generateCostGraph` | `fcn_AStar_generateCostGraph` | yes, calls a missing name | 19 scripts | `fcn_algorithm_generate_cost_graph`: the app |
-| `createPhantomGoal` | `fcn_AStar_createPhantomGoal` | yes | 1 script | `fcn_algorithm_create_phantom_goal`: 1 script |
+| `Astar3d` | `fcn_AStar_planPath3d` | yes | 10 scripts | none (since 2026-12-24, B015) |
+| `generateCostGraph` | `fcn_AStar_generateCostGraph` | yes, calls a missing name | 21 scripts | `fcn_algorithm_generate_cost_graph`: the app |
+| `createPhantomGoal` | `fcn_AStar_createPhantomGoal` | yes | 2 scripts | `fcn_algorithm_create_phantom_goal`: 1 script |
 | `makePotentialFieldWeightMatrix` | none: retire, or keep here as an example | only for the old name | none | `fcn_make_potential_field_weight_matrix`: 1 script |
 
 - The potential field is written into the code of the last one (a center at 2.2, 3), so it is an example more than a tool. AStar's agent also advises against moving it.
@@ -146,13 +146,13 @@ They depend on A\* (through the deprecated `fcn_algorithm_Astar`) and on `checkR
 
 | Group | Count | Proposal |
 |---|---|---|
-| Called directly by current code | 19 | change each caller to the current name first, then retire |
-| Reached only through those 19 | 13 | retire with them |
+| Called directly by current code | 18 | change each caller to the current name first, then retire |
+| Reached only through those 18 | 13 | retire with them |
 | Not reached by current code, in `Archive/` | 23 | retire, after Sean's review of each (Q017) |
-| Not reached by current code since 2026-12-24, still in `DEPRECATED/` | 1 | `fcn_visibility_graph_3d_global`: only an archived function and an old script call it; it could join `Archive/` |
+| Not reached by current code since 2026-12-24, still in `DEPRECATED/` | 2 | `fcn_visibility_graph_3d_global` (only an archived function and an old script call it) and `fcn_algorithm_Astar3d` (only the same old script); both could join `Archive/` |
 
 The names in each group:
-- **Called directly:** `fcn_BoundedAStar_greedyPlanner`, `fcn_BoundedAStar_polytopePointsInPolytopes`, `fcn_algorithm_Astar`, `fcn_algorithm_Astar3d`, `fcn_algorithm_create_phantom_goal`, `fcn_algorithm_generate_cost_graph`, `fcn_algorithm_generate_dilation_robustness_matrix`, `fcn_algorithm_setup_bound_Astar_for_tiled_polytopes`, `fcn_check_reachability`, `fcn_general_calculation_count_obs_in_path`, `fcn_interpolate_polytopes_in_time`, `fcn_interpolate_route_in_time`, `fcn_interpolate_route_spatially`, `fcn_make_facets_from_verts`, `fcn_make_potential_field_weight_matrix`, `fcn_make_timespace_polyhedra_from_polygons`, `fcn_make_triangular_surfels_from_facets`, `fcn_plot_polytopes`, `fcn_visibility_clear_and_blocked_points_global`.
+- **Called directly:** `fcn_BoundedAStar_greedyPlanner`, `fcn_BoundedAStar_polytopePointsInPolytopes`, `fcn_algorithm_Astar`, `fcn_algorithm_create_phantom_goal`, `fcn_algorithm_generate_cost_graph`, `fcn_algorithm_generate_dilation_robustness_matrix`, `fcn_algorithm_setup_bound_Astar_for_tiled_polytopes`, `fcn_check_reachability`, `fcn_general_calculation_count_obs_in_path`, `fcn_interpolate_polytopes_in_time`, `fcn_interpolate_route_in_time`, `fcn_interpolate_route_spatially`, `fcn_make_facets_from_verts`, `fcn_make_potential_field_weight_matrix`, `fcn_make_timespace_polyhedra_from_polygons`, `fcn_make_triangular_surfels_from_facets`, `fcn_plot_polytopes`, `fcn_visibility_clear_and_blocked_points_global`.
 - **Reached only through those:** `fcn_algorithm_bound_Astar`, `fcn_algorithm_straight_planner`, `fcn_bounding_ellipse_min_perimeter_path`, `fcn_bounding_ellipse_polytope_bounding_box`, `fcn_general_calculation_point_to_line_distances_squared`, `fcn_general_calculation_points_on_lines`, `fcn_polytope_calculation_dual_perimeters`, `fcn_polytope_calculation_point_gap_location`, `fcn_polytope_calculation_points_in_polytopes`, `fcn_polytope_calculation_polytopes_near_the_line`, `fcn_visibility_clear_and_blocked_points`, `fcn_visibility_line_polytope_intersections`, `fcn_visibility_self_blocked_pts`.
 - **Not reached:** `fcn_BoundedAStar_Astar3dOLD`, `fcn_BoundedAStar_AstarOLD`, `fcn_BoundedAStar_convertPolytopetoDedupedPoints`, `fcn_BoundedAStar_generateDilationRobustnessMatrix`, `fcn_BoundedAStar_loadTestMap`, `fcn_BoundedAStar_plotPolytopes`, `fcn_BoundedAStar_polytopeEditingShrinkEvenly`, `fcn_BoundedAStar_polytopesGenerateAllPtsTable`, `fcn_Map_Generation_map_name_to_map`, `fcn_algorithm_greedy_planner`, `fcn_convert_polytope_struct_to_deduped_points`, `fcn_find_edge_weights`, `fcn_general_calculation_euclidean_point_to_point_distance`, `fcn_polytope_calculation_centroid_and_area`, `fcn_polytope_editing_remove_edge_polytopes`, `fcn_polytope_editing_shrink_evenly`, `fcn_polytope_editing_shrink_to_average_max_radius_with_variance`, `fcn_polytope_generation_halton_voronoi_tiling`, `fcn_polytopes_generate_all_pts_table`, `fcn_util_load_test_map`, `fcn_visibility_graph_3d_add_points`, `fcn_visibility_graph_add_obstacle`, `fcn_visibility_graph_remove_obstacle`.
 
@@ -298,6 +298,7 @@ AStar and VGraph now have the kit and an agent of their own (both answered on 20
 - 2026-12-23 04:13, Claude: step 0 is done on its branch, except one script whose missing helper exists nowhere (W013). The replacement for `fcn_MapGen_polytopesShrinkFromEdges` is corrected in section 3.
 - 2026-12-23 05:22, Claude: Q015, Q017 and Q019 answered (Sean). Sorted into staging folders and `Archive/`; sections 5 and 6 rewritten. The folder names and test counts in sections 2 and 4 describe the state before the sorting; the map file is up to date. VGraph's fix is released (VGraph_v2026_12_23), so step 2 no longer waits for it.
 - 2026-12-24 03:21, Claude: the 3D demo and five scripts call `fcn_Visibility_3dGraphGlobal` now (B014); sections 4.3 and 4.7 and the map follow. The deprecated copy has no current caller left.
+- 2026-12-24 14:18, Claude: six 3D scripts call `fcn_BoundedAStar_Astar3d` now (B015); sections 4.2 and 4.7 and the map follow. The deprecated `fcn_algorithm_Astar3d` has no current caller left.
 
 ## Sources
 

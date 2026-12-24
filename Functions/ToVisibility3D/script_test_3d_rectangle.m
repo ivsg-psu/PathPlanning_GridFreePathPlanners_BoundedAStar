@@ -12,6 +12,9 @@
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Replaced the deprecated fcn_visibility_graph_3d_global with
 %   % fcn_Visibility_3dGraphGlobal (bug B014)
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Replaced the deprecated fcn_algorithm_Astar3d with
+%   % fcn_BoundedAStar_Astar3d (bug B015)
 
 % addpath 'C:\Users\sjhar\OneDrive\Desktop\TriangleRayIntersection'
 % addpath 'C:\Users\sjhar\OneDrive\Desktop\gif\gif'
@@ -92,7 +95,7 @@ mode = 'time or z only';
 [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(verts_with_ids, start_with_ids, finish_with_ids, mode);
 
 %% plan route
-[cost, route] = fcn_algorithm_Astar3d(vgraph, cgraph, hvec, verts_with_ids, start_with_ids, finish_with_ids);
+[cost, route] = fcn_BoundedAStar_Astar3d(vgraph, cgraph, hvec, verts_with_ids, start_with_ids, finish_with_ids);
 % route metrics follow
 total_time = max(route(:,3));
 route_x = route(:,1);

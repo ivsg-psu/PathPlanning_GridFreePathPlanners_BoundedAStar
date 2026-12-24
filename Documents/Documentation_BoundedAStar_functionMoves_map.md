@@ -2,7 +2,7 @@
 
 Made from the code by `claudeRun_w004DependencyMap.m`; how it works is in `Documentation_BoundedAStar_functionMoves.md`, section 2. Run it again after a move and compare with git.
 
-Files read: 191. Caller-callee pairs: 696. "(text)" marks a name found only inside quotes, such as a warning. "missing" means neither this repo nor the six installed libraries has it.
+Files read: 191. Caller-callee pairs: 699. "(text)" marks a name found only inside quotes, such as a warning. "missing" means neither this repo nor the six installed libraries has it.
 
 ## Functions
 
@@ -46,7 +46,7 @@ Files read: 191. Caller-callee pairs: 696. "(text)" marks a name found only insi
 
 **`fcn_algorithm_Astar3d`**
 - calls: nothing
-- called by: `script_test_3d`, `script_test_3d_polytope_multiple`, `script_test_3d_polytope_multiple_goal_sorting_heuristic`, `script_test_3d_polytope_multiple_threadpulling`, `script_test_3d_rectangle`, `script_test_potential_field_hybrid`, `script_test_potential_field_hybrid_small`
+- called by: `script_test_3d`
 
 **`fcn_algorithm_bound_Astar`**
 - calls: `fcn_algorithm_straight_planner`, `fcn_bounding_ellipse_min_perimeter_path`, `fcn_bounding_ellipse_polytope_bounding_box`, `fcn_polytope_calculation_polytopes_near_the_line`, `fcn_visibility_clear_and_blocked_points`, `fcn_visibility_line_polytope_intersections`, `fcn_visibility_self_blocked_pts`
@@ -172,15 +172,15 @@ Files read: 191. Caller-callee pairs: 696. "(text)" marks a name found only insi
 
 **`fcn_BoundedAStar_Astar3d`**
 - calls: `fcn_DebugTools_checkInputsToFunctions`
-- called by: `fcn_algorithm_Astar3d` (text), `script_demo_fcn_BoundedAStar_Astar3d`, `script_test_3d_polytope`, `script_test_fcn_BoundedAStar_Astar3d`, `script_test_fcn_BoundedAStar_animateTimespacePathPlan`
+- called by: `fcn_algorithm_Astar3d` (text), `script_demo_fcn_BoundedAStar_Astar3d`, `script_test_3d_polytope`, `script_test_3d_polytope_multiple`, `script_test_3d_polytope_multiple_goal_sorting_heuristic`, `script_test_3d_polytope_multiple_threadpulling`, `script_test_3d_rectangle`, `script_test_fcn_BoundedAStar_Astar3d`, `script_test_fcn_BoundedAStar_animateTimespacePathPlan`, `script_test_potential_field_hybrid`, `script_test_potential_field_hybrid_small`
 
 **`fcn_BoundedAStar_createPhantomGoal`**
 - calls: `fcn_DebugTools_checkInputsToFunctions`
-- called by: `fcn_algorithm_create_phantom_goal` (text), `script_test_fcn_BoundedAStar_createPhantomGoal`
+- called by: `fcn_algorithm_create_phantom_goal` (text), `script_test_fcn_BoundedAStar_Astar3d`, `script_test_fcn_BoundedAStar_createPhantomGoal`
 
 **`fcn_BoundedAStar_generateCostGraph`**
 - calls: nothing
-- called by: `script_animate_dilation_replan`, `script_demo_fcn_BoundedAStar_Astar`, `script_demo_fcn_BoundedAStar_Astar3d`, `script_test_3d_polytope`, `script_test_3d_polytope_multiple`, `script_test_3d_polytope_multiple_goal_sorting_heuristic`, `script_test_3d_polytope_multiple_threadpulling`, `script_test_3d_rectangle`, `script_test_alternate_path_generation`, `script_test_fcn_BoundedAStar_Astar`, `script_test_fcn_BoundedAStar_Astar3d`, `script_test_fcn_BoundedAStar_animateTimespacePathPlan`, `script_test_fcn_BoundedAStar_createPhantomGoal`, `script_test_fcn_BoundedAStar_generateCostGraph`, `script_test_polytope_canyon`, `script_test_polytope_canyon_corridor_width_incentive_weighting`, `script_test_polytope_canyon_replan`, `script_test_polytope_canyon_replan_with_dilation`, `script_test_vgraph_compression`
+- called by: `script_animate_dilation_replan`, `script_demo_fcn_BoundedAStar_Astar`, `script_demo_fcn_BoundedAStar_Astar3d`, `script_test_3d_polytope`, `script_test_3d_polytope_multiple`, `script_test_3d_polytope_multiple_goal_sorting_heuristic`, `script_test_3d_polytope_multiple_threadpulling`, `script_test_3d_rectangle`, `script_test_alternate_path_generation`, `script_test_fcn_BoundedAStar_Astar`, `script_test_fcn_BoundedAStar_Astar3d`, `script_test_fcn_BoundedAStar_animateTimespacePathPlan`, `script_test_fcn_BoundedAStar_createPhantomGoal`, `script_test_fcn_BoundedAStar_generateCostGraph`, `script_test_polytope_canyon`, `script_test_polytope_canyon_corridor_width_incentive_weighting`, `script_test_polytope_canyon_replan`, `script_test_polytope_canyon_replan_with_dilation`, `script_test_potential_field_hybrid`, `script_test_potential_field_hybrid_small`, `script_test_vgraph_compression`
 
 **`fcn_BoundedAStar_makePotentialFieldWeightMatrix`**
 - calls: nothing

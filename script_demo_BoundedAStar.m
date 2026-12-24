@@ -669,6 +669,12 @@
 % - In script_Path_Planning_testing
 %   % * Fixed the inputs of fcn_VGraph_clearAndBlockedPoints: a -1 turned
 %   %   % concave mode on by mistake. The results did not change
+% - In fcn_BoundedAStar_Astar3d
+%   % * Fixed bug where a phantom goal was refused by the input check (bug B016)
+% - Six 3D scripts in Functions/ToVisibility3D call fcn_BoundedAStar_Astar3d
+%   % instead of the deprecated fcn_algorithm_Astar3d, which could report the
+%   % cost of another goal than the one reached (bug B015)
+%   % * script_test_potential_field_hybrid and its small version run again
 
 % TO-DO:
 % 2025_07_28 - Sean Brennan

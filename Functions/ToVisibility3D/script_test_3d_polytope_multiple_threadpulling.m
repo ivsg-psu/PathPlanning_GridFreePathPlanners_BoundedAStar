@@ -12,6 +12,9 @@
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Replaced the deprecated fcn_visibility_graph_3d_global with
 %   % fcn_Visibility_3dGraphGlobal (bug B014)
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Replaced the deprecated fcn_algorithm_Astar3d with
+%   % fcn_BoundedAStar_Astar3d (bug B015)
 
 % 
 % addpath 'C:\Users\sjhar\OneDrive\Desktop\TriangleRayIntersection'
@@ -127,7 +130,7 @@ mode = "xy spatial only";
 [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts_with_ids_no_start_and_fin, start_with_ids, finish_with_ids, mode);
 
 %% plan route
-[cost, route] = fcn_algorithm_Astar3d(vgraph, cgraph, hvec, all_pts_with_ids_no_start_and_fin, start_with_ids, finish_with_ids);
+[cost, route] = fcn_BoundedAStar_Astar3d(vgraph, cgraph, hvec, all_pts_with_ids_no_start_and_fin, start_with_ids, finish_with_ids);
 % route metrics follow
 total_time = max(route(:,3));
 route_x = route(:,1);
@@ -201,7 +204,7 @@ if second_pass_with_new_verts
     [new_cgraph, new_hvec] = fcn_BoundedAStar_generateCostGraph(verts_with_ids, start_with_ids, finish_with_ids, mode);
 
     %% plan route
-    [cost, route] = fcn_algorithm_Astar3d(new_vgraph, new_cgraph, new_hvec, verts_with_ids, start_with_ids, finish_with_ids);
+    [cost, route] = fcn_BoundedAStar_Astar3d(new_vgraph, new_cgraph, new_hvec, verts_with_ids, start_with_ids, finish_with_ids);
 
     %% plot path on surfels
     if flag_do_plot
@@ -258,7 +261,7 @@ if threadpulling
     [new_cgraph, new_hvec] = fcn_BoundedAStar_generateCostGraph(verts_with_ids, start, finish, mode);
 
     %% plan route
-    [cost, new_route] = fcn_algorithm_Astar3d(new_vgraph, new_cgraph, new_hvec, verts_with_ids, start, finish);
+    [cost, new_route] = fcn_BoundedAStar_Astar3d(new_vgraph, new_cgraph, new_hvec, verts_with_ids, start, finish);
 
     if flag_do_plot
         figure; hold on; box on;
