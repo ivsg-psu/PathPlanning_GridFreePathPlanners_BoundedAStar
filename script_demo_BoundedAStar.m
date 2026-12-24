@@ -644,6 +644,10 @@
 %   % * Fixed bug where an edge could go through the inside of an obstacle
 %   %   % (bug B012). Needs the new optional last input, time_space_polytopes;
 %   %   % without it, a warning is shown
+% - In fcn_Visibility_3dGraphGlobal
+%   % * Fixed bug where an edge could enter an obstacle through a corner, and
+%   %   % an error at times between the time steps (bug B013)
+% - Added fcn_Visibility_3dEdgesThroughObstacles, the check that both now use
 % - In fcn_MedialAxis_addPointToAdjacencyMatrixAndTriangleChains
 %   % * Fixed error when a point is nearest to an existing node (bug B009)
 % - In fcn_MedialAxis_replanWrapper

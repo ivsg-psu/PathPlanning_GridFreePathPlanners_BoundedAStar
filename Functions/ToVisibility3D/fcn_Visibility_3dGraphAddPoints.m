@@ -56,6 +56,7 @@ function new_vgraph = fcn_Visibility_3dGraphAddPoints(old_verts, start, finish, 
 %
 % fcn_DebugTools_checkInputsToFunctions
 % fcn_Visibility_3dGraphGlobal
+% fcn_Visibility_3dEdgesThroughObstacles
 % TriangleRayIntersection
 %
 % Also, surfels can be created from polytopes using fcn_BoundedAStar_makeTriangularSurfelsFromFacets and
@@ -291,11 +292,8 @@ end
         is_new_edge = (from>num_pts_old | to>num_pts_old) & from~=to;
         from = from(is_new_edge);
         to = to(is_new_edge);
-        for ith_edge = 1:length(from)
-            if fcn_INTERNAL_goesInside(all_pts(from(ith_edge),1:3), all_pts(to(ith_edge),1:3), all_surfels, time_space_polytopes, vertexTolerance)
-                new_vgraph(from(ith_edge),to(ith_edge)) = 0;
-            end
-        end
+        is_through = fcn_Visibility_3dEdgesThroughObstacles(all_pts(from,1:3), all_pts(to,1:3), all_surfels, time_space_polytopes, FigNum=-1);
+        new_vgraph(sub2ind(size(new_vgraph),from(is_through),to(is_through))) = 0;
     end
 %% Plot the results (for debugging)?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -371,55 +369,6 @@ end
 %
 % See: https://patorjk.com/software/taag/#p=display&f=Big&t=Functions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%§
-
-function goes_inside = fcn_INTERNAL_goesInside(start_pt, end_pt, all_surfels, time_space_polytopes, tolerance)
-% True if the edge has a part inside an obstacle. The edge can go in or out only
-% where it meets a surface, so it is cut there, and the middle of each piece
-% tells whether that whole piece is inside.
-goes_inside = false;
-direction = end_pt - start_pt;
-num_surfels = size(all_surfels,1);
-[hits, portions] = TriangleRayIntersection(repmat(start_pt,num_surfels,1), repmat(direction,num_surfels,1), ...
-    all_surfels(:,1:3), all_surfels(:,4:6), all_surfels(:,7:9), 'lineType','segment','border','inclusive');
-cuts = unique([0; min(max(portions(hits),0),1); 1]);
-for ith_piece = 1:length(cuts)-1
-    if (cuts(ith_piece+1)-cuts(ith_piece))*norm(direction) <= 10*tolerance
-        continue % the same cut twice, but for rounding
-    end
-    middle = start_pt + (cuts(ith_piece)+cuts(ith_piece+1))/2*direction;
-    for ith_poly = 1:length(time_space_polytopes)
-        corners = fcn_INTERNAL_cornersAtTime(time_space_polytopes(ith_poly).vertices, middle(3));
-        if isempty(corners) || ~inpolygon(middle(1),middle(2),corners(:,1),corners(:,2))
-            continue
-        end
-        % On a side is allowed, so measure how far the point is from the sides
-        next = corners([2:end 1],:);
-        sides = next - corners;
-        along = sum((middle(1:2)-corners).*sides,2)./sum(sides.^2,2);
-        nearest = corners + min(max(along,0),1).*sides;
-        if min(vecnorm(middle(1:2)-nearest,2,2)) > 10*tolerance
-            goes_inside = true;
-            return
-        end
-    end
-end
-end % Ends fcn_INTERNAL_goesInside
-
-function corners = fcn_INTERNAL_cornersAtTime(vertices, time)
-% Where the corners of one obstacle are at this time: they move in straight
-% lines between the times that are given. Empty when the obstacle is not there.
-times = unique(vertices(:,3));
-corners = [];
-if time<times(1) || time>times(end), return, end
-before = times(find(times<=time,1,'last'));
-after  = times(find(times>=time,1,'first'));
-corners_before = sortrows(vertices(vertices(:,3)==before,:),4);
-corners = corners_before(:,1:2);
-if after>before
-    corners_after = sortrows(vertices(vertices(:,3)==after,:),4);
-    corners = corners + (time-before)/(after-before)*(corners_after(:,1:2)-corners);
-end
-end % Ends fcn_INTERNAL_cornersAtTime
 
 function INTERNAL_fcn_format_timespace_plot()
 % define figure properties

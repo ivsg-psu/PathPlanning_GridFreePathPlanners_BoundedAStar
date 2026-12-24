@@ -237,7 +237,32 @@ close(fig_num);
 
 % close all;
 
-%% BUG
+%% BUG case: no edge enters an obstacle through a corner, at any time (B013)
+fig_num = 90013;
+fprintf(1,'Figure: %.0f: BUG case, edges that enter a box through a corner\n',fig_num);
+
+% One square box that stands still for 20 seconds, with time steps of 5
+box_vertices = [40 40; 60 40; 60 60; 40 60; 40 40];
+box_polytope = fcn_MapGen_polytopesFillFieldsFromVertices(struct('vertices',box_vertices));
+moving_box = fcn_BoundedAStar_makeTimespacePolyhedrafromPolygons(box_polytope, 0, 20);
+moving_box = fcn_BoundedAStar_makeFacetsFromVerts(moving_box);
+all_surfels = fcn_BoundedAStar_makeTriangularSurfelsFromFacets(moving_box);
+[verts, dense_box] = fcn_BoundedAStar_interpolatePolytopesInTime(moving_box,5);
+verts = verts(:,1:3);
+finish = [100 50 20];
+start_id = size(verts,1)+1;
+opposite10 = find(ismember(verts,[60 60 10],'rows'),1);
+
+% From (20,20) at 0, the way to (60,60) at 10 meets the corner (40,40) at
+% exactly 5, a time step, and goes on through the inside
+vgraph = fcn_Visibility_3dGraphGlobal(verts, [20 20 0], finish, all_surfels, 1000, dense_box, 5, (-1));
+assert(vgraph(start_id,opposite10)==0);
+assert(vgraph(start_id,find(ismember(verts,[40 40 5],'rows'),1))==1); % up to the corner is allowed
+
+% A start on the corner, at a time between the time steps
+vgraph = fcn_Visibility_3dGraphGlobal(verts, [40 40 1.3], finish, all_surfels, 1000, dense_box, 5, (-1));
+assert(vgraph(start_id,opposite10)==0);
+assert(vgraph(start_id,find(ismember(verts,[60 40 5],'rows'),1))==1); % along a wall is allowed
 
 %% Fail conditions
 if 1==0

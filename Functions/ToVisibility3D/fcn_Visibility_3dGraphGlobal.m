@@ -37,7 +37,8 @@ function vgraph = fcn_Visibility_3dGraphGlobal(verts, start, finish, all_surfels
 %       sides -
 %       dense_vertices -
 %
-%    dt: a double representing the length of time step
+%    dt: a double representing the length of time step (no longer used; kept so
+%       that existing calls work)
 %
 %    (optional inputs)
 %
@@ -56,6 +57,8 @@ function vgraph = fcn_Visibility_3dGraphGlobal(verts, start, finish, all_surfels
 % DEPENDENCIES:
 %
 % fcn_DebugTools_checkInputsToFunctions
+% fcn_Visibility_3dEdgesThroughObstacles
+% TriangleRayIntersection
 %
 % Also, surfels can be created from polytopes using fcn_BoundedAStar_makeTriangularSurfelsFromFacets and
 % vertices can be interpolated in t using fcn_BoundedAStar_interpolatePolytopesInTime
@@ -95,6 +98,9 @@ function vgraph = fcn_Visibility_3dGraphGlobal(verts, start, finish, all_surfels
 %   % "the ray only touches a vertex" was smaller than the rounding error
 % - Fixed bug B011: stopped with an error when time_space_polytopes was empty,
 %   % as fcn_Visibility_3dGraphAddPoints calls it
+% - Fixed bug B013: an edge could enter an obstacle through a corner, and
+%   % points at times between the time steps gave an error. The check is now in
+%   % fcn_Visibility_3dEdgesThroughObstacles
 
 
 
@@ -287,75 +293,18 @@ for lth_edge = 1:1:Nviolations
 end
 close(h_waitBar)
 
-%% check for edges entirely contained by polytopes
-% first, we need polytopes at intermediate positions
+%% discard edges that go through the inside of an obstacle
+% So far, an edge was removed only where it crosses a surface away from the
+% vertices. An edge can also be inside while it meets the surface only at
+% vertices. Without polytopes, this check is skipped.
 if ~isempty(time_space_polytopes)
-    [~, double_time_space_polytopes] = fcn_BoundedAStar_interpolatePolytopesInTime(time_space_polytopes,dt/2);
-else
-    double_time_space_polytopes = []; % without polytopes, this check is skipped
+    [from, to] = find(vgraph);
+    is_edge = from~=to;
+    from = from(is_edge);
+    to = to(is_edge);
+    is_through = fcn_Visibility_3dEdgesThroughObstacles(all_pts(from,1:3), all_pts(to,1:3), all_surfels, time_space_polytopes, FigNum=-1);
+    vgraph(sub2ind(size(vgraph),from(is_through),to(is_through))) = 0;
 end
-
-% for each edge that is allowed
-vgraph_without_self_visible = vgraph - eye(size(vgraph,1));
-linear_idx = find(vgraph_without_self_visible); % find 1s in vgraph
-[rows_of_1s, cols_of_1s] = ind2sub(size(vgraph_without_self_visible),linear_idx); % convert linear idx to r,c
-num_1s = length(rows_of_1s);
-updateInterval = round(num_1s/100);
-nextUpdate = updateInterval;
-
-h_waitBar = waitbar(0, 'Processing edges...');
-for ith_edge = 1:num_1s
-    if ith_edge>nextUpdate
-        waitbar(ith_edge / num_1s, h_waitBar, sprintf('Processing edge %d of %d...', ith_edge, num_1s));
-        nextUpdate = nextUpdate + updateInterval;
-    end
-
-    start_pt = all_pts(rows_of_1s(ith_edge),1:3);
-    end_pt = all_pts(cols_of_1s(ith_edge),1:3);
-    % parametric equation for line in 3D: https://math.stackexchange.com/questions/404440/what-is-the-equation-for-a-3d-line
-    % [x y z]' = [a b c]'*t + [x0 y0 z0]'
-    abc_vec = end_pt - start_pt;
-    mid_pt = start_pt + 0.5*abc_vec; % find the middle of the edge
-    % for each polytope...
-    num_polys = length(double_time_space_polytopes);
-    p = 1;
-    while p <= num_polys
-        % first check that the obstacle exists at the time of the midpoint
-        tmax = max(double_time_space_polytopes(p).dense_vertices(:,3));
-        tmin = min(double_time_space_polytopes(p).dense_vertices(:,3));
-        if mid_pt(3) > tmax || mid_pt(3) < tmin
-            % if not, it implies the edge is above or below the obstacle but not inside
-            p = p+1;
-            continue
-        end
-        % get verts only at this time
-        verts_this_time = double_time_space_polytopes(p).dense_vertices(find(double_time_space_polytopes(p).dense_vertices(:,3)==mid_pt(3)),:);
-        verts_this_time = sortrows(verts_this_time,4);
-        % get xmin and xmax also ymin and ymax
-        xmax = max(verts_this_time(:,1));
-        xmin = min(verts_this_time(:,1));
-        ymax = max(verts_this_time(:,2));
-        ymin = min(verts_this_time(:,2));
-        in_AABB = (mid_pt(1) < xmax && mid_pt(1) > xmin) && (mid_pt(2) < ymax && mid_pt(2) > ymin);
-        % is point between xmin xmax and ymin max? if not continue
-        if ~in_AABB
-            p = p+1;
-            continue
-        end
-        % if point is in AABB make polyshape from these verts
-        polyshape_p = polyshape(verts_this_time(:,1:2));
-        % is point in but not on polyshape?
-        [is_in,is_on] = isinterior(polyshape_p,mid_pt(1:2));
-        % if so, remove the edge, and stop trying polytopes
-        if is_in && ~ is_on
-            vgraph(rows_of_1s(ith_edge),cols_of_1s(ith_edge)) = 0;
-            p = num_polys+1;
-        end
-        % if not, continue
-        p = p + 1;
-    end
-end
-close(h_waitBar);
 
 %% Plot the results (for debugging)?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
