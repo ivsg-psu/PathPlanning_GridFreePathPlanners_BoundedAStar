@@ -1,5 +1,5 @@
 # Work queue: BoundedAStar   (updated 2026-12-24)
-Next IDs: Q030 · S001 · W020 · D010 · T001 · B016 · L001 · R001
+Next IDs: Q030 · S001 · W020 · D010 · T001 · B016 · L002 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -14,23 +14,24 @@ Next IDs: Q030 · S001 · W020 · D010 · T001 · B016 · L001 · R001
 - **VGraph** (draft): the separate repo that now holds the 2D visibility graph functions.
 
 ## Priorities
-*As of: 2026-12-24 03:21*
+*As of: 2026-12-24 14:00*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The 3D demo and the 3D scripts plan with the repaired visibility function
-*Done and tested on its branch (Sean's go, 2026-12-23); it waits for the merge. The 3D demo and five scripts called a deprecated copy of the visibility function, which can let a route into an obstacle through a corner.*
-- **Status:** Now
+*Done and tested on its branch (Sean's go, 2026-12-23); the merge is on hold until one of Sean's merge conditions is met (L001). The 3D demo and five scripts called a deprecated copy of the visibility function, which can let a route into an obstacle through a corner.*
+- **Status:** Waiting
 - **Goal:** G2
 - **What:** Merge MRG5, which closes bug B014 (under Bugs). Six files call `fcn_Visibility_3dGraphGlobal` now. It also holds VGraph's one-line correction in `script_Path_Planning_testing` (W018, request REQ_VGraph_W024).
 - **Why:** The main demo is what a new group member runs first, and it showed a function with a known fault.
 - **How:** Branch `claude/2026-12-23-b014-3d-demo`. The demo's route and cost (11.193) did not change; what was checked is under Bugs, B014.
 - **Then:** Claude closes B014 and W018, and writes Done in VGraph's receipt.
-- **Next by:** Sean
-- **Next:** Merge MRG5.
-- **Sean's part:** Light: one merge
+- **Next by:** Claude
+- **Next:** Add further work to the same branch; post the merge request again when a condition of L001 is met.
+- **Sean's part:** Light: one merge, later
 - **Duration:** Sean 5 min (estimate)
-- **Can start:** now
-- **As of:** 2026-12-24 03:21
+- **Can start:** when a condition of L001 is met
+- **Waits on:** a shutdown, a release, or more than about 10 commits on the branch (L001)
+- **As of:** 2026-12-24 14:00
 - **ID:** W017, W018
 
 ### #2 Sean has a plan for moving the supporting functions to the repos of their methods
@@ -109,10 +110,10 @@ Next IDs: Q030 · S001 · W020 · D010 · T001 · B016 · L001 · R001
 - **Then:** Sean merges it. No current code calls the deprecated planner.
 - **Next by:** Sean
 - **Next:** Say go.
-- **Sean's part:** Light: one go, then one merge
+- **Sean's part:** Light: one go; it joins the next merge
 - **Duration:** Claude 10 min (estimate)
-- **Can start:** after MRG5, since both change the same files
-- **As of:** 2026-12-24 03:21
+- **Can start:** now, on the same branch as B014, since both change the same files
+- **As of:** 2026-12-24 14:00
 - **ID:** W019
 
 ### #7 The last exploratory scripts run, or are retired
@@ -159,7 +160,7 @@ Next IDs: Q030 · S001 · W020 · D010 · T001 · B016 · L001 · R001
 
 ## Rules learned (to place into the kit)
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
-- 
+- L001 (Sean, 2026-12-24 14:00) "If it's a small number, say less than 5, let's wait to do a merge until later. Generally, Sean does a merge under one of 3 conditions. If there's a shutdown about to occur, if there's a release, or if there's more than roughly 10 commits." → proposed layer: global (skill git-workflow §1, "Merge or just commit?"). Until then it holds in this repo: Claude counts with `git log --oneline origin/main..HEAD` before asking for a merge, and keeps further work on the same branch.
 
 ## Item notes
 *Longer records of cards, by ID, when a card would grow too long.*
