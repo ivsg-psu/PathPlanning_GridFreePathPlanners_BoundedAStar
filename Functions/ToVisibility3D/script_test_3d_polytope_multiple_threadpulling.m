@@ -9,6 +9,9 @@
 %    % replaced with fcn_BoundedAStar_checkReachability
 % -- removed calls to fcn_algorithm_generate_cost_graph,
 %    % replaced with fcn_BoundedAStar_generateCostGraph
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Replaced the deprecated fcn_visibility_graph_3d_global with
+%   % fcn_Visibility_3dGraphGlobal (bug B014)
 
 % 
 % addpath 'C:\Users\sjhar\OneDrive\Desktop\TriangleRayIntersection'
@@ -104,7 +107,7 @@ end
 
 %% set speed limit and form visibility graph
 speed_limit = 0.12;
-vgraph = fcn_visibility_graph_3d_global(verts, start, finish, all_surfels, speed_limit, time_space_polytopes, dt);
+vgraph = fcn_Visibility_3dGraphGlobal(verts, start, finish, all_surfels, speed_limit, time_space_polytopes, dt);
 
 num_starts = size(start,1);
 num_finishes = size(finish,1);
@@ -185,7 +188,7 @@ if second_pass_with_new_verts
     finish_with_ids = all_pts(num_verts+num_starts+1:num_verts+num_starts+num_finishes,:);
 
     %% add points along old route to new vgraph
-    new_vgraph = fcn_visibility_graph_3d_global(verts, start, finish, all_surfels, speed_limit);
+    new_vgraph = fcn_Visibility_3dGraphGlobal(verts, start, finish, all_surfels, speed_limit, time_space_polytopes, dt);
 
 
     %% make rgraph
@@ -245,7 +248,7 @@ if threadpulling
 
     verts_with_ids = all_pts(2:end-1,:);
     %% make vgraph
-    new_vgraph = fcn_visibility_graph_3d_global(verts_with_ids(:,1:3), start(:,1:3), finish(:,1:3), all_surfels, speed_limit, time_space_polytopes,dt);
+    new_vgraph = fcn_Visibility_3dGraphGlobal(verts_with_ids(:,1:3), start(:,1:3), finish(:,1:3), all_surfels, speed_limit, time_space_polytopes,dt);
     %% make rgraph
     [is_reachable, num_steps, new_rgraph] = fcn_BoundedAStar_checkReachability(new_vgraph, start(:,4), finish(:,4));
     %% make cgraph

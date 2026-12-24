@@ -36,6 +36,9 @@
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Uses the VGraph library's current function names (fcn_VGraph_)
 % - Leaves the start and finish rows out of the points table, as before
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Fixed the call to fcn_VGraph_clearAndBlockedPoints: its -1 (fast mode) was
+%   % in the place of isConcave, which turned concave mode on
 
 %% Prep the workspace
 close all
@@ -90,7 +93,7 @@ bound_pts = all_pts;
 % (D,di,dj,num_int) and potentially intersecting line information
 % (xiP,yiP,xiQ,yiQ,xjP,yjP,xjQ,yjQ) for use in later functions.
 [clear_pts,blocked_pts,D,di,dj,num_int,xiP,yiP,xiQ,yiQ,xjP,yjP,xjQ,yjQ] = ...
-    fcn_VGraph_clearAndBlockedPoints(shrunk_polytopes,start,finish, -1);
+    fcn_VGraph_clearAndBlockedPoints(shrunk_polytopes,start,finish, [], -1);
 % plot the results showing which points are clear (green circles) and which
 % points are not (red x's) from the starting point (black x)
 fig = 9999;

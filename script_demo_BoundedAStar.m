@@ -648,6 +648,8 @@
 %   % * Fixed bug where an edge could enter an obstacle through a corner, and
 %   %   % an error at times between the time steps (bug B013)
 % - Added fcn_Visibility_3dEdgesThroughObstacles, the check that both now use
+% - The 3D demo and five 3D scripts call fcn_Visibility_3dGraphGlobal instead of
+%   % the deprecated fcn_visibility_graph_3d_global (bug B014)
 % - In fcn_MedialAxis_addPointToAdjacencyMatrixAndTriangleChains
 %   % * Fixed error when a point is nearest to an existing node (bug B009)
 % - In fcn_MedialAxis_replanWrapper
@@ -663,6 +665,10 @@
 % - In this demo script
 %   % * Removed the folder Functions_CostCalculation from the path list. It
 %   %   % was deleted on 2026_06_23, and the demo stopped with an error
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_Path_Planning_testing
+%   % * Fixed the inputs of fcn_VGraph_clearAndBlockedPoints: a -1 turned
+%   %   % concave mode on by mistake. The results did not change
 
 % TO-DO:
 % 2025_07_28 - Sean Brennan

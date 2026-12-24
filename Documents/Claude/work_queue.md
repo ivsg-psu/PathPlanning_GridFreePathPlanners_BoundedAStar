@@ -1,5 +1,5 @@
-# Work queue: BoundedAStar   (updated 2026-12-23)
-Next IDs: Q030 · S001 · W018 · D010 · T001 · B015 · L001 · R001
+# Work queue: BoundedAStar   (updated 2026-12-24)
+Next IDs: Q030 · S001 · W020 · D010 · T001 · B016 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -14,24 +14,24 @@ Next IDs: Q030 · S001 · W018 · D010 · T001 · B015 · L001 · R001
 - **VGraph** (draft): the separate repo that now holds the 2D visibility graph functions.
 
 ## Priorities
-*As of: 2026-12-23 21:45*
+*As of: 2026-12-24 03:21*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The 3D demo and the 3D scripts plan with the repaired visibility function
-*The function that builds the 3D visibility graph was repaired and merged on 2026-12-23. The 3D demo and five scripts still call its deprecated older copy, which can let a route into an obstacle through a corner. The rank is Claude's proposal.*
+*Done and tested on its branch (Sean's go, 2026-12-23); it waits for the merge. The 3D demo and five scripts called a deprecated copy of the visibility function, which can let a route into an obstacle through a corner.*
 - **Status:** Now
 - **Goal:** G2
-- **What:** Bug B014 (under Bugs). In six files, call `fcn_Visibility_3dGraphGlobal` instead of `fcn_visibility_graph_3d_global`: the 3D demo, `script_test_3d_rectangle`, two `script_test_3d_polytope_multiple_…` scripts and two potential-field scripts. The inputs are the same.
-- **Why:** The main demo is what a new group member runs first, and it shows a function with a known fault.
-- **How:** On branch `claude/2026-12-23-b014-3d-demo`. Compare the demo's route and cost (11.193) before and after. Only the demo and the rectangle script can be shown to work from start to end; the other four stop or gave no result for other reasons (last card).
-- **Then:** Sean merges it. No current code calls the deprecated copy any more.
+- **What:** Merge MRG5, which closes bug B014 (under Bugs). Six files call `fcn_Visibility_3dGraphGlobal` now. It also holds VGraph's one-line correction in `script_Path_Planning_testing` (W018, request REQ_VGraph_W024).
+- **Why:** The main demo is what a new group member runs first, and it showed a function with a known fault.
+- **How:** Branch `claude/2026-12-23-b014-3d-demo`. The demo's route and cost (11.193) did not change; what was checked is under Bugs, B014.
+- **Then:** Claude closes B014 and W018, and writes Done in VGraph's receipt.
 - **Next by:** Sean
-- **Next:** Say go.
-- **Sean's part:** Light: one go, then one merge
-- **Duration:** Claude 5 min, Sean 5 min (estimates)
+- **Next:** Merge MRG5.
+- **Sean's part:** Light: one merge
+- **Duration:** Sean 5 min (estimate)
 - **Can start:** now
-- **As of:** 2026-12-23 21:45
-- **ID:** W017
+- **As of:** 2026-12-24 03:21
+- **ID:** W017, W018
 
 ### #2 Sean has a plan for moving the supporting functions to the repos of their methods
 *The Kit asked for this plan. Sean answered its questions on 2026-12-23, and the functions are sorted into staging folders in this repo. Nothing has moved to another repo.*
@@ -99,11 +99,27 @@ Next IDs: Q030 · S001 · W018 · D010 · T001 · B015 · L001 · R001
 - **As of:** 2026-12-23 21:45
 - **ID:** W014
 
-### #6 The last exploratory scripts run, or are retired
+### #6 The 3D scripts use the current 3D planner
+*Found while repairing B014. Six 3D scripts still call the deprecated planner `fcn_algorithm_Astar3d`, which reports a wrong cost when there are several goals. The rank is Claude's proposal.*
+- **Status:** Now
+- **Goal:** G2
+- **What:** Bug B015 (under Bugs). In six scripts in `Functions/ToVisibility3D/`, call `fcn_BoundedAStar_Astar3d`, which was repaired on 2026-12-23 (B007).
+- **Why:** With several goals the reported cost can belong to another goal than the one reached; the route itself was the same in the test.
+- **How:** Four scripts need only the new name. The two potential-field scripts call it in an older way and also need a cost graph and heuristic (part of W016). Costs and routes are compared before and after.
+- **Then:** Sean merges it. No current code calls the deprecated planner.
+- **Next by:** Sean
+- **Next:** Say go.
+- **Sean's part:** Light: one go, then one merge
+- **Duration:** Claude 10 min (estimate)
+- **Can start:** after MRG5, since both change the same files
+- **As of:** 2026-12-24 03:21
+- **ID:** W019
+
+### #7 The last exploratory scripts run, or are retired
 *Claude tried the scripts that were not on Sean's list of 2026-12-23. None was changed.*
 - **Status:** Someday
 - **Goal:** G2
-- **What:** Seven scripts: four stop with an error, one asks a question that a hidden run cannot answer, and two gave no result. The list is under Item notes, W013.
+- **What:** Seven scripts: four stop with an error, one asks a question that a hidden run cannot answer, and two run on a small map but need too much time or memory at full size. The list is under Item notes, W013.
 - **Why:** They hold research examples, but no test uses them, so nobody notices when they stop.
 - **How:** Sean says which to keep; Claude repairs those.
 - **Then:** The kept ones run from start to end; the others go to the Archive folder.
@@ -112,7 +128,7 @@ Next IDs: Q030 · S001 · W018 · D010 · T001 · B015 · L001 · R001
 - **Sean's part:** Light: one choice
 - **Duration:** Claude 20 min (estimate)
 - **Can start:** someday
-- **As of:** 2026-12-23 21:45
+- **As of:** 2026-12-24 03:21
 - **ID:** W016
 
 ## Waiting on the user
@@ -133,7 +149,12 @@ Next IDs: Q030 · S001 · W018 · D010 · T001 · B015 · L001 · R001
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
-- **B014 The 3D demo and five 3D scripts still use the deprecated `fcn_visibility_graph_3d_global`, which can let an edge into an obstacle through a corner (as B013 did).** Found 2026-12-23 21:15 (`Project_BoundedAStar\scratch\claudeRun_b013Timing.m`). By reading, it also blocks some free edges (as B008 did). Not repaired; the work is the first card (W017). The demo's obstacle is a wall without an inside, so its route should not change; to be checked.
+- **B014 The 3D demo and five 3D scripts still use the deprecated `fcn_visibility_graph_3d_global`, which can let an edge into an obstacle through a corner (as B013 did).** Found 2026-12-23 21:15 (`Project_BoundedAStar\scratch\claudeRun_b013Timing.m`). **Fix:** the six files call `fcn_Visibility_3dGraphGlobal`; on branch `claude/2026-12-23-b014-3d-demo`, waits for the merge (MRG5). **Checked 2026-12-24, old and new graph in each script** (`scratch\claudeRun_b014*.m`):
+  - Demo (cost 11.193) and rectangle script (cost 21): graphs, routes and costs are equal.
+  - Goal sorting and thread-pulling, on 4 obstacles: run to their end, same route and cost, with 6 to 10 percent more edges. At full size both need too much time or memory.
+  - Potential field, small (full size) and large (4 obstacles): 14 and 144 more edges; both still stop later, at the planner call (W016).
+  - Against a separate calculation, no edge of either graph goes inside an obstacle, so these maps do not show the fault itself; `claudeRun_b013Timing.m` does.
+- **B015 The deprecated `fcn_algorithm_Astar3d` gives a wrong cost with several goals (as B007 did), and six 3D scripts call it.** Found by reading 2026-12-23, confirmed by running 2026-12-24 03:15 (`scratch\claudeRun_b015Repro.m`). **Repro:** the case of BUG 90007, two goals. **Expected:** cost 10. **Actual:** 9.2426; the route is right, and with one goal the cost is right too. Not repaired; card W019.
 - (B001 to B013 are closed; see Item notes.)
 
 ## Rules learned (to place into the kit)
@@ -159,7 +180,10 @@ Each bug below has a test that failed with the old code and passes now:
 - **B013 `fcn_Visibility_3dGraphGlobal` could let an edge into an obstacle through a corner, and stopped on some times.** Found 2026-12-23 06:05, while repairing B012, **closed 2026-12-23 21:41, merged as d736cd9.** Both 3D functions now share one check, `fcn_Visibility_3dEdgesThroughObstacles`, which has its own test (also moving and concave obstacles). **Guard:** BUG case 90013, which failed with the old code. **Same answers otherwise:** on three maps of up to 252 points, old and new graphs are equal edge for edge. **Speed:** 1.7 s instead of 3.6 s for 252 points. Two 3D scripts and several tests call this function; the 3D demo and the other 3D scripts call its deprecated older copy, `fcn_visibility_graph_3d_global` (B014). **Repro:** `Project_BoundedAStar\scratch\claudeRun_b012Global.m`, a standing box from (40,40) to (60,60). (1) Edge from (20,20) at time 0 to (60,60) at time 10, which meets the corner at exactly time 5, a time step. **Expected:** no edge. **Actual:** an edge. (2) A start at time 1.3, between the time steps, on the corner. **Expected:** a graph. **Actual:** an error at line 339. **Cause:** it tested only the middle of an edge, and found an obstacle only at times that are on its own grid.
 - **B012 `fcn_Visibility_3dGraphAddPoints` could let an edge pass through an obstacle.** Found 2026-12-23 05:24, **closed 2026-12-23 21:41, merged as d736cd9.** The obstacles are a new optional last input. Older calls still work, but they stay unsafe and show a warning. **Guard:** TEST case 20001 and BUG case 90012 in its test; both failed with the old function. **Independent check:** 9,212 edges of points at random places and times on four maps, none unsafe, none wrongly blocked (`scratch\claudeRun_b012Independent.m`).
 
+**All function tests again, 2026-12-24 03:20, after a MATLAB update** (R2025b Update 7): 37 test scripts, 398 sections pass, none fail (the animation test is left out, as before).
+
 Seen, not changed:
+- `fcn_Visibility_3dGraphGlobal` blocks some edges that only run along an obstacle's surface, and keeps others like them: 1,558 blocked on the map of `script_test_potential_field_hybrid_small`, where 6,661 edges that lie wholly on a surface are kept. The deprecated copy blocks the same number. This is safe, but a route may get slightly longer. (measured 2026-12-24, `scratch\claudeRun_b014CloseSmall.m`)
 - With several goals, `Astar3d` takes the first goal it can reach, which need not be the best one. (read) README3D.md describes the phantom goal as the way around this.
 - Medial axis: when the finish is ahead in the same corridor, replanning does not block the way straight to it (noted in the function).
 
@@ -189,7 +213,7 @@ They have no known answers: "runs" means only that no error came. Run in snapsho
 - `script_test_potential_field_hybrid` (line 110) and `..._small` (line 83): an old way of calling the 3D planner, without cost graph and heuristic.
 - `script_test_voronoi_planning_alt_paths_local` (line 45): gives the planner several start points at once.
 - `script_basic_map_gen_and_path_planning_starting_in_obstacle` (line 15): the map's stretch in the wrong place, as in the two basic scripts.
-- `script_test_3d_polytope_multiple_goal_sorting_heuristic` and `..._threadpulling`: no result; the first ran for more than 5 minutes.
+- `script_test_3d_polytope_multiple_goal_sorting_heuristic` and `..._threadpulling`: run to their end on a map cut to 4 obstacles (2026-12-24). At full size the first ran for more than 5 minutes; three full-size 3D scripts at once ran out of memory on 2026-12-23.
 
 ### W003: baseline of the test suite, 2026-12-22 23:23
 Run hidden in `Project_BoundedAStar\scratch\w003_copy\BoundedAStar`, code as in commit 406ef29, MATLAB R2025b, with DebugTools_2026_12_14, MapGenClass_v2025_11_21, VGraph_v2025_11_21, PathClass_v2026_06_01, PlotRoad_v2026_12_20, GeometryClass_v2026_06_01 (326.7 MB on disk). Failures are recorded, not fixed (D006).

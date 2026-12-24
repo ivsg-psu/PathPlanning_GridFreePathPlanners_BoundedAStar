@@ -154,7 +154,7 @@ Files read: 191. Caller-callee pairs: 696. "(text)" marks a name found only insi
 
 **`fcn_visibility_graph_3d_global`**
 - calls: `TriangleRayIntersection`, `fcn_interpolate_polytopes_in_time`
-- called by: `fcn_visibility_graph_3d_add_points`, `script_demo_fcn_BoundedAStar_Astar3d`, `script_test_3d`, `script_test_3d_polytope_multiple_goal_sorting_heuristic`, `script_test_3d_polytope_multiple_threadpulling`, `script_test_3d_rectangle`, `script_test_potential_field_hybrid`, `script_test_potential_field_hybrid_small`
+- called by: `fcn_visibility_graph_3d_add_points`, `script_test_3d`
 
 **`fcn_visibility_line_polytope_intersections`**
 - calls: nothing
@@ -300,7 +300,7 @@ Files read: 191. Caller-callee pairs: 696. "(text)" marks a name found only insi
 
 **`fcn_Visibility_3dGraphGlobal`**
 - calls: `TriangleRayIntersection`, `fcn_DebugTools_checkInputsToFunctions`, `fcn_Visibility_3dEdgesThroughObstacles`
-- called by: `fcn_Visibility_3dGraphAddPoints`, `fcn_visibility_graph_3d_global` (text), `script_test_3d_polytope`, `script_test_3d_polytope_multiple`, `script_test_fcn_BoundedAStar_Astar3d`, `script_test_fcn_BoundedAStar_animateTimespacePathPlan`, `script_test_fcn_BoundedAStar_checkReachability`, `script_test_fcn_BoundedAStar_createPhantomGoal`, `script_test_fcn_Visibility_3dGraphAddPoints`, `script_test_fcn_Visibility_3dGraphGlobal`
+- called by: `fcn_Visibility_3dGraphAddPoints`, `fcn_visibility_graph_3d_global` (text), `script_demo_fcn_BoundedAStar_Astar3d`, `script_test_3d_polytope`, `script_test_3d_polytope_multiple`, `script_test_3d_polytope_multiple_goal_sorting_heuristic`, `script_test_3d_polytope_multiple_threadpulling`, `script_test_3d_rectangle`, `script_test_fcn_BoundedAStar_Astar3d`, `script_test_fcn_BoundedAStar_animateTimespacePathPlan`, `script_test_fcn_BoundedAStar_checkReachability`, `script_test_fcn_BoundedAStar_createPhantomGoal`, `script_test_fcn_Visibility_3dGraphAddPoints`, `script_test_fcn_Visibility_3dGraphGlobal`, `script_test_potential_field_hybrid`, `script_test_potential_field_hybrid_small`
 
 **`fcn_animate_timespace_path_plan`**
 - calls: `gif`

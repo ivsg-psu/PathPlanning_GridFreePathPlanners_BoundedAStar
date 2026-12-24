@@ -7,6 +7,9 @@
 % -- removed addpath calls
 % -- removed calls to fcn_check_reachability,
 %    % replaced with fcn_BoundedAStar_checkReachability
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Replaced the deprecated fcn_visibility_graph_3d_global with
+%   % fcn_Visibility_3dGraphGlobal (bug B014)
 
 % addpath 'C:\Users\sjhar\OneDrive\Desktop\TriangleRayIntersection'
 % addpath 'C:\Users\sjhar\OneDrive\Desktop\gif\gif'
@@ -93,7 +96,7 @@ end
 
 %% set speed limit and form visibility graph
 speed_limit = 0.12;
-vgraph = fcn_visibility_graph_3d_global(verts, start, finish, all_surfels, speed_limit, time_space_polytopes, dt);
+vgraph = fcn_Visibility_3dGraphGlobal(verts, start, finish, all_surfels, speed_limit, time_space_polytopes, dt);
 
 num_starts = size(start,1);
 num_finishes = size(finish,1);
