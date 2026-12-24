@@ -690,6 +690,8 @@
 %   %   % again
 %   % * script_planning_performed_on_drawn_map (not run: it needs a script that
 %   %   % does not exist)
+% - Moved 15 more deprecated functions to Archive, which is off the path. No
+%   % current code calls them; Archive/README.md lists what replaced each
 
 % TO-DO:
 % 2025_07_28 - Sean Brennan

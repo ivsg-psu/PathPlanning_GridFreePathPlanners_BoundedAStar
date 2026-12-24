@@ -1,5 +1,5 @@
 # Work queue: BoundedAStar   (updated 2026-12-24)
-Next IDs: Q030 · S001 · W020 · D011 · T001 · B018 · L002 · R001
+Next IDs: Q030 · S001 · W021 · D012 · T001 · B021 · L002 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -14,7 +14,7 @@ Next IDs: Q030 · S001 · W020 · D011 · T001 · B018 · L002 · R001
 - **VGraph** (draft): the separate repo that now holds the 2D visibility graph functions.
 
 ## Priorities
-*As of: 2026-12-24 14:56*
+*As of: 2026-12-24 17:42*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The 3D demo and the 3D scripts use the repaired visibility function and planner
@@ -34,7 +34,23 @@ Next IDs: Q030 · S001 · W020 · D011 · T001 · B018 · L002 · R001
 - **As of:** 2026-12-24 14:18
 - **ID:** W017, W018, W019
 
-### #2 Sean has a plan for moving the supporting functions to the repos of their methods
+### #2 The 2D A\* planner stops when there is no route, and reports the right cost
+*AStar's session tried the functions it is to receive, and found faults in them (request REQ_AStar_W014). Claude confirmed three by running them. The rank is Claude's proposal.*
+- **Status:** Now
+- **Goal:** G2
+- **What:** Bugs B018, B019 and B020 (under Bugs), in `fcn_BoundedAStar_Astar` and `fcn_BoundedAStar_generateCostGraph`.
+- **Why:** A script that calls the planner on a map without a route never ends, and a reported cost can be too low.
+- **How:** Tests first. The first two repairs are the ones made in `Astar3d` on 2026-12-23. The other choice is to leave them for the move to AStar's repo.
+- **Then:** Claude writes Done in AStar's receipt.
+- **Next by:** Sean
+- **Next:** Say go, or leave them for the move.
+- **Sean's part:** Light: one choice
+- **Duration:** Claude 10 min (estimate)
+- **Can start:** now
+- **As of:** 2026-12-24 17:42
+- **ID:** W020
+
+### #3 Sean has a plan for moving the supporting functions to the repos of their methods
 *The Kit asked for this plan. Sean answered its questions on 2026-12-23, and the functions are sorted into staging folders in this repo. Nothing has moved to another repo.*
 - **Status:** Now
 - **Goal:** request from _Kit; also G3 (draft)
@@ -50,7 +66,7 @@ Next IDs: Q030 · S001 · W020 · D011 · T001 · B018 · L002 · R001
 - **As of:** 2026-12-23 21:45
 - **ID:** W004
 
-### #3 Nothing left over from BoundaryXP is here by accident
+### #4 Nothing left over from BoundaryXP is here by accident
 *BoundaryXP lives in its own repo (Sean, 2026-12-23). Claude has listed what is left of it here; nothing is removed.*
 - **Status:** Now
 - **Goal:** G3 (draft)
@@ -66,7 +82,7 @@ Next IDs: Q030 · S001 · W020 · D011 · T001 · B018 · L002 · R001
 - **As of:** 2026-12-23 21:45
 - **ID:** W002
 
-### #4 The test suite runs every test it should, and its root-folder check passes
+### #5 The test suite runs every test it should, and its root-folder check passes
 *The suite finds a test for all six functions directly in `Functions/` since the last one got its full name back (Sean, D010), and that test checks results now (it found B017). The whole suite ran on 2026-12-24: 86 sections pass, none fail. One check is left.*
 - **Status:** Blocked
 - **Goal:** G2
@@ -83,7 +99,7 @@ Next IDs: Q030 · S001 · W020 · D011 · T001 · B018 · L002 · R001
 - **As of:** 2026-12-24 14:42
 - **ID:** W003
 
-### #5 MapGen repairs three small faults that stop scripts here
+### #6 MapGen repairs three small faults that stop scripts here
 *Found while repairing the exploratory scripts. The request went to MapGen on 2026-12-23; there is no receipt yet.*
 - **Status:** Blocked
 - **Goal:** G2
@@ -100,7 +116,7 @@ Next IDs: Q030 · S001 · W020 · D011 · T001 · B018 · L002 · R001
 - **As of:** 2026-12-23 21:45
 - **ID:** W014
 
-### #6 The last exploratory scripts run, or are retired
+### #7 The last exploratory scripts run, or are retired
 *Claude tried the scripts that were not on Sean's list of 2026-12-23. The two potential-field scripts have run since the repair of B015, and the one that starts inside an obstacle since it uses the current planner; the others are unchanged.*
 - **Status:** Someday
 - **Goal:** G2
@@ -124,7 +140,7 @@ Next IDs: Q030 · S001 · W020 · D011 · T001 · B018 · L002 · R001
 - **Q008** Which related repos may Claude read on this PC, and at which full paths? Candidates: MapGenClassLibrary, PathClassLibrary, PlotRoad, GeomClassLibrary, DebugTools. Goes in CLAUDE.local.md. Not needed so far: the installed releases in the scratch copy were enough.
 
 ### Reviews
-- `Archive/README.md`: 23 old functions, one row each, for Sean's review (Q017, D009). Nothing is deleted before that.
+- `Archive/README.md`: 38 old functions, one row each, for Sean's review (Q017, D009, D011). Nothing is deleted before that.
 - `Project_BoundedAStar\delete_ready.txt`: 53 of Claude's old test copies, about 1.7 GB, all still there. Sean runs the kit's clean-up script when it suits.
 
 ### Tests to run
@@ -145,6 +161,9 @@ Next IDs: Q030 · S001 · W020 · D011 · T001 · B018 · L002 · R001
 - **B017 The bounded planner could find no route, although there was one.** Found 2026-12-24 at about 14:36 by the first cases with known answers (W003). **Repro:** one long wall with corners (50,-100), (51,50), (50,200), (49,50), start (0,50), finish (100,50). **Expected:** a route of 316.23 past one end. **Actual:** no route. **Cause:** the line meets the wall exactly in its side corners. `fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath` then stops inside its `try` and falls back on twice the straight distance, here 200, which is less than the best route; the planner searches only up to that. A second form: when the failure comes after the first obstacle, it doubled only the rest of the line and gave 80 where the straight line alone is 100 (the planner still found the best route on that map). **Fix (waits for the merge):** the fallback is the straight line plus half of every crossed obstacle's perimeter, and at least twice the straight line. That is always long enough when obstacles do not overlap. **Guard:** BUG case 90017, which failed before.
   - **Checked:** four wrong versions of the function, made on purpose, each fail the new test; 392 lines through a random map agree with a separate calculation (`scratch\claudeRun_b017After.m`, `claudeRun_w003Bound.m`). All function tests: 413 sections pass, none fail (the animation test is left out).
   - **Not changed:** the deprecated copy `fcn_bounding_ellipse_min_perimeter_path` has the same fallback (read, not run); only the deprecated planner uses it, and no current code calls that since 14:56 (Sean's go). Four scripts moved to the current planner, with the same routes and costs, old and new side by side (`scratch\claudeRun_b018Setups.m`, `...Inside.m`, `...Fourth.m`). The drawn-map script was run only with a one-box map in place of its missing helper script.
+- **B018 `fcn_BoundedAStar_Astar` never ends when there is no route.** Reported 2026-12-24 14:02 by AStar (its W014), confirmed here at 17:42 (`scratch\claudeRun_w020Claims.m`: still running after 15 s). **Cause:** the loop goes on while some point is not open, which stays true when every point has been tried. **Expected:** cost inf and an empty route, as `Astar3d` gives. Not repaired; card W020.
+- **B019 `fcn_BoundedAStar_Astar` takes the cost of the last leg from the heuristic, not from the cost graph** (as B007 did). Same source, confirmed. **Repro:** heuristic of zeros, route through point 1. **Expected:** 10. **Actual:** 5. Not repaired; card W020.
+- **B020 `fcn_BoundedAStar_generateCostGraph` stops when given a figure number:** "Unrecognized function or variable 'costgraph'" (line 220). Same source, confirmed. Not repaired; card W020.
 - (B001 to B013 are closed; see Item notes.)
 
 ## Rules learned (to place into the kit)
@@ -174,7 +193,7 @@ Each bug below has a test that failed with the old code and passes now:
 
 Seen, not changed:
 - `fcn_Visibility_3dGraphGlobal` blocks some edges that only run along an obstacle's surface, and keeps others like them: 1,558 blocked on the map of `script_test_potential_field_hybrid_small`, where 6,661 edges that lie wholly on a surface are kept. The deprecated copy blocks the same number. This is safe, but a route may get slightly longer. (measured 2026-12-24, `scratch\claudeRun_b014CloseSmall.m`)
-- With several goals, `Astar3d` takes the first goal it can reach, which need not be the best one. (read) README3D.md describes the phantom goal as the way around this.
+- With several goals, `Astar3d` takes the first goal it can reach, which need not be the best one. (read) README3D.md describes the phantom goal as the way around this. AStar measured it (its W014, not repeated here): the best of 3 goals missed on 185 of 800 random graphs, with the phantom goal on none.
 - Medial axis: when the finish is ahead in the same corridor, replanning does not block the way straight to it (noted in the function).
 
 ### W002: what is left from BoundaryXP, 2026-12-23 05:28
