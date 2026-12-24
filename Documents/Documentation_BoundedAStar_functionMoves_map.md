@@ -2,7 +2,7 @@
 
 Made from the code by `claudeRun_w004DependencyMap.m`; how it works is in `Documentation_BoundedAStar_functionMoves.md`, section 2. Run it again after a move and compare with git.
 
-Files read: 189. Caller-callee pairs: 691. "(text)" marks a name found only inside quotes, such as a warning. "missing" means neither this repo nor the six installed libraries has it.
+Files read: 191. Caller-callee pairs: 696. "(text)" marks a name found only inside quotes, such as a warning. "missing" means neither this repo nor the six installed libraries has it.
 
 ## Functions
 
@@ -268,7 +268,7 @@ Files read: 189. Caller-callee pairs: 691. "(text)" marks a name found only insi
 
 **`fcn_BoundedAStar_interpolatePolytopesInTime`**
 - calls: `fcn_BoundedAStar_makeTriangularSurfelsFromFacets`
-- called by: `fcn_Visibility_3dGraphGlobal`, `fcn_interpolate_polytopes_in_time` (text), `script_test_3d_polytope`, `script_test_3d_polytope_multiple`, `script_test_fcn_BoundedAStar_Astar3d`, `script_test_fcn_BoundedAStar_animateTimespacePathPlan`, `script_test_fcn_BoundedAStar_checkReachability`, `script_test_fcn_BoundedAStar_createPhantomGoal`, `script_test_fcn_BoundedAStar_interpolatePolytopesInTime`, `script_test_fcn_Visibility_3dGraphAddPoints`, `script_test_fcn_Visibility_3dGraphGlobal`
+- called by: `fcn_interpolate_polytopes_in_time` (text), `script_test_3d_polytope`, `script_test_3d_polytope_multiple`, `script_test_fcn_BoundedAStar_Astar3d`, `script_test_fcn_BoundedAStar_animateTimespacePathPlan`, `script_test_fcn_BoundedAStar_checkReachability`, `script_test_fcn_BoundedAStar_createPhantomGoal`, `script_test_fcn_BoundedAStar_interpolatePolytopesInTime`, `script_test_fcn_Visibility_3dGraphAddPoints`, `script_test_fcn_Visibility_3dGraphGlobal`
 
 **`fcn_BoundedAStar_interpolateRouteInTime`**
 - calls: nothing
@@ -290,12 +290,16 @@ Files read: 189. Caller-callee pairs: 691. "(text)" marks a name found only insi
 - calls: nothing
 - called by: `fcn_BoundedAStar_interpolatePolytopesInTime`, `fcn_BoundedAStar_makeFacetsFromVerts`, `fcn_make_triangular_surfels_from_facets` (text), `script_test_3d_polytope`, `script_test_3d_polytope_multiple`, `script_test_fcn_BoundedAStar_Astar3d`, `script_test_fcn_BoundedAStar_animateTimespacePathPlan`, `script_test_fcn_BoundedAStar_checkReachability`, `script_test_fcn_BoundedAStar_interpolatePolytopesInTime`, `script_test_fcn_BoundedAStar_interpolateRouteInTime`, `script_test_fcn_BoundedAStar_makeTriangularSurfelsFromFacets`, `script_test_fcn_Visibility_3dGraphAddPoints`, `script_test_fcn_Visibility_3dGraphGlobal`
 
+**`fcn_Visibility_3dEdgesThroughObstacles`**
+- calls: `TriangleRayIntersection`
+- called by: `fcn_Visibility_3dGraphAddPoints`, `fcn_Visibility_3dGraphGlobal`, `script_test_fcn_Visibility_3dEdgesThroughObstacles`
+
 **`fcn_Visibility_3dGraphAddPoints`**
-- calls: `TriangleRayIntersection`, `fcn_DebugTools_checkInputsToFunctions`, `fcn_Visibility_3dGraphGlobal`
+- calls: `TriangleRayIntersection`, `fcn_DebugTools_checkInputsToFunctions`, `fcn_Visibility_3dEdgesThroughObstacles`, `fcn_Visibility_3dGraphGlobal`
 - called by: `fcn_visibility_graph_3d_add_points` (text), `script_test_fcn_Visibility_3dGraphAddPoints`
 
 **`fcn_Visibility_3dGraphGlobal`**
-- calls: `TriangleRayIntersection`, `fcn_BoundedAStar_interpolatePolytopesInTime`, `fcn_DebugTools_checkInputsToFunctions`
+- calls: `TriangleRayIntersection`, `fcn_DebugTools_checkInputsToFunctions`, `fcn_Visibility_3dEdgesThroughObstacles`
 - called by: `fcn_Visibility_3dGraphAddPoints`, `fcn_visibility_graph_3d_global` (text), `script_test_3d_polytope`, `script_test_3d_polytope_multiple`, `script_test_fcn_BoundedAStar_Astar3d`, `script_test_fcn_BoundedAStar_animateTimespacePathPlan`, `script_test_fcn_BoundedAStar_checkReachability`, `script_test_fcn_BoundedAStar_createPhantomGoal`, `script_test_fcn_Visibility_3dGraphAddPoints`, `script_test_fcn_Visibility_3dGraphGlobal`
 
 **`fcn_animate_timespace_path_plan`**

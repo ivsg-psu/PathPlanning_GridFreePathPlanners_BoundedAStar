@@ -1,5 +1,5 @@
 # Work queue: BoundedAStar   (updated 2026-12-23)
-Next IDs: Q029 · S001 · W017 · D010 · T001 · B013 · L001 · R001
+Next IDs: Q029 · S001 · W017 · D010 · T001 · B015 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -14,7 +14,7 @@ Next IDs: Q029 · S001 · W017 · D010 · T001 · B013 · L001 · R001
 - **VGraph** (draft): the separate repo that now holds the 2D visibility graph functions.
 
 ## Priorities
-*As of: 2026-12-23 05:28*
+*As of: 2026-12-23 05:33*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 Sean has a plan for moving the supporting functions to the repos of their methods
@@ -68,24 +68,7 @@ Next IDs: Q029 · S001 · W017 · D010 · T001 · B013 · L001 · R001
 - **As of:** 2026-12-23 05:28
 - **ID:** W003
 
-### #4 HighSpeedSteadyState knows that its new names are in the README
-*Its request REQ_HighSpeedSteadyState_W006 is done on the night branch; the receipt says Done once Sean has merged it.*
-- **Status:** Waiting
-- **Goal:** G1; request from HighSpeedSteadyState
-- **What:** Write "Done" with the commit into the receipt.
-- **Why:** The sender closes its item on it.
-- **How:** One line in the receipt.
-- **Then:** Finished. Which planner it should call later depends on W004.
-- **Next by:** Claude
-- **Next:** After the merge, write the line.
-- **Sean's part:** Unattended
-- **Duration:** Claude 1 min (estimate)
-- **Can start:** after the merge
-- **Waits on:** the merge
-- **As of:** 2026-12-23 05:28
-- **ID:** W012
-
-### #5 MapGen repairs three small faults that stop scripts here
+### #4 MapGen repairs three small faults that stop scripts here
 *Found while repairing the exploratory scripts. Request REQ_BoundedAStar_W014 is in MapGen's mailbox.*
 - **Status:** Blocked
 - **Goal:** G2
@@ -102,7 +85,7 @@ Next IDs: Q029 · S001 · W017 · D010 · T001 · B013 · L001 · R001
 - **As of:** 2026-12-23 05:28
 - **ID:** W014
 
-### #6 The last exploratory scripts run, or are retired
+### #5 The last exploratory scripts run, or are retired
 *Seen while trying the scripts that were not on Sean's list of 2026-12-23. None was changed.*
 - **Status:** Someday
 - **Goal:** G2
@@ -135,8 +118,10 @@ Next IDs: Q029 · S001 · W017 · D010 · T001 · B013 · L001 · R001
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
-- **B012 `fcn_Visibility_3dGraphAddPoints` can let an edge pass through an obstacle.** Found 2026-12-23 05:24. Not repaired: it needs a new input, the polytopes, so Sean decides. **Repro:** add the corner (40, 40) of a box as a new point (`Project_BoundedAStar\scratch\claudeRun_b007Old.m`). **Expected:** no edge to the opposite corner, as `fcn_Visibility_3dGraphGlobal` says. **Actual:** an edge. Only its own test calls this function.
-- (B006 to B011 are repaired on the night branch and close with its merge; see Item notes.)
+- **B014 The 3D demo and five 3D scripts still use the deprecated `fcn_visibility_graph_3d_global`, which has the fault of B013.** Found 2026-12-23 21:15 (`Project_BoundedAStar\scratch\claudeRun_b013Timing.m`): the edge in through a corner is there. By reading, it also has B008. Not repaired; Sean decides. **Likely fix:** let the six scripts call `fcn_Visibility_3dGraphGlobal`; the inputs are the same. The demo's obstacle is a wall without an inside, so its route should not change; to be checked.
+- **B013 `fcn_Visibility_3dGraphGlobal` could let an edge into an obstacle through a corner, and stopped on some times.** Found 2026-12-23 06:05, while repairing B012, **repaired 2026-12-23 21:19 on `claude/2026-12-23-after-night`; closes with its merge.** Both 3D functions now share one check, `fcn_Visibility_3dEdgesThroughObstacles`, which has its own test (also moving and concave obstacles). **Guard:** BUG case 90013, which failed with the old code. **Same answers otherwise:** on three maps of up to 252 points, old and new graphs are equal edge for edge. **Speed:** 1.7 s instead of 3.6 s for 252 points. Two 3D scripts and several tests call this function; the 3D demo and the other 3D scripts call its deprecated older copy, `fcn_visibility_graph_3d_global` (B014). **Repro:** `Project_BoundedAStar\scratch\claudeRun_b012Global.m`, a standing box from (40,40) to (60,60). (1) Edge from (20,20) at time 0 to (60,60) at time 10, which meets the corner at exactly time 5, a time step. **Expected:** no edge. **Actual:** an edge. (2) A start at time 1.3, between the time steps, on the corner. **Expected:** a graph. **Actual:** an error at line 339. **Cause:** it tested only the middle of an edge, and found an obstacle only at times that are on its own grid.
+- **B012 `fcn_Visibility_3dGraphAddPoints` could let an edge pass through an obstacle.** Found 2026-12-23 05:24, **repaired 2026-12-23 06:08 on `claude/2026-12-23-after-night`; closes with its merge.** The obstacles are a new optional last input. Older calls still work, but they stay unsafe and show a warning. **Guard:** TEST case 20001 and BUG case 90012 in its test; both failed with the old function. **Independent check:** 9,212 edges of points at random places and times on four maps, none unsafe, none wrongly blocked (`scratch\claudeRun_b012Independent.m`).
+- (B006 to B011 closed 2026-12-23 05:33, merged as 928ae33; see Item notes.)
 
 ## Rules learned (to place into the kit)
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
@@ -154,7 +139,7 @@ Each bug below has a test that failed with the old code and passes now:
 - **B001** (route through obstacles) **closed 2026-12-23 04:59:** VGraph_v2026_12_23 is released; with it, 134 sections of the planner's tests pass and none fail. (`scratch\claudeRun_b001Release.m`)
 - **B006** (two failing 3D tests): (1) the `Astar3d` demo case gave 3D obstacles to the 2D visibility function; it uses the 3D one now, and checks its route. (2) The `3dGraphGlobal` demo case stopped on purpose, with the message that not all vertices see each other. That is right, not an error: two points at the same time cannot be joined, and the speed limit removes others.
 - **B007** With several goals, `fcn_BoundedAStar_Astar3d` could give a cost that belongs to another goal than the one reached. Example in the test: 10 is right, the old code gave 9.24.
-- **B008** `fcn_Visibility_3dGraphGlobal` (and `3dGraphAddPoints`) blocked some free edges, because its tolerance was smaller than the rounding error. On a map of 100 by 100 with three obstacles, 10 to 108 of about 400 to 1400 free edges were blocked; now none. It never allowed an edge through an obstacle. Test: every edge is compared with an independent calculation.
+- **B008** `fcn_Visibility_3dGraphGlobal` (and `3dGraphAddPoints`) blocked some free edges, because its tolerance was smaller than the rounding error. On a map of 100 by 100 with three obstacles, 10 to 108 of about 400 to 1400 free edges were blocked; now none. In that check it allowed no edge through an obstacle; a rare case that it does allow was found later (B013). Test: every edge is compared with an independent calculation.
 - **B009** The medial-axis planner stopped with an error when the start, finish or replanning point was nearest to a junction of corridors.
 - **B010** `fcn_MedialAxis_replanWrapper` did not block the corridor when the first route had started inside it: the new route went back to the junction and through the blocked corridor.
 - **B011** `fcn_Visibility_3dGraphAddPoints` stopped with an error when two of the added points could see each other. (Seen failing in a run before the repair; the test was written after it.)
@@ -202,6 +187,8 @@ Run hidden in `Project_BoundedAStar\scratch\w003_copy\BoundedAStar`, code as in 
 The sections that did not pass, and why, are in this file's version of commit c178482. All of them are repaired since (B001, W009).
 
 ## Finished (newest first)
+- 2026-12-23 W012 HighSpeedSteadyState's request REQ_HighSpeedSteadyState_W006 is Done (receipt in its mailbox). Which planner it should call later depends on W004.
+- 2026-12-23 MRG3, the night branch, merged as 928ae33; "night branch" below means this commit.
 - 2026-12-23 W015 First tests for all 11 medial-axis functions, with answers worked out by hand (night branch). They found B009 and B010.
 - 2026-12-23 W013 Nine exploratory scripts repaired (night branch); two of them wait for MapGen (W014).
 - 2026-12-23 W001 README.md and README3D.md name functions, folders and libraries that exist today; every name was looked up (night branch).

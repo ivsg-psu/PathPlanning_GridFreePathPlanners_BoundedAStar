@@ -12,6 +12,9 @@
 % -- fixed bug with failed assertions in DEMO case 1
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Added BUG case 90011: two added points that see each other (bug B011)
+% - Added TEST case 20001 (the same graph as fcn_Visibility_3dGraphGlobal) and
+%   % BUG case 90012 (edges through the inside of an obstacle, bug B012)
+% - Gives the obstacles as the new last input
 
 % TO DO:
 % -- set up fast mode tests
@@ -80,7 +83,7 @@ vgraph = fcn_Visibility_3dGraphGlobal(verts, start, finish, all_surfels, speed_l
 
 % Add new points to map
 new_pts = [80 40 10; 50 15 0];
-new_vgraph = fcn_Visibility_3dGraphAddPoints(verts, start, finish, all_surfels, speed_limit, new_pts, vgraph, (fig_num));
+new_vgraph = fcn_Visibility_3dGraphAddPoints(verts, start, finish, all_surfels, speed_limit, new_pts, vgraph, (fig_num), (time_space_polytopes));
 
 sgtitle(titleString, 'Interpreter','none');
 
@@ -114,11 +117,34 @@ assert(isequal(get(gcf,'Number'),fig_num));
 close all;
 fprintf(1,'Figure: 2XXXXXX: TEST mode cases\n');
 
-%% TEST case: zero gap between polytopes
+%% TEST case: adding points later gives the same graph as having them from the start
 fig_num = 20001;
-titleString = sprintf('TEST case: zero gap between polytopes');
+titleString = sprintf('TEST case: adding points later gives the same graph as having them from the start');
 fprintf(1,'Figure %.0f: %s\n',fig_num, titleString);
-figure(fig_num); clf;
+
+rng(1);
+polytopes = fcn_MapGen_generatePolysFromSeedGeneratorNames('haltonset', [1 25],[], ([100 100]), (-1));
+polytopes = fcn_MapGen_polytopesDeleteByAABB( polytopes, [0.1 0.1 99.9 99.9], (-1));
+polytopes = fcn_MapGen_polytopesShrinkEvenly(polytopes, 2.5, (-1));
+polytopes = polytopes(1:3);
+start  = [0 0.5 0];
+finish = [70 20 20];
+for max_translation_distance = [0 5] % standing still, then moving
+    time_space_polytopes = fcn_BoundedAStar_makeTimespacePolyhedrafromPolygons(polytopes, max_translation_distance, 20);
+    time_space_polytopes = fcn_BoundedAStar_makeFacetsFromVerts(time_space_polytopes);
+    all_surfels = fcn_BoundedAStar_makeTriangularSurfelsFromFacets(time_space_polytopes);
+    [verts, time_space_polytopes] = fcn_BoundedAStar_interpolatePolytopesInTime(time_space_polytopes,5);
+    verts = verts(:,1:3);
+    % Two points in free space, and four at corners of obstacles
+    new_pts = [80 40 10; 50 15 0; verts([1 12 40 61],:)];
+    for speed_limit = [5 1000]
+        old_vgraph = fcn_Visibility_3dGraphGlobal(verts, start, finish, all_surfels, speed_limit, time_space_polytopes, 5, (-1));
+        new_vgraph = fcn_Visibility_3dGraphAddPoints(verts, start, finish, all_surfels, speed_limit, new_pts, old_vgraph, (-1), (time_space_polytopes));
+        % The points are in the same order when they are given as more finish points
+        expected = fcn_Visibility_3dGraphGlobal(verts, start, [finish; new_pts], all_surfels, speed_limit, time_space_polytopes, 5, (-1));
+        assert(isequal(new_vgraph,expected));
+    end
+end
 
 
 %% Fast Mode Tests
@@ -230,7 +256,7 @@ old_vgraph = fcn_Visibility_3dGraphGlobal(old_verts, start, finish, all_surfels,
 
 % Both points are left of the box, one a second after the other
 new_pts = [10 50 1; 10 20 2];
-new_vgraph = fcn_Visibility_3dGraphAddPoints(old_verts, start, finish, all_surfels, speed_limit, new_pts, old_vgraph, (-1));
+new_vgraph = fcn_Visibility_3dGraphAddPoints(old_verts, start, finish, all_surfels, speed_limit, new_pts, old_vgraph, (-1), (dense_box));
 
 Nold = size(old_vgraph,1);
 assert(isequal(size(new_vgraph),[Nold+2 Nold+2]));
@@ -239,6 +265,48 @@ assert(new_vgraph(Nold+2,Nold+1)==0);        % ... but nothing goes back in time
 finish_id = size(old_verts,1)+2;
 assert(new_vgraph(Nold+1,finish_id)==0);     % the box hides the finish from the first
 assert(new_vgraph(Nold+2,finish_id)==1);     % the second sees it, past the box
+
+%% BUG case: no edge goes through the inside of an obstacle (B012)
+fig_num = 90012;
+fprintf(1,'Figure: %.0f: BUG case, edges through the inside of a box\n',fig_num);
+
+% The same standing box as above, from (40,40) to (60,60)
+box_vertices = [40 40; 60 40; 60 60; 40 60; 40 40];
+box_polytope = fcn_MapGen_polytopesFillFieldsFromVertices(struct('vertices',box_vertices));
+moving_box = fcn_BoundedAStar_makeTimespacePolyhedrafromPolygons(box_polytope, 0, 20);
+moving_box = fcn_BoundedAStar_makeFacetsFromVerts(moving_box);
+all_surfels = fcn_BoundedAStar_makeTriangularSurfelsFromFacets(moving_box);
+[old_verts, dense_box] = fcn_BoundedAStar_interpolatePolytopesInTime(moving_box,5);
+old_verts = old_verts(:,1:3);
+start  = [0 50 0];
+finish = [100 50 20];
+speed_limit = 1000;
+old_vgraph = fcn_Visibility_3dGraphGlobal(old_verts, start, finish, all_surfels, speed_limit, dense_box, 5, (-1));
+
+new_pts = [
+    40 40 0       % 1: a corner of the box
+    40 40 1.3     % 2: the same corner, at a time between the time steps
+    20 20 0       % 3: outside, on the line through two opposite corners
+    60 60 7.1];   % 4: the opposite corner, between the time steps
+new_vgraph = fcn_Visibility_3dGraphAddPoints(old_verts, start, finish, all_surfels, speed_limit, new_pts, old_vgraph, (-1), (dense_box));
+
+new_ids    = size(old_vgraph,1) + (1:4);
+opposite5  = find(ismember(old_verts,[60 60 5],'rows'),1);
+opposite10 = find(ismember(old_verts,[60 60 10],'rows'),1);
+beside5    = find(ismember(old_verts,[60 40 5],'rows'),1);
+assert(new_vgraph(new_ids(1),opposite5)==0);   % along the diagonal, inside
+assert(new_vgraph(new_ids(2),opposite5)==0);
+assert(new_vgraph(new_ids(1),new_ids(4))==0);  % the same, between two added points
+assert(new_vgraph(new_ids(3),opposite10)==0);  % enters through the corner, at time 5
+assert(new_vgraph(new_ids(1),beside5)==1);     % along a wall is allowed
+assert(new_vgraph(new_ids(3),new_ids(2))==1);  % up to the corner is allowed
+
+% The older call, without the obstacles, still works, but warns
+lastwarn('');
+old_style_vgraph = fcn_Visibility_3dGraphAddPoints(old_verts, start, finish, all_surfels, speed_limit, new_pts, old_vgraph, (-1));
+[~, warningID] = lastwarn;
+assert(strcmp(warningID,'BoundedAStar:Visibility3dGraphAddPoints:noPolytopes'));
+assert(isequal(size(old_style_vgraph),size(new_vgraph)));
 
 %% Fail conditions
 if 1==0

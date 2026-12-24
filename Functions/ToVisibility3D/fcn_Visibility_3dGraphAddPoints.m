@@ -8,7 +8,7 @@ function new_vgraph = fcn_Visibility_3dGraphAddPoints(old_verts, start, finish, 
 % in time or traverse too much distance in too short of a time
 %
 % FORMAT:
-% new_vgraph = fcn_Visibility_3dGraphAddPoints(verts, start, finish, all_surfels, speed_limit, new_pts, old_vgraph, (fig_num))
+% new_vgraph = fcn_Visibility_3dGraphAddPoints(verts, start, finish, all_surfels, speed_limit, new_pts, old_vgraph, (fig_num), (time_space_polytopes))
 %
 % INPUTS:
 %
@@ -28,9 +28,9 @@ function new_vgraph = fcn_Visibility_3dGraphAddPoints(old_verts, start, finish, 
 %       running without a speed limit creates an XYZ visibility graph rather than XYT where traversal is possible
 %       backwards in time i.e. decreasing in z
 %
-%    new_pts:
+%    new_pts: matrix of the points to add, where each row is a point (x,y,t)
 %
-%    old_vgraph:
+%    old_vgraph: the visibility graph of the points so far: verts, then start, then finish
 %
 %    (optional inputs)
 %
@@ -39,6 +39,12 @@ function new_vgraph = fcn_Visibility_3dGraphAddPoints(old_verts, start, finish, 
 %       up code to maximize speed. As well, if given, this forces the
 %       variable types to be displayed as output and as well makes the input
 %       check process verbose
+%
+%    time_space_polytopes: the obstacles, as a structure with the field
+%       vertices (columns x, y, t and vertex id). Without it, edges through
+%       the inside of an obstacle cannot be found, such as the diagonal
+%       between two of its corners: THE GRAPH IS THEN NOT SAFE, and a warning
+%       says so
 %
 %
 % OUTPUTS:
@@ -49,6 +55,9 @@ function new_vgraph = fcn_Visibility_3dGraphAddPoints(old_verts, start, finish, 
 % DEPENDENCIES:
 %
 % fcn_DebugTools_checkInputsToFunctions
+% fcn_Visibility_3dGraphGlobal
+% fcn_Visibility_3dEdgesThroughObstacles
+% TriangleRayIntersection
 %
 % Also, surfels can be created from polytopes using fcn_BoundedAStar_makeTriangularSurfelsFromFacets and
 % vertices can be interpolated in t using fcn_BoundedAStar_interpolatePolytopesInTime
@@ -77,12 +86,12 @@ function new_vgraph = fcn_Visibility_3dGraphAddPoints(old_verts, start, finish, 
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Fixed bug B008: the tolerance for "the ray only touches a vertex" was
 %   % smaller than the rounding error, which blocked some free edges
+% - Fixed bug B012: an edge through the inside of an obstacle was kept when it
+%   % met the obstacle only at corners. This needs the new optional input
+%   % time_space_polytopes; without it, a warning is shown
 %
 % TO DO:
 %
-% -- bug B012: an edge that lies wholly inside an obstacle, such as the
-%    diagonal between two of its corners, is not removed. fcn_Visibility_3dGraphGlobal
-%    does remove it, but needs the polytopes for that, which are no input here
 % -- figure out what's going on with adding points vs adding polytopes
 % -- update header
 
@@ -90,9 +99,10 @@ function new_vgraph = fcn_Visibility_3dGraphAddPoints(old_verts, start, finish, 
 % Check if flag_max_speed set. This occurs if the fig_num variable input
 % argument (varargin) is given a number of -1, which is not a valid figure
 % number.
-MAX_NARGIN = 8; % The largest Number of argument inputs to the function
+MAX_NARGIN = 9; % The largest Number of argument inputs to the function
+FIGNUM_NARGIN = 8; % The place of fig_num among the inputs; it is not the last
 flag_max_speed = 0;
-if (nargin==MAX_NARGIN && isequal(varargin{end},-1))
+if (nargin>=FIGNUM_NARGIN && isequal(varargin{1},-1))
     flag_do_debug = 0; %     % Flag to plot the results for debugging
     flag_check_inputs = 0; % Flag to perform input checking
     flag_max_speed = 1;
@@ -153,13 +163,27 @@ end
 
 % Does user want to show the plots?
 flag_do_plots = 0; % Default is to NOT show plots
-if (0==flag_max_speed) && (MAX_NARGIN == nargin) 
-    temp = varargin{end};
+if (0==flag_max_speed) && (nargin >= FIGNUM_NARGIN)
+    temp = varargin{1};
     if ~isempty(temp) % Did the user NOT give an empty figure number?
         fig_num = temp;
         figure(fig_num);
         flag_do_plots = 1;
     end
+end
+
+% Does user want to specify time_space_polytopes?
+time_space_polytopes = [];
+if nargin >= MAX_NARGIN
+    time_space_polytopes = varargin{2};
+end
+if isempty(time_space_polytopes)
+    % Shown in fast mode too, because the result can be unsafe
+    warning('BoundedAStar:Visibility3dGraphAddPoints:noPolytopes', ...
+        'Without the input time_space_polytopes, edges through the inside of an obstacle are not removed.');
+elseif ~isstruct(time_space_polytopes) || ~isfield(time_space_polytopes,'vertices')
+    error('BoundedAStar:Visibility3dGraphAddPoints:polytopes', ...
+        'The input time_space_polytopes must be a structure with the field vertices.');
 end
 
 %% Main code
@@ -257,6 +281,19 @@ end
         start_id = all_pts(beg,4);
         end_id = all_pts(term,4);
         new_vgraph(start_id,end_id) = 0;
+    end
+
+    %% discard new edges that go through the inside of an obstacle
+    % So far, an edge was removed only where it crosses a surface away from the
+    % vertices. An edge can also be inside while it meets the surface only at
+    % vertices.
+    if ~isempty(time_space_polytopes)
+        [from, to] = find(new_vgraph);
+        is_new_edge = (from>num_pts_old | to>num_pts_old) & from~=to;
+        from = from(is_new_edge);
+        to = to(is_new_edge);
+        is_through = fcn_Visibility_3dEdgesThroughObstacles(all_pts(from,1:3), all_pts(to,1:3), all_surfels, time_space_polytopes, FigNum=-1);
+        new_vgraph(sub2ind(size(new_vgraph),from(is_through),to(is_through))) = 0;
     end
 %% Plot the results (for debugging)?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
