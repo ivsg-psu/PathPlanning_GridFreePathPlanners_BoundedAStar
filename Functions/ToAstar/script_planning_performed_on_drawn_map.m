@@ -4,6 +4,11 @@
 %    with vector sum method 
 % 2025_10_06 - S. Brennan
 % -- removed addpath calls
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Replaced the deprecated setup function,
+%   % fcn_algorithm_setup_bound_Astar_for_tiled_polytopes, with
+%   % fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes. Not run: the script
+%   % script_ui_manuallyDefineMapLayers, called below, was not found anywhere
 
 
 % %% add necessary directories
@@ -26,7 +31,7 @@ A.x = -45; A.y = 0; B.x = 110; B.y = 0;
 plotting = 1; % 1 if you would like to see plots, anything else if not
 
 %% plan path
-[path,cost,err] = fcn_algorithm_setup_bound_Astar_for_tiled_polytopes(shrunk_polytopes,A,B,'through at vertices');
+[path,cost,err] = fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes(shrunk_polytopes,[A.x A.y],[B.x B.y],'through at vertices');
 % path: series of points [x y point_id obs_id beg_end]
 % cost: path length
 % err: marker indicating if there was an error in setup (1) or not (0)

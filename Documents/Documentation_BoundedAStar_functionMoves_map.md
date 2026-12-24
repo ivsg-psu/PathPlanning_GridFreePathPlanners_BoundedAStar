@@ -2,17 +2,17 @@
 
 Made from the code by `claudeRun_w004DependencyMap.m`; how it works is in `Documentation_BoundedAStar_functionMoves.md`, section 2. Run it again after a move and compare with git.
 
-Files read: 191. Caller-callee pairs: 702. "(text)" marks a name found only inside quotes, such as a warning. "missing" means neither this repo nor the six installed libraries has it.
+Files read: 191. Caller-callee pairs: 703. "(text)" marks a name found only inside quotes, such as a warning. "missing" means neither this repo nor the six installed libraries has it.
 
 ## Functions
 
 **`fcn_BoundedAStar_AStarBounded`**
 - calls: `fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath`, `fcn_BoundedAStar_calculateBoundingEllipsePolytope`, `fcn_BoundedAStar_polytopesNearLine`, `fcn_BoundedAStar_straightPlanner`, `fcn_MapGen_plotPolytopes`, `fcn_VGraph_clearAndBlockedPoints`, `fcn_VGraph_selfBlockedPoints`, `fcn_Visibility_linePolytopeIntersections`
-- called by: `fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes`, `fcn_algorithm_bound_Astar` (text), `script_test_fcn_BoundedAStar_AStarBounded`, `script_test_fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath`
+- called by: `fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes`, `fcn_algorithm_bound_Astar` (text), `script_basic_map_gen_and_path_planning_starting_in_obstacle`, `script_test_fcn_BoundedAStar_AStarBounded`, `script_test_fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath`
 
 **`fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes`**
 - calls: `fcn_BoundedAStar_AStarBounded`, `fcn_BoundedAStar_polytopePointGapLocation`, `fcn_BoundedAStar_polytopePointsInPolytopes`, `fcn_MapGen_plotPolytopes`, `fcn_VGraph_polytopesGenerateAllPtsTable`
-- called by: `fcn_algorithm_setup_bound_Astar_for_tiled_polytopes` (text), `script_basic_map_gen_and_path_planning`, `script_generate_through_at_vertices_data`, `script_planning_performed_at_multiple_costs`, `script_repeated_basic_map_gen_and_path_planning`, `script_test_fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes`, `script_test_linear_occupancy`
+- called by: `fcn_algorithm_setup_bound_Astar_for_tiled_polytopes` (text), `script_Path_Planning_testing`, `script_basic_map_gen_and_path_planning`, `script_generate_through_at_vertices_data`, `script_planning_performed_at_multiple_costs`, `script_planning_performed_on_drawn_map`, `script_repeated_basic_map_gen_and_path_planning`, `script_test_concave_visibility_and_planning`, `script_test_fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes`, `script_test_linear_occupancy`
 
 **`fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath`**
 - calls: `fcn_BoundedAStar_polytopeCalculateDualPerimeters`, `fcn_DebugTools_checkInputsToFunctions`
@@ -66,7 +66,7 @@ Files read: 191. Caller-callee pairs: 702. "(text)" marks a name found only insi
 
 **`fcn_algorithm_setup_bound_Astar_for_tiled_polytopes`**
 - calls: `fcn_algorithm_bound_Astar`, `fcn_polytope_calculation_point_gap_location`, `fcn_polytope_calculation_points_in_polytopes`
-- called by: `script_Path_Planning_testing`, `script_basic_map_gen_and_path_planning_starting_in_obstacle`, `script_planning_performed_on_drawn_map`, `script_test_concave_visibility_and_planning`
+- called by: nothing
 
 **`fcn_algorithm_straight_planner`**
 - calls: `fcn_geometry_findIntersectionOfSegments`, `fcn_plot_polytopes`, `fcn_polytope_calculation_polytopes_near_the_line`

@@ -682,6 +682,14 @@
 %   % * Fixed bug where the search limit could be too small when a line meets an
 %   %   % obstacle exactly in a corner; the planner could then find no route
 %   %   % (bug B017)
+% - Four scripts no longer call the deprecated
+%   % fcn_algorithm_setup_bound_Astar_for_tiled_polytopes
+%   % * script_Path_Planning_testing
+%   % * script_test_concave_visibility_and_planning
+%   % * script_basic_map_gen_and_path_planning_starting_in_obstacle, which runs
+%   %   % again
+%   % * script_planning_performed_on_drawn_map (not run: it needs a script that
+%   %   % does not exist)
 
 % TO-DO:
 % 2025_07_28 - Sean Brennan

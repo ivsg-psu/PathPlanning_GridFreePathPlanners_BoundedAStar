@@ -14,7 +14,7 @@ Next IDs: Q030 · S001 · W020 · D011 · T001 · B018 · L002 · R001
 - **VGraph** (draft): the separate repo that now holds the 2D visibility graph functions.
 
 ## Priorities
-*As of: 2026-12-24 14:42*
+*As of: 2026-12-24 14:56*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The 3D demo and the 3D scripts use the repaired visibility function and planner
@@ -101,10 +101,10 @@ Next IDs: Q030 · S001 · W020 · D011 · T001 · B018 · L002 · R001
 - **ID:** W014
 
 ### #6 The last exploratory scripts run, or are retired
-*Claude tried the scripts that were not on Sean's list of 2026-12-23. The two potential-field scripts have run since the repair of B015; the others are unchanged.*
+*Claude tried the scripts that were not on Sean's list of 2026-12-23. The two potential-field scripts have run since the repair of B015, and the one that starts inside an obstacle since it uses the current planner; the others are unchanged.*
 - **Status:** Someday
 - **Goal:** G2
-- **What:** Five scripts: two stop with an error, one asks a question that a hidden run cannot answer, and two run on a small map but need too much time or memory at full size. The list is under Item notes, W013.
+- **What:** Four scripts: one stops with an error, one asks a question that a hidden run cannot answer, and two run on a small map but need too much time or memory at full size. The list is under Item notes, W013.
 - **Why:** They hold research examples, but no test uses them, so nobody notices when they stop.
 - **How:** Sean says which to keep; Claude repairs those.
 - **Then:** The kept ones run from start to end; the others go to the Archive folder.
@@ -113,7 +113,7 @@ Next IDs: Q030 · S001 · W020 · D011 · T001 · B018 · L002 · R001
 - **Sean's part:** Light: one choice
 - **Duration:** Claude 20 min (estimate)
 - **Can start:** someday
-- **As of:** 2026-12-24 14:18
+- **As of:** 2026-12-24 14:56
 - **ID:** W016
 
 ## Waiting on the user
@@ -144,7 +144,7 @@ Next IDs: Q030 · S001 · W020 · D011 · T001 · B018 · L002 · R001
 - **B016 `fcn_BoundedAStar_Astar3d` refused a phantom goal,** although README3D.md says it takes one. Found 2026-12-24 at about 14:10, while repairing B015: `script_test_3d_polytope_multiple` stopped. **Cause:** the input check allowed no NaN, and a phantom goal has NaN for x, y and t. **Fix (waits for the merge):** only the ID must be a number. **Guard:** BUG case 90016, which failed before the repair; it also checks that a goal without an ID is refused.
 - **B017 The bounded planner could find no route, although there was one.** Found 2026-12-24 at about 14:36 by the first cases with known answers (W003). **Repro:** one long wall with corners (50,-100), (51,50), (50,200), (49,50), start (0,50), finish (100,50). **Expected:** a route of 316.23 past one end. **Actual:** no route. **Cause:** the line meets the wall exactly in its side corners. `fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath` then stops inside its `try` and falls back on twice the straight distance, here 200, which is less than the best route; the planner searches only up to that. A second form: when the failure comes after the first obstacle, it doubled only the rest of the line and gave 80 where the straight line alone is 100 (the planner still found the best route on that map). **Fix (waits for the merge):** the fallback is the straight line plus half of every crossed obstacle's perimeter, and at least twice the straight line. That is always long enough when obstacles do not overlap. **Guard:** BUG case 90017, which failed before.
   - **Checked:** four wrong versions of the function, made on purpose, each fail the new test; 392 lines through a random map agree with a separate calculation (`scratch\claudeRun_b017After.m`, `claudeRun_w003Bound.m`). All function tests: 413 sections pass, none fail (the animation test is left out).
-  - **Not changed:** the deprecated copy `fcn_bounding_ellipse_min_perimeter_path` has the same fallback (read, not run); only the deprecated planner uses it.
+  - **Not changed:** the deprecated copy `fcn_bounding_ellipse_min_perimeter_path` has the same fallback (read, not run); only the deprecated planner uses it, and no current code calls that since 14:56 (Sean's go). Four scripts moved to the current planner, with the same routes and costs, old and new side by side (`scratch\claudeRun_b018Setups.m`, `...Inside.m`, `...Fourth.m`). The drawn-map script was run only with a one-box map in place of its missing helper script.
 - (B001 to B013 are closed; see Item notes.)
 
 ## Rules learned (to place into the kit)
@@ -195,14 +195,14 @@ From the file names, the commit that removed the functions (0240cdc) and a searc
 They have no known answers: "runs" means only that no error came. Run in snapshots, most with long loops shortened (`scratch\fcn_INTERNAL_w013Explore.m` lists what was shortened).
 - **Run to their end now:** `script_test_concave_visibility_and_planning`, `script_test_polytope_canyon`, `script_test_vgraph_compression`, `script_test_polytope_canyon_replan` (in full, 13 minutes), `script_test_polytope_canyon_replan_with_dilation`, `script_test_voronoi_compare_vgraph_corridor_width`, `script_test_voronoi_planning`, `script_generate_through_at_vertices_data`. Also two more with the same old call: `script_basic_map_gen_and_path_planning` and `script_repeated_basic_map_gen_and_path_planning`.
 - **Wait for MapGen (W014):** `script_planning_performed_at_multiple_costs` and `script_test_linear_occupancy`. With MapGen's field name repaired in copies, both run.
-- **Not changed (Q024):** `script_planning_performed_on_drawn_map` calls `script_ui_manuallyDefineMapLayers`, which exists nowhere.
+- **Not changed (Q024):** `script_planning_performed_on_drawn_map` calls `script_ui_manuallyDefineMapLayers`, which exists nowhere. Its planner call was moved to the current planner on 2026-12-24.
 
 **Not on Sean's list, only tried (W016); nothing changed, except where noted:**
 - Run: `script_test_3d_intersection_checking_multiple_facets`, `script_test_3d_rectangle`, `script_test_3d_polytope_multiple`, `script_test_voronoi_planning_alt_paths`, `script_test_voronoi_planning_alt_paths_from_node`.
 - `script_test_3d_polytope`: asks whether to replace an existing GIF, which a hidden run cannot answer.
 - `script_test_potential_field_hybrid` (line 110) and `..._small` (line 83): an old way of calling the 3D planner, without cost graph and heuristic. Repaired 2026-12-24 with B015; both run to their end (the larger one on 4 obstacles).
 - `script_test_voronoi_planning_alt_paths_local` (line 45): gives the planner several start points at once.
-- `script_basic_map_gen_and_path_planning_starting_in_obstacle` (line 15): the map's stretch in the wrong place, as in the two basic scripts.
+- `script_basic_map_gen_and_path_planning_starting_in_obstacle` (line 15): the map's stretch in the wrong place, as in the two basic scripts. Repaired 2026-12-24; it runs to its end.
 - `script_test_3d_polytope_multiple_goal_sorting_heuristic` and `..._threadpulling`: run to their end on a map cut to 4 obstacles (2026-12-24). At full size the first ran for more than 5 minutes; three full-size 3D scripts at once ran out of memory on 2026-12-23.
 
 ### W003: baseline of the test suite, 2026-12-22 23:23
