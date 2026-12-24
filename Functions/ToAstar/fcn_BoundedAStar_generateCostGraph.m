@@ -79,6 +79,9 @@ function [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, fin
 % - Fixed bug B004: the input check refused points with 4 columns (x,y,t,id),
 %   % which this help describes and the 3D planner uses
 % - Input checks now use MATLAB's own functions
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Fixed bug B020: a figure number gave an error, since the plot was never
+%   % written. It now shows the points, colored by the heuristic cost
 %
 % TO DO:
 %
@@ -217,10 +220,21 @@ end
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
 
 if flag_do_plots
-    for i = 1:length(costgraph)
-        
-    end
-end 
+    % Show every point in the x-y plane, colored by its estimated cost to the
+    % nearest finish
+    axesHandle = gca(figure(fig_num));
+    hold(axesHandle,'on');
+    grid(axesHandle,'on');
+    scatter(axesHandle, xs, ys, 40, hvec(:), 'filled', 'DisplayName', 'All points');
+    plot(axesHandle, start(:,1), start(:,2), 'gx', 'MarkerSize', 10, 'LineWidth', 2, 'DisplayName', 'Start');
+    plot(axesHandle, finish(:,1), finish(:,2), 'rx', 'MarkerSize', 10, 'LineWidth', 2, 'DisplayName', 'Finish');
+    colorbarHandle = colorbar(axesHandle);
+    colorbarHandle.Label.String = 'Estimated cost to the nearest finish';
+    legend(axesHandle, 'Location', 'best');
+    xlabel(axesHandle, 'X-East');
+    ylabel(axesHandle, 'Y-North');
+    axis(axesHandle, 'equal');
+end % Ends the flag_do_plots if statement
 
 end % end function
 

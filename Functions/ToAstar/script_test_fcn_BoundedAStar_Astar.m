@@ -15,6 +15,10 @@
 % - Replaced the FAST mode cases, which tested the Laps library, with cases
 %   % that test this function
 % - Calls the VGraph functions by their present names (fcn_VGraph_...)
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - TEST case 20001, which was empty, compares random graphs with MATLAB's own
+%   % shortest path
+% - Added BUG cases 90018 (no route) and 90019 (cost of the last leg)
 
 
 %% Set up the workspace
@@ -165,12 +169,35 @@ assert(isequal(get(gcf,'Number'),fig_num));
 close all;
 fprintf(1,'Figure: 2XXXXXX: TEST mode cases\n');
 
-%% TEST case: This one returns nothing since there is no portion of the path in criteria
+%% TEST case: random graphs, compared with MATLAB's own shortest path
 fig_num = 20001;
-titleString = sprintf('TEST case: This one returns nothing since there is no portion of the path in criteria');
+titleString = sprintf('TEST case: random graphs, compared with MATLAB''s own shortest path');
 fprintf(1,'Figure %.0f: %s\n',fig_num, titleString);
-figure(fig_num); clf;
 
+% 300 sets of 12 points, where only some points see each other. In many of
+% these the finish cannot be reached
+rng(18);
+Npoints = 12;
+Nunreachable = 0;
+for ith_graph = 1:300
+    all_pts = [100*rand(Npoints,2) (1:Npoints)' ones(Npoints,1) zeros(Npoints,1)];
+    vgraph = double(rand(Npoints)<0.12); % one-way: 1 at (i,j) means that i sees j
+    vgraph(1:Npoints+1:end) = 1; % each point sees itself
+    [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts(1:end-2,:), all_pts(end-1,:), all_pts(end,:), 'xy spatial only', -1);
+
+    [cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts(1:end-2,:), all_pts(end-1,:), all_pts(end,:), [], -1);
+
+    expectedCost = distances(digraph(cgraph.*vgraph), Npoints-1, Npoints); % inf if there is no route
+    if isinf(expectedCost)
+        Nunreachable = Nunreachable+1;
+        assert(isinf(cost));
+        assert(isempty(route));
+    else
+        assert(abs(cost-expectedCost)<1e-6);
+        assert(abs(sum(vecnorm(diff(route(:,1:2)),2,2))-cost)<1e-6); % the route is as long as its cost
+    end
+end
+assert(Nunreachable>10 && Nunreachable<290); % both kinds were tested
 
 
 %% Fast Mode Tests
@@ -301,7 +328,41 @@ ylabel('Execution time (Milliseconds)')
 
 % close all;
 
-%% BUG 
+%% BUG case: the planner stops when there is no route (B018)
+fig_num = 90018;
+fprintf(1,'Figure: %.0f: BUG case, no route\n',fig_num);
+
+% The finish (ID 3) is seen from nowhere. The function never ended
+all_pts = [3 4 1 1 1];
+start   = [0 0 2 -1 0];
+finish  = [6 8 3 -1 0];
+[cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, finish, 'xy spatial only', -1);
+vgraph = [1 1 0; 1 1 0; 0 0 1];
+[cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
+assert(isinf(cost));
+assert(isempty(route));
+
+% The same with a plot, which then shows no route
+box.vertices = [2 4; 4 4; 4 6; 2 6; 2 4];
+box = fcn_MapGen_polytopesFillFieldsFromVertices(box);
+[cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts, start, finish, box, fig_num);
+assert(isinf(cost));
+assert(isempty(route));
+
+%% BUG case: the cost of the last leg comes from the cost graph (B019)
+fig_num = 90019;
+fprintf(1,'Figure: %.0f: BUG case, cost of the last leg\n',fig_num);
+
+% The route goes through point 1 and is 5 + 5 long. Without a heuristic (zeros),
+% the function gave 5
+all_pts = [3 4 1 1 1];
+start   = [0 0 2 -1 0];
+finish  = [6 8 3 -1 0];
+cgraph = fcn_BoundedAStar_generateCostGraph(all_pts, start, finish, 'xy spatial only', -1);
+vgraph = [1 1 1; 1 1 0; 1 0 1];
+[cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, zeros(1,3), all_pts, start, finish, [], -1);
+assert(isequal(route,[start; all_pts; finish]));
+assert(abs(cost-10)<1e-9);
 
 %% Fail conditions
 if 1==0

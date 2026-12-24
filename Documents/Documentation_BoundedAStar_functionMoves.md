@@ -93,7 +93,7 @@ New names are proposals; the sibling repos' own naming decides (Q014). "Callers"
 - `createPhantomGoal` goes wherever `generateCostGraph` goes, since it changes the cost graph and the heuristic together (AStar's advice).
 - The name `fcn_AStar_planPath` is free: AStar renamed its old planner to `fcn_AStar_planPathAroundPolytopes`. (AStar's request W014, 2026-12-24)
 - AStar has an installer, tests and a release now, AStar_2026_12_24. (the same request; not checked here)
-- `Astar` and `generateCostGraph` have three known faults, B018 to B020 in the work queue; repair them here first, or as part of the move (W020). AStar also designs a planner that stops only when a finish is the best open point; this one stops as soon as it sees a finish, so its route may not be the cheapest. (the same request)
+- Three faults that AStar reported in `Astar` and `generateCostGraph` are repaired here (B018 to B020, 2026-12-24). AStar also designs a planner that stops only when a finish is the best open point; this one stops as soon as it sees a finish, so its route may not be the cheapest. (the same request)
 
 ### 4.3 Visibility: to the VGraph repo
 

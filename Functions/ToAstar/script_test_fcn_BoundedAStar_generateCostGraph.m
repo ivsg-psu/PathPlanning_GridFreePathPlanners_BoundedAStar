@@ -20,6 +20,8 @@
 %   % leaves the start and finish out of the points table
 % - Checks sizes and three known values
 % - Added BUG case 90004: points with 4 columns (bug B004)
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Added BUG case 90020: a figure number (bug B020)
 
 
 % TO DO:
@@ -242,6 +244,23 @@ for ith_bad = 1:size(badCalls,1)
     end
     assert(flagWasRefused);
 end
+
+%% BUG case: a figure number gives a plot, not an error (B020)
+fig_num = 90020;
+fprintf(1,'Figure: %.0f: BUG case, with a figure number\n',fig_num);
+
+all_pts = [3 4 1 1 1];
+start   = [0 0 2 -1 0];
+finish  = [6 8 3 -1 0];
+[cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, finish, 'xy spatial only', fig_num);
+
+% Both legs through point 1 are 5 long (3-4-5)
+assert(max(abs(cgraph - [0 5 5; 5 0 10; 5 10 0]),[],'all')<1e-9);
+assert(max(abs(hvec - [5 10 0]))<1e-9);
+
+% The figure holds something
+figHandle = findall(groot,'Type','figure','Number',fig_num);
+assert(~isempty(findall(figHandle,'Type','scatter')));
 
 %% Fail conditions
 if 1==0

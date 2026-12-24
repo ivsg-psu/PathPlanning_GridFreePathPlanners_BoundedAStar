@@ -41,9 +41,10 @@ function [cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts, s
 %
 % OUTPUTS:
 %
-%    cost: the total cost of the selected route
+%    cost: the total cost of the selected route (inf if the finish cannot be
+%    reached; the route is then empty)
 %
-%    route: the matrix as produced by fcn_BoundedAstar_Astar consisting of waypoints.  Each row is a
+%    route:the matrix as produced by fcn_BoundedAstar_Astar consisting of waypoints.  Each row is a
 %    waypoint, and each column is x, y, point ID, polytope/object ID, and a
 %    flag indicating if the point is the start/end of the polytope
 %
@@ -74,6 +75,11 @@ function [cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts, s
 % -- added fig_num optional input 
 % 2025_07_31 - K. Hayes
 % -- updated inputs to include polytopes for plotting purposes
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Fixed bug B018: the function never ended when the finish cannot be reached.
+%   % The cost is then inf and the route is empty
+% - Fixed bug B019: the cost of the last leg came from the heuristic, not from
+%   % the cost graph
 %
 % TO DO:
 %
@@ -206,7 +212,13 @@ end
             % find the node with the least f on
             % the open list, call it "q"
             [f_of_q, idx_of_q] = min(open_set_fs);
-            q = all_pts_plus_start_and_fin(idx_of_q,:);
+
+            % no open nodes left: the finish cannot be reached
+            if isinf(f_of_q)
+                cost = inf;
+                break
+            end
+            q =all_pts_plus_start_and_fin(idx_of_q,:);
 
             % pop q off the open list
             open_set_fs(idx_of_q) = inf;
@@ -224,9 +236,10 @@ end
 
             if successor(3) == finish(3)
                 %% execute code to recover path
-                % total path cost is the cost so far to reach q, plus the distance
-                % from q to the goal
-                cost = open_set_gs(idx_of_q) + hs(idx_of_q);
+                % total path cost is the cost so far to reach q, plus the cost
+                % from q to the goal (from the cost graph, not the heuristic,
+                % which is only an estimate)
+                cost = open_set_gs(idx_of_q) + possible_gs(q(3),successor(3));
 
                 % initialize the route consisting of q and the finish
                 route = [q; finish];
@@ -372,7 +385,9 @@ if flag_do_plots
     plot(finish(1), finish(2), 'gx', 'MarkerSize', 10, 'LineWidth', 2,'DisplayName','Finish')
 
     % Plot the path
-    plot(route(:,1), route(:,2), '-k', 'LineWidth', 2, 'DisplayName', 'Route')
+    if ~isempty(route)
+        plot(route(:,1), route(:,2), '-k', 'LineWidth', 2, 'DisplayName', 'Route')
+    end
 
     legend('Interpreter','none');
     xlabel('X-East');

@@ -692,6 +692,12 @@
 %   %   % does not exist)
 % - Moved 15 more deprecated functions to Archive, which is off the path. No
 %   % current code calls them; Archive/README.md lists what replaced each
+% - In fcn_BoundedAStar_Astar
+%   % * Fixed bug where it never ended when there is no route (bug B018)
+%   % * Fixed bug where the cost of the last leg came from the heuristic
+%   %   % (bug B019)
+% - In fcn_BoundedAStar_generateCostGraph
+%   % * Fixed error when a figure number is given (bug B020)
 
 % TO-DO:
 % 2025_07_28 - Sean Brennan

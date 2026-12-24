@@ -1,5 +1,5 @@
 # Work queue: BoundedAStar   (updated 2026-12-24)
-Next IDs: Q030 · S001 · W021 · D012 · T001 · B021 · L002 · R001
+Next IDs: Q030 · S001 · W022 · D012 · T001 · B021 · L002 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -14,41 +14,40 @@ Next IDs: Q030 · S001 · W021 · D012 · T001 · B021 · L002 · R001
 - **VGraph** (draft): the separate repo that now holds the 2D visibility graph functions.
 
 ## Priorities
-*As of: 2026-12-24 17:42*
+*As of: 2026-12-24 18:27*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
-### #1 The 3D demo and the 3D scripts use the repaired visibility function and planner
-*Done and tested on its branch (Sean's go, 2026-12-23 and 2026-12-24); the merge is on hold until one of Sean's merge conditions is met (L001). The 3D demo and several scripts called deprecated copies: a visibility function that can let a route into an obstacle through a corner, and a planner that can report a wrong cost.*
-- **Status:** Waiting
-- **Goal:** G2
-- **What:** Merge MRG5, which closes bugs B014 to B017 (under Bugs). Six files call `fcn_Visibility_3dGraphGlobal` now, and six call `fcn_BoundedAStar_Astar3d`. It also holds VGraph's one-line correction in `script_Path_Planning_testing` (W018, request REQ_VGraph_W024).
-- **Why:** The main demo is what a new group member runs first, and it showed a function with a known fault.
-- **How:** Branch `claude/2026-12-23-b014-3d-demo`. The demo's route and cost (11.193) did not change; what was checked is under Bugs, B014 to B017.
-- **Then:** Claude closes B014 to B017 and W017 to W019, and writes Done in VGraph's receipt.
-- **Next by:** Claude
-- **Next:** Add further work to the same branch; post the merge request again when a condition of L001 is met.
-- **Sean's part:** Light: one merge, later
-- **Duration:** Sean 5 min (estimate)
-- **Can start:** when a condition of L001 is met
-- **Waits on:** a shutdown, a release, or more than about 10 commits on the branch (L001)
-- **As of:** 2026-12-24 14:18
-- **ID:** W017, W018, W019
-
-### #2 The 2D A\* planner stops when there is no route, and reports the right cost
-*AStar's session tried the functions it is to receive, and found faults in them (request REQ_AStar_W014). Claude confirmed three by running them. The rank is Claude's proposal.*
+### #1 The repaired planners reach main
+*Done and tested on one branch (Sean's go, 2026-12-23 and 2026-12-24). With 10 commits it is at about Sean's limit (L001), so MRG5 was posted again on 2026-12-24. The 3D demo and several scripts called deprecated copies: a visibility function that can let a route into an obstacle through a corner, and a planner that can report a wrong cost.*
 - **Status:** Now
 - **Goal:** G2
-- **What:** Bugs B018, B019 and B020 (under Bugs), in `fcn_BoundedAStar_Astar` and `fcn_BoundedAStar_generateCostGraph`.
-- **Why:** A script that calls the planner on a map without a route never ends, and a reported cost can be too low.
-- **How:** Tests first. The first two repairs are the ones made in `Astar3d` on 2026-12-23. The other choice is to leave them for the move to AStar's repo.
-- **Then:** Claude writes Done in AStar's receipt.
+- **What:** Merge MRG5, which closes bugs B014 to B020 (under Bugs). Six files call `fcn_Visibility_3dGraphGlobal` now, and six call `fcn_BoundedAStar_Astar3d`. It also holds VGraph's one-line correction in `script_Path_Planning_testing` (W018, request REQ_VGraph_W024).
+- **Why:** The main demo is what a new group member runs first, and it showed a function with a known fault.
+- **How:** Branch `claude/2026-12-23-b014-3d-demo`. The demo's route and cost (11.193) did not change; what was checked is under Bugs, B014 to B020.
+- **Then:** Claude closes B014 to B020 and W017 to W020, and writes Done in the receipts for VGraph (its W024) and AStar (its W014).
 - **Next by:** Sean
-- **Next:** Say go, or leave them for the move.
-- **Sean's part:** Light: one choice
-- **Duration:** Claude 10 min (estimate)
+- **Next:** Merge MRG5, or let the branch grow further.
+- **Sean's part:** Light: one merge
+- **Duration:** Sean 5 min (estimate)
 - **Can start:** now
-- **As of:** 2026-12-24 17:42
-- **ID:** W020
+- **As of:** 2026-12-24 18:27
+- **ID:** W017, W018, W019, W020
+
+### #2 The medial-axis planner and the 2D scripts use the repaired 2D planner
+*Found while repairing B018 and B019. Their deprecated copy, `fcn_algorithm_Astar`, has the same two faults in its code (read, not run), and nearly all callers still use the copy. The rank is Claude's proposal.*
+- **Status:** Now
+- **Goal:** G2
+- **What:** In three medial-axis functions and the scripts that call `fcn_algorithm_Astar`, call `fcn_BoundedAStar_Astar`. The function map names every caller. The app `app_gui_cost_function_tuning_front_end.mlapp` calls it too, and can only be changed in MATLAB's App Designer.
+- **Why:** On a map without a route these never end, and where the cost graph holds more than distance (such as corridor width) the reported cost can be wrong.
+- **How:** The current function takes one more input (the obstacles, for its plot) and checks for points with 5 columns. Old and new are compared side by side, as for the 3D planner. Costs may change where the old ones were wrong.
+- **Then:** Only the app still calls the deprecated copy.
+- **Next by:** Sean
+- **Next:** Say go.
+- **Sean's part:** Light: one go
+- **Duration:** Claude 20 min (estimate)
+- **Can start:** now
+- **As of:** 2026-12-24 18:27
+- **ID:** W021
 
 ### #3 Sean has a plan for moving the supporting functions to the repos of their methods
 *The Kit asked for this plan. Sean answered its questions on 2026-12-23, and the functions are sorted into staging folders in this repo. Nothing has moved to another repo.*
@@ -161,9 +160,9 @@ Next IDs: Q030 · S001 · W021 · D012 · T001 · B021 · L002 · R001
 - **B017 The bounded planner could find no route, although there was one.** Found 2026-12-24 at about 14:36 by the first cases with known answers (W003). **Repro:** one long wall with corners (50,-100), (51,50), (50,200), (49,50), start (0,50), finish (100,50). **Expected:** a route of 316.23 past one end. **Actual:** no route. **Cause:** the line meets the wall exactly in its side corners. `fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath` then stops inside its `try` and falls back on twice the straight distance, here 200, which is less than the best route; the planner searches only up to that. A second form: when the failure comes after the first obstacle, it doubled only the rest of the line and gave 80 where the straight line alone is 100 (the planner still found the best route on that map). **Fix (waits for the merge):** the fallback is the straight line plus half of every crossed obstacle's perimeter, and at least twice the straight line. That is always long enough when obstacles do not overlap. **Guard:** BUG case 90017, which failed before.
   - **Checked:** four wrong versions of the function, made on purpose, each fail the new test; 392 lines through a random map agree with a separate calculation (`scratch\claudeRun_b017After.m`, `claudeRun_w003Bound.m`). All function tests: 413 sections pass, none fail (the animation test is left out).
   - **Not changed:** the deprecated copy `fcn_bounding_ellipse_min_perimeter_path` has the same fallback (read, not run); only the deprecated planner uses it, and no current code calls that since 14:56 (Sean's go). Four scripts moved to the current planner, with the same routes and costs, old and new side by side (`scratch\claudeRun_b018Setups.m`, `...Inside.m`, `...Fourth.m`). The drawn-map script was run only with a one-box map in place of its missing helper script.
-- **B018 `fcn_BoundedAStar_Astar` never ends when there is no route.** Reported 2026-12-24 14:02 by AStar (its W014), confirmed here at 17:42 (`scratch\claudeRun_w020Claims.m`: still running after 15 s). **Cause:** the loop goes on while some point is not open, which stays true when every point has been tried. **Expected:** cost inf and an empty route, as `Astar3d` gives. Not repaired; card W020.
-- **B019 `fcn_BoundedAStar_Astar` takes the cost of the last leg from the heuristic, not from the cost graph** (as B007 did). Same source, confirmed. **Repro:** heuristic of zeros, route through point 1. **Expected:** 10. **Actual:** 5. Not repaired; card W020.
-- **B020 `fcn_BoundedAStar_generateCostGraph` stops when given a figure number:** "Unrecognized function or variable 'costgraph'" (line 220). Same source, confirmed. Not repaired; card W020.
+- **B018 `fcn_BoundedAStar_Astar` never ends when there is no route.** Reported 2026-12-24 14:02 by AStar (its W014), confirmed here at 17:42 (`scratch\claudeRun_w020Claims.m`: still running after 15 s). **Cause:** the loop goes on while some point is not open, which stays true when every point has been tried. **Expected:** cost inf and an empty route, as `Astar3d` gives. **Fix (waits for the merge):** the same as in `Astar3d`. **Guard:** BUG case 90018, and TEST case 20001: 300 random graphs, with and without a route, agree with MATLAB's own shortest path. All new cases failed before. All function tests: 415 sections pass, none fail (the animation test is left out).
+- **B019 `fcn_BoundedAStar_Astar` takes the cost of the last leg from the heuristic, not from the cost graph** (as B007 did). Same source, confirmed. **Repro:** heuristic of zeros, route through point 1. **Expected:** 10. **Actual:** 5. **Fix (waits for the merge):** the cost graph is used. **Guard:** BUG case 90019.
+- **B020 `fcn_BoundedAStar_generateCostGraph` stops when given a figure number:** "Unrecognized function or variable 'costgraph'" (line 220). Same source, confirmed. **Cause:** the plot was never written. **Fix (waits for the merge):** it shows the points, colored by the heuristic cost. **Guard:** BUG case 90020.
 - (B001 to B013 are closed; see Item notes.)
 
 ## Rules learned (to place into the kit)
@@ -193,6 +192,7 @@ Each bug below has a test that failed with the old code and passes now:
 
 Seen, not changed:
 - `fcn_Visibility_3dGraphGlobal` blocks some edges that only run along an obstacle's surface, and keeps others like them: 1,558 blocked on the map of `script_test_potential_field_hybrid_small`, where 6,661 edges that lie wholly on a surface are kept. The deprecated copy blocks the same number. This is safe, but a route may get slightly longer. (measured 2026-12-24, `scratch\claudeRun_b014CloseSmall.m`)
+- `Astar` and `Astar3d` stop as soon as an explored point sees a goal. Where a leg can cost more than the heuristic says, the route may not be the cheapest: in AStar's example it takes a direct leg of 30 where 10 is possible (run 2026-12-24, `scratch\claudeRun_w020Demo.m`; since B019's repair the reported cost says 30). It waits for AStar's design. With costs that are plain distances the route is the shortest (TEST case 20001 of `Astar`).
 - With several goals, `Astar3d` takes the first goal it can reach, which need not be the best one. (read) README3D.md describes the phantom goal as the way around this. AStar measured it (its W014, not repeated here): the best of 3 goals missed on 185 of 800 random graphs, with the phantom goal on none.
 - Medial axis: when the finish is ahead in the same corridor, replanning does not block the way straight to it (noted in the function).
 
