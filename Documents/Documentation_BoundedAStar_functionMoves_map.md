@@ -16,7 +16,7 @@ Files read: 191. Caller-callee pairs: 699. "(text)" marks a name found only insi
 
 **`fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath`**
 - calls: `fcn_BoundedAStar_polytopeCalculateDualPerimeters`, `fcn_DebugTools_checkInputsToFunctions`
-- called by: `fcn_BoundedAStar_AStarBounded`, `fcn_bounding_ellipse_min_perimeter_path` (text), `script_Path_Planning_testing`, `script_test_fcn_BoundedAStar_calculateBoundingEllipseMinPerimPa`
+- called by: `fcn_BoundedAStar_AStarBounded`, `fcn_bounding_ellipse_min_perimeter_path` (text), `script_Path_Planning_testing`, `script_test_fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath`
 
 **`fcn_BoundedAStar_calculateBoundingEllipsePolytope`**
 - calls: `fcn_DebugTools_checkInputsToFunctions`, `fcn_MapGen_plotPolytopes`
@@ -252,7 +252,7 @@ Files read: 191. Caller-callee pairs: 699. "(text)" marks a name found only insi
 
 **`fcn_Visibility_linePolytopeIntersections`**
 - calls: `fcn_DebugTools_checkInputsToFunctions`, `fcn_MapGen_plotPolytopes`
-- called by: `fcn_BoundedAStar_AStarBounded`, `fcn_visibility_line_polytope_intersections` (text), `script_Path_Planning_testing`, `script_test_fcn_BoundedAStar_calculateBoundingEllipseMinPerimPa`, `script_test_fcn_Visibility_linePolytopeIntersections`
+- called by: `fcn_BoundedAStar_AStarBounded`, `fcn_visibility_line_polytope_intersections` (text), `script_Path_Planning_testing`, `script_test_fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath`, `script_test_fcn_Visibility_linePolytopeIntersections`
 
 ## Functions/ToStraightPlanner
 

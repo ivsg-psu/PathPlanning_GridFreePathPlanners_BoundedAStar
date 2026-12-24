@@ -75,7 +75,7 @@ New names are proposals; the sibling repos' own naming decides (Q014). "Callers"
 | `AStarBounded` | yes | 1 function, 1 script | the planner |
 | `AStarBoundedSetupForTiledPolytopes` | skipped (W003) | 6 scripts | calls the deprecated `polytopePointsInPolytopes` |
 | `calculateBoundingEllipsePolytope` | yes | 1 function, 2 scripts | |
-| `calculateBoundingEllipseMinPerimPath` | yes, under a shortened name (MATLAB's name limit) | `AStarBounded`, 2 scripts | leave `ToStraightPlanner/` |
+| `calculateBoundingEllipseMinPerimPath` | yes, but it only plots and checks no result | `AStarBounded`, 2 scripts | leave `ToStraightPlanner/` |
 | `polytopeCalculateDualPerimeters` | yes, calls a missing name | `calculateBoundingEllipseMinPerimPath`, 1 script | the same |
 | `polytopePointGapLocation` | yes, calls a missing name | setup, `polytopeCalculateDualPerimeters`, 1 script | the same |
 

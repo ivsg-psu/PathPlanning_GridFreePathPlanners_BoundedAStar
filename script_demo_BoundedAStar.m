@@ -675,6 +675,8 @@
 %   % instead of the deprecated fcn_algorithm_Astar3d, which could report the
 %   % cost of another goal than the one reached (bug B015)
 %   % * script_test_potential_field_hybrid and its small version run again
+% - Gave script_test_fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath its
+%   % full name again (65 characters), so that script_test_all_functions finds it
 
 % TO-DO:
 % 2025_07_28 - Sean Brennan

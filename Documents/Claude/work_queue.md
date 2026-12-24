@@ -1,5 +1,5 @@
 # Work queue: BoundedAStar   (updated 2026-12-24)
-Next IDs: Q030 · S001 · W020 · D010 · T001 · B017 · L002 · R001
+Next IDs: Q030 · S001 · W020 · D011 · T001 · B017 · L002 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -14,7 +14,7 @@ Next IDs: Q030 · S001 · W020 · D010 · T001 · B017 · L002 · R001
 - **VGraph** (draft): the separate repo that now holds the 2D visibility graph functions.
 
 ## Priorities
-*As of: 2026-12-24 14:18*
+*As of: 2026-12-24 14:28*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The 3D demo and the 3D scripts use the repaired visibility function and planner
@@ -67,20 +67,20 @@ Next IDs: Q030 · S001 · W020 · D010 · T001 · B017 · L002 · R001
 - **ID:** W002
 
 ### #4 The test suite runs every test it should, and its root-folder check passes
-*Five of the six functions directly in `Functions/` have a test that the suite finds. One test and one check are left.*
-- **Status:** Blocked
+*The suite finds a test for all six functions directly in `Functions/` since the last one got its full name back (Sean, D010). The whole suite ran on 2026-12-24: 72 sections pass, none fail. One weak test and one check are left.*
+- **Status:** Now
 - **Goal:** G2
-- **What:** (1) The test of `fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath` has a shortened name, so the suite does not find it. (2) The suite's check for exactly one m-file in the root folder fails while `script_demo_BoundaryXp.m` is there.
-- **Why:** A test that is skipped looks like a test that passes.
-- **How:** (1) Rename one file, as Sean answers Q029. (2) Ends when the BoundaryXP demo leaves.
-- **Then:** Claude runs the whole suite in a scratch copy and reports. It has not been run since 2026-12-22; its tests were run one by one.
+- **What:** (1) The test of `fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath` only draws a plot: it passes as long as no error comes, whatever the function returns. (2) The suite's check for exactly one m-file in the root folder fails while `script_demo_BoundaryXp.m` is there.
+- **Why:** A test that checks nothing looks like a test that passes. The planner uses this function's result to limit its search, so a value that is too small could hide the best route.
+- **How:** (1) Add cases with answers worked out by hand, such as one square on the straight line. (2) Ends when the BoundaryXP demo leaves.
+- **Then:** The suite runs without a FAILED line, and every function in it has a test that checks a result.
 - **Next by:** Sean
-- **Next:** Answer Q029 (one click).
-- **Sean's part:** Light: one answer, and the BoundaryXP list
-- **Duration:** Claude 5 min (estimate)
-- **Can start:** part 1 when Q029 is answered; part 2 after the BoundaryXP leftovers are gone
-- **Waits on:** Q029, and Sean's marks on the BoundaryXP list (W002)
-- **As of:** 2026-12-23 21:45
+- **Next:** Say go for part 1.
+- **Sean's part:** Light: one go, and the BoundaryXP list
+- **Duration:** Claude 10 min (estimate)
+- **Can start:** part 1 now; part 2 after the BoundaryXP leftovers are gone
+- **Waits on:** Sean's go, and his marks on the BoundaryXP list (W002)
+- **As of:** 2026-12-24 14:28
 - **ID:** W003
 
 ### #5 MapGen repairs three small faults that stop scripts here
@@ -120,7 +120,6 @@ Next IDs: Q030 · S001 · W020 · D010 · T001 · B017 · L002 · R001
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- **Q029** May the test of `fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath` get its full name, 65 characters, so that the suite finds it (W003)? A: yes. It works in R2025b (limit 2048 characters), but MATLAB versions with the old limit of 63 cannot run that one test. B: teach the suite the shortened name; works in every version, but the suite then has a special case. C: leave it; the test is run by hand.
 - **Q006** Where does Sean back up `LargeData/`? The folder does not exist yet, so this can wait until it does.
 - **Q008** Which related repos may Claude read on this PC, and at which full paths? Candidates: MapGenClassLibrary, PathClassLibrary, PlotRoad, GeomClassLibrary, DebugTools. Goes in CLAUDE.local.md. Not needed so far: the installed releases in the scratch copy were enough.
 
@@ -212,6 +211,8 @@ Run hidden in `Project_BoundedAStar\scratch\w003_copy\BoundedAStar`, code as in 
 | After the rename | 3 | 34 | 28 | 2 | 4 |
 
 The sections that did not pass, and why, are in this file's version of commit c178482. All of them are repaired since (B001, W009).
+
+**The whole suite again, 2026-12-24 14:28** (`scratch\claudeRun_w003FullSuite.m`, in a snapshot, R2025b Update 7): 6 test scripts, 72 sections, 72 pass. Its own checks: "1 m-file in root folder" FAILED (2 found, W002), the others pass. It also warns that `polytopeCalculateDualPerimeters` and `polytopePointGapLocation` do not read this repo's own debug flags (`MATLABFLAG_BOUNDEDASTAR_…`); seen, not changed.
 
 ## Finished (newest first)
 - 2026-12-23 MRG4 merged as d736cd9: B012 and B013, 3D edges through obstacles. Their entries are under Bugs.

@@ -9,6 +9,10 @@
 % -- changed name to
 %    script_test_fcn_BoundedAStar_calculateBoundingEllipseMinPerimPa to avoid
 %    overlength error
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Changed the name back to the full one, so that script_test_all_functions
+%   % finds this test. The name has 65 characters: MATLAB versions with the old
+%   % limit of 63 cannot run it, R2025b can
 
 % TO DO:
 % 2025_11_14 by S. Brennan, sbrennan@psu.edu
