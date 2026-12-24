@@ -2,13 +2,13 @@
 
 Made from the code by `claudeRun_w004DependencyMap.m`; how it works is in `Documentation_BoundedAStar_functionMoves.md`, section 2. Run it again after a move and compare with git.
 
-Files read: 191. Caller-callee pairs: 699. "(text)" marks a name found only inside quotes, such as a warning. "missing" means neither this repo nor the six installed libraries has it.
+Files read: 191. Caller-callee pairs: 702. "(text)" marks a name found only inside quotes, such as a warning. "missing" means neither this repo nor the six installed libraries has it.
 
 ## Functions
 
 **`fcn_BoundedAStar_AStarBounded`**
 - calls: `fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath`, `fcn_BoundedAStar_calculateBoundingEllipsePolytope`, `fcn_BoundedAStar_polytopesNearLine`, `fcn_BoundedAStar_straightPlanner`, `fcn_MapGen_plotPolytopes`, `fcn_VGraph_clearAndBlockedPoints`, `fcn_VGraph_selfBlockedPoints`, `fcn_Visibility_linePolytopeIntersections`
-- called by: `fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes`, `fcn_algorithm_bound_Astar` (text), `script_test_fcn_BoundedAStar_AStarBounded`
+- called by: `fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes`, `fcn_algorithm_bound_Astar` (text), `script_test_fcn_BoundedAStar_AStarBounded`, `script_test_fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath`
 
 **`fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes`**
 - calls: `fcn_BoundedAStar_AStarBounded`, `fcn_BoundedAStar_polytopePointGapLocation`, `fcn_BoundedAStar_polytopePointsInPolytopes`, `fcn_MapGen_plotPolytopes`, `fcn_VGraph_polytopesGenerateAllPtsTable`

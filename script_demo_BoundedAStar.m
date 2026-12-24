@@ -676,7 +676,12 @@
 %   % cost of another goal than the one reached (bug B015)
 %   % * script_test_potential_field_hybrid and its small version run again
 % - Gave script_test_fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath its
-%   % full name again (65 characters), so that script_test_all_functions finds it
+%   % full name again (65 characters), so that script_test_all_functions finds
+%   % it, and added cases with known answers (it only plotted before)
+% - In fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath
+%   % * Fixed bug where the search limit could be too small when a line meets an
+%   %   % obstacle exactly in a corner; the planner could then find no route
+%   %   % (bug B017)
 
 % TO-DO:
 % 2025_07_28 - Sean Brennan

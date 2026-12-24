@@ -1,5 +1,5 @@
 # Work queue: BoundedAStar   (updated 2026-12-24)
-Next IDs: Q030 · S001 · W020 · D011 · T001 · B017 · L002 · R001
+Next IDs: Q030 · S001 · W020 · D011 · T001 · B018 · L002 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -14,17 +14,17 @@ Next IDs: Q030 · S001 · W020 · D011 · T001 · B017 · L002 · R001
 - **VGraph** (draft): the separate repo that now holds the 2D visibility graph functions.
 
 ## Priorities
-*As of: 2026-12-24 14:28*
+*As of: 2026-12-24 14:42*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The 3D demo and the 3D scripts use the repaired visibility function and planner
 *Done and tested on its branch (Sean's go, 2026-12-23 and 2026-12-24); the merge is on hold until one of Sean's merge conditions is met (L001). The 3D demo and several scripts called deprecated copies: a visibility function that can let a route into an obstacle through a corner, and a planner that can report a wrong cost.*
 - **Status:** Waiting
 - **Goal:** G2
-- **What:** Merge MRG5, which closes bugs B014, B015 and B016 (under Bugs). Six files call `fcn_Visibility_3dGraphGlobal` now, and six call `fcn_BoundedAStar_Astar3d`. It also holds VGraph's one-line correction in `script_Path_Planning_testing` (W018, request REQ_VGraph_W024).
+- **What:** Merge MRG5, which closes bugs B014 to B017 (under Bugs). Six files call `fcn_Visibility_3dGraphGlobal` now, and six call `fcn_BoundedAStar_Astar3d`. It also holds VGraph's one-line correction in `script_Path_Planning_testing` (W018, request REQ_VGraph_W024).
 - **Why:** The main demo is what a new group member runs first, and it showed a function with a known fault.
-- **How:** Branch `claude/2026-12-23-b014-3d-demo`. The demo's route and cost (11.193) did not change; what was checked is under Bugs, B014 to B016.
-- **Then:** Claude closes B014, B015, B016 and W017 to W019, and writes Done in VGraph's receipt.
+- **How:** Branch `claude/2026-12-23-b014-3d-demo`. The demo's route and cost (11.193) did not change; what was checked is under Bugs, B014 to B017.
+- **Then:** Claude closes B014 to B017 and W017 to W019, and writes Done in VGraph's receipt.
 - **Next by:** Claude
 - **Next:** Add further work to the same branch; post the merge request again when a condition of L001 is met.
 - **Sean's part:** Light: one merge, later
@@ -67,20 +67,20 @@ Next IDs: Q030 · S001 · W020 · D011 · T001 · B017 · L002 · R001
 - **ID:** W002
 
 ### #4 The test suite runs every test it should, and its root-folder check passes
-*The suite finds a test for all six functions directly in `Functions/` since the last one got its full name back (Sean, D010). The whole suite ran on 2026-12-24: 72 sections pass, none fail. One weak test and one check are left.*
-- **Status:** Now
+*The suite finds a test for all six functions directly in `Functions/` since the last one got its full name back (Sean, D010), and that test checks results now (it found B017). The whole suite ran on 2026-12-24: 86 sections pass, none fail. One check is left.*
+- **Status:** Blocked
 - **Goal:** G2
-- **What:** (1) The test of `fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath` only draws a plot: it passes as long as no error comes, whatever the function returns. (2) The suite's check for exactly one m-file in the root folder fails while `script_demo_BoundaryXp.m` is there.
-- **Why:** A test that checks nothing looks like a test that passes. The planner uses this function's result to limit its search, so a value that is too small could hide the best route.
-- **How:** (1) Add cases with answers worked out by hand, such as one square on the straight line. (2) Ends when the BoundaryXP demo leaves.
-- **Then:** The suite runs without a FAILED line, and every function in it has a test that checks a result.
+- **What:** The suite's check for exactly one m-file in the root folder fails while `script_demo_BoundaryXp.m` is there.
+- **Why:** A check that always fails hides a new failure.
+- **How:** It ends when the BoundaryXP demo leaves.
+- **Then:** The suite runs without a FAILED line.
 - **Next by:** Sean
-- **Next:** Say go for part 1.
-- **Sean's part:** Light: one go, and the BoundaryXP list
-- **Duration:** Claude 10 min (estimate)
-- **Can start:** part 1 now; part 2 after the BoundaryXP leftovers are gone
-- **Waits on:** Sean's go, and his marks on the BoundaryXP list (W002)
-- **As of:** 2026-12-24 14:28
+- **Next:** Mark the BoundaryXP list (W002).
+- **Sean's part:** Light: the BoundaryXP list
+- **Duration:** Claude 5 min (estimate)
+- **Can start:** after the BoundaryXP leftovers are gone
+- **Waits on:** Sean's marks on the BoundaryXP list (W002)
+- **As of:** 2026-12-24 14:42
 - **ID:** W003
 
 ### #5 MapGen repairs three small faults that stop scripts here
@@ -142,6 +142,9 @@ Next IDs: Q030 · S001 · W020 · D011 · T001 · B017 · L002 · R001
   - All six run to their end, and every route is the same as before.
   - Two costs were wrong and are right now: potential field 1.0 → 1.011187, thread-pulling 1.0 → 1.016071. The right values are the costs added up along the route. All other costs did not change.
 - **B016 `fcn_BoundedAStar_Astar3d` refused a phantom goal,** although README3D.md says it takes one. Found 2026-12-24 at about 14:10, while repairing B015: `script_test_3d_polytope_multiple` stopped. **Cause:** the input check allowed no NaN, and a phantom goal has NaN for x, y and t. **Fix (waits for the merge):** only the ID must be a number. **Guard:** BUG case 90016, which failed before the repair; it also checks that a goal without an ID is refused.
+- **B017 The bounded planner could find no route, although there was one.** Found 2026-12-24 at about 14:36 by the first cases with known answers (W003). **Repro:** one long wall with corners (50,-100), (51,50), (50,200), (49,50), start (0,50), finish (100,50). **Expected:** a route of 316.23 past one end. **Actual:** no route. **Cause:** the line meets the wall exactly in its side corners. `fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath` then stops inside its `try` and falls back on twice the straight distance, here 200, which is less than the best route; the planner searches only up to that. A second form: when the failure comes after the first obstacle, it doubled only the rest of the line and gave 80 where the straight line alone is 100 (the planner still found the best route on that map). **Fix (waits for the merge):** the fallback is the straight line plus half of every crossed obstacle's perimeter, and at least twice the straight line. That is always long enough when obstacles do not overlap. **Guard:** BUG case 90017, which failed before.
+  - **Checked:** four wrong versions of the function, made on purpose, each fail the new test; 392 lines through a random map agree with a separate calculation (`scratch\claudeRun_b017After.m`, `claudeRun_w003Bound.m`). All function tests: 413 sections pass, none fail (the animation test is left out).
+  - **Not changed:** the deprecated copy `fcn_bounding_ellipse_min_perimeter_path` has the same fallback (read, not run); only the deprecated planner uses it.
 - (B001 to B013 are closed; see Item notes.)
 
 ## Rules learned (to place into the kit)
@@ -212,7 +215,7 @@ Run hidden in `Project_BoundedAStar\scratch\w003_copy\BoundedAStar`, code as in 
 
 The sections that did not pass, and why, are in this file's version of commit c178482. All of them are repaired since (B001, W009).
 
-**The whole suite again, 2026-12-24 14:28** (`scratch\claudeRun_w003FullSuite.m`, in a snapshot, R2025b Update 7): 6 test scripts, 72 sections, 72 pass. Its own checks: "1 m-file in root folder" FAILED (2 found, W002), the others pass. It also warns that `polytopeCalculateDualPerimeters` and `polytopePointGapLocation` do not read this repo's own debug flags (`MATLABFLAG_BOUNDEDASTAR_…`); seen, not changed.
+**The whole suite again, 2026-12-24 14:28** (`scratch\claudeRun_w003FullSuite.m`, in a snapshot, R2025b Update 7): 6 test scripts, 72 sections, 72 pass; at about 14:39, with the new cases, 86 of 86. Its own checks: "1 m-file in root folder" FAILED (2 found, W002), the others pass. It also warns that `polytopeCalculateDualPerimeters` and `polytopePointGapLocation` do not read this repo's own debug flags (`MATLABFLAG_BOUNDEDASTAR_…`); seen, not changed.
 
 ## Finished (newest first)
 - 2026-12-23 MRG4 merged as d736cd9: B012 and B013, 3D edges through obstacles. Their entries are under Bugs.

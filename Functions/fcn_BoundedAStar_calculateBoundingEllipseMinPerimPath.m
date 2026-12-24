@@ -43,7 +43,9 @@ function [bugCrawlDistance] = fcn_BoundedAStar_calculateBoundingEllipseMinPerimP
 %
 % OUTPUTS:
 %   bugCrawlDistance: sum of all the distances between intersections and along
-%   minimum perimeters
+%   minimum perimeters. If the start or finish is inside an obstacle, or the
+%   line meets an obstacle exactly in a corner, it is a larger value instead,
+%   which is long enough for the planner's search
 %
 % DEPENDENCIES:
 %
@@ -75,6 +77,10 @@ function [bugCrawlDistance] = fcn_BoundedAStar_calculateBoundingEllipseMinPerimP
 %   % * start to startPointData
 %   % * finish to finishPointData
 %   % * max_dist to bugCrawlDistance
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Fixed bug B017: when the line met an obstacle exactly in a corner, the
+%   % result could be shorter than the best route, or even than the straight
+%   % line, and the planner could find no route
 
 % TO-DO:
 % (none)
@@ -161,6 +167,8 @@ end
 %
 %See: http://patorjk.com/software/taag/#p=display&f=Big&t=Main
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%§
+
+allIntersectedPolytopes = intersectedPolytopes; % the walk below removes obstacles from its list as it passes them
 
 try % try block the entire function so if it fails for being inside a polytope, we can just assume
     % a large boundary
@@ -312,10 +320,22 @@ try % try block the entire function so if it fails for being inside a polytope, 
     end
     % add the distance from the last intersection to the end point
     bugCrawlDistance = bugCrawlDistance + sum((startpt - finishpt).^2,2).^0.5;
-catch % just assume a maximum distance of double the distance between start and goal (equivalent
-    % to routing around the obstacle field) if finding the boundary fails because we are starting
-    % inside a polytope
-    bugCrawlDistance = 2*sum((startpt - finishpt).^2,2).^0.5;
+catch
+    % The walk fails when the start or finish is inside a polytope, and when the
+    % line meets a polytope exactly in a corner. Then give a length that is
+    % surely long enough, since the planner searches only for routes up to it.
+    % The shorter way around a polytope is never longer than half its perimeter,
+    % so the straight line plus half of every perimeter is enough. Use at least
+    % double the distance between start and finish, as before
+    straightDistance = norm(startPointData(1:2) - finishPointData(1:2));
+    [~,firstOfEach] = unique(intersections(1).obstacles); % each obstacle once, not once per crossing
+    halfPerimeters = 0;
+    for ith_poly = firstOfEach(:)'
+        corners = allIntersectedPolytopes(ith_poly).vertices;
+        sides = diff([corners; corners(1,:)]); % the last side has no length if the corners already close
+        halfPerimeters = halfPerimeters + sum(sum(sides.^2,2).^0.5)/2;
+    end
+    bugCrawlDistance = max(2*straightDistance, straightDistance + halfPerimeters);
 end
 
 
