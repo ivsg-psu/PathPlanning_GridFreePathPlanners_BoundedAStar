@@ -65,6 +65,10 @@ function fcn_BoundedAStar_animateTimespacePathPlan(start, finish, time_space_pol
 % - Fixed bug B023: this function read MapGen's switches for input checks and
 %   % debugging, not this repo's
 % - The frames are drawn in a figure and axes named by their handles
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - No longer prints the figure's position for every frame
+% - Asks before replacing a GIF only if it is in the current folder. Before, a
+%   % GIF of the same name anywhere on MATLAB's path was enough (bug B024)
 %
 % TO DO:
 
@@ -167,7 +171,7 @@ end
         axesHandle = axes('Parent',figHandle); % new axes for each frame
         hold on; box on; title(sprintf('Animation of timespace path planning\n %.2f min per frame', dt))
         % define figure properties
-        pose = [1000 458 560 420]
+        pose = [1000 458 560 420];
         opts.fontType   = 'Helvetica';
         opts.fontSize   = 10;
         fig = figHandle;
@@ -214,7 +218,8 @@ end
         % first call of the gif function is different from subsequent calls
         if i == 1
             % gif('timespace_animation.gif','LoopCount',1,'DelayTime',dt/10) % notice frame duration is dt/10 to speed up animations for convenient viewing
-            gif('timespace_animation.gif','DelayTime',dt/10) % notice frame duration is dt/10 to speed up animations for convenient viewing
+            % The full name keeps the gif library from finding a file of the same name elsewhere on MATLAB's path
+            gif(fullfile(pwd,'timespace_animation.gif'),'DelayTime',dt/10) % notice frame duration is dt/10 to speed up animations for convenient viewing
         else
             gif
         end
