@@ -30,6 +30,7 @@
 % - Loads its map from the MapGen library's folder, where the maps are now
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Calls fcn_BoundedAStar_Astar instead of the deprecated fcn_algorithm_Astar
+% - Internal functions are named as in the IVSG template (fcn_INTERNAL_)
 
 % clear; close all; clc
 % addpath(strcat(pwd,'\..\..\PathPlanning_PathTools_PathClassLibrary\Functions'));
@@ -355,7 +356,7 @@ ylabel('count of failed replanning attempts');
 legend({'nominal cost function','reachable cost function'},'Location','best');
 
 
-function INTERNAL_fcn_format_timespace_plot()
+function fcn_INTERNAL_formatTimespacePlot()
     box on
     % define figure properties
     opts.width      = 8;

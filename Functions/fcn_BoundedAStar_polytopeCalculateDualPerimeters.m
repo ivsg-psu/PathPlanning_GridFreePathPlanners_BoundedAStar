@@ -56,6 +56,10 @@ function [perimeter1,perimeter2] = fcn_BoundedAStar_polytopeCalculateDualPerimet
 %    follow library convention
 % 2025_08_25 - K. Hayes
 % -- updated fcn header and formatting
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Fixed bug B023: this function read MapGen's switches for input checks and
+%   % debugging, not this repo's
+% - Internal functions are named as in the IVSG template (fcn_INTERNAL_)
 %
 % TO DO:
 % -- fix 'perimeter path' calculation
@@ -74,11 +78,11 @@ else
     % Check to see if we are externally setting debug mode to be "on"
     flag_do_debug = 0; %     % Flag to plot the results for debugging
     flag_check_inputs = 1; % Flag to perform input checking
-    MATLABFLAG_MAPGEN_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_MAPGEN_FLAG_CHECK_INPUTS");
-    MATLABFLAG_MAPGEN_FLAG_DO_DEBUG = getenv("MATLABFLAG_MAPGEN_FLAG_DO_DEBUG");
-    if ~isempty(MATLABFLAG_MAPGEN_FLAG_CHECK_INPUTS) && ~isempty(MATLABFLAG_MAPGEN_FLAG_DO_DEBUG)
-        flag_do_debug = str2double(MATLABFLAG_MAPGEN_FLAG_DO_DEBUG);
-        flag_check_inputs  = str2double(MATLABFLAG_MAPGEN_FLAG_CHECK_INPUTS);
+    MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS");
+    MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG = getenv("MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG");
+    if ~isempty(MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS) && ~isempty(MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG)
+        flag_do_debug = str2double(MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG);
+        flag_check_inputs  = str2double(MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS);
     end
 end
 
@@ -157,7 +161,7 @@ gap1 = fcn_BoundedAStar_polytopePointGapLocation(xing1,check.v);
 gap2 = fcn_BoundedAStar_polytopePointGapLocation(xing2,check.v);
 
 %% create perimeters & paths
-[perimeter1,perimeter2] = fcn_create_perimeter_paths(check,xing1,xing2,gap1,gap2);
+[perimeter1,perimeter2] = fcn_INTERNAL_createPerimeterPaths(check,xing1,xing2,gap1,gap2);
 %,path1,path2]
 
         
@@ -208,7 +212,7 @@ end
 % See: https://patorjk.com/software/taag/#p=display&f=Big&t=Functions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%§
         
-function [perim1,perim2] = fcn_create_perimeter_paths(check,xing1,xing2,gap1,gap2) %,path1,path2]
+function [perim1,perim2] = fcn_INTERNAL_createPerimeterPaths(check,xing1,xing2,gap1,gap2) %,path1,path2]
 % FCN_CREATE_PERIMETER_PATHS find the perimeter distance and paths
 %
 % [PERIM1,PERIM2,PATH1,PATH2]=FCN_CREATE_PERIMETER_PATHS(CHECK,XING1,XING2,GAP1,GAP2)
@@ -256,7 +260,7 @@ function [perim1,perim2] = fcn_create_perimeter_paths(check,xing1,xing2,gap1,gap
 %      end
 %      gap1 = fcn_find_gap_location(xing1,check.v);
 %      gap2 = fcn_find_gap_location(xing2,check.v);
-%      [perim1,perim2,path1,path2] = fcn_create_perimeter_paths(check,xing1,xing2,gap1,gap2)
+%      [perim1,perim2,path1,path2] = fcn_INTERNAL_createPerimeterPaths(check,xing1,xing2,gap1,gap2)
 %      fcn_BoundedAStar_plotPolytopes(polytope,[],'k-',4,[-3 3 -3 3],'square')
 %      plot([xing1(1) xing2(1)],[xing1(2) xing2(2)],'kx','linewidth',2)
 %      plot(path1(:,1),path1(:,2),'r--','linewidth',2)

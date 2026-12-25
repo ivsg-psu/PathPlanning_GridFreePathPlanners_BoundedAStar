@@ -1,9 +1,47 @@
 function weight_matrix = fcn_BoundedAStar_makePotentialFieldWeightMatrix(vgraph, all_pts, integration_method)
+% fcn_BoundedAStar_makePotentialFieldWeightMatrix
+%
+% Gives each edge of a visibility graph the work done along it in an example
+% potential field: the line integral of the field over the edge. The field is
+% written into this code, with its center at x = 2.2 and y = 3, so this is an
+% example more than a tool.
+%
+% FORMAT:
+%
+% weight_matrix = fcn_BoundedAStar_makePotentialFieldWeightMatrix(vgraph, all_pts, integration_method)
+%
+% INPUTS:
+%
+%   vgraph: the visibility graph, an nxn matrix. A 1 is in position i,j if
+%       point j is visible from point i, 0 otherwise.
+%
+%   all_pts: the points, one per row; columns 1 to 3 are x, y and t
+%
+%   integration_method: 'symbolic' (exact; needs the Symbolic Math Toolbox) or
+%       'numeric' (in steps of 0.05 along the edge)
+%
+% OUTPUTS:
+%
+%   weight_matrix: an nxn matrix; row i, column j is the work from point i to
+%       point j. It is 1 where vgraph has no edge.
+%
+% DEPENDENCIES:
+%
+%   none, besides the toolbox for 'symbolic'
+%
+% EXAMPLES:
+%
+% See the script: script_test_potential_field_hybrid
+%
+% This function was written by Steve Harnett, as
+% fcn_make_potential_field_weight_matrix
 
-% Revision History:
+% REVISION HISTORY:
 % 2025_07_17 - K. Hayes, kxh1031@psu.edu
 % -- copied to new function from fcn_make_potential_field_weight_matrix to
 %    follow library convention
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Added a header
     weight_matrix = ones(size(vgraph,1), size(vgraph,2));
     %% implements a way of solving line integrals in a vector field per:
     % https://www.mathworks.com/matlabcentral/answers/1436619-how-can-i-compute-line-integral-problem-in-matlab

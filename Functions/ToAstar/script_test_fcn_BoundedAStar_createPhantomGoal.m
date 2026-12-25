@@ -5,6 +5,8 @@
 % 2025_08_12 - K. Hayes, kxh1031@psu.edu
 % -- initial write of script, using script_test_fcn_BoundedAStar_polytopesGenerateAllPtsTable as
 %    starter
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Internal functions are named as in the IVSG template (fcn_INTERNAL_)
 
 %% Set up the workspace
 close all
@@ -374,7 +376,7 @@ end
 % See: https://patorjk.com/software/taag/#p=display&f=Big&t=Functions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%§
 
-function INTERNAL_fcn_format_timespace_plot()
+function fcn_INTERNAL_formatTimespacePlot()
 % define figure properties
 % opts.width      = 8.8;
 % opts.height     = 6;

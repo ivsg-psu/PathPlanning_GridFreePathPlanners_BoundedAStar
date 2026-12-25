@@ -77,6 +77,9 @@ function [bound_polytopes,bound_box,bound_pts,all_bound]= fcn_BoundedAStar_calcu
 % 2025_09_04 - K. Hayes
 % -- updated fcn header and formatting
 % -- moved plotting into fcn debug section
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Internal functions are named as in the IVSG template (fcn_INTERNAL_)
+% - The plot formatting is given its axes, so it cannot change another figure
 %
 % TO DO:
 
@@ -234,7 +237,7 @@ end % end function
 %
 % See: https://patorjk.com/software/taag/#p=display&f=Big&t=Functions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%§
-function INTERNAL_fcn_format_timespace_plot()
+function fcn_INTERNAL_formatTimespacePlot(axesHandle)
     % define figure properties
     % opts.width      = 8.8;
     % opts.height     = 6;
@@ -252,9 +255,9 @@ function INTERNAL_fcn_format_timespace_plot()
     %     'FontSize',     14);
     
     % remove unnecessary white space
-    set(gca,'LooseInset',max(get(gca,'TightInset'), 0.02))
-    xlabel('x [km]')
-    ylabel('y [km]')
-    zlabel('t [min]')
-    view([36 30])
-end
+    set(axesHandle,'LooseInset',max(get(axesHandle,'TightInset'), 0.02))
+    xlabel(axesHandle,'x [km]')
+    ylabel(axesHandle,'y [km]')
+    zlabel(axesHandle,'t [min]')
+    view(axesHandle,[36 30])
+end % Ends fcn_INTERNAL_formatTimespacePlot

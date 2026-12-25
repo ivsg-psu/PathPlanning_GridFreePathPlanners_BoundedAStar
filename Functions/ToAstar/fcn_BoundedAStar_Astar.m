@@ -1,12 +1,12 @@
 function [cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts, start, finish, polytopes, varargin)
-% fcn_BoundedAstar_Astar
+% fcn_BoundedAStar_Astar
 %
 % A minimal version of the A* algorithm for graph searching.  Designed to contain minimal subprocesses e.g. visibility graph
 %
 %
 %
 % FORMAT:
-% [cost, route] = fcn_BoundedAstar_Astar(vgraph, cgraph, hvec, all_pts, start, finish, (fig_num))
+% [cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts, start, finish, (fig_num))
 %
 %
 % INPUTS:
@@ -45,7 +45,7 @@ function [cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts, s
 %    cost: the total cost of the selected route (inf if the finish cannot be
 %    reached; the route is then empty)
 %
-%    route:the matrix as produced by fcn_BoundedAstar_Astar consisting of waypoints.  Each row is a
+%    route:the matrix as produced by fcn_BoundedAStar_Astar consisting of waypoints.  Each row is a
 %    waypoint, and each column is x, y, point ID, polytope/object ID, and a
 %    flag indicating if the point is the start/end of the polytope
 %
@@ -60,7 +60,7 @@ function [cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts, s
 %
 % EXAMPLES:
 %
-% See the script: script_test_fcn_BoundedAstar_Astar
+% See the script: script_test_fcn_BoundedAStar_Astar
 % for a full test suite.
 %
 % This function was written on spring 2023 by Steve Harnett
@@ -87,6 +87,9 @@ function [cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts, s
 %   % cheapest one also when a leg costs more than the heuristic says, since
 %   % the search no longer stops as soon as it sees the finish. With several
 %   % finishes it goes to the one that costs least
+% - Fixed bug B023: this function read MapGen's switches for input checks and
+%   % debugging, not this repo's
+% - The header gives this function's right name
 %
 % TO DO:
 %
@@ -107,11 +110,11 @@ else
     % Check to see if we are externally setting debug mode to be "on"
     flag_do_debug = 0; %     % Flag to plot the results for debugging
     flag_check_inputs = 1; % Flag to perform input checking
-    MATLABFLAG_MAPGEN_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_MAPGEN_FLAG_CHECK_INPUTS");
-    MATLABFLAG_MAPGEN_FLAG_DO_DEBUG = getenv("MATLABFLAG_MAPGEN_FLAG_DO_DEBUG");
-    if ~isempty(MATLABFLAG_MAPGEN_FLAG_CHECK_INPUTS) && ~isempty(MATLABFLAG_MAPGEN_FLAG_DO_DEBUG)
-        flag_do_debug = str2double(MATLABFLAG_MAPGEN_FLAG_DO_DEBUG);
-        flag_check_inputs  = str2double(MATLABFLAG_MAPGEN_FLAG_CHECK_INPUTS);
+    MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS");
+    MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG = getenv("MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG");
+    if ~isempty(MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS) && ~isempty(MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG)
+        flag_do_debug = str2double(MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG);
+        flag_check_inputs  = str2double(MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS);
     end
 end
 

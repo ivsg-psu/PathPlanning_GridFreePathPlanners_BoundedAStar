@@ -32,6 +32,7 @@
 % - Calls fcn_BoundedAStar_Astar instead of the deprecated fcn_algorithm_Astar
 % - Fixed bug B021: the heuristic was not weighted like the cost, so the route
 %   % was not always the cheapest. Routes differ from earlier results
+% - Internal functions are named as in the IVSG template (fcn_INTERNAL_)
 
 
 % clear; close all; clc
@@ -148,7 +149,7 @@ for mission_idx = 1:size(start_inits,1)
     end % end cost function weight loop
 end % end mission (i.e., start goal pair) loop
 
-% function INTERNAL_fcn_format_timespace_plot()
+% function fcn_INTERNAL_formatTimespacePlot()
 %     box on
 %     % define figure properties
 %     opts.width      = 8;

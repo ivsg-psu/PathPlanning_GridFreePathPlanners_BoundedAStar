@@ -8,6 +8,7 @@
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Replaced the deprecated fcn_algorithm_Astar3d with
 %   % fcn_BoundedAStar_Astar3d (bug B015)
+% - Internal functions are named as in the IVSG template (fcn_INTERNAL_)
 
 clear; close all; clc
 % script_test_3d_polytope_multiple
@@ -65,7 +66,7 @@ for time_sample_iter = 1:number_of_time_samples
         for i = 1:size(all_surfels,1)
             fill3([all_surfels(i,1) all_surfels(i,4) all_surfels(i,7)], [all_surfels(i,2) all_surfels(i,5) all_surfels(i,8)], [all_surfels(i,3) all_surfels(i,6) all_surfels(i,9)],rand(1,3),'FaceAlpha',0.3);
         end
-        INTERNAL_fcn_format_timespace_plot();
+        fcn_INTERNAL_formatTimespacePlot();
     end
 
     %% define start and finish
@@ -90,7 +91,7 @@ for time_sample_iter = 1:number_of_time_samples
 
     if flag_do_plot
         figure; hold on; box on; title('all vertices and start and finish')
-        INTERNAL_fcn_format_timespace_plot();
+        fcn_INTERNAL_formatTimespacePlot();
         plot3(start(1),start(2),start(3),'gx');
         plot3(finish(:,1),finish(:,2),finish(:,3),'rx');
         plot3(verts(:,1),verts(:,2),verts(:,3),'cx')
@@ -155,13 +156,13 @@ for time_sample_iter = 1:number_of_time_samples
         end
         plot3(start(1),start(2),start(3),'gx');
         plot3(finish(:,1),finish(:,2),finish(:,3),'rx');
-        INTERNAL_fcn_format_timespace_plot();
+        fcn_INTERNAL_formatTimespacePlot();
     end
 
     if flag_do_slow_plot
         %% vgraph plot
         figure; hold on; box on; title('visibility graph');
-        INTERNAL_fcn_format_timespace_plot();
+        fcn_INTERNAL_formatTimespacePlot();
         % start with surfels plot
         for i = 1:size(all_surfels,1)
             X = [all_surfels(i,1), all_surfels(i,4), all_surfels(i,7)];
@@ -189,7 +190,7 @@ for time_sample_iter = 1:number_of_time_samples
         %% example of speed limit inforcement
         my_title = sprintf('example of speed limit enforcement,\n speed limit %0.1f km/min',speed_limit);
         figure; hold on; box on; title(my_title);
-        INTERNAL_fcn_format_timespace_plot();
+        fcn_INTERNAL_formatTimespacePlot();
         fill3(verts(1:3,1),verts(1:3,2),verts(1:3,3),'b','FaceAlpha',0.3);
         fill3(verts([1,3,4],1),verts([1,3,4],2),verts([1,3,4],3),'b','FaceAlpha',0.3);
         beg = 20;
@@ -225,7 +226,7 @@ if flag_do_animation
     fcn_animate_timespace_path_plan(start, finish, time_space_polytopes, route_dense, dt, [0 1], [0 1]);
 end
 
-function INTERNAL_fcn_format_timespace_plot()
+function fcn_INTERNAL_formatTimespacePlot()
 % define figure properties
 % opts.width      = 8.8;
 % opts.height     = 6;

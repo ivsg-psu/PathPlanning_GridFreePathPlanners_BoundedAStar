@@ -38,6 +38,7 @@
 % - Calls fcn_BoundedAStar_Astar instead of the deprecated fcn_algorithm_Astar
 % - Fixed bug B021: the heuristic was not weighted like the cost, so the route
 %   % was not always the cheapest. Routes differ from earlier results
+% - Internal functions are named as in the IVSG template (fcn_INTERNAL_)
 
 
 % clear; close all; clc
@@ -686,7 +687,7 @@ if flag_save_plots
     cd ..
 end
 
-function INTERNAL_fcn_format_timespace_plot()
+function fcn_INTERNAL_formatTimespacePlot()
 box on
 % define figure properties
 opts.width      = 8;

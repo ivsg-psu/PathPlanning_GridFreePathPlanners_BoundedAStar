@@ -22,6 +22,7 @@
 % - Added BUG case 90004: points with 4 columns (bug B004)
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Added BUG case 90020: a figure number (bug B020)
+% - Added BUG case 90023: the switch for input checks (bug B023)
 
 
 % TO DO:
@@ -261,6 +262,29 @@ assert(max(abs(hvec - [5 10 0]))<1e-9);
 % The figure holds something
 figHandle = findall(groot,'Type','figure','Number',fig_num);
 assert(~isempty(findall(figHandle,'Type','scatter')));
+
+%% BUG case: this repo's switch turns the input checks off (B023)
+fig_num = 90023;
+fprintf(1,'Figure: %.0f: BUG case, the switch for input checks\n',fig_num);
+
+% A point without a number is refused when the checks are on, and passes when
+% they are off. The function listened to MapGen's switch before
+oldCheck = getenv('MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS');
+oldDebug = getenv('MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG');
+setenv('MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG','0');
+flagsWereRefused = [false false];
+for ith_setting = 1:2
+    setenv('MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS',num2str(ith_setting-1)); % 0, then 1
+    try
+        cgraph = fcn_BoundedAStar_generateCostGraph([3 NaN 1 1 1], [0 0 2 -1 0], [6 8 3 -1 0], 'xy spatial only');
+    catch ME
+        flagsWereRefused(ith_setting) = strcmp(ME.identifier,'BoundedAStar:generateCostGraph:allPts');
+    end
+end
+setenv('MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS',oldCheck); % put the switches back
+setenv('MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG',oldDebug);
+assert(isequal(flagsWereRefused,[false true]));
+assert(isnan(cgraph(1,2)));
 
 %% Fail conditions
 if 1==0

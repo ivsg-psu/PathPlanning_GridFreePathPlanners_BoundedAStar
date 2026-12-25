@@ -1,5 +1,5 @@
 function [route_full, route_length, route_choke] = fcn_MedialAxis_replanWrapper(replan_point, finish_xy, min_corridor_width, length_cost_weight)
-% fcn_MedialAxis_replannerWrapper
+% fcn_MedialAxis_replanWrapper
 %
 % This function wraps the basic call stack to perform replanning in the medial axis graph.
 % This function would typically be called after calling fcn_MedialAxis_plannerWrapper, which
@@ -74,6 +74,7 @@ function [route_full, route_length, route_choke] = fcn_MedialAxis_replanWrapper(
 % - Replanning from a point at an existing node works (bug B009)
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Calls fcn_BoundedAStar_Astar instead of the deprecated fcn_algorithm_Astar
+% - The header gives this function's right name
 
 % TO DO:
 %

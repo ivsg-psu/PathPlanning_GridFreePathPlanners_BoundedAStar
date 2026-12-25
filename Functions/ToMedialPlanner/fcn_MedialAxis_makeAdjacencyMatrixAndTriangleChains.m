@@ -1,5 +1,5 @@
 function [adjacency_matrix, triangle_chains, nodes, xcc, ycc, tr] = fcn_MedialAxis_makeAdjacencyMatrixAndTriangleChains(polytopes, resolution_scale, varargin)
-% fcn_MedialAxis_makeCostGraphAndAllPoints
+% fcn_MedialAxis_makeAdjacencyMatrixAndTriangleChains
 %
 % This function forms the medial axis graph (composed of an adjacency matrix and
 % the triangle_chains structure describing the edges) from a polytopes struct
@@ -81,6 +81,8 @@ function [adjacency_matrix, triangle_chains, nodes, xcc, ycc, tr] = fcn_MedialAx
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Calls fcn_MapGen_polytopesIncreaseVertexCount, the present name of
 %   % fcn_MapGen_increasePolytopeVertexCount
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - The header gives this function's right name
 %
 % TO DO:
 %

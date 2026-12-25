@@ -14,6 +14,8 @@
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Replaced the deprecated fcn_visibility_graph_3d_global with
 %   % fcn_Visibility_3dGraphGlobal (bug B014)
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Internal functions are named as in the IVSG template (fcn_INTERNAL_)
 
 %% Set up the workspace
 close all
@@ -76,7 +78,7 @@ if flag_do_plot
     [intersect2, t2, u2, v2, xcoor2] = TriangleRayIntersection (starts, finish-starts, verts(1,:),verts(3,:),verts(4,:),'lineType','segment','border','exclusive');
     plot3(xcoor(1),xcoor(2),xcoor(3),'cx')
     legend('tri 1','tri 2','start','goal','','intersection')
-    INTERNAL_fcn_format_timespace_plot();
+    fcn_INTERNAL_formatTimespacePlot();
 end
 
 
@@ -99,7 +101,7 @@ all_surfels = [verts_orig(1,:),verts_orig(2,:),verts_orig(3,:);verts_orig(1,:),v
 %% plot pre-interpolated vertices to show density in time
 if flag_do_plot
     figure; hold on; box on; title('all vertices and start and finish')
-    INTERNAL_fcn_format_timespace_plot();
+    fcn_INTERNAL_formatTimespacePlot();
     plot3(start(1),start(2),start(3),'gx');
     plot3(finish(:,1),finish(:,2),finish(:,3),'rx');
     plot3(verts_orig(:,1),verts_orig(:,2),verts_orig(:,3),'cx')
@@ -143,7 +145,7 @@ end
 %% interpolated vertices
 if flag_do_plot
     figure; hold on; box on; title('all vertices, interpolated, and start and finish')
-    INTERNAL_fcn_format_timespace_plot();
+    fcn_INTERNAL_formatTimespacePlot();
     plot3(start(:,1),start(:,2),start(:,3),'gx');
     plot3(finish(:,1),finish(:,2),finish(:,3),'rx');
     plot3(verts(:,1),verts(:,2),verts(:,3),'cx')
@@ -152,7 +154,7 @@ end
 if flag_do_plot
     %% vgraph plot
     figure; hold on; box on; title('visibility graph');
-    INTERNAL_fcn_format_timespace_plot();
+    fcn_INTERNAL_formatTimespacePlot();
     % start with surfels plot
     for i = 1:size(all_surfels,1)
         X = [all_surfels(i,1), all_surfels(i,4), all_surfels(i,7)];
@@ -180,7 +182,7 @@ end
 if flag_do_plot
     my_title = sprintf('example of speed limit enforcement,\n speed limit %0.1f m/s',speed_limit);
     figure; hold on; box on; title(my_title);
-    INTERNAL_fcn_format_timespace_plot();
+    fcn_INTERNAL_formatTimespacePlot();
     fill3(verts_orig(1:3,1),verts_orig(1:3,2),verts_orig(1:3,3),'b','FaceAlpha',0.3);
     fill3(verts_orig([1,3,4],1),verts_orig([1,3,4],2),verts_orig([1,3,4],3),'b','FaceAlpha',0.3);
     beg = 10;
@@ -214,7 +216,7 @@ if flag_do_animation
 end
 
 
-function INTERNAL_fcn_format_timespace_plot()
+function fcn_INTERNAL_formatTimespacePlot()
 % define figure properties
 opts.width      = 12;
 opts.height     = 9;

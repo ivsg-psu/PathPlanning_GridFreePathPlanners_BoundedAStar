@@ -90,6 +90,10 @@ function [cost, route] = fcn_BoundedAStar_Astar3d(vgraph, cgraph, hvec, all_pts,
 %   % cheapest one also when a leg costs more than the heuristic says, since
 %   % the search no longer stops as soon as it sees the finish. With several
 %   % finishes it goes to the one that costs least
+% - Fixed bug B023: this function read MapGen's switches for input checks and
+%   % debugging, not this repo's
+% - Internal functions are named as in the IVSG template (fcn_INTERNAL_)
+% - The plot formatting is given its axes, so it cannot change another figure
 
 % TO DO:
 % -- fill in to-do items here.
@@ -108,11 +112,11 @@ else
     % Check to see if we are externally setting debug mode to be "on"
     flag_do_debug = 0; %     % Flag to plot the results for debugging
     flag_check_inputs = 1; % Flag to perform input checking
-    MATLABFLAG_MAPGEN_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_MAPGEN_FLAG_CHECK_INPUTS");
-    MATLABFLAG_MAPGEN_FLAG_DO_DEBUG = getenv("MATLABFLAG_MAPGEN_FLAG_DO_DEBUG");
-    if ~isempty(MATLABFLAG_MAPGEN_FLAG_CHECK_INPUTS) && ~isempty(MATLABFLAG_MAPGEN_FLAG_DO_DEBUG)
-        flag_do_debug = str2double(MATLABFLAG_MAPGEN_FLAG_DO_DEBUG);
-        flag_check_inputs  = str2double(MATLABFLAG_MAPGEN_FLAG_CHECK_INPUTS);
+    MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS");
+    MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG = getenv("MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG");
+    if ~isempty(MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS) && ~isempty(MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG)
+        flag_do_debug = str2double(MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG);
+        flag_check_inputs  = str2double(MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS);
     end
 end
 
@@ -215,11 +219,11 @@ end
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
 
 if flag_do_plots
-    figure(fig_num)
+    axesHandle = gca(figure(fig_num)); % the axes in this figure
     hold on;
     box on;
     view(3);
-    INTERNAL_fcn_format_timespace_plot();
+    fcn_INTERNAL_formatTimespacePlot(axesHandle);
 
     if ~isempty(route)
         plot3(route(:,1),route(:,2),route(:,3),'-b','LineWidth',2);
@@ -241,27 +245,27 @@ end % end function
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%§
 
 
-function INTERNAL_fcn_format_timespace_plot()
+function fcn_INTERNAL_formatTimespacePlot(axesHandle)
 % define figure properties
 opts.width      = 12;
 opts.height     = 9;
 opts.fontType   = 'Times New Roman';
 opts.fontSize   = 12;
-fig = gcf;
+fig = ancestor(axesHandle,'figure');
 % scaling
 fig.Units               = 'centimeters';
 fig.Position(3)         = opts.width;
 fig.Position(4)         = opts.height;
-set(gcf,'color','white')
+set(fig,'color','white')
 % set text properties
 set(fig.Children, ...
     'FontName',     'Times New Roman', ...
     'FontSize',     12);
 
 % remove unnecessary white space
-set(gca,'LooseInset',max(get(gca,'TightInset'), 0.02))
-xlabel('x [km]')
-ylabel('y [km]')
-zlabel('t [min]')
-view([36 30])
-end
+set(axesHandle,'LooseInset',max(get(axesHandle,'TightInset'), 0.02))
+xlabel(axesHandle,'x [km]')
+ylabel(axesHandle,'y [km]')
+zlabel(axesHandle,'t [min]')
+view(axesHandle,[36 30])
+end % Ends fcn_INTERNAL_formatTimespacePlot

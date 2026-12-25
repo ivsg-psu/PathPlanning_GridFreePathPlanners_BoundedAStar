@@ -76,6 +76,8 @@ function [triangle_chains, max_side_lengths_per_tri] = fcn_MedialAxis_addCostsTo
 %
 % 2024, Spring by Steve Harnett
 % -- first write of function
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - The color limits are given their axes, so they cannot change another figure
 %
 % TO DO:
 %
@@ -133,7 +135,7 @@ function [triangle_chains, max_side_lengths_per_tri] = fcn_MedialAxis_addCostsTo
         triangle_chains{i,5} = triangle_chain_length;
     end
     if flag_do_plot
-        figure; hold on; box on; title('medial axis graph with corridor width expressed')
+        axesHandle = axes('Parent',figure); hold on; box on; title('medial axis graph with corridor width expressed')
         xlabel('x [km]')
         ylabel('y [km]')
         corridor_widths = [triangle_chains{:,4}]';
@@ -164,7 +166,7 @@ function [triangle_chains, max_side_lengths_per_tri] = fcn_MedialAxis_addCostsTo
             % plot the medial axis path between them (this is the curved path from the triangle chain)
             plot(xcc(chain_of_note), ycc(chain_of_note), '--','LineWidth',2,'Color',width_color)
         end
-        set(gca,'CLim',[min_corridor_width max_corridor_width]);
+        set(axesHandle,'CLim',[min_corridor_width max_corridor_width]);
         c = colorbar;
         xlabel('x [km]')
         ylabel('y [km]')
@@ -174,7 +176,7 @@ function [triangle_chains, max_side_lengths_per_tri] = fcn_MedialAxis_addCostsTo
             fill(shrunk_polytopes(j).vertices(:,1)',shrunk_polytopes(j).vertices(:,2),[0 0 1],'FaceAlpha',0.5)
         end
 
-        figure; hold on; box on; title('medial axis graph with route segment length expressed')
+        axesHandle = axes('Parent',figure); hold on; box on; title('medial axis graph with route segment length expressed')
         lengths = [triangle_chains{:,5}]';
         lengths(isnan(lengths)) = [];
         max_length = max(lengths);
@@ -203,7 +205,7 @@ function [triangle_chains, max_side_lengths_per_tri] = fcn_MedialAxis_addCostsTo
             % plot the medial axis path between them (this is the curved path from the triangle chain)
             plot(xcc(chain_of_note), ycc(chain_of_note), '--','LineWidth',2,'Color',length_color)
         end
-        set(gca,'CLim',[min_length max_length]);
+        set(axesHandle,'CLim',[min_length max_length]);
         c = colorbar;
         xlabel('x [km]')
         ylabel('y [km]')

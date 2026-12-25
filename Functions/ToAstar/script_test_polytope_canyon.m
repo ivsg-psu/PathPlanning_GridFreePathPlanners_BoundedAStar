@@ -23,6 +23,7 @@
 % - Loads its map with fcn_MapGen_loadTestMap; the map files moved to MapGen
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Calls fcn_BoundedAStar_Astar instead of the deprecated fcn_algorithm_Astar
+% - Internal functions are named as in the IVSG template (fcn_INTERNAL_)
 
 
 % addpath 'C:\Users\sjhar\OneDrive\Desktop\TriangleRayIntersection'
@@ -148,7 +149,7 @@ if flag_do_plot
     end
 end
 toc
-function INTERNAL_fcn_format_timespace_plot()
+function fcn_INTERNAL_formatTimespacePlot()
     box on
     % define figure properties
     opts.width      = 8;

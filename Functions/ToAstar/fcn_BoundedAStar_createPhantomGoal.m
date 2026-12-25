@@ -79,6 +79,10 @@ function [vgraph, cgraph, hvec, finish, all_pts] = fcn_BoundedAStar_createPhanto
 % -- moved plotting into fcn
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Noted that fcn_BoundedAStar_Astar3d no longer needs a phantom goal
+% - Fixed bug B023: this function read MapGen's switches for input checks and
+%   % debugging, not this repo's
+% - Internal functions are named as in the IVSG template (fcn_INTERNAL_)
+% - The plot formatting is given its axes, so it cannot change another figure
 %
 % TO DO:
 %
@@ -98,11 +102,11 @@ else
     % Check to see if we are externally setting debug mode to be "on"
     flag_do_debug = 0; %     % Flag to plot the results for debugging
     flag_check_inputs = 1; % Flag to perform input checking
-    MATLABFLAG_MAPGEN_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_MAPGEN_FLAG_CHECK_INPUTS");
-    MATLABFLAG_MAPGEN_FLAG_DO_DEBUG = getenv("MATLABFLAG_MAPGEN_FLAG_DO_DEBUG");
-    if ~isempty(MATLABFLAG_MAPGEN_FLAG_CHECK_INPUTS) && ~isempty(MATLABFLAG_MAPGEN_FLAG_DO_DEBUG)
-        flag_do_debug = str2double(MATLABFLAG_MAPGEN_FLAG_DO_DEBUG);
-        flag_check_inputs  = str2double(MATLABFLAG_MAPGEN_FLAG_CHECK_INPUTS);
+    MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS");
+    MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG = getenv("MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG");
+    if ~isempty(MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS) && ~isempty(MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG)
+        flag_do_debug = str2double(MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG);
+        flag_check_inputs  = str2double(MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS);
     end
 end
 
@@ -225,11 +229,11 @@ end
 
 if flag_do_plots
    % Plot formatting
-   figure(fig_num);
+   axesHandle = gca(figure(fig_num)); % the axes in this figure
    view(3);
    hold on;
    box on;
-   INTERNAL_fcn_format_timespace_plot();
+   fcn_INTERNAL_formatTimespacePlot(axesHandle);
    
    % Plot all_pts
    plot3(all_pts(:,1), all_pts(:,2), all_pts(:,3), '.', 'Color', 'black', 'DisplayName', 'All Points');
@@ -252,7 +256,7 @@ end
 %
 % See: https://patorjk.com/software/taag/#p=display&f=Big&t=Functions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%§
-function INTERNAL_fcn_format_timespace_plot()
+function fcn_INTERNAL_formatTimespacePlot(axesHandle)
     % define figure properties
     % opts.width      = 8.8;
     % opts.height     = 6;
@@ -270,9 +274,9 @@ function INTERNAL_fcn_format_timespace_plot()
     %     'FontSize',     14);
     
     % remove unnecessary white space
-    set(gca,'LooseInset',max(get(gca,'TightInset'), 0.02))
-    xlabel('x [km]')
-    ylabel('y [km]')
-    zlabel('t [min]')
-    view([36 30])
-end
+    set(axesHandle,'LooseInset',max(get(axesHandle,'TightInset'), 0.02))
+    xlabel(axesHandle,'x [km]')
+    ylabel(axesHandle,'y [km]')
+    zlabel(axesHandle,'t [min]')
+    view(axesHandle,[36 30])
+end % Ends fcn_INTERNAL_formatTimespacePlot

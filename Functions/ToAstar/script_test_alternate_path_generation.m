@@ -30,6 +30,7 @@
 % - Leaves the start and finish rows out of the points table, as before
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Calls fcn_BoundedAStar_Astar instead of the deprecated fcn_algorithm_Astar
+% - Internal functions are named as in the IVSG template (fcn_INTERNAL_)
 
 
 % clear; close all; clc
@@ -234,7 +235,7 @@ for enlarge_idx = 1:(num_paths)
     end % end plot flag
 end % end polytope enlarge loop
 
-function INTERNAL_fcn_format_timespace_plot()
+function fcn_INTERNAL_formatTimespacePlot()
     box on
     % define figure properties
     opts.width      = 8;
