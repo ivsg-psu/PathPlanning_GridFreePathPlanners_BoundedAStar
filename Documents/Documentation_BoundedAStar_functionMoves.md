@@ -94,6 +94,7 @@ New names are proposals; the sibling repos' own naming decides (Q014). "Callers"
 - The name `fcn_AStar_planPath` is free: AStar renamed its old planner to `fcn_AStar_planPathAroundPolytopes`. (AStar's request W014, 2026-12-24)
 - AStar has an installer, tests and a release now, AStar_2026_12_24. (the same request; not checked here)
 - Three faults that AStar reported in `Astar` and `generateCostGraph` are repaired here (B018 to B020, 2026-12-24). AStar also designs a planner that stops only when a finish is the best open point; this one stops as soon as it sees a finish, so its route may not be the cheapest. (the same request)
+- AStar's release AStar_2026_12_24b holds that planner. `fcn_AStar_planPath` replaces both `Astar` and `Astar3d` and takes several finishes, so `planPath3d` and `createPhantomGoal` are no longer needed there; `fcn_AStar_generateCostGraph` replaces the cost graph function. It waits for Sean's go here (W022). (AStar's request W006, 2026-12-24; not checked here)
 
 ### 4.3 Visibility: to the VGraph repo
 
@@ -302,6 +303,7 @@ AStar and VGraph now have the kit and an agent of their own (both answered on 20
 - 2026-12-24 14:18, Claude: six 3D scripts call `fcn_BoundedAStar_Astar3d` now (B015); sections 4.2 and 4.7 and the map follow. The deprecated `fcn_algorithm_Astar3d` has no current caller left.
 - 2026-12-24 14:56, Claude: the last four scripts moved from the deprecated bounded planner to the current one; sections 4.1 and 4.7 and the map follow. 13 more deprecated functions have no current caller left.
 - 2026-12-24 17:42, Claude: 15 unused deprecated functions moved to `Archive/` (Sean's go); section 4.7 and the map follow. Section 4.2 updated from AStar's request W014.
+- 2026-12-24 20:37, Claude: section 4.2 updated from AStar's request W006 (its release with the replacements).
 
 ## Sources
 

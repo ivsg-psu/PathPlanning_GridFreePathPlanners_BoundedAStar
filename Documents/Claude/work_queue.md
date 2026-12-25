@@ -1,5 +1,5 @@
 # Work queue: BoundedAStar   (updated 2026-12-24)
-Next IDs: Q030 · S001 · W022 · D012 · T001 · B021 · L002 · R001
+Next IDs: Q030 · S001 · W023 · D012 · T001 · B021 · L002 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -14,40 +14,40 @@ Next IDs: Q030 · S001 · W022 · D012 · T001 · B021 · L002 · R001
 - **VGraph** (draft): the separate repo that now holds the 2D visibility graph functions.
 
 ## Priorities
-*As of: 2026-12-24 18:27*
+*As of: 2026-12-24 20:37*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
-### #1 The repaired planners reach main
-*Done and tested on one branch (Sean's go, 2026-12-23 and 2026-12-24). With 10 commits it is at about Sean's limit (L001), so MRG5 was posted again on 2026-12-24. The 3D demo and several scripts called deprecated copies: a visibility function that can let a route into an obstacle through a corner, and a planner that can report a wrong cost.*
-- **Status:** Now
-- **Goal:** G2
-- **What:** Merge MRG5, which closes bugs B014 to B020 (under Bugs). Six files call `fcn_Visibility_3dGraphGlobal` now, and six call `fcn_BoundedAStar_Astar3d`. It also holds VGraph's one-line correction in `script_Path_Planning_testing` (W018, request REQ_VGraph_W024).
-- **Why:** The main demo is what a new group member runs first, and it showed a function with a known fault.
-- **How:** Branch `claude/2026-12-23-b014-3d-demo`. The demo's route and cost (11.193) did not change; what was checked is under Bugs, B014 to B020.
-- **Then:** Claude closes B014 to B020 and W017 to W020, and writes Done in the receipts for VGraph (its W024) and AStar (its W014).
-- **Next by:** Sean
-- **Next:** Merge MRG5, or let the branch grow further.
-- **Sean's part:** Light: one merge
-- **Duration:** Sean 5 min (estimate)
-- **Can start:** now
-- **As of:** 2026-12-24 18:27
-- **ID:** W017, W018, W019, W020
-
-### #2 The medial-axis planner and the 2D scripts use the repaired 2D planner
-*Found while repairing B018 and B019. Their deprecated copy, `fcn_algorithm_Astar`, has the same two faults in its code (read, not run), and nearly all callers still use the copy. The rank is Claude's proposal.*
+### #1 The medial-axis planner and the 2D scripts use the repaired 2D planner
+*Found while repairing B018 and B019. Their deprecated copy, `fcn_algorithm_Astar`, has the same two faults in its code (read, not run), and nearly all callers still use the copy: three functions, 12 scripts and one app. The repaired planner is on main. The rank is Claude's proposal.*
 - **Status:** Now
 - **Goal:** G2
 - **What:** In three medial-axis functions and the scripts that call `fcn_algorithm_Astar`, call `fcn_BoundedAStar_Astar`. The function map names every caller. The app `app_gui_cost_function_tuning_front_end.mlapp` calls it too, and can only be changed in MATLAB's App Designer.
 - **Why:** On a map without a route these never end, and where the cost graph holds more than distance (such as corridor width) the reported cost can be wrong.
 - **How:** The current function takes one more input (the obstacles, for its plot) and checks for points with 5 columns. Old and new are compared side by side, as for the 3D planner. Costs may change where the old ones were wrong.
-- **Then:** Only the app still calls the deprecated copy.
+- **Then:** Only the app still calls the deprecated copy. The move to AStar's planner (the next card) then needs a change in one function instead of in every caller.
 - **Next by:** Sean
 - **Next:** Say go.
 - **Sean's part:** Light: one go
 - **Duration:** Claude 20 min (estimate)
 - **Can start:** now
-- **As of:** 2026-12-24 18:27
+- **As of:** 2026-12-24 20:37
 - **ID:** W021
+
+### #2 The A* functions here call AStar's released planner
+*AStar reports (request REQ_AStar_W006, 2026-12-24) that its release AStar_2026_12_24b holds two functions that replace four here, and that Sean chose their design. It is step 3 of the move plan. AStar says itself that this is information, not a go-ahead. Nothing of it has been checked here.*
+- **Status:** Now
+- **Goal:** request from AStar; also G3 (draft)
+- **What:** The old names `fcn_BoundedAStar_Astar`, `..._Astar3d` and `..._generateCostGraph` stay, but call `fcn_AStar_planPath` and `fcn_AStar_generateCostGraph` inside. `..._createPhantomGoal` is no longer needed, since the new planner takes several goals at once.
+- **Why:** One home for the A* code. The planners here stop at the first goal they see, so with several goals the route may not be the cheapest; AStar reports that its planner finds a cheaper one in 182 of 1,000 random cases with three goals, and a dearer one in none.
+- **How:** Install AStar's release in a scratch copy, compare old and new on the same graphs and scripts, then change the insides of the functions here. The new planner gives point numbers, not table rows, and plots no obstacles, so the functions here must translate both. The demo's installer gets one more library.
+- **Then:** Done in the receipt for AStar. Costs and routes may change with several goals.
+- **Next by:** Sean
+- **Next:** Say go, which includes downloading AStar's release from GitHub into the scratch copy.
+- **Sean's part:** Light: one go
+- **Duration:** Claude 45 min (estimate)
+- **Can start:** now; better after the card above
+- **As of:** 2026-12-24 20:37
+- **ID:** W022
 
 ### #3 Sean has a plan for moving the supporting functions to the repos of their methods
 *The Kit asked for this plan. Sean answered its questions on 2026-12-23, and the functions are sorted into staging folders in this repo. Nothing has moved to another repo.*
@@ -140,7 +140,7 @@ Next IDs: Q030 · S001 · W022 · D012 · T001 · B021 · L002 · R001
 
 ### Reviews
 - `Archive/README.md`: 38 old functions, one row each, for Sean's review (Q017, D009, D011). Nothing is deleted before that.
-- `Project_BoundedAStar\delete_ready.txt`: 53 of Claude's old test copies, about 1.7 GB, all still there. Sean runs the kit's clean-up script when it suits.
+- `Project_BoundedAStar\delete_ready.txt`: 75 of Claude's old test copies, about 2.7 GB (listed 2026-12-24 20:39; the earlier list is done). Sean runs the kit's clean-up script when it suits.
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
@@ -148,6 +148,17 @@ Next IDs: Q030 · S001 · W022 · D012 · T001 · B021 · L002 · R001
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
+- None. (B001 to B020 are closed; see Item notes.)
+
+## Rules learned (to place into the kit)
+*`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
+- L001 (Sean, 2026-12-24 14:00) "If it's a small number, say less than 5, let's wait to do a merge until later. Generally, Sean does a merge under one of 3 conditions. If there's a shutdown about to occur, if there's a release, or if there's more than roughly 10 commits." → proposed layer: global (skill git-workflow §1, "Merge or just commit?"). Until then it holds in this repo: Claude counts with `git log --oneline origin/main..HEAD` before asking for a merge, and keeps further work on the same branch.
+
+## Item notes
+*Longer records of cards, by ID, when a card would grow too long.*
+
+### B014 to B020: closed 2026-12-24, merged as d2a6c0e (MRG5)
+*Written before the merge: "waits for the merge" below is over.*
 - **B014 The 3D demo and five 3D scripts still use the deprecated `fcn_visibility_graph_3d_global`, which can let an edge into an obstacle through a corner (as B013 did).** Found 2026-12-23 21:15 (`Project_BoundedAStar\scratch\claudeRun_b013Timing.m`). **Fix:** the six files call `fcn_Visibility_3dGraphGlobal`; on branch `claude/2026-12-23-b014-3d-demo`, waits for the merge (MRG5). **Checked 2026-12-24, old and new graph in each script** (`scratch\claudeRun_b014*.m`):
   - Demo (cost 11.193) and rectangle script (cost 21): graphs, routes and costs are equal.
   - Goal sorting and thread-pulling, on 4 obstacles: run to their end, same route and cost, with 6 to 10 percent more edges. At full size both need too much time or memory.
@@ -163,14 +174,6 @@ Next IDs: Q030 · S001 · W022 · D012 · T001 · B021 · L002 · R001
 - **B018 `fcn_BoundedAStar_Astar` never ends when there is no route.** Reported 2026-12-24 14:02 by AStar (its W014), confirmed here at 17:42 (`scratch\claudeRun_w020Claims.m`: still running after 15 s). **Cause:** the loop goes on while some point is not open, which stays true when every point has been tried. **Expected:** cost inf and an empty route, as `Astar3d` gives. **Fix (waits for the merge):** the same as in `Astar3d`. **Guard:** BUG case 90018, and TEST case 20001: 300 random graphs, with and without a route, agree with MATLAB's own shortest path. All new cases failed before. All function tests: 415 sections pass, none fail (the animation test is left out).
 - **B019 `fcn_BoundedAStar_Astar` takes the cost of the last leg from the heuristic, not from the cost graph** (as B007 did). Same source, confirmed. **Repro:** heuristic of zeros, route through point 1. **Expected:** 10. **Actual:** 5. **Fix (waits for the merge):** the cost graph is used. **Guard:** BUG case 90019.
 - **B020 `fcn_BoundedAStar_generateCostGraph` stops when given a figure number:** "Unrecognized function or variable 'costgraph'" (line 220). Same source, confirmed. **Cause:** the plot was never written. **Fix (waits for the merge):** it shows the points, colored by the heuristic cost. **Guard:** BUG case 90020.
-- (B001 to B013 are closed; see Item notes.)
-
-## Rules learned (to place into the kit)
-*`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
-- L001 (Sean, 2026-12-24 14:00) "If it's a small number, say less than 5, let's wait to do a merge until later. Generally, Sean does a merge under one of 3 conditions. If there's a shutdown about to occur, if there's a release, or if there's more than roughly 10 commits." → proposed layer: global (skill git-workflow §1, "Merge or just commit?"). Until then it holds in this repo: Claude counts with `git log --oneline origin/main..HEAD` before asking for a merge, and keeps further work on the same branch.
-
-## Item notes
-*Longer records of cards, by ID, when a card would grow too long.*
 
 ### The night of 2026-12-23: tests and bugs
 All 36 function test scripts (the animation test is left out: it writes a GIF), run hidden from a snapshot of this branch: **385 sections pass, none fail**. At the start of the night it was 25 scripts, 283 and 2. Many sections are empty headings; the ones with checks are what counts. (`Project_BoundedAStar\scratch\claudeRun_w009CheckPart1.m` to `Part3.m`)
@@ -237,6 +240,11 @@ The sections that did not pass, and why, are in this file's version of commit c1
 **The whole suite again, 2026-12-24 14:28** (`scratch\claudeRun_w003FullSuite.m`, in a snapshot, R2025b Update 7): 6 test scripts, 72 sections, 72 pass; at about 14:39, with the new cases, 86 of 86. Its own checks: "1 m-file in root folder" FAILED (2 found, W002), the others pass. It also warns that `polytopeCalculateDualPerimeters` and `polytopePointGapLocation` do not read this repo's own debug flags (`MATLABFLAG_BOUNDEDASTAR_…`); seen, not changed.
 
 ## Finished (newest first)
+- 2026-12-24 MRG5 merged as d2a6c0e, with W017, W018, W019 and W020 below, the skipped test's full name and first known answers (part of W003), and 15 more old functions in `Archive/`.
+- 2026-12-24 W020 AStar's request REQ_AStar_W014: three faults in the 2D A* functions repaired (B018 to B020). Its fourth point, stopping at the first goal seen, goes with W022.
+- 2026-12-24 W019 Six 3D scripts call the current 3D planner (B015, B016).
+- 2026-12-24 W018 VGraph's request REQ_VGraph_W024: one line corrected in `script_Path_Planning_testing`.
+- 2026-12-24 W017 The 3D demo and five 3D scripts call the repaired visibility function (B014).
 - 2026-12-23 MRG4 merged as d736cd9: B012 and B013, 3D edges through obstacles. Their entries are under Bugs.
 - 2026-12-23 W012 HighSpeedSteadyState's request REQ_HighSpeedSteadyState_W006 is Done (receipt in its mailbox). Which planner it should call later depends on W004.
 - 2026-12-23 MRG3, the night branch, merged as 928ae33; "night branch" below means this commit.
