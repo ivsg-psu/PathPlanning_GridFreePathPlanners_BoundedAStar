@@ -1,4 +1,4 @@
-% script_test_fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes
+% script_test_fcn_BoundedAStar_planPathThroughPolytopes
 % a basic test of a Bounded A Star planner setup function
 
 % Revision history
@@ -23,6 +23,10 @@
 % - Added TEST case 20002, a clear straight route beside one box
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Removed commented-out tests that were left from the Laps library
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Renamed from script_test_fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes,
+%   % so that the name starts with a verb, as the IVSG template asks
+% - Added a TEST case: the old name still works and gives the same answer
 
 % TO DO:
 % (none)
@@ -71,7 +75,7 @@ finishXY = [100 50];
 plannerMode = 'legacy';
 bounds = [];
 
-[route,cost,err] = fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes(polytopes, startXY, finishXY, plannerMode, (bounds), (figNum));
+[route,cost,err] = fcn_BoundedAStar_planPathThroughPolytopes(polytopes, startXY, finishXY, plannerMode, (bounds), (figNum));
 disp(['Path Cost: ' num2str(cost)])
 
 sgtitle(titleString, 'Interpreter','none');
@@ -124,7 +128,7 @@ clear box
 box.vertices = [40 45; 60 45; 60 70; 40 70; 40 45];
 box = fcn_MapGen_polytopesFillFieldsFromVertices(box);
 
-[route,cost,err] = fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes(box, [0 50], [100 50], 'legacy', ([]), (figNum));
+[route,cost,err] = fcn_BoundedAStar_planPathThroughPolytopes(box, [0 50], [100 50], 'legacy', ([]), (figNum));
 
 % Check variable sizes
 assert(isequal([4 5],size(route)));
@@ -147,7 +151,7 @@ clear box
 box.vertices = [40 60; 60 60; 60 80; 40 80; 40 60];
 box = fcn_MapGen_polytopesFillFieldsFromVertices(box);
 
-[route,cost,err] = fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes(box, [0 50], [100 50], 'legacy', ([]), (figNum));
+[route,cost,err] = fcn_BoundedAStar_planPathThroughPolytopes(box, [0 50], [100 50], 'legacy', ([]), (figNum));
 
 % Check variable sizes
 assert(isequal([2 5],size(route)));
@@ -158,6 +162,25 @@ assert(abs(cost-100)<1e-6);
 assert(~any(err));
 
 
+
+%% TEST case: the old name still works, and warns
+fig_num = 20091;
+fprintf(1,'Figure %.0f: TEST case: the old name still works, and warns\n',fig_num);
+
+clear box
+box.vertices = [40 45; 60 45; 60 70; 40 70; 40 45];
+box = fcn_MapGen_polytopesFillFieldsFromVertices(box);
+inputs = {box, [0 50], [100 50], 'legacy'};
+newAnswers = cell(1,3); oldAnswers = newAnswers;
+[newAnswers{:}] = fcn_BoundedAStar_planPathThroughPolytopes(inputs{:});
+
+clear fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes % it warns only at its first use
+lastwarn('');
+[oldAnswers{:}] = fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes(inputs{:});
+[~,warningName] = lastwarn;
+
+assert(isequaln(newAnswers,oldAnswers));
+assert(strcmp(warningName,'BoundedAStar:renamedFunction'));
 
 %% Fast Mode Tests
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

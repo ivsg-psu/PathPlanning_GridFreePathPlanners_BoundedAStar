@@ -9,6 +9,8 @@
 %   % fcn_algorithm_setup_bound_Astar_for_tiled_polytopes, with
 %   % fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes. Not run: the script
 %   % script_ui_manuallyDefineMapLayers, called below, was not found anywhere
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Calls functions by their new names (IVSG template)
 
 
 % %% add necessary directories
@@ -31,7 +33,7 @@ A.x = -45; A.y = 0; B.x = 110; B.y = 0;
 plotting = 1; % 1 if you would like to see plots, anything else if not
 
 %% plan path
-[path,cost,err] = fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes(shrunk_polytopes,[A.x A.y],[B.x B.y],'through at vertices');
+[path,cost,err] = fcn_BoundedAStar_planPathThroughPolytopes(shrunk_polytopes,[A.x A.y],[B.x B.y],'through at vertices');
 % path: series of points [x y point_id obs_id beg_end]
 % cost: path length
 % err: marker indicating if there was an error in setup (1) or not (0)

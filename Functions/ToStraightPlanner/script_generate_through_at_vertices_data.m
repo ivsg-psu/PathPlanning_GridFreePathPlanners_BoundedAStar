@@ -8,6 +8,8 @@
 % - Gives start and finish as [x y], as the setup function needs now
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Calls the current functions instead of deprecated ones
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Calls functions by their new names (IVSG template)
 
 
 % clear
@@ -73,7 +75,7 @@ for Halton_seed = 1:20:101
             % starting (A) and finish (B) coordinates
             startXY = [0 0.5]; finishXY = [1 0.5];
 
-            [path,cost,err] = fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes(shrunk_polytopes,startXY,finishXY,'through at vertices');
+            [path,cost,err] = fcn_BoundedAStar_planPathThroughPolytopes(shrunk_polytopes,startXY,finishXY,'through at vertices');
 
             x = path(:,1);
             y = path(:,2);

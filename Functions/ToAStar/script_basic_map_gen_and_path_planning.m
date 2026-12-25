@@ -11,6 +11,8 @@
 % - Plots the map it made (it named variables that did not exist), and gives
 %   % the stretch [1 1] in the right place
 % - Finds the nearer neighbor from the two neighbors, as the repeated version does
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Calls functions by their new names (IVSG template)
 
 % TO DO: 'through or around' planner is broken. Pseudocode is in the
 % bounded Astar function for future implementation
@@ -48,7 +50,7 @@ hold on
 %% plan path
 % starting (A) and finish (B) coordinates
 A.x = 0; A.y = 0.5; B.x = 1; B.y = 0.5;
-[path,cost,err] = fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes(shrunk_polytopes,[A.x A.y],[B.x B.y],'legacy');
+[path,cost,err] = fcn_BoundedAStar_planPathThroughPolytopes(shrunk_polytopes,[A.x A.y],[B.x B.y],'legacy');
 % path: series of points [x y point_id obs_id beg_end]
 % cost: path length
 % err: marker indicating if there was an error in setup (1) or not (0)

@@ -9,6 +9,8 @@
 % - Sets two variables that were used but never given a value
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Calls the current functions instead of deprecated ones
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Calls functions by their new names (IVSG template)
 
 % % add necessary directories
 % addpath([pwd '\..\Example_Map_Generation_Code'])
@@ -71,7 +73,7 @@ est_d_eff7 = [];
         for height_of_path = 0.1:0.2:0.9
             %% plan path
             startXY = [0 height_of_path]; finishXY = [1 height_of_path];
-            [path,cost,err] = fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes(shrunk_polytopes_known_cost,startXY,finishXY,"straight through");
+            [path,cost,err] = fcn_BoundedAStar_planPathThroughPolytopes(shrunk_polytopes_known_cost,startXY,finishXY,"straight through");
             % total_path_cost = dist_outside + dist_inside * (1+traversal_cost)
             % => total_path_cost = (path_length - dist_inside) + dist_inside * (1+traversal_cost)
             % => if path_length = 1: (total_path_cost - 1)/traversal_cost = dist_inside

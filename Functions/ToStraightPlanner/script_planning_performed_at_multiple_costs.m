@@ -12,6 +12,8 @@
 % - Groups the results by cost, not by a fixed count of 120
 % - An error in the loop is shown now, not hidden
 % - No longer saves to a folder of one person's computer
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Calls functions by their new names (IVSG template)
 
 % clear
 % clc
@@ -94,7 +96,7 @@ for Halton_seed = 1%:20:101
                 % starting (A) and finish (B) coordinates
                 startXY = [0 0.5]; finishXY = [1 0.5];
 
-                [path,cost,err] = fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes(shrunk_polytopes,startXY,finishXY,'through or around');
+                [path,cost,err] = fcn_BoundedAStar_planPathThroughPolytopes(shrunk_polytopes,startXY,finishXY,'through or around');
                 % array is gap_idx, cost_idx, r_lc_straight_through_predicted
                 straight_path_costs = [straight_path_costs; Halton_seed, gap_idx, cost_idx, field_avg_r_D, cost];
                 % predict straight path cost

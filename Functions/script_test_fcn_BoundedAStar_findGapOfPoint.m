@@ -1,5 +1,5 @@
-% script_test_fcn_BoundedAStar_polytopePointGapLocation
-% tests fcn_BoundedAStar_polytopePointGapLocation
+% script_test_fcn_BoundedAStar_findGapOfPoint
+% tests fcn_BoundedAStar_findGapOfPoint
 
 % Revision history
 % 2025_08_25 - K. Hayes, kxh1031@psu.edu
@@ -9,6 +9,10 @@
 % - Each TEST case now sets the vertices itself; cases run separately
 % - Replaced the FAST mode cases, which tested the Laps library, with cases
 %   % that test this function
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Renamed from script_test_fcn_BoundedAStar_polytopePointGapLocation,
+%   % so that the name starts with a verb, as the IVSG template asks
+% - Added a TEST case: the old name still works and gives the same answer
 
 %% Set up the workspace
 close all
@@ -40,7 +44,7 @@ figure(fig_num); clf;
 % BASIC example
 vertices = [2 1; 1 2; -1 2; -2 1; -2 -1; -1 -2; 1 -2; 2 -1; 2 1];
 cross1 = [-2 0];
-gap1 = fcn_BoundedAStar_polytopePointGapLocation(cross1,vertices,(fig_num))
+gap1 = fcn_BoundedAStar_findGapOfPoint(cross1,vertices,(fig_num))
 
 sgtitle(titleString, 'Interpreter','none');
 
@@ -80,7 +84,7 @@ figure(fig_num); clf;
 
 vertices = [2 1; 1 2; -1 2; -2 1; -2 -1; -1 -2; 1 -2; 2 -1; 2 1];
 cross2 = [2 0];
-gap2 = fcn_BoundedAStar_polytopePointGapLocation(cross2,vertices,fig_num)
+gap2 = fcn_BoundedAStar_findGapOfPoint(cross2,vertices,fig_num)
 
 sgtitle(titleString, 'Interpreter','none');
 
@@ -103,7 +107,7 @@ figure(fig_num); clf;
 
 vertices = [2 1; 1 2; -1 2; -2 1; -2 -1; -1 -2; 1 -2; 2 -1; 2 1];
 cross3 = [-2 0.75];
-gap3 = fcn_BoundedAStar_polytopePointGapLocation(cross3,vertices,fig_num)
+gap3 = fcn_BoundedAStar_findGapOfPoint(cross3,vertices,fig_num)
 
 sgtitle(titleString, 'Interpreter','none');
 
@@ -124,7 +128,7 @@ figure(fig_num); clf;
 
 vertices = [2 1; 1 2; -1 2; -2 1; -2 -1; -1 -2; 1 -2; 2 -1; 2 1];
 cross4 = [2 1];
-gap4 = fcn_BoundedAStar_polytopePointGapLocation(cross4,vertices,fig_num)
+gap4 = fcn_BoundedAStar_findGapOfPoint(cross4,vertices,fig_num)
 
 sgtitle(titleString, 'Interpreter','none');
 
@@ -136,6 +140,23 @@ assert(isequal(gap4, 1));
 
 % Make sure plot opened up
 assert(isequal(get(gcf,'Number'),fig_num));
+
+%% TEST case: the old name still works, and warns
+fig_num = 20091;
+fprintf(1,'Figure %.0f: TEST case: the old name still works, and warns\n',fig_num);
+
+vertices = [2 1; 1 2; -1 2; -2 1; -2 -1; -1 -2; 1 -2; 2 -1; 2 1];
+inputs = {[-2 0],vertices};
+newAnswers = cell(1,1); oldAnswers = newAnswers;
+[newAnswers{:}] = fcn_BoundedAStar_findGapOfPoint(inputs{:});
+
+clear fcn_BoundedAStar_polytopePointGapLocation % it warns only at its first use
+lastwarn('');
+[oldAnswers{:}] = fcn_BoundedAStar_polytopePointGapLocation(inputs{:});
+[~,warningName] = lastwarn;
+
+assert(isequaln(newAnswers,oldAnswers));
+assert(strcmp(warningName,'BoundedAStar:renamedFunction'));
 
 %% Fast Mode Tests
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -164,7 +185,7 @@ figure(fig_num); close(fig_num);
 vertices = [2 1; 1 2; -1 2; -2 1; -2 -1; -1 -2; 1 -2; 2 -1; 2 1];
 cross1 = [-2 0];
 
-gap1 = fcn_BoundedAStar_polytopePointGapLocation(cross1,vertices,([]));
+gap1 = fcn_BoundedAStar_findGapOfPoint(cross1,vertices,([]));
 
 % Check variable values
 assert(isequal(gap1, 4));
@@ -183,7 +204,7 @@ figure(fig_num); close(fig_num);
 vertices = [2 1; 1 2; -1 2; -2 1; -2 -1; -1 -2; 1 -2; 2 -1; 2 1];
 cross1 = [-2 0];
 
-gap1 = fcn_BoundedAStar_polytopePointGapLocation(cross1,vertices,(-1));
+gap1 = fcn_BoundedAStar_findGapOfPoint(cross1,vertices,(-1));
 
 % Check variable values
 assert(isequal(gap1, 4));
@@ -208,14 +229,14 @@ Niterations = 50;
 % Do calculation in normal mode
 tic;
 for ith_test = 1:Niterations
-    gap1 = fcn_BoundedAStar_polytopePointGapLocation(cross1,vertices,([]));
+    gap1 = fcn_BoundedAStar_findGapOfPoint(cross1,vertices,([]));
 end
 slow_method = toc;
 
 % Do calculation with FAST_MODE on
 tic;
 for ith_test = 1:Niterations
-    gap1 = fcn_BoundedAStar_polytopePointGapLocation(cross1,vertices,(-1));
+    gap1 = fcn_BoundedAStar_findGapOfPoint(cross1,vertices,(-1));
 end
 fast_method = toc;
 

@@ -15,6 +15,8 @@
 %   % limit of 63 cannot run it, R2025b can
 % - Added TEST cases 20001 to 20005 with known answers, FAST mode cases, and
 %   % BUG case 90017. Before, this script only plotted
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Calls functions by their new names (IVSG template)
 
 % TO DO:
 % (none)
@@ -283,7 +285,7 @@ assert(fcn_INTERNAL_walk(wall,[0 50],[100 50])>=bestRoute);
 
 [all_pts, start, finish] = fcn_VGraph_polytopesGenerateAllPtsTable(wall, [0 50], [100 50], -1);
 all_pts = all_pts(all_pts(:,4)>0,:); % leave out the start and finish
-[cost,route] = fcn_BoundedAStar_AStarBounded(start,finish,wall,all_pts,all_pts,'legacy',([]),(-1));
+[cost,route] = fcn_BoundedAStar_planPath(start,finish,wall,all_pts,all_pts,'legacy',([]),(-1));
 assert(isequal(3,size(route,1)));
 assert(abs(cost-bestRoute)<1e-6);
 

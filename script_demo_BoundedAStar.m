@@ -750,7 +750,7 @@
 
 % TO-DO:
 % 2025_07_28 - Sean Brennan
-% -- need to de-spaghetti fcn_BoundedAStar_AStarBounded
+% -- need to de-spaghetti fcn_BoundedAStar_planPath
 % 2025_08_18 - K. Hayes
 % -- add 3d formatted all_pts capabilities to
 %    fcn_BoundedAStar_polytopesGenerateAllPtsTable
@@ -762,7 +762,7 @@
 %    % * script_test_polytope_canyon_replan
 %    % * script_test_polytope_canyon_replan_with_dilation
 % - Can deprecate fcn_BoundedAStar_calculatePointsOnLines with Path library?
-% - Need to rewrite fcn_BoundedAStar_AstarBoundedSetupForTiledPolytopes
+% - Need to rewrite fcn_BoundedAStar_planPathThroughPolytopes
 
 %% Fixes bad global variables
 % fcn_DebugTools_replaceStringInDirectory(pwd, cat(2,'_BOUND','ASTAR_'), '_BOUNDEDASTAR_', ('BoundedAStar'), (-1));

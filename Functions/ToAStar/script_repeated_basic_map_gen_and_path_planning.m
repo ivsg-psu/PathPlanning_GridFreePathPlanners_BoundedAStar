@@ -12,6 +12,8 @@
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Gives start and finish as [x y], as the setup function needs now
 % - Plots the map it made (it named a variable that did not exist)
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Calls functions by their new names (IVSG template)
 
 
 
@@ -70,7 +72,7 @@ for rep = 1:repetitions
         hold on
     end
     %% plan path
-    [path,cost,err] = fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes(shrunk_polytopes,[A.x A.y],[B.x B.y],'legacy');
+    [path,cost,err] = fcn_BoundedAStar_planPathThroughPolytopes(shrunk_polytopes,[A.x A.y],[B.x B.y],'legacy');
     % path: series of points [x y point_id obs_id beg_end]
     % cost: path length
     % err: marker indicating if there was an error in setup (1) or not (0)

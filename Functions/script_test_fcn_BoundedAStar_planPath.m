@@ -1,4 +1,4 @@
-% script_test_fcn_BoundedAStar_AStarBounded
+% script_test_fcn_BoundedAStar_planPath
 % a basic test of a Bounded A Star planner functionality
 
 % Revision history
@@ -32,6 +32,10 @@
 % - Added TEST case 20003, bad inputs
 % - Replaced the FAST mode cases, which tested the Laps library, with cases
 %   % that test this function
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Renamed from script_test_fcn_BoundedAStar_AStarBounded,
+%   % so that the name starts with a verb, as the IVSG template asks
+% - Added a TEST case: the old name still works and gives the same answer
 
 
 % TO DO:
@@ -87,7 +91,7 @@ bound_pts = all_pts;
 planner_mode = 'legacy';
 ellipse_polytopes = [];
 
-[cost,route] = fcn_BoundedAStar_AStarBounded(start,finish,polytopes,all_pts,bound_pts,planner_mode,(ellipse_polytopes),(fig_num));
+[cost,route] = fcn_BoundedAStar_planPath(start,finish,polytopes,all_pts,bound_pts,planner_mode,(ellipse_polytopes),(fig_num));
 disp(['Path Cost: ' num2str(cost)])
 
 sgtitle(titleString, 'Interpreter','none');
@@ -143,7 +147,7 @@ box = fcn_MapGen_polytopesFillFieldsFromVertices(box);
 [all_pts, start, finish] = fcn_VGraph_polytopesGenerateAllPtsTable(box, [0 50], [100 50], -1);
 all_pts = all_pts(all_pts(:,4)>0,:); % leave out the start and finish
 
-[cost,route] = fcn_BoundedAStar_AStarBounded(start,finish,box,all_pts,all_pts,'legacy',([]),(fig_num));
+[cost,route] = fcn_BoundedAStar_planPath(start,finish,box,all_pts,all_pts,'legacy',([]),(fig_num));
 
 % Check variable sizes
 assert(isequal([4 5],size(route)));
@@ -172,19 +176,19 @@ all_pts = all_pts(all_pts(:,4)>0,:); % leave out the start and finish
 
 % Cheap to cross (cost 0.01): both modes go straight through
 box.cost = 0.01;
-[cost,route] = fcn_BoundedAStar_AStarBounded(start,finish,box,all_pts,all_pts,'straight through',([]),(-1));
+[cost,route] = fcn_BoundedAStar_planPath(start,finish,box,all_pts,all_pts,'straight through',([]),(-1));
 assert(abs(cost-100.2)<1e-6);
 assert(isequal(2,size(route,1)));
-[cost,route] = fcn_BoundedAStar_AStarBounded(start,finish,box,all_pts,all_pts,'through or around',([]),(-1));
+[cost,route] = fcn_BoundedAStar_planPath(start,finish,box,all_pts,all_pts,'through or around',([]),(-1));
 assert(abs(cost-100.2)<1e-6);
 assert(isequal(2,size(route,1)));
 
 % Expensive to cross (cost 0.5): "through or around" goes around
 box.cost = 0.5;
-[cost,route] = fcn_BoundedAStar_AStarBounded(start,finish,box,all_pts,all_pts,'straight through',([]),(-1));
+[cost,route] = fcn_BoundedAStar_planPath(start,finish,box,all_pts,all_pts,'straight through',([]),(-1));
 assert(abs(cost-110)<1e-6);
 assert(isequal(2,size(route,1)));
-[cost,route] = fcn_BoundedAStar_AStarBounded(start,finish,box,all_pts,all_pts,'through or around',([]),(-1));
+[cost,route] = fcn_BoundedAStar_planPath(start,finish,box,all_pts,all_pts,'through or around',([]),(-1));
 assert(abs(cost-costAround)<1e-6);
 assert(isequal(4,size(route,1)));
 
@@ -202,15 +206,36 @@ for ith_input = 1:3
         inputs{ith_input} = badRows{ith_bad};
         flagWasRefused = false;
         try
-            fcn_BoundedAStar_AStarBounded(inputs{1},inputs{2},struct,inputs{3},goodRow,'legacy');
+            fcn_BoundedAStar_planPath(inputs{1},inputs{2},struct,inputs{3},goodRow,'legacy');
         catch ME
-            flagWasRefused = startsWith(ME.identifier,'BoundedAStar:AStarBounded:');
+            flagWasRefused = startsWith(ME.identifier,'BoundedAStar:planPath:');
         end
         assert(flagWasRefused);
     end
 end
 
 
+
+%% TEST case: the old name still works, and warns
+fig_num = 20091;
+fprintf(1,'Figure %.0f: TEST case: the old name still works, and warns\n',fig_num);
+
+clear box
+box.vertices = [40 45; 60 45; 60 70; 40 70; 40 45];
+box = fcn_MapGen_polytopesFillFieldsFromVertices(box);
+[all_pts, start, finish] = fcn_VGraph_polytopesGenerateAllPtsTable(box, [0 50], [100 50], -1);
+all_pts = all_pts(all_pts(:,4)>0,:); % leave out the start and finish
+inputs = {start,finish,box,all_pts,all_pts,'legacy',[],-1};
+newAnswers = cell(1,2); oldAnswers = newAnswers;
+[newAnswers{:}] = fcn_BoundedAStar_planPath(inputs{:});
+
+clear fcn_BoundedAStar_AStarBounded % it warns only at its first use
+lastwarn('');
+[oldAnswers{:}] = fcn_BoundedAStar_AStarBounded(inputs{:});
+[~,warningName] = lastwarn;
+
+assert(isequaln(newAnswers,oldAnswers));
+assert(strcmp(warningName,'BoundedAStar:renamedFunction'));
 
 %% Fast Mode Tests
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -242,7 +267,7 @@ box = fcn_MapGen_polytopesFillFieldsFromVertices(box);
 [all_pts, start, finish] = fcn_VGraph_polytopesGenerateAllPtsTable(box, [0 50], [100 50], -1);
 all_pts = all_pts(all_pts(:,4)>0,:); % leave out the start and finish
 
-[cost,route] = fcn_BoundedAStar_AStarBounded(start,finish,box,all_pts,all_pts,'legacy',([]),([]));
+[cost,route] = fcn_BoundedAStar_planPath(start,finish,box,all_pts,all_pts,'legacy',([]),([]));
 
 % Check variable values
 assert(isequal([4 5],size(route)));
@@ -265,7 +290,7 @@ box = fcn_MapGen_polytopesFillFieldsFromVertices(box);
 [all_pts, start, finish] = fcn_VGraph_polytopesGenerateAllPtsTable(box, [0 50], [100 50], -1);
 all_pts = all_pts(all_pts(:,4)>0,:); % leave out the start and finish
 
-[cost,route] = fcn_BoundedAStar_AStarBounded(start,finish,box,all_pts,all_pts,'legacy',([]),(-1));
+[cost,route] = fcn_BoundedAStar_planPath(start,finish,box,all_pts,all_pts,'legacy',([]),(-1));
 
 % Check variable values
 assert(isequal([4 5],size(route)));
@@ -294,14 +319,14 @@ Niterations = 10;
 % Do calculation in normal mode
 tic;
 for ith_test = 1:Niterations
-    [cost,route] = fcn_BoundedAStar_AStarBounded(start,finish,box,all_pts,all_pts,'legacy',([]),([]));
+    [cost,route] = fcn_BoundedAStar_planPath(start,finish,box,all_pts,all_pts,'legacy',([]),([]));
 end
 slow_method = toc;
 
 % Do calculation with FAST_MODE on
 tic;
 for ith_test = 1:Niterations
-    [cost,route] = fcn_BoundedAStar_AStarBounded(start,finish,box,all_pts,all_pts,'legacy',([]),(-1));
+    [cost,route] = fcn_BoundedAStar_planPath(start,finish,box,all_pts,all_pts,'legacy',([]),(-1));
 end
 fast_method = toc;
 

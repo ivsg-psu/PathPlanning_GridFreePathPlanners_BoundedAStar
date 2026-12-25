@@ -1,5 +1,5 @@
-function [perimeter1,perimeter2] = fcn_BoundedAStar_polytopeCalculateDualPerimeters(polytope,xing1,xing2,varargin) %,path1,path2]
-% fcn_BoundedAStar_polytopeCalculateDualPerimeters calculate perimeters in both 
+function [perimeter1,perimeter2] = fcn_BoundedAStar_calculateDualPerimeters(polytope,xing1,xing2,varargin) %,path1,path2]
+% fcn_BoundedAStar_calculateDualPerimeters calculate perimeters in both 
 % directions around the polytope when extering at xing1 and exiting at
 % xing2. When xing1 and xing2 are not directly across from e/o on a
 % polytope, the numbers perimeter1 and perimeter2 will differ. This fcn
@@ -7,7 +7,7 @@ function [perimeter1,perimeter2] = fcn_BoundedAStar_polytopeCalculateDualPerimet
 %
 % FORMAT:
 %
-% [perimeter1, perimeter2]=fcn_BoundedAStar_polytopeCalculateDualPerimeters(polytope, xing1, xing2)
+% [perimeter1, perimeter2]=fcn_BoundedAStar_calculateDualPerimeters(polytope, xing1, xing2)
 % OUTPUTS:
 %
 % perimeter1: the distance around the obstacle in direction 1
@@ -60,6 +60,9 @@ function [perimeter1,perimeter2] = fcn_BoundedAStar_polytopeCalculateDualPerimet
 % - Fixed bug B023: this function read MapGen's switches for input checks and
 %   % debugging, not this repo's
 % - Internal functions are named as in the IVSG template (fcn_INTERNAL_)
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Renamed from fcn_BoundedAStar_polytopeCalculateDualPerimeters,
+%   % so that the name starts with a verb, as the IVSG template asks
 %
 % TO DO:
 % -- fix 'perimeter path' calculation
@@ -157,8 +160,8 @@ check.p = sum(check.d);
 %% check location of xing1 and xing2
 % gap1 = fcn_find_gap_location(xing1,check.v);
 % gap2 = fcn_find_gap_location(xing2,check.v);     
-gap1 = fcn_BoundedAStar_polytopePointGapLocation(xing1,check.v);
-gap2 = fcn_BoundedAStar_polytopePointGapLocation(xing2,check.v);
+gap1 = fcn_BoundedAStar_findGapOfPoint(xing1,check.v);
+gap2 = fcn_BoundedAStar_findGapOfPoint(xing2,check.v);
 
 %% create perimeters & paths
 [perimeter1,perimeter2] = fcn_INTERNAL_createPerimeterPaths(check,xing1,xing2,gap1,gap2);

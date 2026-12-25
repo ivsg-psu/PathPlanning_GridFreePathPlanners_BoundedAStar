@@ -1,12 +1,12 @@
-function [cost,route] = fcn_BoundedAStar_AStarBounded(start,finish,polytopes,all_pts,bound_pts,planner_mode,varargin)
-% fcn_BoundedAStar_AStarBounded
+function [cost,route] = fcn_BoundedAStar_planPath(start,finish,polytopes,all_pts,bound_pts,planner_mode,varargin)
+% fcn_BoundedAStar_planPath
 %
 % performs Astar path planning algorithm from
 % start to finish around polytopes while constantly reducing boundaries
 %
 % FORMAT:
 %
-% [cost,route] = fcn_BoundedAStar_AStarBounded(start,finish,polytopes,all_pts,bound_pts,planner_mode,(ellipse_polytopes),(fig_num))
+% [cost,route] = fcn_BoundedAStar_planPath(start,finish,polytopes,all_pts,bound_pts,planner_mode,(ellipse_polytopes),(fig_num))
 %
 % INPUTS:
 %
@@ -60,7 +60,7 @@ function [cost,route] = fcn_BoundedAStar_AStarBounded(start,finish,polytopes,all
 %
 % EXAMPLES:
 %
-% See the script: script_test_fcn_BoundedAStar_AStarBounded
+% See the script: script_test_fcn_BoundedAStar_planPath
 % for a full test suite.
 %
 % This function was written on 2020_02_05 by Seth Tau
@@ -92,6 +92,9 @@ function [cost,route] = fcn_BoundedAStar_AStarBounded(start,finish,polytopes,all
 %   % loop, before a route existed, and stopped with an error. It now runs
 %   % after the loop. (fcn_algorithm_bound_Astar has it inside the loop too)
 % - Input checks now use MATLAB's own functions
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Renamed from fcn_BoundedAStar_AStarBounded,
+%   % so that the name starts with a verb, as the IVSG template asks
 
 % TO DO:
 % (none)
@@ -148,13 +151,13 @@ if 0==flag_max_speed
         % Check the all_pts, start and finish inputs, make sure they have 5
         % columns of numbers
         if ~isnumeric(all_pts) || size(all_pts,2)~=5 || any(isnan(all_pts),'all')
-            error('BoundedAStar:AStarBounded:allPts','The all_pts input must have 5 columns of numbers.');
+            error('BoundedAStar:planPath:allPts','The all_pts input must have 5 columns of numbers.');
         end
         if ~isnumeric(start) || size(start,2)~=5 || any(isnan(start),'all')
-            error('BoundedAStar:AStarBounded:start','The start input must have 5 columns of numbers.');
+            error('BoundedAStar:planPath:start','The start input must have 5 columns of numbers.');
         end
         if ~isnumeric(finish) || size(finish,2)~=5 || any(isnan(finish),'all')
-            error('BoundedAStar:AStarBounded:finish','The finish input must have 5 columns of numbers.');
+            error('BoundedAStar:planPath:finish','The finish input must have 5 columns of numbers.');
         end
 
     end

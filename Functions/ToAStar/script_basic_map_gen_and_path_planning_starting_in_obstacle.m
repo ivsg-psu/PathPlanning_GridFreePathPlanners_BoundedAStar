@@ -7,6 +7,8 @@
 %   % to fcn_BoundedAStar_AStarBounded
 % - Gives the map's stretch [1 1] in the right place; the script stopped there
 % - Calls the current functions instead of deprecated ones
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Calls functions by their new names (IVSG template)
 
 
 % %% add necessary directories
@@ -44,11 +46,11 @@ for i = 1:length(des_cost)
     % this ensures starting in an obstacle
     A.x = 0.155; A.y = 0.54; B.x = 1; B.y = 0.5;
     % This calls the planner itself, since its setup function,
-    % fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes, gives no route when
+    % fcn_BoundedAStar_planPathThroughPolytopes, gives no route when
     % the start is inside an obstacle
     [planner_pts, start, finish] = fcn_VGraph_polytopesGenerateAllPtsTable(shrunk_polytopes, [A.x A.y], [B.x B.y], (-1));
     planner_pts = planner_pts(planner_pts(:,4)>0,:); % leave out the start and finish rows (obstacle ID -1)
-    [cost,path] = fcn_BoundedAStar_AStarBounded(start,finish,shrunk_polytopes,planner_pts,planner_pts,'through at vertices',shrunk_polytopes,(-1));
+    [cost,path] = fcn_BoundedAStar_planPath(start,finish,shrunk_polytopes,planner_pts,planner_pts,'through at vertices',shrunk_polytopes,(-1));
     % path: series of points [x y point_id obs_id beg_end]
     % cost: path length, where a piece through an obstacle costs more
 

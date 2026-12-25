@@ -1,9 +1,9 @@
-function [gap] = fcn_BoundedAStar_polytopePointGapLocation(point,vertices,varargin)
-% fcn_BoundedAStar_polytopePointGapLocation find which gap the point is in
+function [gap] = fcn_BoundedAStar_findGapOfPoint(point,vertices,varargin)
+% fcn_BoundedAStar_findGapOfPoint find which gap the point is in
 %
 % FORMAT:
 %
-% [gap]=fcn_BoundedAStar_polytopePointGapLocation(cross, vertices, (fig_num))
+% [gap]=fcn_BoundedAStar_findGapOfPoint(cross, vertices, (fig_num))
 %
 % INPUTS:
 %
@@ -42,6 +42,9 @@ function [gap] = fcn_BoundedAStar_polytopePointGapLocation(point,vertices,vararg
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Fixed bug B023: this function read MapGen's switches for input checks and
 %   % debugging, not this repo's
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Renamed from fcn_BoundedAStar_polytopePointGapLocation,
+%   % so that the name starts with a verb, as the IVSG template asks
 
 
 %% Debugging and Input checks

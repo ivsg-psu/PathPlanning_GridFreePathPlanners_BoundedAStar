@@ -4,9 +4,9 @@ The repo for grid-free path planning using Bounded A-star algorithm, first start
 
 ## General Architecture
 
-- `fcn_BoundedAStar_AStarBounded.m` – core planning algorithm
+- `fcn_BoundedAStar_planPath.m` – core planning algorithm
 - `fcn_BoundedAStar_straightPlanner.m` – alternative planner that only plans a straight path without diverting around obstacles
-- `fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes.m` – wraps and calls planning algorithms.  This is generally the entry point for calling the planner stack.  One purpose of this code is to find the search space boundary which will be explained later.
+- `fcn_BoundedAStar_planPathThroughPolytopes.m` – wraps and calls planning algorithms.  This is generally the entry point for calling the planner stack.  One purpose of this code is to find the search space boundary which will be explained later.
 - `fcn_VGraph_clearAndBlockedPoints.m` (VGraph library) – creates the visibility graph for the polytope field from the given location.  An optional `isConcave` argument  allows for performing self-visibility checks between points on the same polytope which, for convex polytopes, were typically not checked.
 - `fcn_VGraph_selfBlockedPoints.m` (VGraph library) – determines points blocked by the current obstacle (i.e. points that would be visible if the current obstacle was transparent)
 - `fcn_VGraph_addObstacle` and `fcn_VGraph_removeObstacle` (VGraph library) - tools for adding and removing obstacles to a map without recalculating the entire visibility graph
@@ -48,7 +48,7 @@ The main scripts demonstrating this behavior are:
 - `script_test_voronoi_compare_vgraph_corridor_width` - demo script comparing corridor width as estimtated from vgraph to corridor width as estiamted from medial axis.  See Section 8.3 of Stephen Harnett's PhD dissertation for discussion of results.
 
 ## Planner Modes
-The argument `planner_mode` for `fcn_BoundedAStar_AStarBounded` and `fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes` can be used to modify the planner modality to one of the following:
+The argument `planner_mode` for `fcn_BoundedAStar_planPath` and `fcn_BoundedAStar_planPathThroughPolytopes` can be used to modify the planner modality to one of the following:
 - `legacy` only goes around obstacles
 
 
@@ -75,14 +75,14 @@ The argument `planner_mode` for `fcn_BoundedAStar_AStarBounded` and `fcn_Bounded
 ![image](https://user-images.githubusercontent.com/67085752/200880027-b5f986d4-0c2b-436c-836d-2c4f9f303293.png)
 
 ## Cost Functions
-There are numerous cost functions that can be used when planning.  To see how some of these behave, there is an interactive GUI here for tuning cost function terms and viewing the resulting paths: `Functions\ToAstar\app_gui_cost_function_tuning_front_end.mlapp`.
+There are numerous cost functions that can be used when planning.  To see how some of these behave, there is an interactive GUI here for tuning cost function terms and viewing the resulting paths: `Functions\ToAStar\app_gui_cost_function_tuning_front_end.mlapp`.
 An outline of some of the cost functions and tools available for incentivizing different planner behaviors is below.  Note this is not an apples-to-apples list of different objective functions that can be interchanged with each other as some of these are fundamentally different planning paradigms. For example, the length cost matrix in row 1 and the visibility cost matrix in row 5 are both nxn matrices and can be linearly combined but the Pagan Path Planner in row 3 is a route post processer that operates in a fundamentally different manner.  The path angle penalty in row 4 is a cost placed on every pair of edges rather than a cost placed on each individual edge, like length cost, so while it can be used at the same time as length cost to reduce path length and path turns, they are not 1:1 cost functions that can be directly compared or interchanged.
 | Problem   |      Goal      |  Cost Function/tool | Location |
 |----------|---------|------|------|
-| in a spatial or timespace map, long paths can be slow to navigate and costly in terms of fuel | penalize path length | path length cost | `Functions\ToAstar\fcn_BoundedAStar_generateCostGraph.m` |
-| in a timespace map, high mission duration is undesirable | penalize expected path navigation time | path time cost | `Functions\ToAstar\fcn_BoundedAStar_generateCostGraph.m` |
+| in a spatial or timespace map, long paths can be slow to navigate and costly in terms of fuel | penalize path length | path length cost | `Functions\ToAStar\fcn_BoundedAStar_generateCostGraph.m` |
+| in a timespace map, high mission duration is undesirable | penalize expected path navigation time | path time cost | `Functions\ToAStar\fcn_BoundedAStar_generateCostGraph.m` |
 | in a spatial map, speed at which the mission is executed should be increaed | modify a point to point path to navigate it at maximum speed | Pagan Path Planner for transforming linear path segments to high-speed curves | `fcn_HISSS_solveThreePointNObstacles` in `PathPlanning_GridFreePathPlanners_HighSpeedSteadyState` |
-| turning can slow down vehicles and be energy expensive in the case of skid-steer vehicles | limit turns in the path | add a cost term for change in angle between path segments | alpha version of this functionality is here: `Functions\fcn_BoundedAStar_AStarBounded.m`, in the "experimental curveyness penalty" section (switched off) |
-| obstacles that are not mapped can block edges that were thought to be available at the time of planning thus making rerouting difficult |  want to methodically lower the cost of visiting nodes with more departing edges | visibility/rechability based cost function | Example of this is in use here: `Functions\ToAstar\script_test_polytope_canyon_replan.m` |
-| mapped obstacles may have scale or position errors thus narrow spaces near obstacles may be cut off, making rereouring difficult | want to incentivize being in more open space | corridor width cost function will incentivize routing down wider corridors | cost matrix can be generated here: `fcn_VGraph_generateDilationRobustnessMatrix` (VGraph library), this is shown in use here: `Functions\ToAstar\script_test_polytope_canyon_replan_with_dilation.m` |
-| obstacle fields may not be binary obstacle and free space maps, there may be zones with higher cost | need to represent cost scaling via polytopes that are traversable | cost function scaled by polytope cost | alpha version of this functionality is here: `Functions\fcn_BoundedAStar_AStarBounded.m`, in the planner mode `through at vertices`; multiple layers of overlapping polytopes can also be flattened to have their costs combined: `PathPlanning_MapTools_MapGenClassLibrary\Functions\fcn_MapGen_polytopesFlattenMap.m` |
+| turning can slow down vehicles and be energy expensive in the case of skid-steer vehicles | limit turns in the path | add a cost term for change in angle between path segments | alpha version of this functionality is here: `Functions\fcn_BoundedAStar_planPath.m`, in the "experimental curveyness penalty" section (switched off) |
+| obstacles that are not mapped can block edges that were thought to be available at the time of planning thus making rerouting difficult |  want to methodically lower the cost of visiting nodes with more departing edges | visibility/rechability based cost function | Example of this is in use here: `Functions\ToAStar\script_test_polytope_canyon_replan.m` |
+| mapped obstacles may have scale or position errors thus narrow spaces near obstacles may be cut off, making rereouring difficult | want to incentivize being in more open space | corridor width cost function will incentivize routing down wider corridors | cost matrix can be generated here: `fcn_VGraph_generateDilationRobustnessMatrix` (VGraph library), this is shown in use here: `Functions\ToAStar\script_test_polytope_canyon_replan_with_dilation.m` |
+| obstacle fields may not be binary obstacle and free space maps, there may be zones with higher cost | need to represent cost scaling via polytopes that are traversable | cost function scaled by polytope cost | alpha version of this functionality is here: `Functions\fcn_BoundedAStar_planPath.m`, in the planner mode `through at vertices`; multiple layers of overlapping polytopes can also be flattened to have their costs combined: `PathPlanning_MapTools_MapGenClassLibrary\Functions\fcn_MapGen_polytopesFlattenMap.m` |

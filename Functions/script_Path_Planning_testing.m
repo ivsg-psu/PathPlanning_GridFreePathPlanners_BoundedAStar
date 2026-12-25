@@ -42,6 +42,8 @@
 % - Replaced the deprecated setup function,
 %   % fcn_algorithm_setup_bound_Astar_for_tiled_polytopes, with
 %   % fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Calls functions by their new names (IVSG template)
 
 %% Prep the workspace
 close all
@@ -181,7 +183,7 @@ axis([0 100 0 100])
 % ideal path and cost is the distance to travel along that path.
 planner_mode = 'through at vertices'
 A.x = start(1), A.y = start(2), B.x = finish(1), B.y = finish(2);
-[path,cost] = fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes(shrunk_polytopes,[A.x A.y],[B.x B.y],planner_mode);
+[path,cost] = fcn_BoundedAStar_planPathThroughPolytopes(shrunk_polytopes,[A.x A.y],[B.x B.y],planner_mode);
 % plot the results showing the ideal path in black
 plotFormat.Color = 'Blue';
 plotFormat.LineWidth = 2;

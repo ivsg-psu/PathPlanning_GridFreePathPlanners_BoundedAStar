@@ -1,5 +1,5 @@
-function [path,cost,flagsAtLeastOnePointIsInPoly] = fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes(polytopes, startXY, finishXY, plannerMode, varargin)
-% fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes 
+function [path,cost,flagsAtLeastOnePointIsInPoly] = fcn_BoundedAStar_planPathThroughPolytopes(polytopes, startXY, finishXY, plannerMode, varargin)
+% fcn_BoundedAStar_planPathThroughPolytopes 
 % 
 % sets up the information needed for the Dijkstra- Astar hybrid function
 % and calls the function when the input polytopes are generated from the
@@ -7,7 +7,7 @@ function [path,cost,flagsAtLeastOnePointIsInPoly] = fcn_BoundedAStar_AStarBounde
 %
 % FORMAT:
 %
-% [path,cost,err] = fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes(polytopes, startXY, finishXY, plannerMode, (bounds), (figNum))
+% [path,cost,err] = fcn_BoundedAStar_planPathThroughPolytopes(polytopes, startXY, finishXY, plannerMode, (bounds), (figNum))
 %
 % INPUTS:
 %
@@ -55,7 +55,7 @@ function [path,cost,flagsAtLeastOnePointIsInPoly] = fcn_BoundedAStar_AStarBounde
 % EXAMPLES:
 %
 % See the script:
-% script_test_fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes
+% script_test_fcn_BoundedAStar_planPathThroughPolytopes
 % for a full test suite.
 %
 % This function was written on 2019_06_13 by Seth Tau
@@ -104,6 +104,9 @@ function [path,cost,flagsAtLeastOnePointIsInPoly] = fcn_BoundedAStar_AStarBounde
 %   % also in fast mode, and could take the route line meant for figNum
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Calls the current functions instead of deprecated ones
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Renamed from fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes,
+%   % so that the name starts with a verb, as the IVSG template asks
 
 % TO DO:
 % -- input checking and description in header for polytopes
@@ -217,7 +220,7 @@ if ~any(flagsAtLeastOnePointIsInPoly)
     % add points for start and finish if on an edge
     if ~isnan(startPolys) % startXY is on obstacle
         vertices = polytopes(startPolys).vertices;
-        start_gap = fcn_BoundedAStar_polytopePointGapLocation(startXY,vertices(:,1:2));
+        start_gap = fcn_BoundedAStar_findGapOfPoint(startXY,vertices(:,1:2));
         new_verts = [vertices(1:start_gap,:); startXY; vertices(start_gap+1:end,:)];
         polytopes(startPolys).vertices = new_verts;
         polytopes(startPolys).xv = new_verts(1:end-1,1)';
@@ -227,7 +230,7 @@ if ~any(flagsAtLeastOnePointIsInPoly)
 
     if ~isnan(finishPolys) % finishXY is on obstacle
         vertices = polytopes(finishPolys).vertices;
-        finish_gap = fcn_BoundedAStar_polytopePointGapLocation(finishXY,vertices(:,1:2));
+        finish_gap = fcn_BoundedAStar_findGapOfPoint(finishXY,vertices(:,1:2));
         new_verts = [vertices(1:finish_gap,:); finishXY; vertices(finish_gap+1:end,:)];
         polytopes(finishPolys).vertices = new_verts;
         polytopes(finishPolys).xv = new_verts(1:end-1,1)';
@@ -293,7 +296,7 @@ if ~any(flagsAtLeastOnePointIsInPoly)
     ellipse_polytopes = polytopes;
     
     % calculate path
-    [cost,path] = fcn_BoundedAStar_AStarBounded(startPointData,finishPointData,polytopes,pointsWithData,validPoints,plannerMode,ellipse_polytopes, (-1));
+    [cost,path] = fcn_BoundedAStar_planPath(startPointData,finishPointData,polytopes,pointsWithData,validPoints,plannerMode,ellipse_polytopes, (-1));
 
 else % start or finish are inside the polytopes! cannot do anything
    path = [];

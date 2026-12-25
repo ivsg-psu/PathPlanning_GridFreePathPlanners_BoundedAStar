@@ -1,5 +1,5 @@
-% script_test_fcn_BoundedAStar_polytopeCalculateDualPerimeters
-% tests fcn_BoundedAStar_polytopeCalculateDualPerimeters
+% script_test_fcn_BoundedAStar_calculateDualPerimeters
+% tests fcn_BoundedAStar_calculateDualPerimeters
 
 % Revision history
 % 2025_08_25 - K. Hayes, kxh1031@psu.edu
@@ -7,6 +7,10 @@
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Replaced the FAST mode cases, which tested the Laps library, with cases
 %   % that test this function
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Renamed from script_test_fcn_BoundedAStar_polytopeCalculateDualPerimeters,
+%   % so that the name starts with a verb, as the IVSG template asks
+% - Added a TEST case: the old name still works and gives the same answer
 
 %% Set up the workspace
 close all
@@ -53,7 +57,7 @@ xing1 = [-2 0];
 xing2 = [2 1];
 
 % Calculate perimeter in both directions from entry to exit
-[perimeter1,perimeter2]=fcn_BoundedAStar_polytopeCalculateDualPerimeters(polytope,xing1,xing2,fig_num)
+[perimeter1,perimeter2]=fcn_BoundedAStar_calculateDualPerimeters(polytope,xing1,xing2,fig_num)
 
 sgtitle(titleString, 'Interpreter','none');
 
@@ -115,7 +119,7 @@ xing1 = [-2 0.75];
 xing2 = [-2 -0.75];
 
 % Calculate perimeter in both directions from entry to exit
-[perimeter1,perimeter2]=fcn_BoundedAStar_polytopeCalculateDualPerimeters(polytope,xing1,xing2, fig_num)
+[perimeter1,perimeter2]=fcn_BoundedAStar_calculateDualPerimeters(polytope,xing1,xing2, fig_num)
 
 sgtitle(titleString, 'Interpreter','none');
 
@@ -159,7 +163,7 @@ xing1 = [-2 0];
 xing2 = [2 0];
 
 % Calculate perimeter in both directions from entry to exit
-[perimeter1,perimeter2]=fcn_BoundedAStar_polytopeCalculateDualPerimeters(polytope,xing1,xing2,fig_num)
+[perimeter1,perimeter2]=fcn_BoundedAStar_calculateDualPerimeters(polytope,xing1,xing2,fig_num)
 
 sgtitle(titleString, 'Interpreter','none');
 
@@ -203,7 +207,7 @@ xing1 = [-2 0];
 xing2 = [-2 0];
 
 % Calculate perimeter in both directions from entry to exit
-[perimeter1,perimeter2]=fcn_BoundedAStar_polytopeCalculateDualPerimeters(polytope,xing1,xing2,fig_num)
+[perimeter1,perimeter2]=fcn_BoundedAStar_calculateDualPerimeters(polytope,xing1,xing2,fig_num)
 
 sgtitle(titleString, 'Interpreter','none');
 
@@ -222,6 +226,25 @@ assert(isequal(round(perimeter2,4), 0.0000));
 % Make sure plot opened up
 assert(isequal(get(gcf,'Number'),fig_num));
 
+
+%% TEST case: the old name still works, and warns
+fig_num = 20091;
+fprintf(1,'Figure %.0f: TEST case: the old name still works, and warns\n',fig_num);
+
+clear polytope
+polytope.vertices = [2 1; 1 2; -1 2; -2 1; -2 -1; -1 -2; 1 -2; 2 -1; 2 1];
+polytope = fcn_MapGen_polytopesFillFieldsFromVertices(polytope);
+inputs = {polytope,[-2 0],[2 1]};
+newAnswers = cell(1,2); oldAnswers = newAnswers;
+[newAnswers{:}] = fcn_BoundedAStar_calculateDualPerimeters(inputs{:});
+
+clear fcn_BoundedAStar_polytopeCalculateDualPerimeters % it warns only at its first use
+lastwarn('');
+[oldAnswers{:}] = fcn_BoundedAStar_polytopeCalculateDualPerimeters(inputs{:});
+[~,warningName] = lastwarn;
+
+assert(isequaln(newAnswers,oldAnswers));
+assert(strcmp(warningName,'BoundedAStar:renamedFunction'));
 
 %% Fast Mode Tests
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -253,7 +276,7 @@ polytope = fcn_MapGen_polytopesFillFieldsFromVertices(polytope);
 xing1 = [-2 0];
 xing2 = [2 1];
 
-[perimeter1,perimeter2] = fcn_BoundedAStar_polytopeCalculateDualPerimeters(polytope,xing1,xing2,([]));
+[perimeter1,perimeter2] = fcn_BoundedAStar_calculateDualPerimeters(polytope,xing1,xing2,([]));
 
 % Check variable values
 assert(isequal(round(perimeter1,4), 7.8284));
@@ -276,7 +299,7 @@ polytope = fcn_MapGen_polytopesFillFieldsFromVertices(polytope);
 xing1 = [-2 0];
 xing2 = [2 1];
 
-[perimeter1,perimeter2] = fcn_BoundedAStar_polytopeCalculateDualPerimeters(polytope,xing1,xing2,(-1));
+[perimeter1,perimeter2] = fcn_BoundedAStar_calculateDualPerimeters(polytope,xing1,xing2,(-1));
 
 % Check variable values
 assert(isequal(round(perimeter1,4), 7.8284));
@@ -305,14 +328,14 @@ Niterations = 50;
 % Do calculation in normal mode
 tic;
 for ith_test = 1:Niterations
-    [perimeter1,perimeter2] = fcn_BoundedAStar_polytopeCalculateDualPerimeters(polytope,xing1,xing2,([]));
+    [perimeter1,perimeter2] = fcn_BoundedAStar_calculateDualPerimeters(polytope,xing1,xing2,([]));
 end
 slow_method = toc;
 
 % Do calculation with FAST_MODE on
 tic;
 for ith_test = 1:Niterations
-    [perimeter1,perimeter2] = fcn_BoundedAStar_polytopeCalculateDualPerimeters(polytope,xing1,xing2,(-1));
+    [perimeter1,perimeter2] = fcn_BoundedAStar_calculateDualPerimeters(polytope,xing1,xing2,(-1));
 end
 fast_method = toc;
 
