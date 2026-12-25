@@ -4,8 +4,8 @@
 
 ## Review now
 
-1. The proposed names in section 3. They are drafts: Sean knows the methods, Claude chose the words.
-2. The order of work in section 6, and questions Q032 and Q033.
+1. The first, second, fifth and sixth names in the table of section 3.1: these four change now (D014). The words are Claude's drafts; Sean can replace them until step 4.
+2. The order of work in section 6. Step 1 waits for Sean's go.
 
 ## 1. What it is for
 
@@ -90,7 +90,7 @@ Variables and inputs (`all_pts`, `fig_num`, `vgraph`) are in the old style in ev
 - They are not demos in the template's sense either: that asks for one window that plays step by step, prints nothing, and has an explanation file. Rewriting 31 studies that way is not worth it.
 - Some belong elsewhere: the main demo's TO-DO list, by Sean (2025-11-01), sends five of them to the MECC2025 scripts, and the medial-axis and timespace ones go with their planners.
 
-**Advice:** move them, unchanged, out of `Functions/` into one folder, `Studies/`, and drop `test` from their names (`script_study_<topic>`). The template has no such folder, so this too needs a recorded exception. Question Q033.
+**Advice:** move them, unchanged, out of `Functions/` into one folder, `Studies/`, and drop `test` from their names (`script_study_<topic>`). The template has no such folder, so this too needs a recorded exception. Sean chose this (D014).
 
 ## 5. What would show this plan is wrong
 
@@ -107,7 +107,7 @@ Each step is one commit or more on a branch, with all function tests before and 
 | 1 | Main demo to the current bootstrap, `dependencies.json`, library list checked (no call of PlotRoad was found here) | D1, D2, D12 for the demo | medium: installing changes; checked from a fresh copy | 30 min |
 | 2 | Repair the switches; name each file rightly in its header; plotting calls that name their axes; internal helper names | D3, D7, D8, D9 | low | 30 min |
 | 3 | Old code off the path; missing test and test name; Laps leftovers out | D6, D10, D17 | low; the 17 old functions that scripts still call must be replaced first, or stay on the path | 45 min |
-| 4 | Rename functions (section 3.1), with tests, callers and READMEs | D5 | medium: many files | 30 min |
+| 4 | Rename the four functions that Sean chose (D014), with tests, callers and READMEs; `ToAstar/` to `ToAStar/` | D5 | medium: many files | 30 min |
 | 5 | Research scripts to their own folder | D11 | low | 20 min |
 | 6 | README sections, `README_DATA.md`, `README_IMAGES.md`, one demo in the root folder | D18, D19 | low; the second demo waits for the BoundaryXP list (W002) | 30 min |
 | 7 | The large file: remove, move to `LargeData/`, or record an exception. Removing it does not shrink the repo's history | D4 | Sean decides | 5 min |
@@ -123,19 +123,14 @@ Steps 1 to 3 make the code behave as the template expects. Steps 4 and 5 make th
 
 ### Question list
 
-**Q032.** Which names should be changed (section 3)?
-- (A) *Recommended.* Only the four of the six functions directly in `Functions/` that break the rule, plus `ToAstar/`. The staged planners get their final names when they move, so nothing is renamed twice.
-- (B) All nine names of section 3.1 now.
-- (C) No names yet; do steps 1 to 3 first and decide after.
-
-**Q033.** What should happen to the 31 research scripts in `Functions/` (section 4)?
-- (A) *Recommended.* Move them unchanged to a folder `Studies/`, named `script_study_<topic>`.
-- (B) Leave them where they are until each planner moves to its own repo.
-- (C) Sean first marks which ones to keep; the others go to `Archive/`.
+(none)
 
 ## Change log
 
 - 2026-12-24 23:20, Claude: first version, from the scan and the template's release v1.10.
+- 2026-12-24 23:23, Sean (D014):
+  - **Q032,** which names should be changed: (A), the four functions directly in `Functions/` that break the rule, and the folder `ToAstar/`. Not chosen: (B) all nine names of section 3.1; (C) no names yet.
+  - **Q033,** what should happen to the 31 research scripts: (A), move them unchanged to `Studies/`, named `script_study_<topic>`. Not chosen: (B) leave them until each planner moves; (C) Sean marks them first.
 
 ## Sources
 

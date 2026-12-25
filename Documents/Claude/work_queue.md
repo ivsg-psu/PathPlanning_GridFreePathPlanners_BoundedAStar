@@ -1,5 +1,5 @@
 # Work queue: BoundedAStar   (updated 2026-12-24)
-Next IDs: Q034 · S001 · W025 · D014 · T001 · B022 · L002 · R001
+Next IDs: Q034 · S001 · W025 · D015 · T001 · B022 · L002 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -108,8 +108,8 @@ Next IDs: Q034 · S001 · W025 · D014 · T001 · B022 · L002 · R001
 - **How:** Step by step on a branch, all function tests before and after each step.
 - **Then:** Later work: options by name (`FigNum=`) without breaking old calls, and input checks without DebugTools.
 - **Next by:** Sean
-- **Next:** Answer Q032 (names) and Q033 (research scripts), and say go for the plan.
-- **Sean's part:** Light: two choices and one go
+- **Next:** Say go for step 1. The choices are made (D014): four names change now, and the research scripts move to `Studies/`.
+- **Sean's part:** Light: one go, and later the large file and the BoundaryXP list
 - **Duration:** Claude about 3 h for steps 1 to 7 (estimate)
 - **Can start:** now
 - **As of:** 2026-12-24 23:24
@@ -119,8 +119,6 @@ Next IDs: Q034 · S001 · W025 · D014 · T001 · B022 · L002 · R001
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- **Q032** Which function names should change (W024)? (A) Recommended: four of the six functions directly in `Functions/`, such as `AStarBounded` to `planPath`, and the folder `ToAstar/`; the other planners get their final names when they move to their own repos. (B) All nine names of section 3.1 in `Documents/Documentation_BoundedAStar_templateMigration.md`. (C) No names yet; the other repairs first.
-- **Q033** What happens to the 31 research scripts in `Functions/`, many named `script_test_…` although they test no function (W024)? (A) Recommended: move them unchanged to a folder `Studies/`, named `script_study_<topic>`. (B) Leave them until each planner moves to its own repo. (C) Sean first marks which to keep; the others go to `Archive/`.
 - **Q006** Where does Sean back up `LargeData/`? The folder does not exist yet, so this can wait until it does.
 - **Q008** Which related repos may Claude read on this PC, and at which full paths? Candidates: MapGenClassLibrary, PathClassLibrary, PlotRoad, GeomClassLibrary, DebugTools. Goes in CLAUDE.local.md. Not needed so far: the installed releases in the scratch copy were enough.
 

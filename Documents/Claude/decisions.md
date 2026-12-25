@@ -96,3 +96,10 @@ Affects: W021, W022, the move plan's step 3, the demo's library list.
 The three corridor-width scripts weigh the heuristic like the cost, so that they find the cheapest routes. Their routes differ from earlier results of the corridor-width study.
 Why: not stated.
 Affects: W023, B021.
+
+## D014 · 2026-12-24 23:23 ET (when Claude recorded it) · Sean Brennan (sbrennan@psu.edu)
+Clicked: Q032 "(A) Four now"; Q033 "(A) Studies folder".  ← Q032, Q033
+- Four functions that stay in this repo get names in the template's style, and the folder `ToAstar` becomes `ToAStar`. The planners that will move get their final names when they move.
+- The 31 research scripts move, with their code unchanged, to a new folder `Studies/`, named `script_study_<topic>`. The choice also approved a recorded exception, since the template has no such folder.
+Why: not stated.
+Affects: W024, Documentation_BoundedAStar_templateMigration.md. The plan's start still waits for Sean's go; the exceptions are written into style_exceptions.md when the files move.
