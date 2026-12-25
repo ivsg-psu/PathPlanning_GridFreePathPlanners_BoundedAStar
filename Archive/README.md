@@ -77,3 +77,7 @@ The last old functions that current scripts still called; the scripts call the r
 | `fcn_animate_timespace_path_plan` | `fcn_BoundedAStar_animateTimespacePathPlan` | compared by reading only: the same steps | |
 
 With them came the two scripts of `Functions/OLD_code/` and three old tests. Six old functions stay in `Functions/DEPRECATED/`, because an app needs them; the README there says which.
+
+## BoundaryXP: moved on 2026-12-25
+
+BoundaryXP has a repo of its own (Sean, D009). The 27 files left of it here are in `BoundaryXP/` (Sean, Q039): its demo and README, 14 wind map files and 11 test cases. Whether that repo has copies of them was not checked, so look before anything is deleted. The demo does not run from here: it lists folders that no longer exist.

@@ -747,6 +747,23 @@
 %   % * Six stay in Functions/DEPRECATED: the cost tuning app calls them
 % - The test of fcn_BoundedAStar_makePotentialFieldWeightMatrix has its name and
 %   % checks known answers
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Four functions have names that start with a verb, as the IVSG template asks.
+%   % The old names still work for one release, with a warning
+%   % * fcn_BoundedAStar_AStarBounded is now fcn_BoundedAStar_planPath
+%   % * fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes is now
+%   %   % fcn_BoundedAStar_planPathThroughPolytopes
+%   % * fcn_BoundedAStar_polytopeCalculateDualPerimeters is now
+%   %   % fcn_BoundedAStar_calculateDualPerimeters
+%   % * fcn_BoundedAStar_polytopePointGapLocation is now
+%   %   % fcn_BoundedAStar_findGapOfPoint
+% - The folder Functions/ToAstar is now Functions/ToAStar
+% - The 31 research scripts moved to Studies, named script_study_<topic>
+% - In fcn_BoundedAStar_animateTimespacePathPlan
+%   % * Asks before replacing a GIF only if it is in the current folder; its
+%   %   % test runs now (bug B024)
+% - The files of BoundaryXP, which has its own repo, moved to Archive
+% - README.md: added installation, directories, dependencies, release notes
 
 % TO-DO:
 % 2025_07_28 - Sean Brennan
@@ -878,8 +895,7 @@ disp('Welcome to the BoundedAStar library!')
 % a basic test of a 2D path planning scenario 
 % Generate an obstacle field and calculate an A-star path through it
 %
-% NOTE: should delete script_test_fcn_algorithm_Astar AFTER all codes are
-% tested and confirmed to work.
+% NOTE: the older test, script_test_fcn_algorithm_Astar, is in Archive.
 
 script_demo_fcn_BoundedAStar_Astar
 
@@ -888,8 +904,7 @@ script_demo_fcn_BoundedAStar_Astar
 % a moving wall. This script is an update of script_test_3d.m written by S.
 % Harnett. 
 % 
-% NOTE: should delete script_test_3d AFTER all codes are tested
-% and confirmed to work.
+% NOTE: script_test_3d is in Archive.
 
 script_demo_fcn_BoundedAStar_Astar3d;
 
