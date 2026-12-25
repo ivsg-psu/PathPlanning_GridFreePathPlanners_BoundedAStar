@@ -31,6 +31,8 @@ Saved maps and test cases, in three folders. "Used by" comes from a search for e
 | `Polytope_Maps/map_idx_1` to `map_idx_9` (`.mat` and `.png`) | nine maps with starts and finishes, and a picture of each ("pre-generated maps") | nothing here | 2025-08-21 |
 | `AStarExampleFigure.png`, `BoundedAStar Toolbox Dependencies.docx` | an example figure, and a document (not opened for this list) | nothing here | 2025-08-21 |
 
+`AStarWorkspace.mat` (56.6 MB, a saved workspace of one planner run from 2025-08-21; nothing here uses it) was moved to `LargeData/` on 2026-12-25. It is not in the repo anymore, except in its history; Sean Brennan has it.
+
 The wind maps and the test cases of BoundaryXP are in `Archive/BoundaryXP/`.
 
 ---

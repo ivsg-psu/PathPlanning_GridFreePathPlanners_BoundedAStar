@@ -1,5 +1,5 @@
 # Work queue: BoundedAStar   (updated 2026-12-25)
-Next IDs: Q043 · S001 · W025 · D017 · T001 · B025 · L002 · R001
+Next IDs: Q043 · S001 · W026 · D017 · T001 · B025 · L002 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -81,27 +81,27 @@ Next IDs: Q043 · S001 · W025 · D017 · T001 · B025 · L002 · R001
 - **As of:** 2026-12-25 01:35
 - **ID:** W016
 
-### #5 BoundedAStar follows the IVSG template, names included
-*The comparison of 2026-12-24 made a plan of 7 steps. Steps 1 to 6 are done (Sean, D015 and D016).*
-- **Status:** Now
+### #5 The functions take options by name, as new IVSG code does
+*Left from the template plan (W024), which called it "Later".*
+- **Status:** Someday
 - **Goal:** G1
-- **What:** Step 7: `BoundedAStarData/AStarWorkspace.mat` (56.6 MB) goes to `LargeData/`, which git ignores (Sean, Q038).
-- **Why:** Files over 20 MB do not belong in the repo.
-- **How:** `git rm --cached` for the file, which asks for permission once; then the file moves on this PC.
-- **Then:** What the plan calls "Later", as items of their own: options by name (`FigNum=`) without breaking old calls, and input checks without DebugTools.
-- **Next by:** Claude
-- **Next:** Step 7. Then ask Sean whether the "Later" items are wanted.
-- **Sean's part:** Light: one permission, and a backup of `LargeData/`
-- **Duration:** Claude 5 min (estimate)
-- **Can start:** now
-- **As of:** 2026-12-25 01:35
-- **ID:** W024
+- **What:** Three differences of `Documents/Documentation_BoundedAStar_templateMigration.md`: options by name (`FigNum=`) in 29 functions, input checks with MATLAB's own functions, missing header parts.
+- **Why:** The template asks it of new code only; for old code it is a preference.
+- **How:** Functions that accept both forms, so that no old call breaks.
+- **Then:** The code reads like that of the other IVSG repos.
+- **Next by:** Sean
+- **Next:** Say whether this is wanted, and for which functions first. Those that move to other repos can wait for the move.
+- **Sean's part:** Light: one choice
+- **Duration:** not estimated
+- **Can start:** someday
+- **As of:** 2026-12-25 01:41
+- **ID:** W025
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- **Q006** Where does Sean back up `LargeData/`? The folder does not exist yet, so this can wait until it does.
+- **Q006** Where does Sean back up `LargeData/`? Since 2026-12-25 it holds one file, `AStarWorkspace.mat` (56.6 MB). The only other copy is in git's history.
 - **Q008** Which related repos may Claude read on this PC, and at which full paths? Candidates: MapGenClassLibrary, PathClassLibrary, PlotRoad, GeomClassLibrary, DebugTools. Goes in CLAUDE.local.md. Not needed so far: the installed releases in the scratch copy were enough.
 
 ### Reviews
@@ -236,6 +236,7 @@ The sections that did not pass, and why, are in this file's version of commit c1
 **The whole suite again, 2026-12-24 14:28** (`scratch\claudeRun_w003FullSuite.m`, in a snapshot, R2025b Update 7): 6 test scripts, 72 sections, 72 pass; at about 14:39, with the new cases, 86 of 86. Its own checks: "1 m-file in root folder" FAILED (2 found, W002), the others pass. It also warns that `polytopeCalculateDualPerimeters` and `polytopePointGapLocation` do not read this repo's own debug flags (`MATLABFLAG_BOUNDEDASTAR_…`); seen, not changed.
 
 ## Finished (newest first)
+- 2026-12-25 W024 The repo follows the IVSG template: all 7 steps of the plan (D014 to D016). On branch claude/2026-12-24-astar-release, not merged yet. What was left for later is W025.
 - 2026-12-25 W003 The test suite runs every test it should and prints no FAILED line, since one demo is left in the root folder. Commit 98ad4d9 on branch claude/2026-12-24-astar-release, not merged yet.
 - 2026-12-24 W023 Three corridor-width scripts weigh the heuristic like the cost and find the cheapest routes (B021). On branch claude/2026-12-24-astar-release, not merged yet.
 - 2026-12-24 W022 `Astar`, `Astar3d` and `generateCostGraph` call AStar's library inside; the demo installs it (AStar's request REQ_AStar_W006). Commit 1245e9f on branch claude/2026-12-24-astar-release, not merged yet.

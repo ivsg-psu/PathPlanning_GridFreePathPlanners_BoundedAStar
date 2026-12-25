@@ -1,6 +1,6 @@
 # Design: making BoundedAStar consistent with the IVSG template
 
-**Status:** steps 1 to 6 of section 6 are done (D015, D016); step 7 is under way. Sections 2 to 4 describe the repo before step 1.
+**Status:** all 7 steps of section 6 are done (D015, D016). What section 6 calls "Later" is W025. Sections 2 to 4 describe the repo before step 1.
 
 ## Review now
 
@@ -110,7 +110,7 @@ Each step is one commit or more on a branch, with all function tests before and 
 | 4, **done** | Rename the four functions that Sean chose (D014), with tests, callers and READMEs; `ToAstar/` to `ToAStar/` | D5 | medium: many files | 30 min |
 | 5, **done** | Research scripts to their own folder | D11 | low | 20 min |
 | 6, **done** | README sections, `README_DATA.md`, `README_IMAGES.md`, one demo in the root folder | D18, D19 | low; the second demo waits for the BoundaryXP list (W002) | 30 min |
-| 7 | The large file: remove, move to `LargeData/`, or record an exception. Removing it does not shrink the repo's history | D4 | Sean decides | 5 min |
+| 7, **done** | The large file: remove, move to `LargeData/`, or record an exception. Removing it does not shrink the repo's history | D4 | Sean decides | 5 min |
 | Later | `FigNum=` options that also accept the old form; input checks without DebugTools; missing header parts | D13, D14, D16 | medium; its own work item, as the kit's rules say | not estimated |
 
 **What steps 1 to 3 left open:**
@@ -141,6 +141,8 @@ Steps 1 to 3 make the code behave as the template expects. Steps 4 and 5 make th
 - 2026-12-25 00:10, Claude: steps 1 to 3 done on Sean's go (D015): commits 4e048e4, 2332fd2 and ddaec22. What was checked is in the work queue, Item notes, W024.
 
 - 2026-12-25 01:35, Claude: steps 4 to 6 done on Sean's go (D016, Q034 to Q042). The names are the drafts of section 3.1; of the other five names there, none changed. D19 stays open: the suite still tests only the functions directly in `Functions/`.
+
+- 2026-12-25 01:41, Claude: step 7 done: the file is in `LargeData/` on Sean's PC (Q038).
 
 ## Sources
 
