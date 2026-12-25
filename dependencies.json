@@ -1,0 +1,17 @@
+[
+  {"Name": "DebugTools",
+   "URL": "https://github.com/ivsg-psu/Errata_Tutorials_DebugTools",
+   "Subfolders": ["Functions", "Data"]},
+  {"Name": "MapGenClass",
+   "URL": "https://github.com/ivsg-psu/PathPlanning_MapTools_MapGenClassLibrary",
+   "Subfolders": ["Functions", "testFixtures", "GridMapGen"]},
+  {"Name": "PathClass",
+   "URL": "https://github.com/ivsg-psu/PathPlanning_PathTools_PathClassLibrary",
+   "Subfolders": ["Functions", "Data"]},
+  {"Name": "VGraph",
+   "URL": "https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_VGraph",
+   "Subfolders": ["Functions", "Data"]},
+  {"Name": "AStar",
+   "URL": "https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_AStar",
+   "Subfolders": ["Functions", "Data"]}
+]

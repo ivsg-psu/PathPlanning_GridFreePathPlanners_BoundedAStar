@@ -19,6 +19,10 @@
 % -- Functionalized fcn_INTERNAL_flagFiles
 % 2025_11_13 by Sean Brennan
 % -- Minor bug fix where filepath was not defined before first usage
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Looks for "REVISION HISTORY" in the main demo, as the IVSG template writes it
+% - Fixed bug B022: fcn_DebugTools_directoryStringQuery is no longer in
+%   % DebugTools. An internal function does the search now
 
 
 % clearvars; 
@@ -108,7 +112,7 @@ temp(1).name = repoDemoNameString;
 temp(1).folder = rootFilePath;
 
 keyStrings = {...
-    'Revision history',...
+    'REVISION HISTORY',...
     'TO-DO', ...
     cat(2,'MATLABFLAG',upper(repoShortName),'FLAG_CHECK_INPUTS'),...
     cat(2,'MATLABFLAG',upper(repoShortName),'FLAG_DO_DEBUG')...
@@ -119,7 +123,7 @@ end
 for ith_string = 1:length(keyStrings)
     thisString = keyStrings{ith_string};
     fcn_DebugTools_cprintf('*blue','\tChecking that it contains "%s": ', thisString);
-    flagsStringWasFoundInFiles = fcn_DebugTools_directoryStringQuery(temp, thisString, (-1));
+    flagsStringWasFoundInFiles = fcn_INTERNAL_findStringInFiles(temp, thisString, (-1));
 
     if flagsStringWasFoundInFiles
         fcn_DebugTools_cprintf('*Green','PASSED.\n');
@@ -142,18 +146,18 @@ fileListFunctionsFolderNoDirectories = fileListFunctionsFolder(~[fileListFunctio
 
 %% Make sure there's no 'clc' or 'clear all' commands
 queryString = 'clc';
-flagsStringWasFoundInFilesRaw = fcn_DebugTools_directoryStringQuery(fileListFunctionsFolderNoDirectories, queryString, (-1));
+flagsStringWasFoundInFilesRaw = fcn_INTERNAL_findStringInFiles(fileListFunctionsFolderNoDirectories, queryString, (-1));
 flagsStringWasFoundInFiles = fcn_INTERNAL_removeFromList(flagsStringWasFoundInFilesRaw, fileListFunctionsFolderNoDirectories,'script_test_all_functions');
 if sum(flagsStringWasFoundInFiles)>0
-    fcn_DebugTools_directoryStringQuery(fileListFunctionsFolderNoDirectories, queryString, 1);
+    fcn_INTERNAL_findStringInFiles(fileListFunctionsFolderNoDirectories, queryString, 1);
     error('A "clc" command was found in one of the functions other than script_test_all_functions - see listing above. This needs to be fixed before continuing because clc commands remove warnings and errors shown during function testing.');
 end
 
 queryString = 'clear all';
-flagsStringWasFoundInFilesRaw = fcn_DebugTools_directoryStringQuery(fileListFunctionsFolderNoDirectories, queryString, (-1));
+flagsStringWasFoundInFilesRaw = fcn_INTERNAL_findStringInFiles(fileListFunctionsFolderNoDirectories, queryString, (-1));
 flagsStringWasFoundInFiles = fcn_INTERNAL_removeFromList(flagsStringWasFoundInFilesRaw, fileListFunctionsFolderNoDirectories,'script_test_all_functions');
 if sum(flagsStringWasFoundInFiles)>1
-    fcn_DebugTools_directoryStringQuery(fileListFunctionsFolderNoDirectories, queryString, 1);
+    fcn_INTERNAL_findStringInFiles(fileListFunctionsFolderNoDirectories, queryString, 1);
     error('A "clear all" command was found in one of the functions other than script_test_all_functions - see listing above. This needs to be fixed before continuing because clc commands remove warnings and errors shown during function testing.');
 end
 
@@ -242,9 +246,9 @@ for ith_file = 1:length(temp)
     temp(ith_file).name = extractAfter(temp(ith_file).name,'script_test_');
 end
 queryString = upper(repoShortName);
-flagsStringWasFoundInFiles = fcn_DebugTools_directoryStringQuery(temp, queryString, (-1));
+flagsStringWasFoundInFiles = fcn_INTERNAL_findStringInFiles(temp, queryString, (-1));
 if ~all(flagsStringWasFoundInFiles)
-    fcn_DebugTools_directoryStringQuery(temp, queryString, 1);
+    fcn_INTERNAL_findStringInFiles(temp, queryString, 1);
     warning('backtrace','on');
     warning('The global variable: %s is expected in every file, but was not found. See above listing.',queryString);
 end
@@ -293,6 +297,20 @@ ylabel('Elapsed time to test (sec)');
 %                                               
 % See: https://patorjk.com/software/taag/#p=display&f=Big&t=Functions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%§
+
+%% fcn_INTERNAL_findStringInFiles
+function flagsFound = fcn_INTERNAL_findStringInFiles(fileList, queryString, figNum)
+% One true or false per file in fileList (from the dir command): does the file
+% hold the text? With figNum of 1, prints each file and its answer
+flagsFound = false(length(fileList),1);
+for ith_file = 1:length(fileList)
+    fileText = fileread(fullfile(fileList(ith_file).folder,fileList(ith_file).name));
+    flagsFound(ith_file) = contains(fileText,queryString);
+    if 1==figNum
+        fprintf(1,'\t%s: %.0f\n',fileList(ith_file).name,flagsFound(ith_file));
+    end
+end
+end % Ends fcn_INTERNAL_findStringInFiles
 
 %% fcn_INTERNAL_removeFromList
 function newFlags = fcn_INTERNAL_removeFromList(flagsToFix, fileList,fileToRemove)
