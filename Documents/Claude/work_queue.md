@@ -1,5 +1,5 @@
-# Work queue: BoundedAStar   (updated 2026-12-24)
-Next IDs: Q034 · S001 · W025 · D015 · T001 · B022 · L002 · R001
+# Work queue: BoundedAStar   (updated 2026-12-25)
+Next IDs: Q034 · S001 · W025 · D016 · T001 · B025 · L002 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -14,7 +14,7 @@ Next IDs: Q034 · S001 · W025 · D015 · T001 · B022 · L002 · R001
 - **VGraph** (draft): the separate repo that now holds the 2D visibility graph functions.
 
 ## Priorities
-*As of: 2026-12-24 23:24*
+*As of: 2026-12-25 00:10*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 Sean has a plan for moving the supporting functions to the repos of their methods
@@ -67,7 +67,7 @@ Next IDs: Q034 · S001 · W025 · D015 · T001 · B022 · L002 · R001
 - **ID:** W003
 
 ### #4 MapGen repairs three small faults that stop scripts here
-*Found while repairing the exploratory scripts. The request went to MapGen on 2026-12-23; there is no receipt yet.*
+*Found while repairing the exploratory scripts. MapGen took the request on 2026-12-24 (its W012): the first fault is fixed there, the other two are being fixed, all for one new release.*
 - **Status:** Blocked
 - **Goal:** G2
 - **What:** Waiting for a MapGen release that repairs a renamed statistics field, map files that are found only from MapGen's own folder, and map 6 with a boundary (request REQ_BoundedAStar_W014).
@@ -75,12 +75,12 @@ Next IDs: Q034 · S001 · W025 · D015 · T001 · B022 · L002 · R001
 - **How:** MapGen's session answers in a receipt; the fix comes in a release.
 - **Then:** Claude removes the workarounds here (search for `startFolder` in `Functions/`).
 - **Next by:** MapGenClassLibrary
-- **Next:** Take the request.
-- **Sean's part:** Light: open a MapGen session some day, so that it sees the request
+- **Next:** Publish the release.
+- **Sean's part:** Light: make the release when MapGen asks for it
 - **Duration:** Claude 5 min after the release (estimate)
 - **Can start:** after MapGen's release
 - **Waits on:** MapGenClassLibrary
-- **As of:** 2026-12-23 21:45
+- **As of:** 2026-12-25 00:10
 - **ID:** W014
 
 ### #5 The last exploratory scripts run, or are retired
@@ -100,19 +100,19 @@ Next IDs: Q034 · S001 · W025 · D015 · T001 · B022 · L002 · R001
 - **ID:** W016
 
 ### #6 BoundedAStar follows the IVSG template, names included
-*Sean asked for the comparison on 2026-12-24. It is done, by reading only: 19 differences and a plan of 7 steps. No code is changed. The card stands last only because it is new; the rank is Sean's.*
+*Sean asked for the comparison on 2026-12-24. It found 19 differences and made a plan of 7 steps. Steps 1 to 3 are done (Sean, D015); 4 to 7 are open. The card stands last only because it is new; the rank is Sean's.*
 - **Status:** Now
 - **Goal:** G1
-- **What:** Carry out the plan in `Documents/Documentation_BoundedAStar_templateMigration.md`: the standard installer code, the repo's own switches, old code off the path, names, research scripts, README parts.
-- **Why:** The repo was never moved to the template. Newcomers meet unfamiliar names, and 20 functions ignore this repo's switch for input checks.
+- **What:** Carry out the plan in `Documents/Documentation_BoundedAStar_templateMigration.md`: still to do are the four names, the research scripts, the README parts and the large file.
+- **Why:** Newcomers still meet unfamiliar names, and research scripts among the functions.
 - **How:** Step by step on a branch, all function tests before and after each step.
 - **Then:** Later work: options by name (`FigNum=`) without breaking old calls, and input checks without DebugTools.
 - **Next by:** Sean
-- **Next:** Say go for step 1. The choices are made (D014): four names change now, and the research scripts move to `Studies/`.
+- **Next:** Confirm the four new names (section 3.1 of the plan) and say go for step 4.
 - **Sean's part:** Light: one go, and later the large file and the BoundaryXP list
-- **Duration:** Claude about 3 h for steps 1 to 7 (estimate)
+- **Duration:** Claude about 1.5 h for steps 4 to 7 (estimate)
 - **Can start:** now
-- **As of:** 2026-12-24 23:24
+- **As of:** 2026-12-25 00:10
 - **ID:** W024
 
 ## Waiting on the user
@@ -123,7 +123,7 @@ Next IDs: Q034 · S001 · W025 · D015 · T001 · B022 · L002 · R001
 - **Q008** Which related repos may Claude read on this PC, and at which full paths? Candidates: MapGenClassLibrary, PathClassLibrary, PlotRoad, GeomClassLibrary, DebugTools. Goes in CLAUDE.local.md. Not needed so far: the installed releases in the scratch copy were enough.
 
 ### Reviews
-- `Archive/README.md`: 38 old functions, one row each, for Sean's review (Q017, D009, D011). Nothing is deleted before that.
+- `Archive/README.md`: 51 old functions, one row each, for Sean's review (Q017, D009, D011). Nothing is deleted before that.
 - `Project_BoundedAStar\delete_ready.txt`: 75 of Claude's old test copies, about 2.7 GB (listed 2026-12-24 20:39; the earlier list is done). Sean runs the kit's clean-up script when it suits.
 
 ### Tests to run
@@ -132,7 +132,7 @@ Next IDs: Q034 · S001 · W025 · D015 · T001 · B022 · L002 · R001
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
-- None. (B001 to B021 are closed; see Item notes.)
+- **B024 The test of `fcn_BoundedAStar_animateTimespacePathPlan` cannot run.** Found 2026-12-24 at about 23:55 by running it. **Repro:** run `script_test_fcn_BoundedAStar_animateTimespacePathPlan`. **Expected:** it ends. **Actual:** it stops at line 87, "Unrecognized function or variable 'verts_with_ids'". Later lines also use `route_dense` and `polytopesNew`, which are never made. The file has one commit (fbf0994), so it never ran. Until now it was left out of every test run "because it writes a GIF", which hid this. The function itself does run, in the 3D scripts. Not repaired: a repair should also write its GIF to a temporary folder. (B001 to B023 are closed; see Item notes.)
 
 ## Rules learned (to place into the kit)
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
@@ -140,6 +140,14 @@ Next IDs: Q034 · S001 · W025 · D015 · T001 · B022 · L002 · R001
 
 ## Item notes
 *Longer records of cards, by ID, when a card would grow too long.*
+
+### W024, steps 1 to 3, with B022 and B023: 2026-12-24
+- **Step 1, commit 4e048e4:** main demo on bootstrap v1.8, `dependencies.json` with five direct libraries (PlotRoad and GeomClass are not called here; VGraph brings them). From a fresh copy the demo ran twice.
+- **B022 The test suite stopped with recent DebugTools releases,** which no longer have `fcn_DebugTools_directoryStringQuery`. **Fix:** the suite searches the files itself. **Checked:** it runs to its end in a fresh copy.
+- **B023 20 functions listened to MapGen's switches (`MATLABFLAG_MAPGEN_…`), not this repo's.** **Fix, commit 2332fd2:** `MATLABFLAG_BOUNDEDASTAR_…`. **Guard:** BUG case 90023 in the test of `generateCostGraph`, which fails with the old function.
+- **Step 2, same commit:** headers, axes given to plot calls, helper names. 13 plots and the animation's frames are the same pixel by pixel.
+- **Step 3, commit ddaec22:** 13 old functions, two old scripts and three old tests to `Archive/`; six old functions stay for the tuning app (`Functions/DEPRECATED/README.md`). Old and new gave the same results on the same inputs (`scratch\claudeRun_w024OldNew.m`), except two compared otherwise or not at all: see `Archive/README.md`.
+- **Checked after step 3:** 426 test sections pass, none fail (without the animation test, B024). The demo and the suite run from a fresh copy. 12 of the 13 changed scripts that were run reach their end, the 3D ones on 4 obstacles; `script_test_linear_occupancy` stops in MapGen as before (W014).
 
 ### B021 and W023: closed 2026-12-24
 - **B021 Three corridor-width scripts can miss the cheapest route.** Found 2026-12-24, while checking W022. **Repro:** `script_test_polytope_canyon_corridor_width_incentive_weighting`, first mission, first weight. **Expected:** cost 5.82 (MATLAB's own shortest path). **Actual:** 10.33, with the old planner and the new one. **Cause:** the cost graph is multiplied by the weight `w`, the heuristic is not, so it is above the real cost still to go, and A\* may then stop too early. **Fix:** `hvec = w*hvec;`, in all three scripts (Sean, Q031 A). **Checked:** all 90 routes that the three scripts plan here are the cheapest (`claudeRun_w023Part1.m` to `Part5.m`, compared by `claudeRun_w023Table.m`; the third script with 1 map, 1 mission and 3 obstacle sizes). **What changed:** in the weighting script 62 of 70 routes, all but one where the weight is below 1; the old ones cost up to 1.78 times the cheapest. In the two others the width-based first route, and with it the later steps: in the replanning script (map 7, mission 1) the smoothed first route is 38.8 long instead of 52.3, and the replanned rest costs 24.3 instead of 23.5; in the animation the smoothed route is 29.2 instead of 27.2 and the rest is unchanged. Where the plain distance is planned, nothing changed.

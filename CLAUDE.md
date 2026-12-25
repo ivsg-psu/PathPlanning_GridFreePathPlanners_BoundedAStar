@@ -3,7 +3,7 @@
 
 **Owner: Sean Brennan (sbrennan@psu.edu)**   <!-- The repo owner (KIT-D029): reviews and merges into main (in branch mode Claude makes its own claude/ branches, KIT-D053; in owner-commits mode the owner makes them), approves exceptions, deletions and copies between repos. Skills say "the repo owner" and mean this person. -->
 
-**Session marker: 🌟 BoundedAStar**   <!-- One icon per project, from the list in the kit README; no two projects share one (KIT-D022). Every message starts with it, then the time. A second session on this project at the same time adds its role: 🌟 BoundedAStar·UI. -->
+**Session marker:  BoundedAStar**   <!-- One icon per project, from the list in the kit README; no two projects share one (KIT-D022). Every message starts with it, then the time. A second session on this project at the same time adds its role:  BoundedAStar·UI. -->
 
 **This file and `Documents/Claude/` are this project's rules and record.** Nothing else holds project rules (no copies in a Claude app project, no stray how-we-work files). If another document disagrees with this one, say so to the user.
 
@@ -26,7 +26,7 @@
 
 ## Commands
 Claude has run these only in scratch copies. Before any MATLAB run: skill `matlab-from-claude`.
-- Demo: `script_demo_BoundedAStar`, from the repo root. It first installs the libraries (it may download them), sets the paths, then runs the 2D and 3D A\* demos. (run from a fresh copy, with its installer, 2026-12-24: 64 s, 310.8 MB of libraries)
+- Demo: `script_demo_BoundedAStar`, from the repo root. It first installs the libraries (it may download them), sets the paths, then runs the 2D and 3D A\* demos. (run from a fresh copy, with its installer, 2026-12-25: 39 s, 329.7 MB of libraries)
 - Full test suite: `script_test_all_functions`, from the repo root, after the demo has set the paths. It tests only the files directly in `Functions/`, not its subfolders, and writes `script_test_fcn_BoundedAStar_all_stdout.txt`. (`Functions/script_test_all_functions.m` lines 31–32 and 134, read)
 - Rebuild or batch command: none found. (file listing of the repo, 2026-12-22)
 
@@ -35,14 +35,14 @@ Claude has run these only in scratch copies. Before any MATLAB run: skill `matla
 - `Functions/`: the bounded A\* planner, its setup function and its bounding ellipse, with their tests.
 - `Functions/ToAstar/`, `ToStraightPlanner/`, `ToMedialPlanner/`, `ToVisibility3D/` (timespace): the other planners, each staged in its folder until it moves to a repo of its own. (Sean, 2026-12-23, D009)
 - `Functions/ToPlannerHelpers/`: functions that several planners share; where they go is not decided. (D009)
-- `Archive/`: 38 old functions that no current code calls, off the path, until Sean has reviewed each one. Nothing in it is deleted before that. (D009)
-- `Functions/DEPRECATED/`, `Functions/OLD_code/`: old versions; don't build on them. (deprecation notes in `script_demo_BoundedAStar.m`, revision history)
+- `Archive/`: 51 old functions that no current code calls, off the path, until Sean has reviewed each one. Nothing in it is deleted before that. (D009)
+- `Functions/DEPRECATED/`: six old functions that only the cost tuning app calls; don't build on them. (its README)
 - `Test_Fixtures/`, `Data/`, `BoundedAStarData/`: saved maps, wind fields and test cases.
 - `Utilities/`: libraries the demo installs; git-ignored. (`.gitignore` line 39)
 - `Utilities_gif/`, `Utilities_streamcolor/`, `Utilities_TriangleRayIntersection/`: outside code with its own licenses, kept in the repo. (the `license.txt` in each)
 
 ## Single sources ("one list in one place")
-- Libraries to install: `script_demo_BoundedAStar.m` lines 755–780, no EDIT HERE block. `script_demo_BoundaryXp.m` lines 86–107 holds a second copy of the list. (both read)
+- Libraries to install: `dependencies.json` (direct ones only; each library brings its own). `script_demo_BoundaryXp.m` lines 86–107 holds a second copy of the list. (both read)
 - Planner modes (`legacy`, `through at vertices`, `through or around`, `straight through`): `Functions/fcn_BoundedAStar_AStarBounded.m` lines 187, 310, 370 and 445. The README's four modes match the code. (read)   <!-- Other files point to the list instead of copying it (example: "what never goes to the student repo: README.md, 'What stays in this repo'"). -->
 
 ## Conventions for this repo
@@ -53,13 +53,13 @@ Claude has run these only in scratch copies. Before any MATLAB run: skill `matla
 
 ## Related repos
 - Change requests to any repo go to the shared folder `%USERPROFILE%\Desktop\Claude\Requests\<that repo>\`, never into that repo (skill `change-requests`, KIT-D052).   <!-- kit line: update_repo_kit.ps1 keeps it current -->
-- The demo installs the six repos below, plus DebugTools, which its installer always adds. (`script_demo_BoundedAStar.m` lines 755–780) Folders on each PC: `CLAUDE.local.md`, waiting on Sean (Q008).
+- `dependencies.json` names DebugTools, MapGen, PathClass, VGraph and AStar; VGraph's and PlotRoad's own lists bring PlotRoad, GeomClass and GPSClass. Folders on each PC: `CLAUDE.local.md`, waiting on Sean (Q008).
 - `PathPlanning_GridFreePathPlanners_AStar`: the A\* search and the cost graph; `fcn_BoundedAStar_Astar`, `..._Astar3d` and `..._generateCostGraph` call it. (`fcn_AStar_` calls in `Functions/ToAstar/`; W022)
 - `PathPlanning_GridFreePathPlanners_VGraph`: visibility graphs; the planner calls it directly. (`fcn_VGraph_` calls in `Functions/fcn_BoundedAStar_AStarBounded.m` lines 244–312)
 - `PathPlanning_MapTools_MapGenClassLibrary`: obstacle maps. (demo script revision history, 2025_07_28 and 2025_11_06)
 - `PathPlanning_PathTools_PathClassLibrary`: path tools, used by the replanning scripts. (`fcn_Path_` calls in `Functions/ToAstar/`)
 - `PathPlanning_GeomTools_GeomClassLibrary`: segment intersections, used by the straight planner. (`Functions/ToStraightPlanner/fcn_BoundedAStar_straightPlanner.m` line 184)
-- `FieldDataCollection_VisualizingFieldData_PlotRoad`: installed, but no `fcn_PlotRoad_` call was found in this repo's `.m` files. (search, 2026-12-22)
+- `FieldDataCollection_VisualizingFieldData_PlotRoad`: installed only because VGraph needs it; nothing here calls it. (search, 2026-12-24)
 
 ## Glossary
 - Polytope: a polygon obstacle on the map; its `cost` says how much harder it is to cross than free space. (README.md line 58)

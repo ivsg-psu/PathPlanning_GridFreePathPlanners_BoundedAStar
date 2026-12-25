@@ -103,3 +103,9 @@ Clicked: Q032 "(A) Four now"; Q033 "(A) Studies folder".  ← Q032, Q033
 - The 31 research scripts move, with their code unchanged, to a new folder `Studies/`, named `script_study_<topic>`. The choice also approved a recorded exception, since the template has no such folder.
 Why: not stated.
 Affects: W024, Documentation_BoundedAStar_templateMigration.md. The plan's start still waits for Sean's go; the exceptions are written into style_exceptions.md when the files move.
+
+## D015 · 2026-12-24 23:25 ET · Sean Brennan (sbrennan@psu.edu)
+"Do these steps in order, then stop: 1. Main demo to the current bootstrap, dependencies.json, library list checked 2. Repair the switches, file headers, plotting calls and helper names 3. Old code off the path; missing test and test name; Laps leftovers out"
+Steps 1 to 3 of the template plan; steps 4 to 7 wait for a new go.
+Why: not stated.
+Affects: W024, B022, B023.

@@ -41,6 +41,8 @@ As the Kit's request reports Sean's decision of 2026-12-20 (KIT-D065; not checke
 | `Functions/ToVisibility3D/` | 11 | 10 |
 | `Functions/DEPRECATED/` | 56 | 10 |
 
+**Since 2026-12-24 (W024):** `Functions/DEPRECATED/` holds 6 functions, which only the tuning app calls. All other old functions are in `Archive/`, and no current script calls an old name. Where the tables below name scripts under "Old name still called by", that is over.
+
 ## 3. What is broken before any move
 
 These calls fail today, whatever is moved. They matter here because a test that already fails cannot show that a move broke something.
@@ -149,7 +151,7 @@ They depend on A\* (through `fcn_BoundedAStar_Astar`, since 2026-12-24) and on `
 
 | Group | Count | Proposal |
 |---|---|---|
-| Called directly by current code | 17 | change each caller to the current name first, then retire |
+| Called directly by current code | 17, since W024 only 5, by the app | the other 12 are in `Archive/`; the 5 follow when the app is changed |
 | Reached only through those 17 | 1 | retire with them |
 | Not reached by current code, in `Archive/` | 38 | retire, after Sean's review of each (Q017) |
 
@@ -211,7 +213,7 @@ Sean, 2026-12-23 (Q015): "Stage each into folders within this repo, and when rea
 |---|---|---|---|
 | Straight planner | `Functions/ToStraightPlanner/` | 1 function, its test, 3 study scripts | a demo; the shared `polytopesNearLine` must have a home first |
 | Medial axis | `Functions/ToMedialPlanner/` | 11 functions, a test for each (new, 2026-12-23), 7 scripts | a demo; `checkReachability` must have a home first; blocked corridors are kept in a global variable |
-| Timespace | `Functions/ToVisibility3D/` | 7 functions and an older copy of one, the three 3D visibility functions, 10 tests, 8 scripts | the scripts still call the old names; the older copy retired; the animation test must stop writing into the repo; the license of `TriangleRayIntersection` settled |
+| Timespace | `Functions/ToVisibility3D/` | 7 functions, the three 3D visibility functions, 10 tests, 8 scripts | the animation test must be repaired (B024) and stop writing into the repo; the license of `TriangleRayIntersection` settled |
 
 The bounded planner's three own helpers are back beside it in `Functions/`. `Astar3d` stays with the A\* functions, as AStar's agent agreed (section 4.9).
 
