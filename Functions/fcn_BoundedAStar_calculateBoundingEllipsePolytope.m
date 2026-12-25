@@ -1,11 +1,16 @@
-function [bound_polytopes,bound_box,bound_pts,all_bound]= fcn_BoundedAStar_calculateBoundingEllipsePolytope(start,finish,polytopes,all_pts,bound_pts,offsetperp,offsetpara,varargin)
+function [bound_polytopes,bound_box,bound_pts,all_bound]= fcn_BoundedAStar_calculateBoundingEllipsePolytope(start,finish,polytopes,all_pts,bound_pts,offsetperp,offsetpara,figNum,options)
 % fcn_BoundedAStar_calculateBoundingEllipsePolytope creates a bounding box around 
 % the straight line between A and B and then finds the points within the 
 % bounding box and their corresponding polytopes
 %
 % FORMAT:
 %
-% [bound_polytopes,bound_box,bound_pts,all_bound]=fcn_BoundedAStar_calculateBoundingEllipsePolytope(start,finish,polytopes,all_pts,bound_pts,offsetperp,offsetpara,(figNum))
+%    [bound_polytopes,bound_box,bound_pts,all_bound] = fcn_BoundedAStar_calculateBoundingEllipsePolytope(...
+%        start, finish, polytopes, all_pts, bound_pts, offsetperp, offsetpara, ...
+%        FigNum=figNum)
+%
+% The options, such as FigNum, can be left out. The older form still works, with
+% the options by position: ..., (figNum)). It will be removed later.
 % 
 % INPUTS:
 % 
@@ -80,16 +85,37 @@ function [bound_polytopes,bound_box,bound_pts,all_bound]= fcn_BoundedAStar_calcu
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Internal functions are named as in the IVSG template (fcn_INTERNAL_)
 % - The plot formatting is given its axes, so it cannot change another figure
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Options can be given by name, such as FigNum=1 (IVSG template). Older calls,
+%   % with the options by position, work as before
 %
 % TO DO:
 
+arguments
+    start
+    finish
+    polytopes
+    all_pts
+    bound_pts
+    offsetperp
+    offsetpara
+    figNum = [] % by position, as in older code
+    options.FigNum = [] % by name
+end
+
+%% Take each option from the form that was used
+if ~isempty(options.FigNum)
+    if ~isempty(figNum)
+        error('BoundedAStar:calculateBoundingEllipsePolytope:optionGivenTwice','FigNum was given twice, by position and by name.');
+    end
+    figNum = options.FigNum;
+end
+
 %% Debugging and Input checks
-% Check if flag_max_speed set. This occurs if the figNum variable input
-% argument (varargin) is given a number of -1, which is not a valid figure
-% number.
-MAX_NARGIN = 8; % The largest Number of argument inputs to the function
+% Check if flag_max_speed set. This occurs if the figure number is -1, which
+% is not a valid figure number.
 flag_max_speed = 0;
-if (nargin==MAX_NARGIN && isequal(varargin{end},-1))
+if isequal(figNum,-1)
     flag_do_debug = 0; %     % Flag to plot the results for debugging
     flag_check_inputs = 0; % Flag to perform input checking
     flag_max_speed = 1;
@@ -130,9 +156,6 @@ end
 
 if 0==flag_max_speed
     if flag_check_inputs
-        % Are there the right number of inputs?
-        narginchk(7,MAX_NARGIN);
-
         % Check the start input, make sure it has 5 columns
         fcn_DebugTools_checkInputsToFunctions(...
             start, '5column_of_numbers');
@@ -164,13 +187,9 @@ end
 
 % Does user want to show the plots?
 flag_do_plots = 0; % Default is to NOT show plots
-if (0==flag_max_speed) && (MAX_NARGIN == nargin) 
-    temp = varargin{end};
-    if ~isempty(temp) % Did the user NOT give an empty figure number?
-        figNum = temp;
-        figure(figNum);
-        flag_do_plots = 1;
-    end
+if (0==flag_max_speed) && ~isempty(figNum) % Did the user give a figure number?
+    figure(figNum);
+    flag_do_plots = 1;
 end
 
 

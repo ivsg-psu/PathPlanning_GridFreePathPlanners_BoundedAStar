@@ -1,4 +1,4 @@
-function [path,cost,flagsAtLeastOnePointIsInPoly] = fcn_BoundedAStar_planPathThroughPolytopes(polytopes, startXY, finishXY, plannerMode, varargin)
+function [path,cost,flagsAtLeastOnePointIsInPoly] = fcn_BoundedAStar_planPathThroughPolytopes(polytopes, startXY, finishXY, plannerMode,bounds,figNum,options)
 % fcn_BoundedAStar_planPathThroughPolytopes 
 % 
 % sets up the information needed for the Dijkstra- Astar hybrid function
@@ -7,7 +7,12 @@ function [path,cost,flagsAtLeastOnePointIsInPoly] = fcn_BoundedAStar_planPathThr
 %
 % FORMAT:
 %
-% [path,cost,err] = fcn_BoundedAStar_planPathThroughPolytopes(polytopes, startXY, finishXY, plannerMode, (bounds), (figNum))
+%    [path,cost,err] = fcn_BoundedAStar_planPathThroughPolytopes(...
+%        polytopes, startXY, finishXY, plannerMode, ...
+%        Bounds=bounds, FigNum=figNum)
+%
+% The options, such as FigNum, can be left out. The older form still works, with
+% the options by position: ..., (bounds), (figNum)). It will be removed later.
 %
 % INPUTS:
 %
@@ -107,17 +112,42 @@ function [path,cost,flagsAtLeastOnePointIsInPoly] = fcn_BoundedAStar_planPathThr
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Renamed from fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes,
 %   % so that the name starts with a verb, as the IVSG template asks
+% - Options can be given by name, such as FigNum=1 (IVSG template). Older calls,
+%   % with the options by position, work as before
 
 % TO DO:
 % -- input checking and description in header for polytopes
 
+arguments
+    polytopes
+    startXY
+    finishXY
+    plannerMode
+    bounds = [] % by position, as in older code
+    figNum = [] % by position, as in older code
+    options.Bounds = [] % by name
+    options.FigNum = [] % by name
+end
+
+%% Take each option from the form that was used
+if ~isempty(options.Bounds)
+    if ~isempty(bounds)
+        error('BoundedAStar:planPathThroughPolytopes:optionGivenTwice','Bounds was given twice, by position and by name.');
+    end
+    bounds = options.Bounds;
+end
+if ~isempty(options.FigNum)
+    if ~isempty(figNum)
+        error('BoundedAStar:planPathThroughPolytopes:optionGivenTwice','FigNum was given twice, by position and by name.');
+    end
+    figNum = options.FigNum;
+end
+
 %% Debugging and Input checks
-% Check if flag_max_speed set. This occurs if the figNum variable input
-% argument (varargin) is given a number of -1, which is not a valid figure
-% number.
-MAX_NARGIN = 6; % The largest Number of argument inputs to the function
+% Check if flag_max_speed set. This occurs if the figure number is -1, which
+% is not a valid figure number.
 flag_max_speed = 0;
-if (nargin==MAX_NARGIN && isequal(varargin{end},-1))
+if isequal(figNum,-1)
     flag_do_debug = 0; %     % Flag to plot the results for debugging
     flag_check_inputs = 0; % Flag to perform input checking
     flag_max_speed = 1;
@@ -158,9 +188,6 @@ end
 
 if 0==flag_max_speed
     if flag_check_inputs
-        % Are there the right number of inputs?
-        narginchk(4,MAX_NARGIN);
-
         % % Check the startXY input, make sure it has 2 columns
         % fcn_DebugTools_checkInputsToFunctions(...
         %     startXY, '2column_of_numbers');
@@ -171,24 +198,11 @@ if 0==flag_max_speed
     end
 end
 
-% Does user want to specify the bounds input?
-bounds = []; % Default is 1
-if 5 <= nargin
-    temp = varargin{1};
-    if ~isempty(temp)
-        bounds = temp;
-    end
-end
-
 % Does user want to show the plots?
 flag_do_plots = 0; % Default is to NOT show plots
-if (0==flag_max_speed) && (MAX_NARGIN == nargin) 
-    temp = varargin{end};
-    if ~isempty(temp) % Did the user NOT give an empty figure number?
-        figNum = temp;
-        figure(figNum);
-        flag_do_plots = 1;
-    end
+if (0==flag_max_speed) && ~isempty(figNum) % Did the user give a figure number?
+    figure(figNum);
+    flag_do_plots = 1;
 end
 
 

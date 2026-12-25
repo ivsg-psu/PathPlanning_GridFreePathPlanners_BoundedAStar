@@ -1,4 +1,4 @@
-function [perimeter1,perimeter2] = fcn_BoundedAStar_calculateDualPerimeters(polytope,xing1,xing2,varargin) %,path1,path2]
+function [perimeter1,perimeter2] = fcn_BoundedAStar_calculateDualPerimeters(polytope,xing1,xing2,fig_num,options) %,path1,path2]
 % fcn_BoundedAStar_calculateDualPerimeters calculate perimeters in both 
 % directions around the polytope when extering at xing1 and exiting at
 % xing2. When xing1 and xing2 are not directly across from e/o on a
@@ -7,7 +7,12 @@ function [perimeter1,perimeter2] = fcn_BoundedAStar_calculateDualPerimeters(poly
 %
 % FORMAT:
 %
-% [perimeter1, perimeter2]=fcn_BoundedAStar_calculateDualPerimeters(polytope, xing1, xing2)
+%    [perimeter1, perimeter2] = fcn_BoundedAStar_calculateDualPerimeters(...
+%        polytope, xing1, xing2, ...
+%        FigNum=fig_num)
+%
+% The options, such as FigNum, can be left out. The older form still works, with
+% the options by position: ..., (fig_num)). It will be removed later.
 % OUTPUTS:
 %
 % perimeter1: the distance around the obstacle in direction 1
@@ -63,17 +68,33 @@ function [perimeter1,perimeter2] = fcn_BoundedAStar_calculateDualPerimeters(poly
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Renamed from fcn_BoundedAStar_polytopeCalculateDualPerimeters,
 %   % so that the name starts with a verb, as the IVSG template asks
+% - Options can be given by name, such as FigNum=1 (IVSG template). Older calls,
+%   % with the options by position, work as before
 %
 % TO DO:
 % -- fix 'perimeter path' calculation
 
+arguments
+    polytope
+    xing1
+    xing2
+    fig_num = [] % by position, as in older code
+    options.FigNum = [] % by name
+end
+
+%% Take each option from the form that was used
+if ~isempty(options.FigNum)
+    if ~isempty(fig_num)
+        error('BoundedAStar:calculateDualPerimeters:optionGivenTwice','FigNum was given twice, by position and by name.');
+    end
+    fig_num = options.FigNum;
+end
+
 %% Debugging and Input checks
-% Check if flag_max_speed set. This occurs if the fig_num variable input
-% argument (varargin) is given a number of -1, which is not a valid figure
-% number.
-MAX_NARGIN = 4; % The largest Number of argument inputs to the function
+% Check if flag_max_speed set. This occurs if the figure number is -1, which
+% is not a valid figure number.
 flag_max_speed = 0;
-if (nargin==MAX_NARGIN && isequal(varargin{end},-1))
+if isequal(fig_num,-1)
     flag_do_debug = 0; %     % Flag to plot the results for debugging
     flag_check_inputs = 0; % Flag to perform input checking
     flag_max_speed = 1;
@@ -114,9 +135,6 @@ end
 
 if 0==flag_max_speed
     if flag_check_inputs
-        % Are there the right number of inputs?
-        narginchk(3,MAX_NARGIN);
-
         % Check the polytope input, make sure it is a struct
         assert(isstruct(polytope));
 
@@ -125,13 +143,9 @@ end
 
 % Does user want to show the plots?
 flag_do_plots = 0; % Default is to NOT show plots
-if (0==flag_max_speed) && (MAX_NARGIN == nargin) 
-    temp = varargin{end};
-    if ~isempty(temp) % Did the user NOT give an empty figure number?
-        fig_num = temp;
-        figure(fig_num);
-        flag_do_plots = 1;
-    end
+if (0==flag_max_speed) && ~isempty(fig_num) % Did the user give a figure number?
+    figure(fig_num);
+    flag_do_plots = 1;
 end
 
 %% Main code

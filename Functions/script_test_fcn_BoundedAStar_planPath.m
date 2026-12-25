@@ -36,6 +36,7 @@
 % - Renamed from script_test_fcn_BoundedAStar_AStarBounded,
 %   % so that the name starts with a verb, as the IVSG template asks
 % - Added a TEST case: the old name still works and gives the same answer
+% - Added a TEST case: options by name and by position give the same answer
 
 
 % TO DO:
@@ -236,6 +237,40 @@ lastwarn('');
 
 assert(isequaln(newAnswers,oldAnswers));
 assert(strcmp(warningName,'BoundedAStar:renamedFunction'));
+
+%% TEST case: options by name and by position give the same answer
+fig_num = 20092;
+fprintf(1,'Figure %.0f: TEST case: options by name and by position give the same answer\n',fig_num);
+
+clear box
+box.vertices = [40 45; 60 45; 60 70; 40 70; 40 45];
+box = fcn_MapGen_polytopesFillFieldsFromVertices(box);
+[all_pts, start, finish] = fcn_VGraph_polytopesGenerateAllPtsTable(box, [0 50], [100 50], -1);
+all_pts = all_pts(all_pts(:,4)>0,:); % leave out the start and finish
+inputs = {start,finish,box,all_pts,all_pts,'legacy'};
+firstOption = box;
+
+answers = cell(3,2);
+[answers{1,:}] = fcn_BoundedAStar_planPath(inputs{:},firstOption,-1);
+[answers{2,:}] = fcn_BoundedAStar_planPath(inputs{:},EllipsePolytopes=firstOption,FigNum=-1);
+[answers{3,:}] = fcn_BoundedAStar_planPath(inputs{:},EllipsePolytopes=firstOption,FigNum=[]);
+assert(~isempty(answers{1,1}));
+assert(isequaln(answers(1,:),answers(2,:)));
+assert(isequaln(answers(1,:),answers(3,:)));
+
+% A figure number given by name opens that figure, as by position
+close all;
+fcn_BoundedAStar_planPath(inputs{:},FigNum=fig_num);
+assert(~isempty(findall(groot,'Type','figure','Number',fig_num)));
+
+% The same option in both forms at once is refused
+flagWasRefused = false;
+try
+    fcn_BoundedAStar_planPath(inputs{:},firstOption,fig_num,FigNum=fig_num);
+catch ME
+    flagWasRefused = strcmp(ME.identifier,'BoundedAStar:planPath:optionGivenTwice');
+end
+assert(flagWasRefused);
 
 %% Fast Mode Tests
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

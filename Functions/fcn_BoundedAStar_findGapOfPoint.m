@@ -1,9 +1,14 @@
-function [gap] = fcn_BoundedAStar_findGapOfPoint(point,vertices,varargin)
+function [gap] = fcn_BoundedAStar_findGapOfPoint(point,vertices,fig_num,options)
 % fcn_BoundedAStar_findGapOfPoint find which gap the point is in
 %
 % FORMAT:
 %
-% [gap]=fcn_BoundedAStar_findGapOfPoint(cross, vertices, (fig_num))
+%    [gap] = fcn_BoundedAStar_findGapOfPoint(...
+%        point, vertices, ...
+%        FigNum=fig_num)
+%
+% The options, such as FigNum, can be left out. The older form still works, with
+% the options by position: ..., (fig_num)). It will be removed later.
 %
 % INPUTS:
 %
@@ -45,15 +50,30 @@ function [gap] = fcn_BoundedAStar_findGapOfPoint(point,vertices,varargin)
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Renamed from fcn_BoundedAStar_polytopePointGapLocation,
 %   % so that the name starts with a verb, as the IVSG template asks
+% - Options can be given by name, such as FigNum=1 (IVSG template). Older calls,
+%   % with the options by position, work as before
 
+
+arguments
+    point
+    vertices
+    fig_num = [] % by position, as in older code
+    options.FigNum = [] % by name
+end
+
+%% Take each option from the form that was used
+if ~isempty(options.FigNum)
+    if ~isempty(fig_num)
+        error('BoundedAStar:findGapOfPoint:optionGivenTwice','FigNum was given twice, by position and by name.');
+    end
+    fig_num = options.FigNum;
+end
 
 %% Debugging and Input checks
-% Check if flag_max_speed set. This occurs if the fig_num variable input
-% argument (varargin) is given a number of -1, which is not a valid figure
-% number.
-MAX_NARGIN = 3; % The largest Number of argument inputs to the function
+% Check if flag_max_speed set. This occurs if the figure number is -1, which
+% is not a valid figure number.
 flag_max_speed = 0;
-if (nargin==MAX_NARGIN && isequal(varargin{end},-1))
+if isequal(fig_num,-1)
     flag_do_debug = 0; %     % Flag to plot the results for debugging
     flag_check_inputs = 0; % Flag to perform input checking
     flag_max_speed = 1;
@@ -94,9 +114,6 @@ end
 
 if 0==flag_max_speed
     if flag_check_inputs
-        % Are there the right number of inputs?
-        narginchk(2,MAX_NARGIN);
-
         % Check the point input, make sure it has 2 columns
         fcn_DebugTools_checkInputsToFunctions(...
             point, '2column_of_numbers');
@@ -106,13 +123,9 @@ end
 
 % Does user want to show the plots?
 flag_do_plots = 0; % Default is to NOT show plots
-if (0==flag_max_speed) && (MAX_NARGIN == nargin) 
-    temp = varargin{end};
-    if ~isempty(temp) % Did the user NOT give an empty figure number?
-        fig_num = temp;
-        figure(fig_num);
-        flag_do_plots = 1;
-    end
+if (0==flag_max_speed) && ~isempty(fig_num) % Did the user give a figure number?
+    figure(fig_num);
+    flag_do_plots = 1;
 end
 
 %% Main code

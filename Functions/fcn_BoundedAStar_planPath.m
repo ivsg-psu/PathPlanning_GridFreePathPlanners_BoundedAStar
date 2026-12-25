@@ -1,4 +1,4 @@
-function [cost,route] = fcn_BoundedAStar_planPath(start,finish,polytopes,all_pts,bound_pts,planner_mode,varargin)
+function [cost,route] = fcn_BoundedAStar_planPath(start,finish,polytopes,all_pts,bound_pts,planner_mode,ellipse_polytopes,fig_num,options)
 % fcn_BoundedAStar_planPath
 %
 % performs Astar path planning algorithm from
@@ -6,7 +6,12 @@ function [cost,route] = fcn_BoundedAStar_planPath(start,finish,polytopes,all_pts
 %
 % FORMAT:
 %
-% [cost,route] = fcn_BoundedAStar_planPath(start,finish,polytopes,all_pts,bound_pts,planner_mode,(ellipse_polytopes),(fig_num))
+%    [cost,route] = fcn_BoundedAStar_planPath(...
+%        start, finish, polytopes, all_pts, bound_pts, planner_mode, ...
+%        EllipsePolytopes=ellipse_polytopes, FigNum=fig_num)
+%
+% The options, such as FigNum, can be left out. The older form still works, with
+% the options by position: ..., (ellipse_polytopes), (fig_num)). It will be removed later.
 %
 % INPUTS:
 %
@@ -95,17 +100,44 @@ function [cost,route] = fcn_BoundedAStar_planPath(start,finish,polytopes,all_pts
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Renamed from fcn_BoundedAStar_AStarBounded,
 %   % so that the name starts with a verb, as the IVSG template asks
+% - Options can be given by name, such as FigNum=1 (IVSG template). Older calls,
+%   % with the options by position, work as before
 
 % TO DO:
 % (none)
 
+arguments
+    start
+    finish
+    polytopes
+    all_pts
+    bound_pts
+    planner_mode
+    ellipse_polytopes = [] % by position, as in older code
+    fig_num = [] % by position, as in older code
+    options.EllipsePolytopes = [] % by name
+    options.FigNum = [] % by name
+end
+
+%% Take each option from the form that was used
+if ~isempty(options.EllipsePolytopes)
+    if ~isempty(ellipse_polytopes)
+        error('BoundedAStar:planPath:optionGivenTwice','EllipsePolytopes was given twice, by position and by name.');
+    end
+    ellipse_polytopes = options.EllipsePolytopes;
+end
+if ~isempty(options.FigNum)
+    if ~isempty(fig_num)
+        error('BoundedAStar:planPath:optionGivenTwice','FigNum was given twice, by position and by name.');
+    end
+    fig_num = options.FigNum;
+end
+
 %% Debugging and Input checks
-% Check if flag_max_speed set. This occurs if the fig_num variable input
-% argument (varargin) is given a number of -1, which is not a valid figure
-% number.
-MAX_NARGIN = 8; % The largest Number of argument inputs to the function
+% Check if flag_max_speed set. This occurs if the figure number is -1, which
+% is not a valid figure number.
 flag_max_speed = 0;
-if (nargin==MAX_NARGIN && isequal(varargin{end},-1))
+if isequal(fig_num,-1)
     flag_do_debug = 0; %     % Flag to plot the results for debugging
     flag_check_inputs = 0; % Flag to perform input checking
     flag_max_speed = 1;
@@ -145,9 +177,6 @@ end
 
 if 0==flag_max_speed
     if flag_check_inputs
-        % Are there the right number of inputs?
-        narginchk(6,MAX_NARGIN);
-
         % Check the all_pts, start and finish inputs, make sure they have 5
         % columns of numbers
         if ~isnumeric(all_pts) || size(all_pts,2)~=5 || any(isnan(all_pts),'all')
@@ -164,24 +193,16 @@ if 0==flag_max_speed
 end
 
 % Does user want to specify the ellipse_polytopes input?
-ellipse_polytopes = polytopes; % Default is 1
-if 7 <= nargin
-    temp = varargin{1};
-    if ~isempty(temp)
-        ellipse_polytopes = temp;
-    end
+if isempty(ellipse_polytopes)
+    ellipse_polytopes = polytopes; % Default is all polytopes
 end
 
 
 % Does user want to show the plots?
 flag_do_plots = 0; % Default is to NOT show plots
-if (0==flag_max_speed) && (MAX_NARGIN == nargin)
-    temp = varargin{end};
-    if ~isempty(temp) % Did the user NOT give an empty figure number?
-        fig_num = temp;
-        figure(fig_num);
-        flag_do_plots = 1;
-    end
+if (0==flag_max_speed) && ~isempty(fig_num) % Did the user give a figure number?
+    figure(fig_num);
+    flag_do_plots = 1;
 end
 
 %% Main code
