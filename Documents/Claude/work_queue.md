@@ -14,7 +14,7 @@ Next IDs: Q051 · S001 · W027 · D019 · T001 · B025 · L002 · R001
 - **VGraph** (draft): the separate repo that now holds the 2D visibility graph functions.
 
 ## Priorities
-*As of: 2026-12-25 02:53*
+*As of: 2026-12-25 15:06*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The shared planner helpers live in a repo of their own, PlannerTools
@@ -25,13 +25,13 @@ Next IDs: Q051 · S001 · W027 · D019 · T001 · B025 · L002 · R001
 - **Why:** The other planners can move to repos of their own only when their shared helpers have a home.
 - **How:** Sean makes the repo on GitHub; its own session copies the functions and releases them.
 - **Then:** Claude installs that release here, and the old names call the new ones.
-- **Next by:** _Kit
-- **Next:** Take the request and set up the repo with Sean.
-- **Sean's part:** Light: create the repo on GitHub when the Kit asks
+- **Next by:** PlannerTools
+- **Next:** Copy the five functions, their tests and one data file from `main` (dea1b3f), then make the first release. Until then the five stay unchanged here.
+- **Sean's part:** Light: publish the first PlannerTools release (the repo exists; the Kit took this as its W118)
 - **Duration:** Claude 30 min after the release (estimate)
 - **Can start:** after the first release of PlannerTools
-- **Waits on:** _Kit
-- **As of:** 2026-12-25 02:53
+- **Waits on:** PlannerTools
+- **As of:** 2026-12-25 15:06
 - **ID:** W026
 
 ## Waiting on the user
