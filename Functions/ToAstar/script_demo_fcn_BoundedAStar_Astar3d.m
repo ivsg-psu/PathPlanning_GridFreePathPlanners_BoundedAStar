@@ -11,6 +11,9 @@
 %    % replaced with fcn_BoundedAStar_checkReachability
 % -- removed calls to fcn_algorithm_generate_cost_graph,
 %    % replaced with fcn_BoundedAStar_generateCostGraph
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Replaced the deprecated fcn_visibility_graph_3d_global with
+%   % fcn_Visibility_3dGraphGlobal (bug B014)
 
 %% Set up the workspace
 close all
@@ -104,7 +107,7 @@ end
 
 %% create visibility graph
 speed_limit = 100;
-vgraph = fcn_visibility_graph_3d_global(verts, start, finish, all_surfels, speed_limit,time_space_polytopes, dt);
+vgraph = fcn_Visibility_3dGraphGlobal(verts, start, finish, all_surfels, speed_limit, time_space_polytopes, dt);
 start = all_pts(num_verts+1,:);
 finish = all_pts(num_verts+2:end,:);
 [is_reachable, num_steps, rgraph] = fcn_BoundedAStar_checkReachability(vgraph,start(:,4),finish(:,4));

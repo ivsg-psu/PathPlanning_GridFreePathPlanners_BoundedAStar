@@ -1,6 +1,11 @@
 % REVISION HISTORY:
 % 2025_10_06 - S. Brennan
 % -- removed addpath calls
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Replaced the deprecated setup function,
+%   % fcn_algorithm_setup_bound_Astar_for_tiled_polytopes, with a direct call
+%   % to fcn_BoundedAStar_AStarBounded
+% - Gives the map's stretch [1 1] in the right place; the script stopped there
 
 
 % %% add necessary directories
@@ -12,7 +17,7 @@
 % generate Voronoi tiling from Halton points
 low_pt = 1; high_pt = 100; % range of Halton points to use to generate the tiling
 tiled_polytopes_legacy = fcn_MapGen_generatePolysFromSeedGeneratorNames('haltonset', [low_pt,high_pt],[],[],-1);
-tiled_polytopes = fcn_MapGen_generatePolysFromSeedGeneratorNames('haltonset', [low_pt,high_pt],[1 1],[],-1);
+tiled_polytopes = fcn_MapGen_generatePolysFromSeedGeneratorNames('haltonset', [low_pt,high_pt],[],[1 1],-1);
 % remove the edge polytope that extend past the high and low points
 % shink the polytopes so that they are no longer tiled
 des_radius = 0.065; % desired average maximum radius
@@ -36,10 +41,14 @@ for i = 1:length(des_cost)
     % starting (A) and finish (B) coordinates
     % this ensures starting in an obstacle
     A.x = 0.155; A.y = 0.54; B.x = 1; B.y = 0.5;
-    [path,cost,err] = fcn_algorithm_setup_bound_Astar_for_tiled_polytopes(shrunk_polytopes,A,B,'through at vertices');
+    % This calls the planner itself, since its setup function,
+    % fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes, gives no route when
+    % the start is inside an obstacle
+    [planner_pts, start, finish] = fcn_VGraph_polytopesGenerateAllPtsTable(shrunk_polytopes, [A.x A.y], [B.x B.y], (-1));
+    planner_pts = planner_pts(planner_pts(:,4)>0,:); % leave out the start and finish rows (obstacle ID -1)
+    [cost,path] = fcn_BoundedAStar_AStarBounded(start,finish,shrunk_polytopes,planner_pts,planner_pts,'through at vertices',shrunk_polytopes,(-1));
     % path: series of points [x y point_id obs_id beg_end]
-    % cost: path length
-    % err: marker indicating if there was an error in setup (1) or not (0)
+    % cost: path length, where a piece through an obstacle costs more
 
     % plot path
     plot(path(:,1),path(:,2),'r-','linewidth',2)

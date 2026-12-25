@@ -1,6 +1,6 @@
 # Archive: old functions waiting for review
 
-These 23 functions were in `Functions/DEPRECATED/`. No current code in this repo calls them. They are kept here, off MATLAB's path, until Sean has reviewed each one (Q017, 2026-12-23). Nothing here is deleted before that. Their old tests are beside them.
+These 38 functions were in `Functions/DEPRECATED/`: 23 moved on 2026-12-23, 15 on 2026-12-24 (second table). No current code in this repo calls them. They are kept here, off MATLAB's path, until Sean has reviewed each one (Q017, 2026-12-23). Nothing here is deleted before that. Their old tests are beside them.
 
 The "Replaced by" column comes from the names and the deprecation messages; it was not tested.
 
@@ -31,3 +31,27 @@ The "Replaced by" column comes from the names and the deprecation messages; it w
 | `fcn_visibility_graph_remove_obstacle` | not known (perhaps in VGraph) | |
 
 The old test `Functions/OLD_code/script_test_fcn_algorithm_Astar.m` calls one of these (`fcn_general_calculation_euclidean_point_to_point_distance`), so it no longer runs with the normal path.
+
+## Moved on 2026-12-24
+
+The old bounded planner with everything that only it used, and two old 3D functions. "Known fault" says what the current function repaired and the old one still has.
+
+| Function | Replaced by | Known fault | Sean's review |
+|---|---|---|---|
+| `fcn_algorithm_setup_bound_Astar_for_tiled_polytopes` | `fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes` (start and finish as [x y]; gives no route from inside an obstacle) | through the next two | |
+| `fcn_algorithm_bound_Astar` | `fcn_BoundedAStar_AStarBounded` | through the next one | |
+| `fcn_bounding_ellipse_min_perimeter_path` | `fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath` | the planner can miss a route (B017) | |
+| `fcn_bounding_ellipse_polytope_bounding_box` | `fcn_BoundedAStar_calculateBoundingEllipsePolytope` | | |
+| `fcn_algorithm_straight_planner` | `fcn_BoundedAStar_straightPlanner` | | |
+| `fcn_polytope_calculation_polytopes_near_the_line` | `fcn_BoundedAStar_polytopesNearLine` | | |
+| `fcn_general_calculation_point_to_line_distances_squared` | `fcn_BoundedAStar_calculatePointToLineDistSquared` | | |
+| `fcn_polytope_calculation_dual_perimeters` | `fcn_BoundedAStar_polytopeCalculateDualPerimeters` | | |
+| `fcn_polytope_calculation_point_gap_location` | `fcn_BoundedAStar_polytopePointGapLocation` | | |
+| `fcn_general_calculation_points_on_lines` | `fcn_VGraph_calculatePointsOnLines` | | |
+| `fcn_polytope_calculation_points_in_polytopes` | `fcn_VGraph_polytopePointsInPolytopes` | | |
+| `fcn_visibility_line_polytope_intersections` | `fcn_Visibility_linePolytopeIntersections` | | |
+| `fcn_visibility_self_blocked_pts` | `fcn_VGraph_selfBlockedPoints` | | |
+| `fcn_algorithm_Astar3d` | `fcn_BoundedAStar_Astar3d` | wrong cost with several goals (B015) | |
+| `fcn_visibility_graph_3d_global` | `fcn_Visibility_3dGraphGlobal` | can let an edge into an obstacle through a corner (B014) | |
+
+The old script `Functions/OLD_code/script_test_3d.m` calls the last two, so it no longer runs with the normal path.

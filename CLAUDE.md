@@ -35,7 +35,7 @@ Claude has run these only in scratch copies. Before any MATLAB run: skill `matla
 - `Functions/`: the bounded A\* planner, its setup function and its bounding ellipse, with their tests.
 - `Functions/ToAstar/`, `ToStraightPlanner/`, `ToMedialPlanner/`, `ToVisibility3D/` (timespace): the other planners, each staged in its folder until it moves to a repo of its own. (Sean, 2026-12-23, D009)
 - `Functions/ToPlannerHelpers/`: functions that several planners share; where they go is not decided. (D009)
-- `Archive/`: 23 old functions that no current code calls, off the path, until Sean has reviewed each one. Nothing in it is deleted before that. (D009)
+- `Archive/`: 38 old functions that no current code calls, off the path, until Sean has reviewed each one. Nothing in it is deleted before that. (D009)
 - `Functions/DEPRECATED/`, `Functions/OLD_code/`: old versions; don't build on them. (deprecation notes in `script_demo_BoundedAStar.m`, revision history)
 - `Test_Fixtures/`, `Data/`, `BoundedAStarData/`: saved maps, wind fields and test cases.
 - `Utilities/`: libraries the demo installs; git-ignored. (`.gitignore` line 39)

@@ -25,6 +25,7 @@ function [cost, route] = fcn_BoundedAStar_Astar3d(vgraph, cgraph, hvec, all_pts,
 %   start: the start point vector (x,y,t,id)
 %
 %   finish: the finish point matrix of all valid finishes where each row is a single finish point vector (x,y,t,id)
+%       A phantom goal from fcn_BoundedAStar_createPhantomGoal has NaN for x, y and t
 %
 %   all_pts: the (n-2)x4 point matrix of all point that can be in the route, except the start and finish where
 %       each row is a single point vector (x,y,t,id)
@@ -80,6 +81,9 @@ function [cost, route] = fcn_BoundedAStar_Astar3d(vgraph, cgraph, hvec, all_pts,
 %   % reached (cost is then inf and the route is empty)
 % - Fixed bug B007: with several goals, the cost could belong to a goal other
 %   % than the one reached
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Fixed bug B016: the input check refused a phantom goal, whose x, y and t
+%   % are NaN
 
 % TO DO:
 % -- fill in to-do items here.
@@ -142,9 +146,12 @@ if 0==flag_max_speed
         fcn_DebugTools_checkInputsToFunctions(...
             start, '4column_of_numbers');
 
-        % Check the finish input, make sure it has 4 columns
-        fcn_DebugTools_checkInputsToFunctions(...
-            finish, '4column_of_numbers');
+        % Check the finish input, make sure it has 4 columns. A phantom goal
+        % (see fcn_BoundedAStar_createPhantomGoal) has NaN for x, y and t, but
+        % every goal needs an ID
+        if ~isnumeric(finish) || size(finish,2)~=4 || any(isnan(finish(:,4)))
+            error('BoundedAStar:Astar3d:finish','The finish input must have 4 columns of numbers (x,y,t,id), with an ID in every row.');
+        end
 
     end
 end

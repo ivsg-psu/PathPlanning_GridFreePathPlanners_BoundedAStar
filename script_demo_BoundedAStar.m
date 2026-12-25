@@ -648,6 +648,8 @@
 %   % * Fixed bug where an edge could enter an obstacle through a corner, and
 %   %   % an error at times between the time steps (bug B013)
 % - Added fcn_Visibility_3dEdgesThroughObstacles, the check that both now use
+% - The 3D demo and five 3D scripts call fcn_Visibility_3dGraphGlobal instead of
+%   % the deprecated fcn_visibility_graph_3d_global (bug B014)
 % - In fcn_MedialAxis_addPointToAdjacencyMatrixAndTriangleChains
 %   % * Fixed error when a point is nearest to an existing node (bug B009)
 % - In fcn_MedialAxis_replanWrapper
@@ -663,6 +665,39 @@
 % - In this demo script
 %   % * Removed the folder Functions_CostCalculation from the path list. It
 %   %   % was deleted on 2026_06_23, and the demo stopped with an error
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In script_Path_Planning_testing
+%   % * Fixed the inputs of fcn_VGraph_clearAndBlockedPoints: a -1 turned
+%   %   % concave mode on by mistake. The results did not change
+% - In fcn_BoundedAStar_Astar3d
+%   % * Fixed bug where a phantom goal was refused by the input check (bug B016)
+% - Six 3D scripts in Functions/ToVisibility3D call fcn_BoundedAStar_Astar3d
+%   % instead of the deprecated fcn_algorithm_Astar3d, which could report the
+%   % cost of another goal than the one reached (bug B015)
+%   % * script_test_potential_field_hybrid and its small version run again
+% - Gave script_test_fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath its
+%   % full name again (65 characters), so that script_test_all_functions finds
+%   % it, and added cases with known answers (it only plotted before)
+% - In fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath
+%   % * Fixed bug where the search limit could be too small when a line meets an
+%   %   % obstacle exactly in a corner; the planner could then find no route
+%   %   % (bug B017)
+% - Four scripts no longer call the deprecated
+%   % fcn_algorithm_setup_bound_Astar_for_tiled_polytopes
+%   % * script_Path_Planning_testing
+%   % * script_test_concave_visibility_and_planning
+%   % * script_basic_map_gen_and_path_planning_starting_in_obstacle, which runs
+%   %   % again
+%   % * script_planning_performed_on_drawn_map (not run: it needs a script that
+%   %   % does not exist)
+% - Moved 15 more deprecated functions to Archive, which is off the path. No
+%   % current code calls them; Archive/README.md lists what replaced each
+% - In fcn_BoundedAStar_Astar
+%   % * Fixed bug where it never ended when there is no route (bug B018)
+%   % * Fixed bug where the cost of the last leg came from the heuristic
+%   %   % (bug B019)
+% - In fcn_BoundedAStar_generateCostGraph
+%   % * Fixed error when a figure number is given (bug B020)
 
 % TO-DO:
 % 2025_07_28 - Sean Brennan

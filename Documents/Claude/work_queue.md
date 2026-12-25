@@ -1,5 +1,5 @@
-# Work queue: BoundedAStar   (updated 2026-12-23)
-Next IDs: Q029 · S001 · W017 · D010 · T001 · B015 · L001 · R001
+# Work queue: BoundedAStar   (updated 2026-12-24)
+Next IDs: Q030 · S001 · W022 · D012 · T001 · B021 · L002 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -14,92 +14,121 @@ Next IDs: Q029 · S001 · W017 · D010 · T001 · B015 · L001 · R001
 - **VGraph** (draft): the separate repo that now holds the 2D visibility graph functions.
 
 ## Priorities
-*As of: 2026-12-23 05:33*
+*As of: 2026-12-24 18:27*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
-### #1 Sean has a plan for moving the supporting functions to the repos of their methods
-*The Kit asked for this plan (request REQ__Kit_W097). Sean answered its questions on 2026-12-23 (D009); the functions are now sorted into staging folders in this repo. Nothing has moved to another repo.*
-- **Status:** Waiting
-- **Goal:** request from _Kit; also G3 (draft)
-- **What:** `Documents/Documentation_BoundedAStar_functionMoves.md`, with the generated map beside it.
-- **Why:** Many functions here serve other planning methods; moving them without a plan would break their callers.
-- **How:** Section 6 says what each staged method still lacks; section 5 has Claude's advice on the shared functions (no new repo yet).
-- **Then:** Claude reports Done to the Kit. Moves come later, each on Sean's go.
+### #1 The repaired planners reach main
+*Done and tested on one branch (Sean's go, 2026-12-23 and 2026-12-24). With 10 commits it is at about Sean's limit (L001), so MRG5 was posted again on 2026-12-24. The 3D demo and several scripts called deprecated copies: a visibility function that can let a route into an obstacle through a corner, and a planner that can report a wrong cost.*
+- **Status:** Now
+- **Goal:** G2
+- **What:** Merge MRG5, which closes bugs B014 to B020 (under Bugs). Six files call `fcn_Visibility_3dGraphGlobal` now, and six call `fcn_BoundedAStar_Astar3d`. It also holds VGraph's one-line correction in `script_Path_Planning_testing` (W018, request REQ_VGraph_W024).
+- **Why:** The main demo is what a new group member runs first, and it showed a function with a known fault.
+- **How:** Branch `claude/2026-12-23-b014-3d-demo`. The demo's route and cost (11.193) did not change; what was checked is under Bugs, B014 to B020.
+- **Then:** Claude closes B014 to B020 and W017 to W020, and writes Done in the receipts for VGraph (its W024) and AStar (its W014).
 - **Next by:** Sean
-- **Next:** Look at sections 4, 5 and 6; say whether the shared functions follow Claude's advice.
+- **Next:** Merge MRG5, or let the branch grow further.
+- **Sean's part:** Light: one merge
+- **Duration:** Sean 5 min (estimate)
+- **Can start:** now
+- **As of:** 2026-12-24 18:27
+- **ID:** W017, W018, W019, W020
+
+### #2 The medial-axis planner and the 2D scripts use the repaired 2D planner
+*Found while repairing B018 and B019. Their deprecated copy, `fcn_algorithm_Astar`, has the same two faults in its code (read, not run), and nearly all callers still use the copy. The rank is Claude's proposal.*
+- **Status:** Now
+- **Goal:** G2
+- **What:** In three medial-axis functions and the scripts that call `fcn_algorithm_Astar`, call `fcn_BoundedAStar_Astar`. The function map names every caller. The app `app_gui_cost_function_tuning_front_end.mlapp` calls it too, and can only be changed in MATLAB's App Designer.
+- **Why:** On a map without a route these never end, and where the cost graph holds more than distance (such as corridor width) the reported cost can be wrong.
+- **How:** The current function takes one more input (the obstacles, for its plot) and checks for points with 5 columns. Old and new are compared side by side, as for the 3D planner. Costs may change where the old ones were wrong.
+- **Then:** Only the app still calls the deprecated copy.
+- **Next by:** Sean
+- **Next:** Say go.
+- **Sean's part:** Light: one go
+- **Duration:** Claude 20 min (estimate)
+- **Can start:** now
+- **As of:** 2026-12-24 18:27
+- **ID:** W021
+
+### #3 Sean has a plan for moving the supporting functions to the repos of their methods
+*The Kit asked for this plan. Sean answered its questions on 2026-12-23, and the functions are sorted into staging folders in this repo. Nothing has moved to another repo.*
+- **Status:** Now
+- **Goal:** request from _Kit; also G3 (draft)
+- **What:** Review `Documents/Documentation_BoundedAStar_functionMoves.md`: section 4 (which repo gets which function), section 5 (Claude's advice: no new repo for the shared functions yet) and section 6 (what each staged method still lacks).
+- **Why:** Many functions here serve other planning methods; moving them without a plan would break their callers.
+- **How:** Sean reads the three sections and says what to change.
+- **Then:** Claude tells the Kit that the plan is done (request REQ__Kit_W097). Each move comes later, on Sean's go.
+- **Next by:** Sean
+- **Next:** Read section 5 first; say whether the shared functions follow Claude's advice.
 - **Sean's part:** Light: one review
 - **Duration:** Sean 20 min (estimate)
 - **Can start:** now
-- **Waits on:** Sean's review
-- **As of:** 2026-12-23 05:28
+- **As of:** 2026-12-23 21:45
 - **ID:** W004
 
-### #2 Nothing left over from BoundaryXP is here by accident
-*Sean, 2026-12-23: BoundaryXP lives in its own repo. Claude has listed what is left here; nothing is removed.*
-- **Status:** Waiting
+### #4 Nothing left over from BoundaryXP is here by accident
+*BoundaryXP lives in its own repo (Sean, 2026-12-23). Claude has listed what is left of it here; nothing is removed.*
+- **Status:** Now
 - **Goal:** G3 (draft)
-- **What:** The file list is under Item notes, W002: 27 files that belong to BoundaryXP, and 24 that nothing here uses.
-- **Why:** The BoundaryXP demo sets up functions that are no longer here, and its place in the root folder makes the test suite's check fail (W003).
-- **How:** Sean marks the list; Claude removes only those files, in a commit Sean reviews. First someone checks that the BoundaryXP repo has them.
-- **Then:** The root folder holds one demo again.
+- **What:** Mark the file list under Item notes, W002: 27 files that look like BoundaryXP's by name, and 24 that nothing here uses.
+- **Why:** The BoundaryXP demo sets up functions that are no longer here, and because it sits in the root folder, the test suite's check for one demo fails.
+- **How:** Sean marks the list. Before anything is removed, someone checks that the BoundaryXP repo has the files.
+- **Then:** Claude removes only the marked files, in a commit that Sean reviews. The root folder holds one demo again.
 - **Next by:** Sean
 - **Next:** Mark the list: remove, keep, or ask BoundaryXP first.
 - **Sean's part:** Light: one look at the list
 - **Duration:** Sean 5 min, Claude 5 min (estimates)
 - **Can start:** now
-- **Waits on:** Sean's choice
-- **As of:** 2026-12-23 05:28
+- **As of:** 2026-12-23 21:45
 - **ID:** W002
 
-### #3 The test suite runs every test it should, and its root-folder check passes
-*The skipped test was renamed and runs. Since 2026-12-23 the suite also finds the tests of the three functions that moved back to `Functions/`. The root-folder check is left.*
+### #5 The test suite runs every test it should, and its root-folder check passes
+*The suite finds a test for all six functions directly in `Functions/` since the last one got its full name back (Sean, D010), and that test checks results now (it found B017). The whole suite ran on 2026-12-24: 86 sections pass, none fail. One check is left.*
 - **Status:** Blocked
 - **Goal:** G2
-- **What:** The check for exactly one m-file in the root folder fails while `script_demo_BoundaryXp.m` is there. Also, the test of `calculateBoundingEllipseMinPerimPath` has a shortened name (MATLAB's old limit of 63 characters), so the suite does not match it to its function.
-- **Why:** A test that is skipped looks like a test that passes.
-- **How:** The first ends with W002. For the second: teach the suite the shortened name, or shorten the function's name; to be proposed.
-- **Then:** Claude runs the full suite in a scratch copy and reports.
+- **What:** The suite's check for exactly one m-file in the root folder fails while `script_demo_BoundaryXp.m` is there.
+- **Why:** A check that always fails hides a new failure.
+- **How:** It ends when the BoundaryXP demo leaves.
+- **Then:** The suite runs without a FAILED line.
 - **Next by:** Sean
-- **Next:** Settle W002.
-- **Sean's part:** Light: none beyond W002
+- **Next:** Mark the BoundaryXP list (W002).
+- **Sean's part:** Light: the BoundaryXP list
 - **Duration:** Claude 5 min (estimate)
-- **Can start:** when W002 is settled
-- **Waits on:** W002
-- **As of:** 2026-12-23 05:28
+- **Can start:** after the BoundaryXP leftovers are gone
+- **Waits on:** Sean's marks on the BoundaryXP list (W002)
+- **As of:** 2026-12-24 14:42
 - **ID:** W003
 
-### #4 MapGen repairs three small faults that stop scripts here
-*Found while repairing the exploratory scripts. Request REQ_BoundedAStar_W014 is in MapGen's mailbox.*
+### #6 MapGen repairs three small faults that stop scripts here
+*Found while repairing the exploratory scripts. The request went to MapGen on 2026-12-23; there is no receipt yet.*
 - **Status:** Blocked
 - **Goal:** G2
-- **What:** Waiting on MapGenClassLibrary: a renamed statistics field, map files that are found only from MapGen's own folder, and map 6 with a boundary.
+- **What:** Waiting for a MapGen release that repairs a renamed statistics field, map files that are found only from MapGen's own folder, and map 6 with a boundary (request REQ_BoundedAStar_W014).
 - **Why:** `script_planning_performed_at_multiple_costs` and `script_test_linear_occupancy` stop until the first is fixed. With patched copies both run.
 - **How:** MapGen's session answers in a receipt; the fix comes in a release.
 - **Then:** Claude removes the workarounds here (search for `startFolder` in `Functions/`).
 - **Next by:** MapGenClassLibrary
 - **Next:** Take the request.
-- **Sean's part:** Unattended
+- **Sean's part:** Light: open a MapGen session some day, so that it sees the request
 - **Duration:** Claude 5 min after the release (estimate)
 - **Can start:** after MapGen's release
 - **Waits on:** MapGenClassLibrary
-- **As of:** 2026-12-23 05:28
+- **As of:** 2026-12-23 21:45
 - **ID:** W014
 
-### #5 The last exploratory scripts run, or are retired
-*Seen while trying the scripts that were not on Sean's list of 2026-12-23. None was changed.*
+### #7 The last exploratory scripts run, or are retired
+*Claude tried the scripts that were not on Sean's list of 2026-12-23. The two potential-field scripts have run since the repair of B015, and the one that starts inside an obstacle since it uses the current planner; the others are unchanged.*
 - **Status:** Someday
 - **Goal:** G2
-- **What:** Four scripts stop with an error, one asks a question that a hidden run cannot answer, and two gave no result yet. List under Item notes, W013.
-- **Why:** They hold research examples, but no test uses them.
+- **What:** Four scripts: one stops with an error, one asks a question that a hidden run cannot answer, and two run on a small map but need too much time or memory at full size. The list is under Item notes, W013.
+- **Why:** They hold research examples, but no test uses them, so nobody notices when they stop.
 - **How:** Sean says which to keep; Claude repairs those.
-- **Then:** The kept ones run from start to end.
+- **Then:** The kept ones run from start to end; the others go to the Archive folder.
 - **Next by:** Sean
 - **Next:** Say whether these are worth repairing.
 - **Sean's part:** Light: one choice
 - **Duration:** Claude 20 min (estimate)
-- **Can start:** when Sean says so
-- **Waits on:** Sean's choice
-- **As of:** 2026-12-23 05:28
+- **Can start:** someday
+- **As of:** 2026-12-24 14:56
 - **ID:** W016
 
 ## Waiting on the user
@@ -110,7 +139,8 @@ Next IDs: Q029 · S001 · W017 · D010 · T001 · B015 · L001 · R001
 - **Q008** Which related repos may Claude read on this PC, and at which full paths? Candidates: MapGenClassLibrary, PathClassLibrary, PlotRoad, GeomClassLibrary, DebugTools. Goes in CLAUDE.local.md. Not needed so far: the installed releases in the scratch copy were enough.
 
 ### Reviews
-- `Archive/README.md`: 23 old functions, one row each, for Sean's review (Q017, D009). Nothing is deleted before that.
+- `Archive/README.md`: 38 old functions, one row each, for Sean's review (Q017, D009, D011). Nothing is deleted before that.
+- `Project_BoundedAStar\delete_ready.txt`: 53 of Claude's old test copies, about 1.7 GB, all still there. Sean runs the kit's clean-up script when it suits.
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
@@ -118,14 +148,26 @@ Next IDs: Q029 · S001 · W017 · D010 · T001 · B015 · L001 · R001
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
-- **B014 The 3D demo and five 3D scripts still use the deprecated `fcn_visibility_graph_3d_global`, which has the fault of B013.** Found 2026-12-23 21:15 (`Project_BoundedAStar\scratch\claudeRun_b013Timing.m`): the edge in through a corner is there. By reading, it also has B008. Not repaired; Sean decides. **Likely fix:** let the six scripts call `fcn_Visibility_3dGraphGlobal`; the inputs are the same. The demo's obstacle is a wall without an inside, so its route should not change; to be checked.
-- **B013 `fcn_Visibility_3dGraphGlobal` could let an edge into an obstacle through a corner, and stopped on some times.** Found 2026-12-23 06:05, while repairing B012, **repaired 2026-12-23 21:19 on `claude/2026-12-23-after-night`; closes with its merge.** Both 3D functions now share one check, `fcn_Visibility_3dEdgesThroughObstacles`, which has its own test (also moving and concave obstacles). **Guard:** BUG case 90013, which failed with the old code. **Same answers otherwise:** on three maps of up to 252 points, old and new graphs are equal edge for edge. **Speed:** 1.7 s instead of 3.6 s for 252 points. Two 3D scripts and several tests call this function; the 3D demo and the other 3D scripts call its deprecated older copy, `fcn_visibility_graph_3d_global` (B014). **Repro:** `Project_BoundedAStar\scratch\claudeRun_b012Global.m`, a standing box from (40,40) to (60,60). (1) Edge from (20,20) at time 0 to (60,60) at time 10, which meets the corner at exactly time 5, a time step. **Expected:** no edge. **Actual:** an edge. (2) A start at time 1.3, between the time steps, on the corner. **Expected:** a graph. **Actual:** an error at line 339. **Cause:** it tested only the middle of an edge, and found an obstacle only at times that are on its own grid.
-- **B012 `fcn_Visibility_3dGraphAddPoints` could let an edge pass through an obstacle.** Found 2026-12-23 05:24, **repaired 2026-12-23 06:08 on `claude/2026-12-23-after-night`; closes with its merge.** The obstacles are a new optional last input. Older calls still work, but they stay unsafe and show a warning. **Guard:** TEST case 20001 and BUG case 90012 in its test; both failed with the old function. **Independent check:** 9,212 edges of points at random places and times on four maps, none unsafe, none wrongly blocked (`scratch\claudeRun_b012Independent.m`).
-- (B006 to B011 closed 2026-12-23 05:33, merged as 928ae33; see Item notes.)
+- **B014 The 3D demo and five 3D scripts still use the deprecated `fcn_visibility_graph_3d_global`, which can let an edge into an obstacle through a corner (as B013 did).** Found 2026-12-23 21:15 (`Project_BoundedAStar\scratch\claudeRun_b013Timing.m`). **Fix:** the six files call `fcn_Visibility_3dGraphGlobal`; on branch `claude/2026-12-23-b014-3d-demo`, waits for the merge (MRG5). **Checked 2026-12-24, old and new graph in each script** (`scratch\claudeRun_b014*.m`):
+  - Demo (cost 11.193) and rectangle script (cost 21): graphs, routes and costs are equal.
+  - Goal sorting and thread-pulling, on 4 obstacles: run to their end, same route and cost, with 6 to 10 percent more edges. At full size both need too much time or memory.
+  - Potential field, small (full size) and large (4 obstacles): 14 and 144 more edges; both stopped later, at the planner call, until B015 was repaired.
+  - Against a separate calculation, no edge of either graph goes inside an obstacle, so these maps do not show the fault itself; `claudeRun_b013Timing.m` does.
+- **B015 The deprecated `fcn_algorithm_Astar3d` gives a wrong cost with several goals (as B007 did), and six 3D scripts call it.** Found by reading 2026-12-23, confirmed by running 2026-12-24 03:15 (`scratch\claudeRun_b015Repro.m`). **Repro:** the case of BUG 90007, two goals. **Expected:** cost 10. **Actual:** 9.2426; the route is right, and with one goal the cost is right too. **Fix (2026-12-24 14:18, waits for the merge):** the six scripts call `fcn_BoundedAStar_Astar3d`. The two potential-field scripts also got a cost graph; its cost is x-y distance, which the planner itself used when they were written (commit dfb68f6 took it out). **Checked, old and new planner on the same graph in every script** (`scratch\claudeRun_b015Small.m`, `...Field.m`, `...Phantom.m`, `...Phantom10.m`; maps cut to 4 or 10 obstacles, except the rectangle and small potential-field scripts):
+  - All six run to their end, and every route is the same as before.
+  - Two costs were wrong and are right now: potential field 1.0 → 1.011187, thread-pulling 1.0 → 1.016071. The right values are the costs added up along the route. All other costs did not change.
+- **B016 `fcn_BoundedAStar_Astar3d` refused a phantom goal,** although README3D.md says it takes one. Found 2026-12-24 at about 14:10, while repairing B015: `script_test_3d_polytope_multiple` stopped. **Cause:** the input check allowed no NaN, and a phantom goal has NaN for x, y and t. **Fix (waits for the merge):** only the ID must be a number. **Guard:** BUG case 90016, which failed before the repair; it also checks that a goal without an ID is refused.
+- **B017 The bounded planner could find no route, although there was one.** Found 2026-12-24 at about 14:36 by the first cases with known answers (W003). **Repro:** one long wall with corners (50,-100), (51,50), (50,200), (49,50), start (0,50), finish (100,50). **Expected:** a route of 316.23 past one end. **Actual:** no route. **Cause:** the line meets the wall exactly in its side corners. `fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath` then stops inside its `try` and falls back on twice the straight distance, here 200, which is less than the best route; the planner searches only up to that. A second form: when the failure comes after the first obstacle, it doubled only the rest of the line and gave 80 where the straight line alone is 100 (the planner still found the best route on that map). **Fix (waits for the merge):** the fallback is the straight line plus half of every crossed obstacle's perimeter, and at least twice the straight line. That is always long enough when obstacles do not overlap. **Guard:** BUG case 90017, which failed before.
+  - **Checked:** four wrong versions of the function, made on purpose, each fail the new test; 392 lines through a random map agree with a separate calculation (`scratch\claudeRun_b017After.m`, `claudeRun_w003Bound.m`). All function tests: 413 sections pass, none fail (the animation test is left out).
+  - **Not changed:** the deprecated copy `fcn_bounding_ellipse_min_perimeter_path` has the same fallback (read, not run); only the deprecated planner uses it, and no current code calls that since 14:56 (Sean's go). Four scripts moved to the current planner, with the same routes and costs, old and new side by side (`scratch\claudeRun_b018Setups.m`, `...Inside.m`, `...Fourth.m`). The drawn-map script was run only with a one-box map in place of its missing helper script.
+- **B018 `fcn_BoundedAStar_Astar` never ends when there is no route.** Reported 2026-12-24 14:02 by AStar (its W014), confirmed here at 17:42 (`scratch\claudeRun_w020Claims.m`: still running after 15 s). **Cause:** the loop goes on while some point is not open, which stays true when every point has been tried. **Expected:** cost inf and an empty route, as `Astar3d` gives. **Fix (waits for the merge):** the same as in `Astar3d`. **Guard:** BUG case 90018, and TEST case 20001: 300 random graphs, with and without a route, agree with MATLAB's own shortest path. All new cases failed before. All function tests: 415 sections pass, none fail (the animation test is left out).
+- **B019 `fcn_BoundedAStar_Astar` takes the cost of the last leg from the heuristic, not from the cost graph** (as B007 did). Same source, confirmed. **Repro:** heuristic of zeros, route through point 1. **Expected:** 10. **Actual:** 5. **Fix (waits for the merge):** the cost graph is used. **Guard:** BUG case 90019.
+- **B020 `fcn_BoundedAStar_generateCostGraph` stops when given a figure number:** "Unrecognized function or variable 'costgraph'" (line 220). Same source, confirmed. **Cause:** the plot was never written. **Fix (waits for the merge):** it shows the points, colored by the heuristic cost. **Guard:** BUG case 90020.
+- (B001 to B013 are closed; see Item notes.)
 
 ## Rules learned (to place into the kit)
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
-- 
+- L001 (Sean, 2026-12-24 14:00) "If it's a small number, say less than 5, let's wait to do a merge until later. Generally, Sean does a merge under one of 3 conditions. If there's a shutdown about to occur, if there's a release, or if there's more than roughly 10 commits." → proposed layer: global (skill git-workflow §1, "Merge or just commit?"). Until then it holds in this repo: Claude counts with `git log --oneline origin/main..HEAD` before asking for a merge, and keeps further work on the same branch.
 
 ## Item notes
 *Longer records of cards, by ID, when a card would grow too long.*
@@ -143,9 +185,15 @@ Each bug below has a test that failed with the old code and passes now:
 - **B009** The medial-axis planner stopped with an error when the start, finish or replanning point was nearest to a junction of corridors.
 - **B010** `fcn_MedialAxis_replanWrapper` did not block the corridor when the first route had started inside it: the new route went back to the junction and through the blocked corridor.
 - **B011** `fcn_Visibility_3dGraphAddPoints` stopped with an error when two of the added points could see each other. (Seen failing in a run before the repair; the test was written after it.)
+- **B013 `fcn_Visibility_3dGraphGlobal` could let an edge into an obstacle through a corner, and stopped on some times.** Found 2026-12-23 06:05, while repairing B012, **closed 2026-12-23 21:41, merged as d736cd9.** Both 3D functions now share one check, `fcn_Visibility_3dEdgesThroughObstacles`, which has its own test (also moving and concave obstacles). **Guard:** BUG case 90013, which failed with the old code. **Same answers otherwise:** on three maps of up to 252 points, old and new graphs are equal edge for edge. **Speed:** 1.7 s instead of 3.6 s for 252 points. Two 3D scripts and several tests call this function; the 3D demo and the other 3D scripts call its deprecated older copy, `fcn_visibility_graph_3d_global` (B014). **Repro:** `Project_BoundedAStar\scratch\claudeRun_b012Global.m`, a standing box from (40,40) to (60,60). (1) Edge from (20,20) at time 0 to (60,60) at time 10, which meets the corner at exactly time 5, a time step. **Expected:** no edge. **Actual:** an edge. (2) A start at time 1.3, between the time steps, on the corner. **Expected:** a graph. **Actual:** an error at line 339. **Cause:** it tested only the middle of an edge, and found an obstacle only at times that are on its own grid.
+- **B012 `fcn_Visibility_3dGraphAddPoints` could let an edge pass through an obstacle.** Found 2026-12-23 05:24, **closed 2026-12-23 21:41, merged as d736cd9.** The obstacles are a new optional last input. Older calls still work, but they stay unsafe and show a warning. **Guard:** TEST case 20001 and BUG case 90012 in its test; both failed with the old function. **Independent check:** 9,212 edges of points at random places and times on four maps, none unsafe, none wrongly blocked (`scratch\claudeRun_b012Independent.m`).
+
+**All function tests again, 2026-12-24, after a MATLAB update** (R2025b Update 7): at 03:20, 37 test scripts, 398 sections pass, none fail; at about 14:15, after B015 and B016, 399 pass, none fail (the animation test is left out, as before).
 
 Seen, not changed:
-- With several goals, `Astar3d` takes the first goal it can reach, which need not be the best one. (read) README3D.md describes the phantom goal as the way around this.
+- `fcn_Visibility_3dGraphGlobal` blocks some edges that only run along an obstacle's surface, and keeps others like them: 1,558 blocked on the map of `script_test_potential_field_hybrid_small`, where 6,661 edges that lie wholly on a surface are kept. The deprecated copy blocks the same number. This is safe, but a route may get slightly longer. (measured 2026-12-24, `scratch\claudeRun_b014CloseSmall.m`)
+- `Astar` and `Astar3d` stop as soon as an explored point sees a goal. Where a leg can cost more than the heuristic says, the route may not be the cheapest: in AStar's example it takes a direct leg of 30 where 10 is possible (run 2026-12-24, `scratch\claudeRun_w020Demo.m`; since B019's repair the reported cost says 30). It waits for AStar's design. With costs that are plain distances the route is the shortest (TEST case 20001 of `Astar`).
+- With several goals, `Astar3d` takes the first goal it can reach, which need not be the best one. (read) README3D.md describes the phantom goal as the way around this. AStar measured it (its W014, not repeated here): the best of 3 goals missed on 185 of 800 random graphs, with the phantom goal on none.
 - Medial axis: when the finish is ahead in the same corridor, replanning does not block the way straight to it (noted in the function).
 
 ### W002: what is left from BoundaryXP, 2026-12-23 05:28
@@ -166,15 +214,15 @@ From the file names, the commit that removed the functions (0240cdc) and a searc
 They have no known answers: "runs" means only that no error came. Run in snapshots, most with long loops shortened (`scratch\fcn_INTERNAL_w013Explore.m` lists what was shortened).
 - **Run to their end now:** `script_test_concave_visibility_and_planning`, `script_test_polytope_canyon`, `script_test_vgraph_compression`, `script_test_polytope_canyon_replan` (in full, 13 minutes), `script_test_polytope_canyon_replan_with_dilation`, `script_test_voronoi_compare_vgraph_corridor_width`, `script_test_voronoi_planning`, `script_generate_through_at_vertices_data`. Also two more with the same old call: `script_basic_map_gen_and_path_planning` and `script_repeated_basic_map_gen_and_path_planning`.
 - **Wait for MapGen (W014):** `script_planning_performed_at_multiple_costs` and `script_test_linear_occupancy`. With MapGen's field name repaired in copies, both run.
-- **Not changed (Q024):** `script_planning_performed_on_drawn_map` calls `script_ui_manuallyDefineMapLayers`, which exists nowhere.
+- **Not changed (Q024):** `script_planning_performed_on_drawn_map` calls `script_ui_manuallyDefineMapLayers`, which exists nowhere. Its planner call was moved to the current planner on 2026-12-24.
 
-**Not on Sean's list, only tried (W016), nothing changed:**
+**Not on Sean's list, only tried (W016); nothing changed, except where noted:**
 - Run: `script_test_3d_intersection_checking_multiple_facets`, `script_test_3d_rectangle`, `script_test_3d_polytope_multiple`, `script_test_voronoi_planning_alt_paths`, `script_test_voronoi_planning_alt_paths_from_node`.
 - `script_test_3d_polytope`: asks whether to replace an existing GIF, which a hidden run cannot answer.
-- `script_test_potential_field_hybrid` (line 110) and `..._small` (line 83): an old way of calling the 3D planner, without cost graph and heuristic.
+- `script_test_potential_field_hybrid` (line 110) and `..._small` (line 83): an old way of calling the 3D planner, without cost graph and heuristic. Repaired 2026-12-24 with B015; both run to their end (the larger one on 4 obstacles).
 - `script_test_voronoi_planning_alt_paths_local` (line 45): gives the planner several start points at once.
-- `script_basic_map_gen_and_path_planning_starting_in_obstacle` (line 15): the map's stretch in the wrong place, as in the two basic scripts.
-- `script_test_3d_polytope_multiple_goal_sorting_heuristic` and `..._threadpulling`: no result; the first ran for more than 5 minutes.
+- `script_basic_map_gen_and_path_planning_starting_in_obstacle` (line 15): the map's stretch in the wrong place, as in the two basic scripts. Repaired 2026-12-24; it runs to its end.
+- `script_test_3d_polytope_multiple_goal_sorting_heuristic` and `..._threadpulling`: run to their end on a map cut to 4 obstacles (2026-12-24). At full size the first ran for more than 5 minutes; three full-size 3D scripts at once ran out of memory on 2026-12-23.
 
 ### W003: baseline of the test suite, 2026-12-22 23:23
 Run hidden in `Project_BoundedAStar\scratch\w003_copy\BoundedAStar`, code as in commit 406ef29, MATLAB R2025b, with DebugTools_2026_12_14, MapGenClass_v2025_11_21, VGraph_v2025_11_21, PathClass_v2026_06_01, PlotRoad_v2026_12_20, GeometryClass_v2026_06_01 (326.7 MB on disk). Failures are recorded, not fixed (D006).
@@ -186,7 +234,10 @@ Run hidden in `Project_BoundedAStar\scratch\w003_copy\BoundedAStar`, code as in 
 
 The sections that did not pass, and why, are in this file's version of commit c178482. All of them are repaired since (B001, W009).
 
+**The whole suite again, 2026-12-24 14:28** (`scratch\claudeRun_w003FullSuite.m`, in a snapshot, R2025b Update 7): 6 test scripts, 72 sections, 72 pass; at about 14:39, with the new cases, 86 of 86. Its own checks: "1 m-file in root folder" FAILED (2 found, W002), the others pass. It also warns that `polytopeCalculateDualPerimeters` and `polytopePointGapLocation` do not read this repo's own debug flags (`MATLABFLAG_BOUNDEDASTAR_…`); seen, not changed.
+
 ## Finished (newest first)
+- 2026-12-23 MRG4 merged as d736cd9: B012 and B013, 3D edges through obstacles. Their entries are under Bugs.
 - 2026-12-23 W012 HighSpeedSteadyState's request REQ_HighSpeedSteadyState_W006 is Done (receipt in its mailbox). Which planner it should call later depends on W004.
 - 2026-12-23 MRG3, the night branch, merged as 928ae33; "night branch" below means this commit.
 - 2026-12-23 W015 First tests for all 11 medial-axis functions, with answers worked out by hand (night branch). They found B009 and B010.

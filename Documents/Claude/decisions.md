@@ -72,3 +72,15 @@ Affects: B001, W003, W009, the move plan's step 0.
 - The 23 unreached deprecated functions: "A, but each are reviewed by Sean at end. Suggest keeping them in an Archive folder during interim."  ← Q017
 Why: Sean is away for the night; otherwise in the words above.
 Affects: W001, W002, W003, W004, W012, W013, B006, G3, CLAUDE.md (units), CLAUDE.local.md, the move plan.
+
+## D010 · 2026-12-24 14:26 ET · Sean Brennan (sbrennan@psu.edu)
+"A: Rename it"  ← Q029
+The test of `fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath` gets its full name, 65 characters, so that the test suite finds it. MATLAB versions with the old limit of 63 characters cannot run that one test.
+Why: not stated.
+Affects: W003, G2.
+
+## D011 · 2026-12-24 17:38 ET · Sean Brennan (sbrennan@psu.edu)
+"Move to Archive"
+The 15 deprecated functions that no current code calls since 14:56 join `Archive/`, off the path, under the terms of D009: Sean reviews each one, and nothing is deleted before that.
+Why: not stated.
+Affects: W004, Archive/README.md.

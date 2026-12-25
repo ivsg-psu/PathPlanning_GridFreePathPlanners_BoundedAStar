@@ -5,6 +5,12 @@
 % REVISION HISTORY:
 % 2025_10_06 - S. Brennan
 % -- removed addpath calls
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Replaced the deprecated fcn_visibility_graph_3d_global with
+%   % fcn_Visibility_3dGraphGlobal (bug B014)
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Replaced the deprecated fcn_algorithm_Astar3d with
+%   % fcn_BoundedAStar_Astar3d (bug B015), and added the cost graph it needs
 
 % clear; close all; clc
 % addpath 'C:\Users\sjhar\OneDrive\Desktop\TriangleRayIntersection'
@@ -76,11 +82,15 @@ finish_with_ids = all_pts(num_verts+num_starts+1:num_verts+num_starts+num_finish
 
 %% make vgraph
 speed_limit = 1/1.25;
-vgraph = fcn_visibility_graph_3d_global(verts, start, finish, all_surfels, speed_limit, time_space_polytopes, dt);
+vgraph = fcn_Visibility_3dGraphGlobal(verts, start, finish, all_surfels, speed_limit, time_space_polytopes, dt);
 
+%% make cgraph
+% x-y distance is the cost that the planner itself used when this script was written
+mode = "xy spatial only";
+[cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(verts_with_ids, start_with_ids, finish_with_ids, mode);
 
 %% plan route
-[cost, route] = fcn_algorithm_Astar3d(vgraph, verts_with_ids, start_with_ids, finish_with_ids);
+[cost, route] = fcn_BoundedAStar_Astar3d(vgraph, cgraph, hvec, verts_with_ids, start_with_ids, finish_with_ids);
 % route metrics follow
 total_time = max(route(:,3));
 route_x = route(:,1);

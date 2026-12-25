@@ -5,6 +5,9 @@
 %    % replaced with fcn_BoundedAStar_checkReachability
 % -- removed calls to fcn_algorithm_generate_cost_graph,
 %    % replaced with fcn_BoundedAStar_generateCostGraph
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Replaced the deprecated fcn_algorithm_Astar3d with
+%   % fcn_BoundedAStar_Astar3d (bug B015)
 
 clear; close all; clc
 % script_test_3d_polytope_multiple
@@ -118,9 +121,9 @@ for time_sample_iter = 1:number_of_time_samples
     inner_time = tic;
     if do_phantom
         [vgraph_phantom, cgraph_phantom, hvec_phantom, finish_phantom, all_pts_with_ids_no_start_and_fin_phantom] = fcn_algorithm_create_phantom_goal(vgraph, cgraph, hvec, finish_with_ids, all_pts_with_ids_no_start_and_fin);
-        [cost, route] = fcn_algorithm_Astar3d(vgraph_phantom, cgraph_phantom, 0*hvec_phantom, all_pts_with_ids_no_start_and_fin_phantom, start_with_ids, finish_phantom);
+        [cost, route] = fcn_BoundedAStar_Astar3d(vgraph_phantom, cgraph_phantom, 0*hvec_phantom, all_pts_with_ids_no_start_and_fin_phantom, start_with_ids, finish_phantom);
     else
-        [cost, route] = fcn_algorithm_Astar3d(vgraph, cgraph, hvec, all_pts_with_ids_no_start_and_fin, start_with_ids, finish_with_ids);
+        [cost, route] = fcn_BoundedAStar_Astar3d(vgraph, cgraph, hvec, all_pts_with_ids_no_start_and_fin, start_with_ids, finish_with_ids);
     end
     time1 = toc(inner_time);
     times1(time_sample_iter) = time1;

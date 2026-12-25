@@ -9,6 +9,8 @@
 %   % function, which stopped with an error), and checks the route it gets
 % - Added BUG cases 90005 (known routes, bug B005) and 90007 (cost with two
 %   % goals, bug B007)
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Added BUG case 90016 (phantom goal, bug B016)
 
 %% Set up the workspace
 close all
@@ -378,6 +380,34 @@ vgraph = [1 1 0 1; 1 1 0 0; 0 0 1 0; 1 0 0 1];
 [cost, route] = fcn_BoundedAStar_Astar3d(vgraph, cgraph, hvec, all_pts, start, finish, -1);
 assert(isequal(route,[start; all_pts; finish(2,:)]));
 assert(abs(cost-10)<1e-9);
+
+%% BUG case: a phantom goal, which has no coordinates, is accepted (B016)
+fig_num = 90016;
+fprintf(1,'Figure: %.0f: BUG case, phantom goal\n',fig_num);
+
+% Both goals are seen from the start. Goal 4 is 10 away and goal 3 is 5 away, so
+% the best route goes to goal 3, and from there to the phantom goal at no cost
+all_pts = [0 9 0 1];
+start   = [0 0 0 2];
+finish  = [3 4 0 3; 6 8 0 4];
+[cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, finish, 'xyz or xyt', -1);
+vgraph = ones(4);
+[vgraph, cgraph, hvec, phantomGoal, phantomPoints] = fcn_BoundedAStar_createPhantomGoal(vgraph, cgraph, hvec, finish, all_pts, -1);
+assert(all(isnan(phantomGoal(1:3)))); % the phantom goal is a row of NaN with an ID
+
+% Checking the inputs is on here, since there is no -1 at the end
+[cost, route] = fcn_BoundedAStar_Astar3d(vgraph, cgraph, 0*hvec, phantomPoints, start, phantomGoal);
+assert(abs(cost-5)<1e-9);
+assert(isequaln(route,[start; finish(1,:); phantomGoal]));
+
+% A goal without an ID is still refused
+flagWasRefused = false;
+try
+    fcn_BoundedAStar_Astar3d(vgraph, cgraph, 0*hvec, phantomPoints, start, [6 8 0 nan]);
+catch ME
+    flagWasRefused = strcmp(ME.identifier,'BoundedAStar:Astar3d:finish');
+end
+assert(flagWasRefused);
 
 %% Fail conditions
 if 1==0

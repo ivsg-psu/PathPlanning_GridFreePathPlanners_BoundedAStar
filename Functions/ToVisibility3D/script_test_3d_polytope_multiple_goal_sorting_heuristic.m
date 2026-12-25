@@ -13,6 +13,12 @@
 %    % replaced with fcn_BoundedAStar_checkReachability
 % -- removed calls to fcn_algorithm_generate_cost_graph,
 %    % replaced with fcn_BoundedAStar_generateCostGraph
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Replaced the deprecated fcn_visibility_graph_3d_global with
+%   % fcn_Visibility_3dGraphGlobal (bug B014)
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Replaced the deprecated fcn_algorithm_Astar3d with
+%   % fcn_BoundedAStar_Astar3d (bug B015)
 
 % clear; close all; clc
 % 
@@ -111,7 +117,7 @@ for finish_idx = 1:5
 
     %% set speed limit and form visibility graph
     speed_limit = 0.12;
-    vgraph = fcn_visibility_graph_3d_global(verts, start, finish, all_surfels, speed_limit, time_space_polytopes, dt);
+    vgraph = fcn_Visibility_3dGraphGlobal(verts, start, finish, all_surfels, speed_limit, time_space_polytopes, dt);
 
     num_starts = size(start,1);
     num_finishes = size(finish,1);
@@ -131,7 +137,7 @@ for finish_idx = 1:5
     [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts_with_ids_no_start_and_fin, start_with_ids, finish_with_ids, mode);
 
     %% plan route
-    [cost, route] = fcn_algorithm_Astar3d(vgraph, cgraph, hvec, all_pts_with_ids_no_start_and_fin, start_with_ids, finish_with_ids);
+    [cost, route] = fcn_BoundedAStar_Astar3d(vgraph, cgraph, hvec, all_pts_with_ids_no_start_and_fin, start_with_ids, finish_with_ids);
     % route metrics follow
     total_time = max(route(:,3));
     route_x = route(:,1);
