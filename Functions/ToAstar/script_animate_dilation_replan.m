@@ -27,6 +27,8 @@
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Uses the VGraph library's current function names (fcn_VGraph_)
 % - Loads its map from the MapGen library's folder, where the maps are now
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Calls fcn_BoundedAStar_Astar instead of the deprecated fcn_algorithm_Astar
 
 
 % clear; close all; clc
@@ -112,7 +114,7 @@ for nominal_or_width_based = [1, 2]
         cgraph = w*cgraph + (1-w)*inv_corridor_width;
     end
     % plan initial route
-    [init_cost, init_route] = fcn_algorithm_Astar(vgraph, cgraph, hvec, polyPointsWithData, start, finish);
+    [init_cost, init_route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, polyPointsWithData, start, finish, [], -1);
 
     if nominal_or_width_based==2
         % backup initial route for comparison
@@ -143,7 +145,7 @@ for nominal_or_width_based = [1, 2]
         mode = "xy spatial only";
         [cgraph_tp, hvec_tp] = fcn_BoundedAStar_generateCostGraph(all_pts_tp, start_tp, finish_tp, mode);
         % replan path
-        [cost_tp, route_tp] = fcn_algorithm_Astar(vgraph_tp, cgraph_tp, hvec_tp, all_pts_tp, start_tp, finish_tp);
+        [cost_tp, route_tp] = fcn_BoundedAStar_Astar(vgraph_tp, cgraph_tp, hvec_tp, all_pts_tp, start_tp, finish_tp, [], -1);
         % overwrite route and length with threadpulled versions of these
         init_route = route_tp;
         init_cost = cost_tp;
@@ -218,7 +220,7 @@ for nominal_or_width_based = [1, 2]
     mode = "xy spatial only";
     [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(polyPointsWithData_new, start, finish, mode);
     % replan path
-    [replan_cost, replan_route] = fcn_algorithm_Astar(new_vgraph, cgraph, hvec, polyPointsWithData_new, start, finish);
+    [replan_cost, replan_route] = fcn_BoundedAStar_Astar(new_vgraph, cgraph, hvec, polyPointsWithData_new, start, finish, [], -1);
 
     % find replan route length
     route_x = replan_route(:,1);

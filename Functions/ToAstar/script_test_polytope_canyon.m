@@ -21,6 +21,8 @@
 % - Uses the VGraph library's current function names (fcn_VGraph_)
 % - Leaves the start and finish rows out of the points table, as before
 % - Loads its map with fcn_MapGen_loadTestMap; the map files moved to MapGen
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Calls fcn_BoundedAStar_Astar instead of the deprecated fcn_algorithm_Astar
 
 
 % addpath 'C:\Users\sjhar\OneDrive\Desktop\TriangleRayIntersection'
@@ -97,7 +99,7 @@ mode = "xy spatial only";
 
 hvec = hvec + inv_reach_cost + inv_vis_cost;
 
-[cost, route] = fcn_algorithm_Astar(vgraph, cgraph, hvec, all_pts, start, finish);
+[cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
 
 if flag_do_plot
     hold on

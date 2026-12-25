@@ -2,7 +2,7 @@
 
 Made from the code by `claudeRun_w004DependencyMap.m`; how it works is in `Documentation_BoundedAStar_functionMoves.md`, section 2. Run it again after a move and compare with git.
 
-Files read: 191. Caller-callee pairs: 703. "(text)" marks a name found only inside quotes, such as a warning. "missing" means neither this repo nor the six installed libraries has it.
+Files read: 191. Caller-callee pairs: 706. "(text)" marks a name found only inside quotes, such as a warning. "missing" means neither this repo nor the seven installed libraries has it.
 
 ## Functions
 
@@ -42,7 +42,7 @@ Files read: 191. Caller-callee pairs: 703. "(text)" marks a name found only insi
 
 **`fcn_algorithm_Astar`**
 - calls: nothing
-- called by: `app_gui_cost_function_tuning_front_end.mlapp`, `fcn_MedialAxis_generateAltRoutesFromNode`, `fcn_MedialAxis_plannerWrapper`, `fcn_MedialAxis_replanWrapper`, `script_animate_dilation_replan`, `script_test_alternate_path_generation`, `script_test_fcn_algorithm_Astar`, `script_test_polytope_canyon`, `script_test_polytope_canyon_corridor_width_incentive_weighting`, `script_test_polytope_canyon_replan`, `script_test_polytope_canyon_replan_with_dilation`, `script_test_vgraph_compression`, `script_test_voronoi_planning`, `script_test_voronoi_planning_alt_paths`, `script_test_voronoi_planning_alt_paths_from_node`, `script_test_voronoi_planning_alt_paths_local`, `script_test_voronoi_planning_hill`
+- called by: `app_gui_cost_function_tuning_front_end.mlapp`, `script_test_fcn_algorithm_Astar`
 
 **`fcn_algorithm_create_phantom_goal`**
 - calls: nothing
@@ -107,11 +107,11 @@ Files read: 191. Caller-callee pairs: 703. "(text)" marks a name found only insi
 ## Functions/ToAstar
 
 **`fcn_BoundedAStar_Astar`**
-- calls: `fcn_DebugTools_checkInputsToFunctions`, `fcn_MapGen_plotPolytopes`
-- called by: `fcn_algorithm_Astar` (text), `script_demo_fcn_BoundedAStar_Astar`, `script_test_fcn_BoundedAStar_Astar`
+- calls: `fcn_AStar_planPath`, `fcn_DebugTools_checkInputsToFunctions`, `fcn_MapGen_plotPolytopes`
+- called by: `fcn_MedialAxis_generateAltRoutesFromNode`, `fcn_MedialAxis_plannerWrapper`, `fcn_MedialAxis_replanWrapper`, `fcn_algorithm_Astar` (text), `script_animate_dilation_replan`, `script_demo_fcn_BoundedAStar_Astar`, `script_test_alternate_path_generation`, `script_test_fcn_BoundedAStar_Astar`, `script_test_polytope_canyon`, `script_test_polytope_canyon_corridor_width_incentive_weighting`, `script_test_polytope_canyon_replan`, `script_test_polytope_canyon_replan_with_dilation`, `script_test_vgraph_compression`, `script_test_voronoi_planning`, `script_test_voronoi_planning_alt_paths`, `script_test_voronoi_planning_alt_paths_from_node`, `script_test_voronoi_planning_alt_paths_local`, `script_test_voronoi_planning_hill`
 
 **`fcn_BoundedAStar_Astar3d`**
-- calls: `fcn_DebugTools_checkInputsToFunctions`
+- calls: `fcn_AStar_planPath`, `fcn_DebugTools_checkInputsToFunctions`
 - called by: `fcn_algorithm_Astar3d` (text), `script_demo_fcn_BoundedAStar_Astar3d`, `script_test_3d_polytope`, `script_test_3d_polytope_multiple`, `script_test_3d_polytope_multiple_goal_sorting_heuristic`, `script_test_3d_polytope_multiple_threadpulling`, `script_test_3d_rectangle`, `script_test_fcn_BoundedAStar_Astar3d`, `script_test_fcn_BoundedAStar_animateTimespacePathPlan`, `script_test_potential_field_hybrid`, `script_test_potential_field_hybrid_small`
 
 **`fcn_BoundedAStar_createPhantomGoal`**
@@ -119,7 +119,7 @@ Files read: 191. Caller-callee pairs: 703. "(text)" marks a name found only insi
 - called by: `fcn_algorithm_create_phantom_goal` (text), `script_test_fcn_BoundedAStar_Astar3d`, `script_test_fcn_BoundedAStar_createPhantomGoal`
 
 **`fcn_BoundedAStar_generateCostGraph`**
-- calls: nothing
+- calls: `fcn_AStar_generateCostGraph`
 - called by: `script_animate_dilation_replan`, `script_demo_fcn_BoundedAStar_Astar`, `script_demo_fcn_BoundedAStar_Astar3d`, `script_test_3d_polytope`, `script_test_3d_polytope_multiple`, `script_test_3d_polytope_multiple_goal_sorting_heuristic`, `script_test_3d_polytope_multiple_threadpulling`, `script_test_3d_rectangle`, `script_test_alternate_path_generation`, `script_test_fcn_BoundedAStar_Astar`, `script_test_fcn_BoundedAStar_Astar3d`, `script_test_fcn_BoundedAStar_animateTimespacePathPlan`, `script_test_fcn_BoundedAStar_createPhantomGoal`, `script_test_fcn_BoundedAStar_generateCostGraph`, `script_test_polytope_canyon`, `script_test_polytope_canyon_corridor_width_incentive_weighting`, `script_test_polytope_canyon_replan`, `script_test_polytope_canyon_replan_with_dilation`, `script_test_potential_field_hybrid`, `script_test_potential_field_hybrid_small`, `script_test_vgraph_compression`
 
 **`fcn_BoundedAStar_makePotentialFieldWeightMatrix`**
@@ -137,7 +137,7 @@ Files read: 191. Caller-callee pairs: 703. "(text)" marks a name found only insi
 - called by: `fcn_MedialAxis_plannerWrapper`, `fcn_MedialAxis_replanWrapper`, `script_test_fcn_MedialAxis_addPointToAdjacencyMatrixAndTriangle`, `script_test_fcn_MedialAxis_generateAltRoutesFromNode`, `script_test_voronoi_planning`, `script_test_voronoi_planning_alt_paths`, `script_test_voronoi_planning_alt_paths_from_node`, `script_test_voronoi_planning_alt_paths_local`
 
 **`fcn_MedialAxis_generateAltRoutesFromNode`**
-- calls: `fcn_BoundedAStar_checkReachability`, `fcn_MedialAxis_makeCostGraphAndAllPoints`, `fcn_MedialAxis_processRoute`, `fcn_algorithm_Astar`
+- calls: `fcn_BoundedAStar_Astar`, `fcn_BoundedAStar_checkReachability`, `fcn_MedialAxis_makeCostGraphAndAllPoints`, `fcn_MedialAxis_processRoute`
 - called by: `script_test_fcn_MedialAxis_generateAltRoutesFromNode`, `script_test_voronoi_planning_alt_paths_from_node`
 
 **`fcn_MedialAxis_makeAdjacencyMatrixAndTriangleChains`**
@@ -149,7 +149,7 @@ Files read: 191. Caller-callee pairs: 703. "(text)" marks a name found only insi
 - called by: `fcn_MedialAxis_generateAltRoutesFromNode`, `fcn_MedialAxis_plannerWrapper`, `fcn_MedialAxis_replanWrapper`, `script_test_fcn_MedialAxis_makeCostGraphAndAllPoints`, `script_test_voronoi_planning`, `script_test_voronoi_planning_alt_paths`, `script_test_voronoi_planning_alt_paths_from_node`, `script_test_voronoi_planning_alt_paths_local`
 
 **`fcn_MedialAxis_plannerWrapper`**
-- calls: `fcn_BoundedAStar_checkReachability`, `fcn_MapGen_polytopesFillFieldsFromVertices`, `fcn_MedialAxis_addCostsToTriangleChains`, `fcn_MedialAxis_addPointToAdjacencyMatrixAndTriangleChains`, `fcn_MedialAxis_makeAdjacencyMatrixAndTriangleChains`, `fcn_MedialAxis_makeCostGraphAndAllPoints`, `fcn_MedialAxis_processRoute`, `fcn_MedialAxis_pruneGraph`, `fcn_algorithm_Astar`
+- calls: `fcn_BoundedAStar_Astar`, `fcn_BoundedAStar_checkReachability`, `fcn_MapGen_polytopesFillFieldsFromVertices`, `fcn_MedialAxis_addCostsToTriangleChains`, `fcn_MedialAxis_addPointToAdjacencyMatrixAndTriangleChains`, `fcn_MedialAxis_makeAdjacencyMatrixAndTriangleChains`, `fcn_MedialAxis_makeCostGraphAndAllPoints`, `fcn_MedialAxis_processRoute`, `fcn_MedialAxis_pruneGraph`
 - called by: `fcn_MedialAxis_replanWrapper` (text), `script_test_fcn_MedialAxis_plannerWrapper`, `script_test_fcn_MedialAxis_replanWrapper`, `script_test_voronoi_planning_interface`
 
 **`fcn_MedialAxis_processRoute`**
@@ -169,7 +169,7 @@ Files read: 191. Caller-callee pairs: 703. "(text)" marks a name found only insi
 - called by: `fcn_MedialAxis_pruneGraph`, `script_test_fcn_MedialAxis_removeThroughNodes`
 
 **`fcn_MedialAxis_replanWrapper`**
-- calls: `fcn_BoundedAStar_checkReachability`, `fcn_MedialAxis_addPointToAdjacencyMatrixAndTriangleChains`, `fcn_MedialAxis_makeCostGraphAndAllPoints`, `fcn_MedialAxis_processRoute`, `fcn_algorithm_Astar`
+- calls: `fcn_BoundedAStar_Astar`, `fcn_BoundedAStar_checkReachability`, `fcn_MedialAxis_addPointToAdjacencyMatrixAndTriangleChains`, `fcn_MedialAxis_makeCostGraphAndAllPoints`, `fcn_MedialAxis_processRoute`
 - called by: `script_test_fcn_MedialAxis_replanWrapper`, `script_test_voronoi_planning_interface`
 
 ## Functions/ToPlannerHelpers

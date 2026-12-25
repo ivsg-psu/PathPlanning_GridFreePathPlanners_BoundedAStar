@@ -21,6 +21,8 @@
 % - Uses the VGraph library's current function names (fcn_VGraph_)
 % - Loads its map from the MapGen library's folder, where the maps are now
 % - Tells MapGen that obstacles may be concave
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Calls fcn_BoundedAStar_Astar instead of the deprecated fcn_algorithm_Astar
 
 % addpath(strcat(pwd,'\..\..\PathPlanning_PathTools_PathClassLibrary\Functions'));
 % addpath(strcat(pwd,'\..\..\PathPlanning_MapTools_MapGenClassLibrary\Functions'));
@@ -89,7 +91,7 @@ mode = "xy spatial only";
 % mode = "xyz or xyt";
 [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, finish, mode);
 init_planning_time = tic;
-[init_cost, init_route] = fcn_algorithm_Astar(vgraph, cgraph, hvec, all_pts, start, finish);
+[init_cost, init_route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
 toc(init_planning_time)
 
 %% compress vgraph
@@ -111,7 +113,7 @@ if ~is_reachable
     error('compressed map does not contain path from start to goal')
 end
 compressed_planning_time = tic;
-[compressed_cost, compressed_route] = fcn_algorithm_Astar(compressed_vgraph, compressed_cgraph, hvec, all_pts, start, finish);
+[compressed_cost, compressed_route] = fcn_BoundedAStar_Astar(compressed_vgraph, compressed_cgraph, hvec, all_pts, start, finish, [], -1);
 toc(compressed_planning_time)
 
 sprintf('initial route IDs \n')

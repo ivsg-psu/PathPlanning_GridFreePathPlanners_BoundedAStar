@@ -56,7 +56,7 @@ function [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, fin
 %
 % DEPENDENCIES:
 %
-% none
+% fcn_AStar_generateCostGraph (AStar library, AStar_2026_12_24b or newer)
 %
 % EXAMPLES:
 %
@@ -82,6 +82,8 @@ function [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, fin
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Fixed bug B020: a figure number gave an error, since the plot was never
 %   % written. It now shows the points, colored by the heuristic cost
+% - Calls the AStar library's fcn_AStar_generateCostGraph. The results did not
+%   % change
 %
 % TO DO:
 %
@@ -182,31 +184,27 @@ end
     xs = all_pts_plus_start_and_fin(:,1); % vector of all x coords
     ys = all_pts_plus_start_and_fin(:,2); % vector of all y coords
 
+    % the AStar library's name for the mode, and the columns that it needs
     if mode == "xyz or xyt"
-        zs = all_pts_plus_start_and_fin(:,3); % vector of all z coords
-        % make cost matrix, called g in A* parlance
-        cgraph = sqrt((xs - xs').^2 + (ys - ys').^2 + (zs - zs').^2)'; % distance of every pt from all other pts
-        % make heuristic cost vector, called h in A* parlance
-        % WARNING h and g must measure the same thing (e.g. the heuristic cannot be time while the actual cost, g, is distance)
-        hvec = min(sqrt((xs - finish(:,1)').^2 + (ys - finish(:,2)').^2 + (zs - finish(:,3)').^2),[],2)';
-        % xs - finish(:,1)' gives a matrix where each row is a point and each
-        % column is a finish point so the element in 3,4 is the difference of
-        % point 3 and finish 4
-        % then performing min(M,[],2) on this matrix gives a vector with the
-        % minimum of each row, i.e. for each point the lowest heuristic cost to
-        % a goal.  This is important for the multiple goal case as A* must have
-        % a heuristic that underestimtes actual cost
-    elseif mode == "time or z only" % same code as above but only accounting for z (or t) distance
-        zs = all_pts_plus_start_and_fin(:,3); % vector of all y coords
-        cgraph = sqrt((zs - zs').^2)';
-        hvec = min(sqrt((zs - finish(:,3)').^2),[],2)';
-    elseif mode == "xy spatial only" % same code as above but only accounting for x-y distance
-        cgraph = sqrt((xs - xs').^2 + (ys - ys').^2)';
-        hvec = min(sqrt((xs - finish(:,1)').^2 + (ys - finish(:,2)').^2),[],2)';
+        costMode = "distanceAndTime";
+        columns = 1:3;
+    elseif mode == "time or z only"
+        costMode = "time";
+        columns = 1:3;
+    elseif mode == "xy spatial only"
+        costMode = "distance";
+        columns = 1:2;
     else
         % if the mode string is not a valid value, throw an error with explanation and suggestion
         error('The mode argument must be a string with the value "xyz or xyt", or "time or z only", "xy spatial only". You may make a cost matrix manually and circumvent using this function by creating as well by making square N-dimensional matrix where N is the numebr of nodes including starts and goals.  Element i-j has a value corresponding to the cost of going form node i to node j.')
     end
+
+    % cgraph (g in A* parlance) is the distance of every point from all others;
+    % hvec (h) is the distance to the nearest finish. The finishes are the last
+    % rows. This function checks its inputs itself, so AStar's are skipped (-1)
+    finishRows = size(all_pts_plus_start_and_fin,1) + (1-size(finish,1):0);
+    [cgraph, hvec] = fcn_AStar_generateCostGraph(all_pts_plus_start_and_fin(:,columns), finishRows, CostMode=costMode, FigNum=-1);
+
 %% Plot the results (for debugging)?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____       _

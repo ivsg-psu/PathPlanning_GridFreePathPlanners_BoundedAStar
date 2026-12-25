@@ -28,6 +28,8 @@
 % - Uses the VGraph library's current function names (fcn_VGraph_)
 % - Leaves the start and finish rows out of the points table, as before
 % - Loads its map from the MapGen library's folder, where the maps are now
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Calls fcn_BoundedAStar_Astar instead of the deprecated fcn_algorithm_Astar
 
 % clear; close all; clc
 % addpath(strcat(pwd,'\..\..\PathPlanning_PathTools_PathClassLibrary\Functions'));
@@ -99,7 +101,7 @@ for mission_idx = 1:size(start_inits,1)
                     hvec = hvec + inv_reach_cost + inv_vis_cost; % makes more sense to combine visibility metrics with heuristic rather then cgraph because there is a visibility/reachability value per node not per edge
                 end
                 % plan initial path
-                [init_cost, init_route] = fcn_algorithm_Astar(vgraph, cgraph, hvec, all_pts, start, finish);
+                [init_cost, init_route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
 
                 % find init route length
                 route_x = init_route(:,1);
@@ -183,7 +185,7 @@ for mission_idx = 1:size(start_inits,1)
                 % mode = "xyz or xyt";
                 [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, finish, mode);
                 % replan route
-                [replan_cost, replan_route] = fcn_algorithm_Astar(new_vgraph, cgraph, hvec, all_pts, start, finish);
+                [replan_cost, replan_route] = fcn_BoundedAStar_Astar(new_vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
 
                 % find replan route length
                 route_x = replan_route(:,1);

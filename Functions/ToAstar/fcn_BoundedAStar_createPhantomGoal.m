@@ -5,7 +5,13 @@ function [vgraph, cgraph, hvec, finish, all_pts] = fcn_BoundedAStar_createPhanto
 % this phantom goal exists in the graph but has no spatial or temporal state
 % if A* is instructed to find the phantom goal, it will pass through the optimal
 % true goal on the way.  Therefore this method can be used to transform a multi-
-% goal problem into a single-goal problem.  See:
+% goal problem into a single-goal problem.
+%
+% NOTE: this is not needed for fcn_BoundedAStar_Astar3d anymore. Since
+% 2026_12_24 it goes to the cheapest of several goals by itself: give it all of
+% them in its finish input.
+%
+% See:
 % Section 6.5 of Stephen Harnett's PhD dissertation
 % Likhachev, M. (2019) 6-350 Planning Techniques for Robotics Search Algorithms:
 % Multi-goal A*, IDA*, Tech. rep., Carnegie Mellon University.
@@ -71,6 +77,8 @@ function [vgraph, cgraph, hvec, finish, all_pts] = fcn_BoundedAStar_createPhanto
 % 2025_08_12 - K. Hayes
 % -- updated fcn header and formatting
 % -- moved plotting into fcn
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Noted that fcn_BoundedAStar_Astar3d no longer needs a phantom goal
 %
 % TO DO:
 %

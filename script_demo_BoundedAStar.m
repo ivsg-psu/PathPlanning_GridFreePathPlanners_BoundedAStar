@@ -698,6 +698,13 @@
 %   %   % (bug B019)
 % - In fcn_BoundedAStar_generateCostGraph
 %   % * Fixed error when a figure number is given (bug B020)
+% - Three medial-axis functions and 12 scripts call fcn_BoundedAStar_Astar
+%   % instead of the deprecated fcn_algorithm_Astar
+% - fcn_BoundedAStar_Astar, fcn_BoundedAStar_Astar3d and
+%   % fcn_BoundedAStar_generateCostGraph use the AStar library inside, which is
+%   % installed now too (needs AStar_2026_12_24b or newer)
+%   % * Routes can change where legs cost more than their length, such as with
+%   %   % corridor widths, and with several finishes: they are the cheapest now
 
 % TO-DO:
 % 2025_07_28 - Sean Brennan
@@ -746,6 +753,10 @@ ith_repo = 0;
 ith_repo = ith_repo+1;
 dependencyURLs{ith_repo} = 'https://github.com/ivsg-psu/PathPlanning_MapTools_MapGenClassLibrary';
 dependencySubfolders{ith_repo} = {'Functions','testFixtures','GridMapGen'};
+
+ith_repo = ith_repo+1;
+dependencyURLs{ith_repo} = 'https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_AStar';
+dependencySubfolders{ith_repo} = {'Functions','Data'};
 
 ith_repo = ith_repo+1;
 dependencyURLs{ith_repo} = 'https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_VGraph';

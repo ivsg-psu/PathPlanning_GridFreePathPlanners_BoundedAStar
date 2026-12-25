@@ -28,6 +28,8 @@
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Uses the VGraph library's current function names (fcn_VGraph_)
 % - Leaves the start and finish rows out of the points table, as before
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Calls fcn_BoundedAStar_Astar instead of the deprecated fcn_algorithm_Astar
 
 
 % clear; close all; clc
@@ -82,7 +84,7 @@ for mission_idx = 1:size(start_inits,1)
     dilation_robustness_matrix_for_variance(isinf(dilation_robustness_matrix_for_variance)) = []; % remove infs
     variance_of_corridor_widths = var(dilation_robustness_matrix_for_variance); % find variance of corridor width/dilation robustness
     % plan init route
-    [init_cost, init_route] = fcn_algorithm_Astar(vgraph, cgraph, hvec, all_pts, start, finish);
+    [init_cost, init_route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
     routes{1} = init_route; % store in cell array of all alt routes
     % find init route length
     route_x = init_route(:,1);
@@ -128,7 +130,7 @@ for mission_idx = 1:size(start_inits,1)
         end % end is_reachable condition for replanning
         % make cgraph again
         % plan alternate route
-        [replan_cost, replan_route] = fcn_algorithm_Astar(new_vgraph, cgraph, hvec, all_pts, start, finish);
+        [replan_cost, replan_route] = fcn_BoundedAStar_Astar(new_vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
         % store this in list of all routes
         routes{end+1} = replan_route;
         init_route = replan_route; % make current alt route new baseline route for next iteration of the loop
@@ -203,7 +205,7 @@ for enlarge_idx = 1:(num_paths)
     mode = "xy spatial only";
     [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts_new, start, finish, mode);
     % plan route for enlarged map
-    [replan_cost, replan_route] = fcn_algorithm_Astar(new_vgraph, cgraph, hvec, all_pts_new, start, finish);
+    [replan_cost, replan_route] = fcn_BoundedAStar_Astar(new_vgraph, cgraph, hvec, all_pts_new, start, finish, [], -1);
 
     %% plot path for dilated obstacle field
     if flag_do_plot

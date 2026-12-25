@@ -25,7 +25,8 @@ function [cost, route] = fcn_BoundedAStar_Astar3d(vgraph, cgraph, hvec, all_pts,
 %   start: the start point vector (x,y,t,id)
 %
 %   finish: the finish point matrix of all valid finishes where each row is a single finish point vector (x,y,t,id)
-%       A phantom goal from fcn_BoundedAStar_createPhantomGoal has NaN for x, y and t
+%       The route goes to the one that costs least to reach. A phantom goal
+%       (fcn_BoundedAStar_createPhantomGoal, not needed anymore) has NaN for x, y and t
 %
 %   all_pts: the (n-2)x4 point matrix of all point that can be in the route, except the start and finish where
 %       each row is a single point vector (x,y,t,id)
@@ -50,6 +51,7 @@ function [cost, route] = fcn_BoundedAStar_Astar3d(vgraph, cgraph, hvec, all_pts,
 % DEPENDENCIES:
 %
 % fcn_DebugTools_checkInputsToFunctions
+% fcn_AStar_planPath (AStar library, AStar_2026_12_24b or newer)
 %
 %    also, several functions exist to create visibility matrices and fcn_BoundedAStar_generateCostGraph can create cost matrices (cgraph) and heuristic cost vectors (hvec)
 %
@@ -84,6 +86,10 @@ function [cost, route] = fcn_BoundedAStar_Astar3d(vgraph, cgraph, hvec, all_pts,
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Fixed bug B016: the input check refused a phantom goal, whose x, y and t
 %   % are NaN
+% - Plans with the AStar library's fcn_AStar_planPath. The route is now the
+%   % cheapest one also when a leg costs more than the heuristic says, since
+%   % the search no longer stops as soon as it sees the finish. With several
+%   % finishes it goes to the one that costs least
 
 % TO DO:
 % -- fill in to-do items here.
@@ -178,139 +184,24 @@ end
 %
 %See: http://patorjk.com/software/taag/#p=display&f=Big&t=Main
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%§
-    route = [];
-    % set the diagonal to 0 because while points are technically visible from
-    % themselves, A* should not consider them as such else the lowest cost
-    % neighbor of any point is itself
-    vgraph = vgraph - eye(size(vgraph,1));
+    % The points in the order of their IDs: row k of this table is point k
+    pointsTable = sortrows([all_pts; start; finish],4);
+    startID = start(1,4);
+    finishIDs = finish(:,4);
 
-    % init the open set, put the start in the open set
-    num_nodes = size(vgraph,1); % number of nodes in the cost graph
-    open_set = nan(1,num_nodes);
-    open_set(start(4)) = start(4); % only store the ID not the whole point
+    % Plan with the AStar library. It knows the points only by their numbers.
+    % This function checks its inputs itself, so AStar's checks are skipped (-1)
+    [cost, routeIDs] = fcn_AStar_planPath(vgraph, cgraph, hvec, startID, finishIDs, FigNum=-1);
 
-    % make new all pts list including start and end
-    all_pts_plus_start_and_fin = [all_pts; start; finish];
-    all_pts_plus_start_and_fin = sortrows(all_pts_plus_start_and_fin,4);
+    % From point numbers back to rows of points
+    if isempty(routeIDs)
+        route = []; % no finish can be reached; the cost is inf
+    else
+        route = pointsTable(routeIDs,:);
+        route(1,:) = start(1,:);
+        route(end,:) = finish(find(finishIDs==routeIDs(end),1),:);
+    end
 
-    % make cost matrix, g - WARNING h and g must measure the same thing (e.g. the heuristic cannot be time while the actual cost, g, is distance)
-    possible_gs = cgraph; % the cost graph is all the possible g values that can be added to the open set
-    open_set_gs = inf*ones(1,num_nodes); % initialize costs of open set to infinity
-    open_set_gs(start(4)) = possible_gs(start(4),start(4)); % g-value for nodes in open set.  g is the movement cost to
-
-    % make heuristic vector, h - WARNING h and g must measure the same thing (e.g. the heuristic cannot be time while the actual cost, g, is distance)
-    hs = hvec;
-
-   % total cost f, is g for the open set nodes plus the corresponding h
-    open_set_fs = open_set_gs + hs; % f-vlaue for nodes in the open set.
-
-    % Initialize the closed list
-    closed_set = nan(1,num_nodes);
-
-    % Init. array to track the parent (predecessor) of each node
-    % this represents the cheapest way to get to the node and is necessary to
-    % reconstruct the cheapest path
-    parents = nan(1,num_nodes);
-
-    nodes_expanded = 0;
-    nodes_explored = 0;
-    % while the open list is not empty
-    % the condition implies at least one nan
-    flagFoundGoal = false;
-    while ~flagFoundGoal && (sum(isnan(open_set)) > 0)
-        % find the node with the least f on
-        % the open list, call it "q"
-        nodes_expanded = nodes_expanded + 1;
-        [f_of_q, idx_of_q] = min(open_set_fs);
-
-        % no open nodes left: no goal can be reached
-        if isinf(f_of_q)
-            cost = inf;
-            break
-        end
-        q = all_pts_plus_start_and_fin(idx_of_q,:);
-
-        % pop q off the open list
-        open_set_fs(idx_of_q) = inf;
-        open_set(idx_of_q) = NaN;
-
-        % generate q's successors (points reachable from q)
-        qs_row = vgraph(idx_of_q,:);
-        successor_idxs = [];
-        successor_idxs = find(qs_row);
-
-    % the following block of code sorts the successors so they are explored
-    % in ascending cost order.  This is important for the multiple goal
-    % case as if multiple successors are goals, the lowest cost
-    % option may not be selected without this
-        gs_from_q = possible_gs(q(4),:);
-        gs_from_q_to_successors = gs_from_q(successor_idxs);
-        successors_with_gs = [gs_from_q_to_successors' successor_idxs'];
-        successors_with_gs_sorted = sortrows(successors_with_gs);
-        successor_idxs = successors_with_gs_sorted(:,2);
-
-        % for each successor...
-        for i = 1:length(successor_idxs)
-            nodes_explored = nodes_explored + 1;
-            successor = all_pts_plus_start_and_fin(successor_idxs(i),:);
-
-            % check if this successor is the goal, if so we're done
-            if ismember(successor(4), finish(:,4))
-                %% execute code to recover path
-                % total path cost is the cost so far to reach q, plus the cost
-                % from q to this goal (not the heuristic: with several goals,
-                % that belongs to the nearest one)
-                cost = open_set_gs(idx_of_q) + possible_gs(q(4),successor(4));
-
-                % in the multiple finish case, we need to know which finish was selected
-                selected_finish_idx = find(successor(4) == finish(:,4));
-
-                % initialize the route consisting of q and the finish
-                route = [q; finish(selected_finish_idx,:)];
-                cur_pt_idx = q(4);
-
-                % then walk back through the parents array until the start is reached
-                % recall the parent array contains the lowest cost predecessor to each node
-                % at that nodes ID (i.e. parents(5) = 3 implies the best way to reach 5 is through 3,
-                % thus you could then look at parents(3) to find the best way to reach 3 until you have
-                % reached the start and therefore recovered the optimal path)
-                if cur_pt_idx ~= start(4)
-                    while parents(cur_pt_idx) ~= start(4)
-                        % add cur_pt's parent to the path
-                        parent = all_pts_plus_start_and_fin(parents(cur_pt_idx),:);
-                        route = [parent; route];
-                        % set current point to the current point's parent
-                        cur_pt_idx = parents(cur_pt_idx);
-                    end
-
-                    % return the route
-                    route = [start; route];
-                end
-                sprintf('total nodes expanded: \n %0f',nodes_expanded)
-                sprintf('total nodes explored: \n %0f',nodes_explored)
-                flagFoundGoal = true;
-                break % leaves only the for loop; the flag ends the while loop
-            else
-                % if the finish is not a successor of q, find the cost of reaching the successor via q
-                % this is the cost to reach q + the cost from q to successor
-                tentative_cost = open_set_gs(idx_of_q) + possible_gs(q(4),successor(4));%sqrt((successor(1) - q(1)).^2 + ((successor(2) - q(2)).^2));
-                % if this is less than the last recorded cost to reach successor,
-                % update the cost to reach successor, add successor to the open set,
-                % and set successor's parent to q
-
-                if tentative_cost < open_set_gs(successor(4))
-                    parents(successor(4)) = idx_of_q;
-                    open_set_gs(successor(4)) = tentative_cost;
-                    open_set_fs(successor(4)) = tentative_cost + hs(successor(4));
-                    open_set(successor(4)) = successor(4);
-                end % end tentative cost comparison check
-            end % end check if the successor is a goal
-
-        end % end looping through successors
-
-        % having checked all of q's successors, push q on the closed list
-        closed_set(idx_of_q) = idx_of_q;
-    end % end while loop through open set
 %% Plot the results (for debugging)?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   _____       _

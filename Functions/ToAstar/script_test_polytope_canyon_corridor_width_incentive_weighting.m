@@ -28,6 +28,8 @@
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Uses the VGraph library's current function names (fcn_VGraph_)
 % - Leaves the start and finish rows out of the points table, as before
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Calls fcn_BoundedAStar_Astar instead of the deprecated fcn_algorithm_Astar
 
 
 % clear; close all; clc
@@ -104,7 +106,7 @@ for mission_idx = 1:size(start_inits,1)
         cgraph = w*cgraph + (1-w)*inv_corridor_width; % apply relative weighting to get linear combination of distance and width cost
         
         % plan route
-        [init_cost, init_route] = fcn_algorithm_Astar(vgraph, cgraph, hvec, all_pts, start, finish);
+        [init_cost, init_route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
 
         % find route length
         route_x = init_route(:,1);

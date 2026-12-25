@@ -19,6 +19,7 @@
 % - TEST case 20001, which was empty, compares random graphs with MATLAB's own
 %   % shortest path
 % - Added BUG cases 90018 (no route) and 90019 (cost of the last leg)
+% - Added TEST case 20002 (legs that cost more, and several finishes)
 
 
 %% Set up the workspace
@@ -198,6 +199,41 @@ for ith_graph = 1:300
     end
 end
 assert(Nunreachable>10 && Nunreachable<290); % both kinds were tested
+
+%% TEST case: legs that cost more than their length, and several finishes
+fig_num = 20002;
+titleString = sprintf('TEST case: legs that cost more than their length, and several finishes');
+fprintf(1,'Figure %.0f: %s\n',fig_num, titleString);
+
+% As above, but each leg costs 1 to 4 times its length, and there are 1 to 3
+% finishes. The function used to stop as soon as it saw the first finish, which
+% then need not be the cheapest route
+rng(22);
+Npoints = 12;
+for ith_graph = 1:300
+    Nfinishes = randi(3);
+    all_pts = [100*rand(Npoints,2) (1:Npoints)' ones(Npoints,1) zeros(Npoints,1)];
+    points = all_pts(1:end-1-Nfinishes,:);
+    start  = all_pts(end-Nfinishes,:);
+    finish = all_pts(end-Nfinishes+1:end,:);
+    vgraph = double(rand(Npoints)<0.2);
+    vgraph(1:Npoints+1:end) = 1;
+    [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(points, start, finish, 'xy spatial only', -1);
+    cgraph = cgraph.*(1+3*rand(Npoints));
+
+    [cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, points, start, finish, [], -1);
+
+    expectedCost = min(distances(digraph(cgraph.*vgraph), start(3), finish(:,3)));
+    if isinf(expectedCost)
+        assert(isinf(cost) && isempty(route));
+    else
+        assert(abs(cost-expectedCost)<1e-6);
+        assert(isequal(route(1,:),start) && ismember(route(end,:),finish,'rows'));
+        legs = sub2ind(size(cgraph),route(1:end-1,3),route(2:end,3));
+        assert(all(vgraph(legs)==1)); % every leg is allowed
+        assert(abs(sum(cgraph(legs))-cost)<1e-6); % the route costs what is reported
+    end
+end
 
 
 %% Fast Mode Tests

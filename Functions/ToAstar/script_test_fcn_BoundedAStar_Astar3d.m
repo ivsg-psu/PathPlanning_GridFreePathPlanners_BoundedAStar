@@ -11,6 +11,8 @@
 %   % goals, bug B007)
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Added BUG case 90016 (phantom goal, bug B016)
+% - TEST case 20001, which was empty, compares random graphs with several goals
+%   % with MATLAB's own shortest path
 
 %% Set up the workspace
 close all
@@ -127,12 +129,45 @@ assert(isequal(get(gcf,'Number'),fig_num));
 close all;
 fprintf(1,'Figure: 2XXXXXX: TEST mode cases\n');
 
-%% TEST case: This one returns nothing since there is no portion of the path in criteria
+%% TEST case: random graphs with several goals, compared with MATLAB's own shortest path
 fig_num = 20001;
-titleString = sprintf('TEST case: This one returns nothing since there is no portion of the path in criteria');
+titleString = sprintf('TEST case: random graphs with several goals, compared with MATLAB''s own shortest path');
 fprintf(1,'Figure %.0f: %s\n',fig_num, titleString);
-figure(fig_num); clf;
 
+% 300 sets of 12 points in x, y and t, with 1 to 3 goals. In half of them each
+% leg costs 1 to 4 times its length. The function used to stop as soon as it saw
+% a goal, which then need not be the best one
+rng(22);
+Npoints = 12;
+Nunreachable = 0;
+for ith_graph = 1:300
+    Nfinishes = randi(3);
+    all_pts = [100*rand(Npoints,3) (1:Npoints)'];
+    points = all_pts(1:end-1-Nfinishes,:);
+    start  = all_pts(end-Nfinishes,:);
+    finish = all_pts(end-Nfinishes+1:end,:);
+    vgraph = double(rand(Npoints)<0.2); % one-way: 1 at (i,j) means that i sees j
+    vgraph(1:Npoints+1:end) = 1;
+    [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(points, start, finish, 'xyz or xyt', -1);
+    if mod(ith_graph,2)==0
+        cgraph = cgraph.*(1+3*rand(Npoints));
+    end
+
+    [cost, route] = fcn_BoundedAStar_Astar3d(vgraph, cgraph, hvec, points, start, finish, -1);
+
+    expectedCost = min(distances(digraph(cgraph.*vgraph), start(4), finish(:,4)));
+    if isinf(expectedCost)
+        Nunreachable = Nunreachable+1;
+        assert(isinf(cost) && isempty(route));
+    else
+        assert(abs(cost-expectedCost)<1e-6);
+        assert(isequal(route(1,:),start) && ismember(route(end,:),finish,'rows'));
+        legs = sub2ind(size(cgraph),route(1:end-1,4),route(2:end,4));
+        assert(all(vgraph(legs)==1)); % every leg is allowed
+        assert(abs(sum(cgraph(legs))-cost)<1e-6); % the route costs what is reported
+    end
+end
+assert(Nunreachable>5 && Nunreachable<295); % both kinds were tested
 
 
 %% Fast Mode Tests
