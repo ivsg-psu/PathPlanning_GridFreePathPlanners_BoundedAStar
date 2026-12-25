@@ -26,7 +26,7 @@
 
 ## Commands
 Claude has run these only in scratch copies. Before any MATLAB run: skill `matlab-from-claude`.
-- Demo: `script_demo_BoundedAStar`, from the repo root. It first installs the libraries (it may download them), sets the paths, then runs the 2D and 3D A\* demos. (run from a fresh copy, with its installer, 2026-12-23: 41 s, 326.9 MB of libraries)
+- Demo: `script_demo_BoundedAStar`, from the repo root. It first installs the libraries (it may download them), sets the paths, then runs the 2D and 3D A\* demos. (run from a fresh copy, with its installer, 2026-12-24: 64 s, 310.8 MB of libraries)
 - Full test suite: `script_test_all_functions`, from the repo root, after the demo has set the paths. It tests only the files directly in `Functions/`, not its subfolders, and writes `script_test_fcn_BoundedAStar_all_stdout.txt`. (`Functions/script_test_all_functions.m` lines 31–32 and 134, read)
 - Rebuild or batch command: none found. (file listing of the repo, 2026-12-22)
 
@@ -42,7 +42,7 @@ Claude has run these only in scratch copies. Before any MATLAB run: skill `matla
 - `Utilities_gif/`, `Utilities_streamcolor/`, `Utilities_TriangleRayIntersection/`: outside code with its own licenses, kept in the repo. (the `license.txt` in each)
 
 ## Single sources ("one list in one place")
-- Libraries to install: `script_demo_BoundedAStar.m` lines 651–672, no EDIT HERE block. `script_demo_BoundaryXp.m` lines 86–107 holds a second copy of the list. (both read)
+- Libraries to install: `script_demo_BoundedAStar.m` lines 750–775, no EDIT HERE block. `script_demo_BoundaryXp.m` lines 86–107 holds a second copy of the list. (both read)
 - Planner modes (`legacy`, `through at vertices`, `through or around`, `straight through`): `Functions/fcn_BoundedAStar_AStarBounded.m` lines 187, 310, 370 and 445. The README's four modes match the code. (read)   <!-- Other files point to the list instead of copying it (example: "what never goes to the student repo: README.md, 'What stays in this repo'"). -->
 
 ## Conventions for this repo
@@ -53,7 +53,8 @@ Claude has run these only in scratch copies. Before any MATLAB run: skill `matla
 
 ## Related repos
 - Change requests to any repo go to the shared folder `%USERPROFILE%\Desktop\Claude\Requests\<that repo>\`, never into that repo (skill `change-requests`, KIT-D052).   <!-- kit line: update_repo_kit.ps1 keeps it current -->
-- The demo installs the five repos below, plus DebugTools, which its installer always adds. (`script_demo_BoundedAStar.m` lines 648–672) Folders on each PC: `CLAUDE.local.md`, waiting on Sean (Q008).
+- The demo installs the six repos below, plus DebugTools, which its installer always adds. (`script_demo_BoundedAStar.m` lines 750–775) Folders on each PC: `CLAUDE.local.md`, waiting on Sean (Q008).
+- `PathPlanning_GridFreePathPlanners_AStar`: the A\* search and the cost graph; `fcn_BoundedAStar_Astar`, `..._Astar3d` and `..._generateCostGraph` call it. (`fcn_AStar_` calls in `Functions/ToAstar/`; W022)
 - `PathPlanning_GridFreePathPlanners_VGraph`: visibility graphs; the planner calls it directly. (`fcn_VGraph_` calls in `Functions/fcn_BoundedAStar_AStarBounded.m` lines 244–312)
 - `PathPlanning_MapTools_MapGenClassLibrary`: obstacle maps. (demo script revision history, 2025_07_28 and 2025_11_06)
 - `PathPlanning_PathTools_PathClassLibrary`: path tools, used by the replanning scripts. (`fcn_Path_` calls in `Functions/ToAstar/`)
@@ -67,7 +68,7 @@ Claude has run these only in scratch copies. Before any MATLAB run: skill `matla
 - Dilation: growing the obstacles, to test how a path holds up when corridors narrow. (README.md lines 13 and 44)
 - Medial axis: the Voronoi diagram's edges, used as a graph of corridors. (README_MEDIALAXIS.md lines 8 and 15)
 - Timespace: x, y and time as three axes, for moving obstacles. (README3D.md; `Documents/steve_harnett_carry_over.md`, chapter 6)
-- Phantom goal: one added point joined to every real goal at zero cost, so many goals become one. (README3D.md lines 171–175)
+- Phantom goal: one added point joined to every real goal at zero cost, so many goals become one. Not needed by `fcn_BoundedAStar_Astar3d` since 2026-12-24. (README3D.md lines 171–175)
 
 ## Gotchas
 (Found by reading, 2026-12-22; none tested by running.)
@@ -76,6 +77,7 @@ Claude has run these only in scratch copies. Before any MATLAB run: skill `matla
 - W002: the BoundaryXP functions now live in their own repo (Sean, D009). They were removed here in commit 0240cdc, but its demo and README remain, and `script_demo_BoundaryXp.m` still lists the removed folder `Functions_CostCalculation`. (`git show --stat`; file listing)
 - The test suite silently skips a test whose name does not match its function exactly, capitals included. (`Functions/script_test_all_functions.m` line 381; it happened, W003)
 - B001: correct planner routes need VGraph_v2026_12_23 or newer; with older releases, routes go straight through obstacles. (tested 2026-12-23)
+- `fcn_BoundedAStar_Astar` and `..._Astar3d` give the cheapest route only if the heuristic is never above the real cost still to go: when `cgraph` is scaled, scale `hvec` too. (B021, run 2026-12-24)
 - The points table given to the planner must not hold the start and finish rows (obstacle ID -1). (header of `Functions/fcn_BoundedAStar_AStarBounded.m` line 20; B001)
 - Running things changes tracked files (D005): the installer overwrites its own copy in `Installer/`; the test suite adds its log to `script_test_fcn_BoundedAStar_all_stdout.txt`; `script_animate_dilation_replan` and `script_test_polytope_canyon_replan_with_dilation` save figures and folders into the current folder; the timespace animation can replace a `timespace_animation.gif`. Search a script for such calls before running it. (`Installer/fcn_DebugTools_autoInstallRepos.m` line 430; `Functions/script_test_all_functions.m` line 32; each script, read)
 - W003: the test suite's "1 m-file in root folder" check should fail: there are two demo scripts. (same file, line 61)

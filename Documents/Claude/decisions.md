@@ -84,3 +84,9 @@ Affects: W003, G2.
 The 15 deprecated functions that no current code calls since 14:56 join `Archive/`, off the path, under the terms of D009: Sean reviews each one, and nothing is deleted before that.
 Why: not stated.
 Affects: W004, Archive/README.md.
+
+## D012 · 2026-12-24 21:23 ET · Sean Brennan (sbrennan@psu.edu)
+"(B) but make sure to use latest AStar release"  ← Q030
+W021, then W022, without stopping between them, including the download of AStar's release into the scratch copy. The latest release was AStar_2026_12_24c.
+Why: not stated.
+Affects: W021, W022, the move plan's step 3, the demo's library list.

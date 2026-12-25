@@ -1,5 +1,5 @@
 # Work queue: BoundedAStar   (updated 2026-12-24)
-Next IDs: Q030 · S001 · W023 · D012 · T001 · B021 · L002 · R001
+Next IDs: Q032 · S001 · W024 · D013 · T001 · B022 · L002 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -14,42 +14,26 @@ Next IDs: Q030 · S001 · W023 · D012 · T001 · B021 · L002 · R001
 - **VGraph** (draft): the separate repo that now holds the 2D visibility graph functions.
 
 ## Priorities
-*As of: 2026-12-24 20:37*
+*As of: 2026-12-24 22:41*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
-### #1 The medial-axis planner and the 2D scripts use the repaired 2D planner
-*Found while repairing B018 and B019. Their deprecated copy, `fcn_algorithm_Astar`, has the same two faults in its code (read, not run), and nearly all callers still use the copy: three functions, 12 scripts and one app. The repaired planner is on main. The rank is Claude's proposal.*
+### #1 The corridor-width scripts find the route they ask for
+*Found while checking the new A\* planner (bug B021). Three research scripts weigh distance against corridor width, but tell the planner a remaining cost that is too high, so it stops at a route that is not the cheapest. The deprecated planner did the same. The rank is Claude's proposal.*
 - **Status:** Now
 - **Goal:** G2
-- **What:** In three medial-axis functions and the scripts that call `fcn_algorithm_Astar`, call `fcn_BoundedAStar_Astar`. The function map names every caller. The app `app_gui_cost_function_tuning_front_end.mlapp` calls it too, and can only be changed in MATLAB's App Designer.
-- **Why:** On a map without a route these never end, and where the cost graph holds more than distance (such as corridor width) the reported cost can be wrong.
-- **How:** The current function takes one more input (the obstacles, for its plot) and checks for points with 5 columns. Old and new are compared side by side, as for the 3D planner. Costs may change where the old ones were wrong.
-- **Then:** Only the app still calls the deprecated copy. The move to AStar's planner (the next card) then needs a change in one function instead of in every caller.
+- **What:** One line in `script_test_polytope_canyon_corridor_width_incentive_weighting`, `script_animate_dilation_replan` and `script_test_polytope_canyon_replan_with_dilation`: weigh the heuristic as the cost graph is weighed (`hvec = w*hvec;`).
+- **Why:** With the present line, a route costs up to 1.8 times the cheapest one. The routes and figures of these scripts belong to the corridor-width study (README.md), so a repair changes its results.
+- **How:** Tried in a scratch copy: with the line, all 85 routes of the first and the third script are the cheapest (the second was not tried). The change is made here only on Sean's answer to Q031.
+- **Then:** Claude runs the three scripts again and lists which routes changed.
 - **Next by:** Sean
-- **Next:** Say go.
-- **Sean's part:** Light: one go
-- **Duration:** Claude 20 min (estimate)
+- **Next:** Answer Q031.
+- **Sean's part:** Light: one choice
+- **Duration:** Claude 10 min (estimate)
 - **Can start:** now
-- **As of:** 2026-12-24 20:37
-- **ID:** W021
+- **As of:** 2026-12-24 22:41
+- **ID:** W023
 
-### #2 The A* functions here call AStar's released planner
-*AStar reports (request REQ_AStar_W006, 2026-12-24) that its release AStar_2026_12_24b holds two functions that replace four here, and that Sean chose their design. It is step 3 of the move plan. AStar says itself that this is information, not a go-ahead. Nothing of it has been checked here.*
-- **Status:** Now
-- **Goal:** request from AStar; also G3 (draft)
-- **What:** The old names `fcn_BoundedAStar_Astar`, `..._Astar3d` and `..._generateCostGraph` stay, but call `fcn_AStar_planPath` and `fcn_AStar_generateCostGraph` inside. `..._createPhantomGoal` is no longer needed, since the new planner takes several goals at once.
-- **Why:** One home for the A* code. The planners here stop at the first goal they see, so with several goals the route may not be the cheapest; AStar reports that its planner finds a cheaper one in 182 of 1,000 random cases with three goals, and a dearer one in none.
-- **How:** Install AStar's release in a scratch copy, compare old and new on the same graphs and scripts, then change the insides of the functions here. The new planner gives point numbers, not table rows, and plots no obstacles, so the functions here must translate both. The demo's installer gets one more library.
-- **Then:** Done in the receipt for AStar. Costs and routes may change with several goals.
-- **Next by:** Sean
-- **Next:** Say go, which includes downloading AStar's release from GitHub into the scratch copy.
-- **Sean's part:** Light: one go
-- **Duration:** Claude 45 min (estimate)
-- **Can start:** now; better after the card above
-- **As of:** 2026-12-24 20:37
-- **ID:** W022
-
-### #3 Sean has a plan for moving the supporting functions to the repos of their methods
+### #2 Sean has a plan for moving the supporting functions to the repos of their methods
 *The Kit asked for this plan. Sean answered its questions on 2026-12-23, and the functions are sorted into staging folders in this repo. Nothing has moved to another repo.*
 - **Status:** Now
 - **Goal:** request from _Kit; also G3 (draft)
@@ -65,7 +49,7 @@ Next IDs: Q030 · S001 · W023 · D012 · T001 · B021 · L002 · R001
 - **As of:** 2026-12-23 21:45
 - **ID:** W004
 
-### #4 Nothing left over from BoundaryXP is here by accident
+### #3 Nothing left over from BoundaryXP is here by accident
 *BoundaryXP lives in its own repo (Sean, 2026-12-23). Claude has listed what is left of it here; nothing is removed.*
 - **Status:** Now
 - **Goal:** G3 (draft)
@@ -81,7 +65,7 @@ Next IDs: Q030 · S001 · W023 · D012 · T001 · B021 · L002 · R001
 - **As of:** 2026-12-23 21:45
 - **ID:** W002
 
-### #5 The test suite runs every test it should, and its root-folder check passes
+### #4 The test suite runs every test it should, and its root-folder check passes
 *The suite finds a test for all six functions directly in `Functions/` since the last one got its full name back (Sean, D010), and that test checks results now (it found B017). The whole suite ran on 2026-12-24: 86 sections pass, none fail. One check is left.*
 - **Status:** Blocked
 - **Goal:** G2
@@ -98,7 +82,7 @@ Next IDs: Q030 · S001 · W023 · D012 · T001 · B021 · L002 · R001
 - **As of:** 2026-12-24 14:42
 - **ID:** W003
 
-### #6 MapGen repairs three small faults that stop scripts here
+### #5 MapGen repairs three small faults that stop scripts here
 *Found while repairing the exploratory scripts. The request went to MapGen on 2026-12-23; there is no receipt yet.*
 - **Status:** Blocked
 - **Goal:** G2
@@ -115,7 +99,7 @@ Next IDs: Q030 · S001 · W023 · D012 · T001 · B021 · L002 · R001
 - **As of:** 2026-12-23 21:45
 - **ID:** W014
 
-### #7 The last exploratory scripts run, or are retired
+### #6 The last exploratory scripts run, or are retired
 *Claude tried the scripts that were not on Sean's list of 2026-12-23. The two potential-field scripts have run since the repair of B015, and the one that starts inside an obstacle since it uses the current planner; the others are unchanged.*
 - **Status:** Someday
 - **Goal:** G2
@@ -135,6 +119,7 @@ Next IDs: Q030 · S001 · W023 · D012 · T001 · B021 · L002 · R001
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
+- **Q031** May Claude repair the heuristic in the three corridor-width scripts (W023, B021)? (A) Yes: their routes become the cheapest for the weights, and differ from earlier results. (B) No: leave them, and note the fault in each script's header. (C) Leave them until the corridor-width study is finished or its authors are asked.
 - **Q006** Where does Sean back up `LargeData/`? The folder does not exist yet, so this can wait until it does.
 - **Q008** Which related repos may Claude read on this PC, and at which full paths? Candidates: MapGenClassLibrary, PathClassLibrary, PlotRoad, GeomClassLibrary, DebugTools. Goes in CLAUDE.local.md. Not needed so far: the installed releases in the scratch copy were enough.
 
@@ -148,7 +133,8 @@ Next IDs: Q030 · S001 · W023 · D012 · T001 · B021 · L002 · R001
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
-- None. (B001 to B020 are closed; see Item notes.)
+- **B021 Three corridor-width scripts can miss the cheapest route.** Found 2026-12-24, while checking W022. **Repro:** `script_test_polytope_canyon_corridor_width_incentive_weighting`, first mission, first weight. **Expected:** cost 5.82 (MATLAB's own shortest path). **Actual:** 10.33, with the old planner and the new one. **Cause:** the cost graph is multiplied by the weight `w`, the heuristic is not, so it is above the real cost still to go, and A\* may then stop too early. **Fix:** `hvec = w*hvec;`, tried in a scratch copy only (`scratch\claudeRun_w022Scaled.m`); waits for Q031.
+- (B001 to B020 are closed; see Item notes.)
 
 ## Rules learned (to place into the kit)
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
@@ -156,6 +142,18 @@ Next IDs: Q030 · S001 · W023 · D012 · T001 · B021 · L002 · R001
 
 ## Item notes
 *Longer records of cards, by ID, when a card would grow too long.*
+
+### W021 and W022: the A\* functions call AStar's library, 2026-12-24
+AStar's latest release that evening was AStar_2026_12_24c, one newer than its request names; all checks used it. "Best" is MATLAB's own shortest path (`distances`).
+- **W021, 15 files** (3 medial-axis functions, 12 scripts): every route is the same as with the deprecated planner. Its costs were wrong wherever the heuristic was zero, as on the whole medial axis (B019), and are right now. (`scratch\claudeRun_w021CompareA.m` to `C.m`)
+- **Random graphs:** 900 cost graphs, all identical. 6,000 planning problems, in 2D and 3D: the new functions give the best cost in all, the old ones in 5,794 (they miss with several finishes, or with legs that cost more than their length). (`claudeRun_w022Random.m`)
+- **3D scripts, on 4 obstacles, and the 3D demo:** same cost everywhere; one route differs, with the same cost (a tie). (`claudeRun_w022CompareD.m`)
+- **Medial axis:** all routes are the best now. 8 of the 35 checked changed: 6 of 11 in `script_test_voronoi_planning` (up to 12 percent cheaper) and 2 in `script_test_voronoi_planning_alt_paths_from_node`. (`claudeRun_w022CompareB.m`)
+- **2D scripts:** no route changed. Where the weights are used, the route is often not the best, before and after: B021. There the old cost also held the start point's own entry in the cost graph (9010 instead of 10); no script uses that number. (`claudeRun_w022CompareA.m`, `E.m`)
+- **`script_test_polytope_canyon` and `..._canyon_replan`** add reachability to the heuristic on purpose, so a route there need not be the cheapest either; not a fault, not changed.
+- **Tests:** 37 scripts, 416 sections pass, none fail (the animation test is left out). Two new cases fail with the old functions. The whole demo ran from a fresh copy with its installer: 64 s, 310.8 MB of libraries.
+- **Stop with an error, before and after:** `script_test_polytope_canyon_replan` when its loops are shortened as here, `script_test_voronoi_planning_alt_paths_local` (W016), and `script_test_alternate_path_generation`, in a MapGen call ("Buffer distance argument must be ... finite"), which was not on any list before. (`claudeRun_w022OldStops.m`)
+- **Left:** the app `app_gui_cost_function_tuning_front_end.mlapp` still calls the deprecated copy; it can only be changed in App Designer. `script_demo_BoundaryXp.m` has its own library list and was not given AStar (W002).
 
 ### B014 to B020: closed 2026-12-24, merged as d2a6c0e (MRG5)
 *Written before the merge: "waits for the merge" below is over.*
@@ -240,6 +238,8 @@ The sections that did not pass, and why, are in this file's version of commit c1
 **The whole suite again, 2026-12-24 14:28** (`scratch\claudeRun_w003FullSuite.m`, in a snapshot, R2025b Update 7): 6 test scripts, 72 sections, 72 pass; at about 14:39, with the new cases, 86 of 86. Its own checks: "1 m-file in root folder" FAILED (2 found, W002), the others pass. It also warns that `polytopeCalculateDualPerimeters` and `polytopePointGapLocation` do not read this repo's own debug flags (`MATLABFLAG_BOUNDEDASTAR_…`); seen, not changed.
 
 ## Finished (newest first)
+- 2026-12-24 W022 `Astar`, `Astar3d` and `generateCostGraph` call AStar's library inside; the demo installs it (AStar's request REQ_AStar_W006). Commit 1245e9f on branch claude/2026-12-24-astar-release, not merged yet.
+- 2026-12-24 W021 Three medial-axis functions and 12 scripts call the current 2D planner. Same branch.
 - 2026-12-24 MRG5 merged as d2a6c0e, with W017, W018, W019 and W020 below, the skipped test's full name and first known answers (part of W003), and 15 more old functions in `Archive/`.
 - 2026-12-24 W020 AStar's request REQ_AStar_W014: three faults in the 2D A* functions repaired (B018 to B020). Its fourth point, stopping at the first goal seen, goes with W022.
 - 2026-12-24 W019 Six 3D scripts call the current 3D planner (B015, B016).
