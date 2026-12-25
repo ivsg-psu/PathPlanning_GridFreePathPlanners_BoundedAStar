@@ -50,7 +50,7 @@ function [flagsIsReachable, numSteps, rgraphTotal] = fcn_BoundedAStar_checkReach
 %
 % EXAMPLES:
 %
-% See the script: script_test_3d_polytope_multiple
+% See the script: script_study_3d_polytope_multiple
 % for a full test suite.
 %
 % This function was written on summer 2023 by Steve Harnett

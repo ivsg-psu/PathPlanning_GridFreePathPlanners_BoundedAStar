@@ -48,7 +48,7 @@ figure(fig_num); clf;
 % vertices at the same time are never joined. TEST case 20001 checks every edge.
 
 % NOTE: basic structure of this demo lifted from
-% script_test_3d_polytope_multiple
+% script_study_3d_polytope_multiple
 
 % Create polytope field
 polytopes = fcn_MapGen_generatePolysFromSeedGeneratorNames('haltonset', [1 25],[], ([100 100]), (-1));

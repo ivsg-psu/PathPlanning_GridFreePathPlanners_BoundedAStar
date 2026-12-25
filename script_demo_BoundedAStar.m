@@ -685,7 +685,7 @@
 %   % * Removed the folder Functions_CostCalculation from the path list. It
 %   %   % was deleted on 2026_06_23, and the demo stopped with an error
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - In script_Path_Planning_testing
+% - In script_study_Path_Planning_testing
 %   % * Fixed the inputs of fcn_VGraph_clearAndBlockedPoints: a -1 turned
 %   %   % concave mode on by mistake. The results did not change
 % - In fcn_BoundedAStar_Astar3d
@@ -693,7 +693,7 @@
 % - Six 3D scripts in Functions/ToVisibility3D call fcn_BoundedAStar_Astar3d
 %   % instead of the deprecated fcn_algorithm_Astar3d, which could report the
 %   % cost of another goal than the one reached (bug B015)
-%   % * script_test_potential_field_hybrid and its small version run again
+%   % * script_study_potential_field_hybrid and its small version run again
 % - Gave script_test_fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath its
 %   % full name again (65 characters), so that script_test_all_functions finds
 %   % it, and added cases with known answers (it only plotted before)
@@ -703,11 +703,11 @@
 %   %   % (bug B017)
 % - Four scripts no longer call the deprecated
 %   % fcn_algorithm_setup_bound_Astar_for_tiled_polytopes
-%   % * script_Path_Planning_testing
-%   % * script_test_concave_visibility_and_planning
-%   % * script_basic_map_gen_and_path_planning_starting_in_obstacle, which runs
+%   % * script_study_Path_Planning_testing
+%   % * script_study_concave_visibility_and_planning
+%   % * script_study_basic_map_gen_and_path_planning_starting_in_obstacle, which runs
 %   %   % again
-%   % * script_planning_performed_on_drawn_map (not run: it needs a script that
+%   % * script_study_planning_performed_on_drawn_map (not run: it needs a script that
 %   %   % does not exist)
 % - Moved 15 more deprecated functions to Archive, which is off the path. No
 %   % current code calls them; Archive/README.md lists what replaced each
@@ -726,9 +726,9 @@
 %   %   % corridor widths, and with several finishes: they are the cheapest now
 % - Three corridor-width scripts weigh the heuristic like the cost (bug B021).
 %   % Their routes differ from earlier results, and are the cheapest now
-%   % * script_test_polytope_canyon_corridor_width_incentive_weighting
-%   % * script_test_polytope_canyon_replan_with_dilation
-%   % * script_animate_dilation_replan
+%   % * script_study_polytope_canyon_corridor_width_incentive_weighting
+%   % * script_study_polytope_canyon_replan_with_dilation
+%   % * script_study_animate_dilation_replan
 % - In this demo script
 %   % * Moved to the IVSG template's setup: settings in the EDIT HERE sections,
 %   %   % and the bootstrap block at the end of the file
@@ -756,11 +756,11 @@
 %    fcn_BoundedAStar_polytopesGenerateAllPtsTable
 % 2025_11_01 - Sean Brennan
 % -- Need to move following into MECC2025 scripts:
-%    % * script_animate_dilation_replan (core function)
-%    % * script_test_alternate_path_generation
-%    % * script_test_polytope_canyon_corridor_width_incentive_weighting
-%    % * script_test_polytope_canyon_replan
-%    % * script_test_polytope_canyon_replan_with_dilation
+%    % * script_study_animate_dilation_replan (core function)
+%    % * script_study_alternate_path_generation
+%    % * script_study_polytope_canyon_corridor_width_incentive_weighting
+%    % * script_study_polytope_canyon_replan
+%    % * script_study_polytope_canyon_replan_with_dilation
 % - Can deprecate fcn_BoundedAStar_calculatePointsOnLines with Path library?
 % - Need to rewrite fcn_BoundedAStar_planPathThroughPolytopes
 
@@ -798,7 +798,7 @@ repoSettings.ExpectedRelease = '2025b';
 
 % Folders of this repo to add to the MATLAB path
 % (the last three hold outside code with its own licenses)
-repoSettings.ProjectFolders = {'Functions','Data','Test_Fixtures', ...
+repoSettings.ProjectFolders = {'Functions','Studies','Data','Test_Fixtures', ...
 	'Utilities_gif','Utilities_TriangleRayIntersection','Utilities_streamcolor'};
 
 % Class repos only: set to true to create the Submissions and StudentWork

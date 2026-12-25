@@ -65,7 +65,7 @@ function vgraph = fcn_Visibility_3dGraphGlobal(verts, start, finish, all_surfels
 %
 % EXAMPLES:
 %
-% See the script: script_test_3d_polytope_multiple,
+% See the script: script_study_3d_polytope_multiple,
 % script_test_fcn_Visibility_3dGraphGlobal
 % for a full test suite.
 %

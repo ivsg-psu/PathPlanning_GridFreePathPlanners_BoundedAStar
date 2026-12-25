@@ -2,7 +2,7 @@ function [route_full, route_length, route_choke] = fcn_MedialAxis_plannerWrapper
 % fcn_MedialAxis_plannerWrapper
 %
 % This function wraps the basic call stack to perform planning in the medial axis graph.
-% The functions called herein are called individually in script_test_voronoi_planning.m
+% The functions called herein are called individually in script_study_voronoi_planning.m
 %
 % FORMAT:
 %
@@ -55,8 +55,8 @@ function [route_full, route_length, route_choke] = fcn_MedialAxis_plannerWrapper
 %
 % EXAMPLES:
 %
-% See the script: script_test_voronoi_planning_interface for an example of the script in use.
-%        script_test_voronoi_planning - shows the functions wrapped by fcn_MedialAxis_plannerWrapper in use independently
+% See the script: script_study_voronoi_planning_interface for an example of the script in use.
+%        script_study_voronoi_planning - shows the functions wrapped by fcn_MedialAxis_plannerWrapper in use independently
 % See ../Documentation/medial_axis_planning.pptx for a flow chart of the medial axis/voronoi planning stack
 %
 % This function was written Nov 2024 by Steve Harnett

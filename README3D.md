@@ -246,7 +246,7 @@ This script sets up a timespace map consisting of a two point moving wall in bet
 <figcaption>Route around a two point moving wall shown in 2D space as an animation.</figcaption>
 </pre>
 
-#### script_test_3d_polytope
+#### script_study_3d_polytope
 
 This script sets up a timespace map consisting of a three point moving polytope in between the start and the goal.  It runs the planner on this map and plots the results.
 
@@ -260,7 +260,7 @@ This script sets up a timespace map consisting of a three point moving polytope 
 <figcaption>Route around a three point moving polytope shown in 2D space as an animation.</figcaption>
 </pre>
 
-#### script_test_3d_polytope_multiple
+#### script_study_3d_polytope_multiple
 
 This script sets up a timespace map consisting of a many moving polytopes with random bounded velocities in between the start and the goal.  It runs the planner on this map and plots the results.
 
@@ -274,7 +274,7 @@ This script sets up a timespace map consisting of a many moving polytopes with r
 <figcaption>Route through dynamic polytope field shown in 2D space as an animation.</figcaption>
 </pre>
 
-#### script_test_polytope_canyon
+#### script_study_polytope_canyon
 
 
 This script sets up a timespace map consisting of a polytope field with a canyon-like bottle neck in the middle representing the obvious path between the start and the goal.  It runs the planner on this map and plots the results.  This map is useful for highlighting what happens if visibility and reachability are prioritized in the cost function as the chokepoint will be avoided.

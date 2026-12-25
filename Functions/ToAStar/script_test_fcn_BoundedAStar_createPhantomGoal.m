@@ -54,7 +54,7 @@ time_space_polytopes = fcn_BoundedAStar_makeFacetsFromVerts(time_space_polytopes
 all_surfels = fcn_BoundedAStar_makeTriangularSurfelsFromFacets(time_space_polytopes);
 
 % Example updated from script originally in
-% script_test_3d_polytope_multiple
+% script_study_3d_polytope_multiple
 
 number_of_time_samples = 10;
 times1 = nan(1,number_of_time_samples);

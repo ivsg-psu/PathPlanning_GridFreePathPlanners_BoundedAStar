@@ -60,7 +60,7 @@ function [vgraph, cgraph, hvec, finish, all_pts] = fcn_BoundedAStar_createPhanto
 %
 % EXAMPLES:
 %
-% See the script: script_test_3d_polytope_multiple
+% See the script: script_study_3d_polytope_multiple
 % for a test that can be run by flagging on "do_phantom".
 %
 % This function was written on spring 2023 by Steve Harnett

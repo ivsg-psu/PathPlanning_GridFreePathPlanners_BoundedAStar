@@ -58,8 +58,8 @@ function [adjacency_matrix, triangle_chains, nodes] = fcn_MedialAxis_removeDeadE
 %
 % EXAMPLES:
 %
-% See the script: script_test_voronoi_planning* for examples of the script in use (it's wrapped by fcn_MedialAxis_pruneGraph).
-%        script_test_voronoi_planning - basic example of medial axis planning
+% See the script: script_study_voronoi_planning* for examples of the script in use (it's wrapped by fcn_MedialAxis_pruneGraph).
+%        script_study_voronoi_planning - basic example of medial axis planning
 %        ||_alt_paths - example of generating several paths from the start to the finish using different corridors
 %        ||_alt_paths_from_node - example of generating several paths from an arbitrary node to the finish using different corridors
 %        ||_alt_paths_local - example of generating several paths from an each node along the initial route to the finish.  This

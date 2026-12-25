@@ -36,7 +36,7 @@ function [obs_around, obs_through] = ...
 % EXAMPLES:
 %
 % For additional examples, see:
-% script_planning_performed_at_multiple_costs.m 
+% script_study_planning_performed_at_multiple_costs.m 
 % and script_test_fcn_BoundedAStar_countObstaclesInPath.m
 %
 % This function was written in 2022_05 by Steve Harentt

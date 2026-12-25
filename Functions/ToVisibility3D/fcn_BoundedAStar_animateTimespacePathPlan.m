@@ -44,7 +44,7 @@ function fcn_BoundedAStar_animateTimespacePathPlan(start, finish, time_space_pol
 %
 % EXAMPLES:
 %
-% See the script: script_test_3d* files for examples of function calls. See
+% See the script: script_study_3d* files for examples of function calls. See
 % script_test_fcn_BoundedAStar_animateTimespacePathPlan for more use cases.
 % Example outputs are shown in the README for this repo
 %

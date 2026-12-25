@@ -46,7 +46,7 @@ fprintf(1,'Figure %.0f: %s\n',fig_num, titleString);
 figure(fig_num); clf;
 
 % NOTE: basic structure of this demo lifted from
-% script_test_3d_polytope_multiple
+% script_study_3d_polytope_multiple
 
 % Create polytope field
 polytopes = fcn_MapGen_generatePolysFromSeedGeneratorNames('haltonset', [1 25],[], ([100 100]), (-1));

@@ -52,7 +52,7 @@ function [cost,distance_in_polys,distance_outside_polys,num_polys_traversed] = .
 %
 % EXAMPLES:
 %
-% For additional examples, see: script_planning_performed_at_multiple_costs.m
+% For additional examples, see: script_study_planning_performed_at_multiple_costs.m
 %
 % This function was written in 2022_05 by Steve Harentt
 % Questions or comments? sjh6473@psu.edu
