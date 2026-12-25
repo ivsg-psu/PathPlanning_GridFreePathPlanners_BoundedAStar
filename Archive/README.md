@@ -1,23 +1,23 @@
 # Archive: old functions waiting for review
 
-These 51 functions were in `Functions/`, nearly all in `Functions/DEPRECATED/`: 23 moved on 2026-12-23, 15 on 2026-12-24 (second table), and 13 more that night (third table). No current code in this repo calls them. They are kept here, off MATLAB's path, until Sean has reviewed each one (Q017, 2026-12-23). Nothing here is deleted before that. Their old tests are beside them.
+These 51 functions were in `Functions/`, nearly all in `Functions/DEPRECATED/`: 23 moved on 2026-12-23, 15 on 2026-12-24 (second table), and 13 more that night (third table). No current code in this repo calls them. They are kept here, off MATLAB's path. **Reviewed by Sean on 2026-12-25 (Q049):** they stay until the next release of BoundedAStar; Claude then asks Sean once before removing them. Their old tests are beside them.
 
-The "Replaced by" column comes from the names and the deprecation messages; it was not tested.
+The "Replaced by" column comes from the names and the deprecation messages; it was not tested. Every replacement named `fcn_VGraph_` or `fcn_MapGen_` exists in the releases installed on 2026-12-25.
 
 | Function | Replaced by | Sean's review |
 |---|---|---|
 | `fcn_BoundedAStar_Astar3dOLD` | `fcn_BoundedAStar_Astar3d` | |
 | `fcn_BoundedAStar_AstarOLD` | `fcn_BoundedAStar_Astar` | |
-| `fcn_BoundedAStar_convertPolytopetoDedupedPoints` | not known | |
+| `fcn_BoundedAStar_convertPolytopetoDedupedPoints` | `fcn_VGraph_convertPolytopetoDedupedPoints` | |
 | `fcn_BoundedAStar_generateDilationRobustnessMatrix` | `fcn_VGraph_generateDilationRobustnessMatrix` | |
 | `fcn_BoundedAStar_loadTestMap` | `fcn_MapGen_loadTestMap` | |
 | `fcn_BoundedAStar_plotPolytopes` | `fcn_MapGen_plotPolytopes` | |
 | `fcn_BoundedAStar_polytopeEditingShrinkEvenly` | `fcn_MapGen_polytopesShrinkEvenly` | |
 | `fcn_BoundedAStar_polytopesGenerateAllPtsTable` | `fcn_VGraph_polytopesGenerateAllPtsTable` (which adds the start and finish rows) | |
-| `fcn_Map_Generation_map_name_to_map` | not known | |
+| `fcn_Map_Generation_map_name_to_map` | `fcn_MapGen_generatePolysFromName` | |
 | `fcn_algorithm_greedy_planner` | `fcn_Greedy_greedyPlanner` (Greedy repo; other inputs) | |
-| `fcn_convert_polytope_struct_to_deduped_points` | `fcn_BoundedAStar_convertPolytopetoDedupedPoints` (also here) | |
-| `fcn_find_edge_weights` | not known | |
+| `fcn_convert_polytope_struct_to_deduped_points` | `fcn_VGraph_convertPolytopetoDedupedPoints` | |
+| `fcn_find_edge_weights` | `fcn_VGraph_findEdgeWeights` | |
 | `fcn_general_calculation_euclidean_point_to_point_distance` | MATLAB: `sum((a-b).^2,2).^0.5` | |
 | `fcn_polytope_calculation_centroid_and_area` | `fcn_MapGen_polytopeCentroidAndArea` | |
 | `fcn_polytope_editing_remove_edge_polytopes` | `fcn_MapGen_polytopesDeleteByAABB` (a guess) | |
@@ -27,8 +27,8 @@ The "Replaced by" column comes from the names and the deprecation messages; it w
 | `fcn_polytopes_generate_all_pts_table` | `fcn_VGraph_polytopesGenerateAllPtsTable` | |
 | `fcn_util_load_test_map` | `fcn_MapGen_loadTestMap` | |
 | `fcn_visibility_graph_3d_add_points` | `fcn_Visibility_3dGraphAddPoints` | |
-| `fcn_visibility_graph_add_obstacle` | not known (perhaps in VGraph) | |
-| `fcn_visibility_graph_remove_obstacle` | not known (perhaps in VGraph) | |
+| `fcn_visibility_graph_add_obstacle` | `fcn_VGraph_addObstacle` | |
+| `fcn_visibility_graph_remove_obstacle` | `fcn_VGraph_removeObstacle` | |
 
 The old test `script_test_fcn_algorithm_Astar.m` (here too) calls one of these (`fcn_general_calculation_euclidean_point_to_point_distance`), so it no longer runs with the normal path.
 
@@ -81,3 +81,18 @@ With them came the two scripts of `Functions/OLD_code/` and three old tests. Six
 ## BoundaryXP: moved on 2026-12-25
 
 BoundaryXP has a repo of its own (Sean, D009). The 27 files left of it here are in `BoundaryXP/` (Sean, Q039): its demo and README, 14 wind map files and 11 test cases. Whether that repo has copies of them was not checked, so look before anything is deleted. The demo does not run from here: it lists folders that no longer exist.
+
+## Unused data: moved on 2026-12-25
+
+24 files in `UnusedData/` that no code here uses (Sean, Q043). Compared with the libraries installed that day:
+
+| Files | What they are |
+|---|---|
+| `Polytope_Maps/map_idx_1` to `map_idx_9` (`.mat` and `.png`) | nine maps, added by Kaelea Hayes on 2025-08-21. The obstacles of 2, 3, 4, 5, 6 and 8 are the same as in MapGen's maps of those numbers; 4, 5 and 6 have other starts and finishes. The shapes of 1, 7 and 9 differ from MapGen's |
+| `Data/DATA_fcn_VGraph_…` (2) and `Data/DATA_testing_fcn_VGraph_findEdgeWeights.mat` | exact copies of files in the VGraph library |
+| `Data/DATA_fcn_Visibility_…` (2) | 10 obstacles each; not in any installed library |
+| `Data/matlab_workspace.mat` | a saved workspace about growing a region under wind; origin not known |
+
+## A study: moved on 2026-12-25
+
+`script_study_planning_performed_on_drawn_map.m` calls `script_ui_manuallyDefineMapLayers`, which exists nowhere, so it cannot run (Sean, Q044).

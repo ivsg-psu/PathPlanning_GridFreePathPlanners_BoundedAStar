@@ -9,7 +9,7 @@
 
 ## Git
 - **Git mode: branch mode**   <!-- "branch mode" (default: Claude commits and pushes only claude/… branches; the repo owner merges into main) or "owner commits" (opt-out: Claude never commits). The two modes differ in .claude/settings.json. To switch modes, the repo owner runs the kit's update_repo_kit.ps1 -GitMode branch (or owner): it changes this line and the settings together, keeping the repo's own rules. Details: skill git-workflow. -->
-- File sizes: under 20 MB may be committed; over 20 MB goes to `LargeData/` (never committed) unless the repo owner approves an exception, recorded in `Documents/Claude/style_exceptions.md` (KIT-D030). (GitHub warns at 50 MB and refuses 100 MB.) `LargeData/` is backed up by the repo owner, by hand: place waiting on Sean (Q006; it holds one file since 2026-12-25); Claude reminds them after major data changes and weekly.
+- File sizes: under 20 MB may be committed; over 20 MB goes to `LargeData/` (never committed) unless the repo owner approves an exception, recorded in `Documents/Claude/style_exceptions.md` (KIT-D030). (GitHub warns at 50 MB and refuses 100 MB.) `LargeData/` is backed up by the repo owner, by hand: no separate backup (Sean, Q006): it holds one file, `AStarWorkspace.mat`, which commit f572f88 on GitHub still has. Ask again when something new goes in; Claude reminds them after major data changes and weekly.
 
 ## Purpose
 *(Sources are in parentheses at the end of each line, here and below. "Read" means the code was read, not run. Drafted 2026-12-22.)*
@@ -34,10 +34,10 @@ Claude has run these only in scratch copies. Before any MATLAB run: skill `matla
 (Source for this section: file listing, 2026-12-22, unless a line says otherwise.)
 - `Functions/`: the bounded A\* planner, its setup function and its bounding ellipse, with their tests.
 - `Functions/ToAStar/`, `ToStraightPlanner/`, `ToMedialPlanner/`, `ToVisibility3D/` (timespace): the other planners, each staged in its folder until it moves to a repo of its own. (Sean, 2026-12-23, D009)
-- `Functions/ToPlannerHelpers/`: functions that several planners share; where they go is not decided. (D009)
-- `Archive/`: 51 old functions that no current code calls, off the path, until Sean has reviewed each one. Nothing in it is deleted before that. (D009)
+- `Functions/ToPlannerHelpers/`: functions that several planners share; they go to a new repo, PlannerTools, once it exists. (Q046, Q048, W026)
+- `Archive/`: 51 old functions that no current code calls, BoundaryXP's files and unused data, off the path. Kept until the next release; then ask Sean once before removing the functions. (Q049)
 - `Functions/DEPRECATED/`: six old functions that only the cost tuning app calls, and four old names of current functions; don't build on them. (its README)
-- `Studies/`: 31 research scripts, `script_study_<topic>`; not tests, not demos. (its README; exception in `Documents/Claude/style_exceptions.md`)
+- `Studies/`: 30 research scripts, `script_study_<topic>`; not tests, not demos. (its README; exception in `Documents/Claude/style_exceptions.md`)
 - `Test_Fixtures/`, `Data/`, `BoundedAStarData/`: saved maps and test cases. (`Data/README_DATA.md`)
 - `Utilities/`: libraries the demo installs; git-ignored. (`.gitignore` line 39)
 - `Utilities_gif/`, `Utilities_streamcolor/`, `Utilities_TriangleRayIntersection/`: outside code with its own licenses, kept in the repo. (the `license.txt` in each)
@@ -50,7 +50,7 @@ Claude has run these only in scratch copies. Before any MATLAB run: skill `matla
 - Units and coordinates: no fixed unit. The planner uses whatever units the map has; km applies only where a plot or map says so. x is East, y is North. (Sean, 2026-12-23, Q003 C)
 - Points tables have one row per point: `[x y point_id obs_id beg_end]`. (header of `Functions/fcn_BoundedAStar_calculateBoundingEllipsePolytope.m` line 60)
 - Names use `AStar`, not `Astar`; older files still mix them. (`script_demo_BoundedAStar.m` line 558)
-- A figure number of -1 as the last input skips input checks and plots, for speed. (header of `Functions/fcn_BoundedAStar_planPathThroughPolytopes.m` lines 34–38)
+- A figure number of -1 skips input checks and plots, for speed. The six functions directly in `Functions/` take options by name (`FigNum=`) and still by position; functions that will move get this form when they move. (Q050)
 
 ## Related repos
 - Change requests to any repo go to the shared folder `%USERPROFILE%\Desktop\Claude\Requests\<that repo>\`, never into that repo (skill `change-requests`, KIT-D052).   <!-- kit line: update_repo_kit.ps1 keeps it current -->

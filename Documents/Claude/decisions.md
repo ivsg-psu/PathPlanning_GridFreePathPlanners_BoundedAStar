@@ -129,3 +129,18 @@ Affects: W024, W002, W003, B024, style_exceptions.md.
 The code in the studies that worked around MapGen's old faults. Whoever has an older MapGen release must run the main demo again first.
 Why: not stated.
 Affects: W014.
+
+## D018 · 2026-12-25 02:40 ET (when Claude recorded the last click) · Sean Brennan (sbrennan@psu.edu)
+Nine clicked answers in three groups.  ← Q006, Q043 to Q050
+- Q043 A: the 24 unused data files go to `Archive/UnusedData/`.
+- Q044 A: two studies are repaired, the one with a missing script goes to `Archive/`.
+- Q006 A: no separate backup of `LargeData/`; GitHub's history is enough for its one file.
+- Q045 A: the homes of the non-shared functions are approved as proposed. Each move needs its own go.
+- Q046 B: the shared helper functions go into one new repo.
+- Q047 A: the first move may start. Claude reads it, after Q046 B, as one request to the Kit for the new repo; Sean was told so in the chat before Q048.
+- Q048 B: the repo is `PathPlanning_GridFreePathPlanners_PlannerTools`.
+- Q049 A: the 51 old functions count as reviewed and stay in `Archive/` until the next release; Claude asks once before removing them.
+- Q050 B: the six functions that stay here take options by name now.
+- Q008 (reading other repos) withdrawn by Claude: not needed so far.
+Why: not stated.
+Affects: W002, W004, W016, W025, W026.

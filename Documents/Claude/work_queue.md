@@ -1,5 +1,5 @@
 # Work queue: BoundedAStar   (updated 2026-12-25)
-Next IDs: Q043 · S001 · W026 · D018 · T001 · B025 · L002 · R001
+Next IDs: Q051 · S001 · W027 · D019 · T001 · B025 · L002 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -14,83 +14,34 @@ Next IDs: Q043 · S001 · W026 · D018 · T001 · B025 · L002 · R001
 - **VGraph** (draft): the separate repo that now holds the 2D visibility graph functions.
 
 ## Priorities
-*As of: 2026-12-25 01:35*
+*As of: 2026-12-25 02:53*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
-### #1 Sean has a plan for moving the supporting functions to the repos of their methods
-*The Kit asked for this plan. Sean answered its questions on 2026-12-23, and the functions are sorted into staging folders in this repo. Nothing has moved to another repo.*
-- **Status:** Now
-- **Goal:** request from _Kit; also G3 (draft)
-- **What:** Review `Documents/Documentation_BoundedAStar_functionMoves.md`: section 4 (which repo gets which function), section 5 (Claude's advice: no new repo for the shared functions yet) and section 6 (what each staged method still lacks).
-- **Why:** Many functions here serve other planning methods; moving them without a plan would break their callers.
-- **How:** Sean reads the three sections and says what to change.
-- **Then:** Claude tells the Kit that the plan is done (request REQ__Kit_W097). Each move comes later, on Sean's go.
-- **Next by:** Sean
-- **Next:** Read section 5 first; say whether the shared functions follow Claude's advice.
-- **Sean's part:** Light: one review
-- **Duration:** Sean 20 min (estimate)
-- **Can start:** now
-- **As of:** 2026-12-23 21:45
-- **ID:** W004
-
-### #2 No data file is here without a reason
-*The 27 files of BoundaryXP are in `Archive/BoundaryXP/` since 2026-12-25 (Sean, Q039). 24 files are left that nothing here uses and whose owner is not clear.*
-- **Status:** Now
+### #1 The shared planner helpers live in a repo of their own, PlannerTools
+*Sean approved the move plan on 2026-12-25 and chose one new repo for the five functions that several planners share.*
+- **Status:** Blocked
 - **Goal:** G3 (draft)
-- **What:** Mark the 24 files under Item notes, W002: 9 maps with pictures, 5 data files with VGraph's name, and one saved workspace, which looks like BoundaryXP's (it holds wind variables).
-- **Why:** Newcomers cannot tell which data matters.
-- **How:** Sean says keep, archive, or ask Kaelea Hayes, who added the maps.
-- **Then:** Claude moves the marked files and updates `Data/README_DATA.md`.
-- **Next by:** Sean
-- **Next:** Mark the list. `Data/README_DATA.md` says what each file holds.
-- **Sean's part:** Light: one look at the list
-- **Duration:** Sean 5 min, Claude 5 min (estimates)
-- **Can start:** now
-- **As of:** 2026-12-25 01:35
-- **ID:** W002
-
-### #3 The last studies run, or are retired
-*All 31 studies were run on 2026-12-25 under their new names, many with shorter loops or smaller maps. 27 reach their end; the other four stop as they did before.*
-- **Status:** Someday
-- **Goal:** G2
-- **What:** Four in `Studies/`: `..._voronoi_planning_alt_paths_local` and `..._alternate_path_generation` stop with an error; `..._planning_performed_on_drawn_map` calls a script that exists nowhere; `..._polytope_canyon_replan` stops only when its loops are shortened. Two timespace studies need too much time or memory at full size. Details under Item notes, W013.
-- **Why:** They hold research examples, but no test uses them, so nobody notices when they stop.
-- **How:** Sean says which to keep; Claude repairs those.
-- **Then:** The kept ones run from start to end; the others go to the Archive folder.
-- **Next by:** Sean
-- **Next:** Say whether these are worth repairing.
-- **Sean's part:** Light: one choice
-- **Duration:** Claude 20 min (estimate)
-- **Can start:** someday
-- **As of:** 2026-12-25 01:35
-- **ID:** W016
-
-### #4 The functions take options by name, as new IVSG code does
-*Left from the template plan (W024), which called it "Later".*
-- **Status:** Someday
-- **Goal:** G1
-- **What:** Three differences of `Documents/Documentation_BoundedAStar_templateMigration.md`: options by name (`FigNum=`) in 29 functions, input checks with MATLAB's own functions, missing header parts.
-- **Why:** The template asks it of new code only; for old code it is a preference.
-- **How:** Functions that accept both forms, so that no old call breaks.
-- **Then:** The code reads like that of the other IVSG repos.
-- **Next by:** Sean
-- **Next:** Say whether this is wanted, and for which functions first. Those that move to other repos can wait for the move.
-- **Sean's part:** Light: one choice
-- **Duration:** not estimated
-- **Can start:** someday
-- **As of:** 2026-12-25 01:41
-- **ID:** W025
+- **What:** The new repo `PathPlanning_GridFreePathPlanners_PlannerTools` takes the five functions of `Functions/ToPlannerHelpers/` (request REQ_BoundedAStar_W026 to the Kit).
+- **Why:** The other planners can move to repos of their own only when their shared helpers have a home.
+- **How:** Sean makes the repo on GitHub; its own session copies the functions and releases them.
+- **Then:** Claude installs that release here, and the old names call the new ones.
+- **Next by:** _Kit
+- **Next:** Take the request and set up the repo with Sean.
+- **Sean's part:** Light: create the repo on GitHub when the Kit asks
+- **Duration:** Claude 30 min after the release (estimate)
+- **Can start:** after the first release of PlannerTools
+- **Waits on:** _Kit
+- **As of:** 2026-12-25 02:53
+- **ID:** W026
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- **Q006** Where does Sean back up `LargeData/`? Since 2026-12-25 it holds one file, `AStarWorkspace.mat` (56.6 MB). The only other copy is in git's history.
-- **Q008** Which related repos may Claude read on this PC, and at which full paths? Candidates: MapGenClassLibrary, PathClassLibrary, PlotRoad, GeomClassLibrary, DebugTools. Goes in CLAUDE.local.md. Not needed so far: the installed releases in the scratch copy were enough.
+- None.
 
 ### Reviews
-- `Archive/README.md`: 51 old functions, one row each, for Sean's review (Q017, D009, D011). Nothing is deleted before that.
-- `Project_BoundedAStar\delete_ready.txt`: 75 of Claude's old test copies, about 2.7 GB (listed 2026-12-24 20:39; the earlier list is done). Sean runs the kit's clean-up script when it suits.
+- `Project_BoundedAStar\delete_ready.txt`: 147 of Claude's old test copies, about 6.7 GB (added to on 2026-12-25). Sean runs the kit's clean-up script when it suits.
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
@@ -220,6 +171,10 @@ The sections that did not pass, and why, are in this file's version of commit c1
 **The whole suite again, 2026-12-24 14:28** (`scratch\claudeRun_w003FullSuite.m`, in a snapshot, R2025b Update 7): 6 test scripts, 72 sections, 72 pass; at about 14:39, with the new cases, 86 of 86. Its own checks: "1 m-file in root folder" FAILED (2 found, W002), the others pass. It also warns that `polytopeCalculateDualPerimeters` and `polytopePointGapLocation` do not read this repo's own debug flags (`MATLABFLAG_BOUNDEDASTAR_…`); seen, not changed.
 
 ## Finished (newest first)
+- 2026-12-25 W025 The six functions that stay here take options by name, and still by position (Sean, Q050 B). Both forms are tested to agree. At most 0.4 ms slower per call (planner on one box: 4.6 instead of 4.2 ms). The others get the new form when they move.
+- 2026-12-25 W016 Two studies repaired, one archived (Sean, Q044 A). `..._alternate_path_generation` had a second fault: from its second mission on, its plots showed alternate routes of the first. Both run to their end in full. `..._polytope_canyon_replan` still stops when its loops are shortened, not in full (run in full on 2026-12-23).
+- 2026-12-25 W002 The 24 unused data files are in `Archive/UnusedData/` (Sean, Q043 A).
+- 2026-12-25 W004 The move plan is reviewed and approved (Sean, Q045 to Q048); the Kit is told. The first move is W026.
 - 2026-12-25 W014 MapGen's release MapGenClass_v2026_12_24 repairs the three faults reported from here (REQ_BoundedAStar_W014). Four studies no longer change folder to load their map (Sean, D017). Checked: maps 1 to 9 have the same shapes, starts and finishes from any folder; only the cost of maps 2 to 6 differs, which is random at every call. `script_study_voronoi_planning` keeps its own boundary, since MapGen's is larger and tilted. On branch claude/2026-12-25-after-mrg6.
 - 2026-12-25 W024 The repo follows the IVSG template: all 7 steps of the plan (D014 to D016). Merged as dea1b3f (MRG6). What was left for later is W025.
 - 2026-12-25 W003 The test suite runs every test it should and prints no FAILED line, since one demo is left in the root folder. Commit 98ad4d9, merged as dea1b3f (MRG6).

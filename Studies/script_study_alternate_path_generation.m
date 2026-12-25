@@ -34,6 +34,10 @@
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Moved to Studies and renamed from script_test_alternate_path_generation,
 %   % since it is a study, not the test of a function
+% - Repaired: it stopped with an error when a route passed no corridor, since
+%   % obstacles cannot be enlarged by an infinite distance
+% - Fixed the list of routes: it kept the routes of earlier missions, so from
+%   % the second mission on, the plots showed alternate routes of the first
 
 
 % clear; close all; clc
@@ -89,7 +93,8 @@ for mission_idx = 1:size(start_inits,1)
     variance_of_corridor_widths = var(dilation_robustness_matrix_for_variance); % find variance of corridor width/dilation robustness
     % plan init route
     [init_cost, init_route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
-    routes{1} = init_route; % store in cell array of all alt routes
+    routes = {init_route}; % store in cell array of all alt routes. A new list for
+    % each mission: the routes of the one before must not stay in it
     % find init route length
     route_x = init_route(:,1);
     route_y = init_route(:,2);
@@ -179,6 +184,11 @@ end % end mission (i.e., start goal pair) loop
 
 %% enlarge polytopes and see if the same path results
 for enlarge_idx = 1:(num_paths)
+    % a route that passes no corridor has no smallest one, so there is nothing to enlarge by
+    if ~isfinite(smallest_corridors(enlarge_idx))
+        warning('route %.0f has no corridor of a finite width: no enlargement is tried',enlarge_idx)
+        continue
+    end
     % enlarge polytopes by the distance, below which corridors were filtered out, halved (because you dilate polytopes on both side of the corridor)
     enlarged_polytopes = fcn_MapGen_polytopesExpandEvenlyForConcave(shrunk_polytopes,(smallest_corridors(enlarge_idx))/2);
 

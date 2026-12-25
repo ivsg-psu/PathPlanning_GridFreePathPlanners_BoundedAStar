@@ -764,6 +764,13 @@
 %   %   % test runs now (bug B024)
 % - The files of BoundaryXP, which has its own repo, moved to Archive
 % - README.md: added installation, directories, dependencies, release notes
+% - The six functions directly in Functions take options by name, such as
+%   % FigNum=1. Older calls, with the options by position, work as before
+% - Four studies load their maps without changing folder (needs
+%   % MapGenClass_v2026_12_24 or newer)
+% - Repaired two studies: script_study_voronoi_planning_alt_paths_local and
+%   % script_study_alternate_path_generation
+% - 24 unused data files and one study that cannot run moved to Archive
 
 % TO-DO:
 % 2025_07_28 - Sean Brennan

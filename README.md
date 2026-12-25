@@ -124,7 +124,7 @@ An outline of some of the cost functions and tools available for incentivizing d
 | obstacle fields may not be binary obstacle and free space maps, there may be zones with higher cost | need to represent cost scaling via polytopes that are traversable | cost function scaled by polytope cost | alpha version of this functionality is here: `Functions\fcn_BoundedAStar_planPath.m`, in the planner mode `through at vertices`; multiple layers of overlapping polytopes can also be flattened to have their costs combined: `PathPlanning_MapTools_MapGenClassLibrary\Functions\fcn_MapGen_polytopesFlattenMap.m` |
 
 ## Usage
-Each function has a test script beside it, named `script_test_` and the function's name; its DEMO cases show how to call it. `help` and the function's name show the inputs and outputs. A figure number of -1 as the last input skips input checks and plots, for speed. (`fcn_Visibility_3dEdgesThroughObstacles` takes it as `FigNum=-1`.)
+Each function has a test script beside it, named `script_test_` and the function's name; its DEMO cases show how to call it. `help` and the function's name show the inputs and outputs. A figure number of -1 skips input checks and plots, for speed. The functions directly in `Functions/` take options by name, such as `FigNum=1`; the others take the figure number as their last input.
 
 `script_test_all_functions`, run from the root folder after the main script, tests the functions directly in `Functions/`, but not those in its subfolders.
 
@@ -136,11 +136,13 @@ Distributed under the MIT License; see `LICENSE`. The three folders of outside c
 **What's new**
 - The A* functions use the AStar library inside. Where legs cost more than their length, or with several finishes, routes can change: they are the cheapest now.
 - The research scripts are in `Studies/` and are named `script_study_`.
+- The six functions directly in `Functions/` take options by name, such as `FigNum=1`. Older calls work as before.
 
 **Fixed**
 - The bounded planner no longer returns routes straight through obstacles, and finds routes past long walls that it missed before.
 - The 3D visibility functions no longer let an edge pass through a corner of an obstacle.
 - Three corridor-width studies now give the cheapest routes. Their results differ from earlier ones.
+- The study of alternate paths showed routes of its first mission in the plots of all later ones.
 
 **What may break**
 - Four functions have new names. The old names still work for one release, with a warning:

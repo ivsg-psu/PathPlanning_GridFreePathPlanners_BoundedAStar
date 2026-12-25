@@ -2,13 +2,34 @@
 
 *The plan for W004, answering the Kit's request REQ__Kit_W097. Nothing has moved to another repo. On 2026-12-23 the functions were sorted into staging folders inside this repo (section 6); no name changed.*
 
-**Status:** DESIGN, drafted by Claude 2026-12-22; Sean answered its questions on 2026-12-23. The move table itself is not yet reviewed.
+**Status:** DESIGN, drafted by Claude 2026-12-22; Sean answered its questions on 2026-12-23. The homes in "Review now" are approved (Q045 to Q048, 2026-12-25).
 
 ## Review now
 
-1. Section 4, the move table: are the target repos right?
-2. Section 5: Claude's advice on the shared functions, which Sean asked for.
-3. `Archive/README.md`: the review list of the 23 old functions.
+Nothing waits for review. Sean answered on 2026-12-25; the table below is the approved plan. The tables in sections 2 to 5 are older; where they differ, this one is right.
+
+The repo has 38 current functions. "Shared" means that two or more planners use them.
+
+| Group | Functions | Proposed home | State | Question |
+|---|---|---|---|---|
+| Bounded A\* | `planPath`, `planPathThroughPolytopes`, `calculateDualPerimeters`, `findGapOfPoint`, `calculateBoundingEllipseMinPerimPath`, `calculateBoundingEllipsePolytope` | stay here | in place | Q045 |
+| A\* | `Astar`, `Astar3d`, `generateCostGraph` | the AStar repo does the work; these names stay here and call it | done, merged | Q045 |
+| A\* extras | `createPhantomGoal`, `makePotentialFieldWeightMatrix` | nowhere: to `Archive/` later, when no study needs them | one study still calls the first; nothing calls the second | Q045 |
+| Visibility in 3D | `3dGraphGlobal`, `3dGraphAddPoints`, `3dEdgesThroughObstacles` | VGraph | cannot go first: `3dGraphGlobal` needs a timespace function | Q045 |
+| Medial axis | 11 functions `fcn_MedialAxis_…` | a new repo of their own (Sean, Q015) | all tested; still needs a demo | Q045 |
+| Timespace | 7 functions in `Functions/ToVisibility3D/` | a new repo of their own (Sean, Q015) | all tested; still needs a demo | Q045 |
+| Straight planner | `straightPlanner` | a new repo of its own (Sean, Q015) | tested; still needs a demo | Q045 |
+| **Shared** | `checkReachability`, `linePolytopeIntersections` | **PlannerTools**, a new repo (Q046, Q048) | tested; first to move | Q046 |
+| **Shared** | `calculatePointToLineDistSquared` | **PlannerTools**, a new repo (Q046, Q048) | tested; first to move | Q046 |
+| **Shared** | `polytopesNearLine` | **PlannerTools**, a new repo (Q046, Q048) | tested; first to move | Q046 |
+| **Shared** | `countObstaclesInPath` | **PlannerTools**, a new repo (Q046, Q048) | tested; first to move | Q046 |
+
+- **Q045** Are these homes right? (Sean: A, yes. Each move still needs its own go.)
+- **Q046** Where do the shared functions go? (Sean: B, one new repo for planner helpers.)
+- **Q047** May the first move start? (Sean: A, yes. With Q046 B this became one request to the Kit, REQ_BoundedAStar_W026, for the new repo, instead of three to VGraph, GeomClass and MapGen.)
+- **Q048** Its name? (Sean: B, `PathPlanning_GridFreePathPlanners_PlannerTools`, functions `fcn_PlannerTools_…`.)
+
+**The weakest point:** the new repo must exist, be released and be installed before anything here changes. Until then the five functions stay in `Functions/ToPlannerHelpers/`.
 
 ## 1. What it is for
 
@@ -310,6 +331,8 @@ AStar and VGraph now have the kit and an agent of their own (both answered on 20
 - 2026-12-24 17:42, Claude: 15 unused deprecated functions moved to `Archive/` (Sean's go); section 4.7 and the map follow. Section 4.2 updated from AStar's request W014.
 - 2026-12-24 20:37, Claude: section 4.2 updated from AStar's request W006 (its release with the replacements).
 - 2026-12-24 22:42, Claude: step 3 done, except the app (W021, W022, Sean's go D012); sections 2, 4.2, 4.6, 6 and 8 and the map follow.
+
+- 2026-12-25 02:53, Claude: Q045 to Q048 answered (Sean); "Review now" holds the approved plan. In section 8, step 2 now goes to PlannerTools.
 
 ## Sources
 

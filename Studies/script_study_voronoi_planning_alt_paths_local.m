@@ -15,6 +15,9 @@
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Moved to Studies and renamed from script_test_voronoi_planning_alt_paths_local,
 %   % since it is a study, not the test of a function
+% - Repaired: it gave the planner all starts of the map at once and stopped with
+%   % an error. It uses the first start and finish now, as the other studies of
+%   % alternate paths do
 
 % clear; close all; clc
 % addpath(strcat(pwd,'\..\..\PathPlanning_PathTools_PathClassLibrary\Functions'));
@@ -43,8 +46,8 @@ flag_do_plot_slow = 0;
 [triangle_chains, max_side_lengths_per_tri] = fcn_MedialAxis_addCostsToTriangleChains(triangle_chains, nodes, xcc, ycc, tr, shrunk_polytopes, flag_do_plot);
 
 %% planning through triangle graph
-start_xy = start_init;
-finish_xy = finish_init;
+start_xy = start_init(1,1:2); % the map has several starts and finishes; this study uses the first pair
+finish_xy = finish_init(1,1:2);
 % add start and finish to nearest medial axis edge
 % TODO add zcc as optional input
 [adjacency_matrix, triangle_chains, nodes, start_closest_tri, start_closest_node] = fcn_MedialAxis_addPointToAdjacencyMatrixAndTriangleChains(start_xy, adjacency_matrix, triangle_chains, nodes, xcc, ycc, max_side_lengths_per_tri);

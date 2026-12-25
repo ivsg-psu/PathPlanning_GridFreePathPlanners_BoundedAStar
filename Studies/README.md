@@ -1,6 +1,6 @@
 # Studies
 
-Research scripts: each explores a question or made results for a paper. They are not function tests, and most check nothing by themselves. Their code did not change when they moved here on 2026-12-25; only names and comments did.
+Research scripts: each explores a question or made results for a paper. They are not function tests, and most check nothing by themselves. They moved here on 2026-12-25 with their code unchanged; two were repaired later that day (`..._voronoi_planning_alt_paths_local` and `..._alternate_path_generation`).
 
 Run `script_demo_BoundedAStar` first, which sets the paths. Some studies take minutes, and some save figures or GIFs into the current folder. The scripts that load `..\Test_Fixtures\` must be started from inside a folder of this repo, such as `Studies/`.
 
@@ -23,7 +23,6 @@ Run `script_demo_BoundedAStar` first, which sets the paths. Some studies take mi
 | `script_study_generate_through_at_vertices_data` | straight planner | `script_generate_through_at_vertices_data` |  |
 | `script_study_linear_occupancy` | straight planner | `script_test_linear_occupancy` |  |
 | `script_study_planning_performed_at_multiple_costs` | straight planner | `script_planning_performed_at_multiple_costs` |  |
-| `script_study_planning_performed_on_drawn_map` | A\* | `script_planning_performed_on_drawn_map` |  |
 | `script_study_polytope_canyon` | A\* | `script_test_polytope_canyon` |  |
 | `script_study_polytope_canyon_corridor_width_incentive_weighting` | A\* | `script_test_polytope_canyon_corridor_width_incentive_weighting` | MECC2025 |
 | `script_study_polytope_canyon_replan` | A\* | `script_test_polytope_canyon_replan` | MECC2025 |
