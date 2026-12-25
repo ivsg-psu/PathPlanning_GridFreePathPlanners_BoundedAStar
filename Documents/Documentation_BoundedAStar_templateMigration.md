@@ -4,8 +4,7 @@
 
 ## Review now
 
-1. The merge of the branch `claude/2026-12-24-astar-release`.
-2. Whether the items under "Later" in section 6 are wanted.
+1. Whether the items under "Later" in section 6 are wanted.
 
 ## 1. What it is for
 
