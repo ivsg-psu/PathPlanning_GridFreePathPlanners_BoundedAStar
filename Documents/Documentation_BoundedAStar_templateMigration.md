@@ -1,11 +1,11 @@
 # Design: making BoundedAStar consistent with the IVSG template
 
-**Status:** steps 1 to 3 of section 6 are done (2026-12-24, D015); steps 4 to 7 are open. Sections 2 to 4 describe the repo before step 1.
+**Status:** steps 1 to 6 of section 6 are done (D015, D016); step 7 is under way. Sections 2 to 4 describe the repo before step 1.
 
 ## Review now
 
-1. The first, second, fifth and sixth names in the table of section 3.1: these four change now (D014). The words are Claude's drafts; Sean can replace them until step 4.
-2. Step 4 in section 6 waits for Sean's go.
+1. The merge of the branch `claude/2026-12-24-astar-release`.
+2. Whether the items under "Later" in section 6 are wanted.
 
 ## 1. What it is for
 
@@ -107,15 +107,15 @@ Each step is one commit or more on a branch, with all function tests before and 
 | 1, **done** | Main demo to the current bootstrap, `dependencies.json`, library list checked (no call of PlotRoad was found here) | D1, D2, D12 for the demo | medium: installing changes; checked from a fresh copy | 30 min |
 | 2, **done** | Repair the switches; name each file rightly in its header; plotting calls that name their axes; internal helper names | D3, D7, D8, D9 | low | 30 min |
 | 3, **done** | Old code off the path; missing test and test name; Laps leftovers out | D6, D10, D17 | low; the 17 old functions that scripts still call must be replaced first, or stay on the path | 45 min |
-| 4 | Rename the four functions that Sean chose (D014), with tests, callers and READMEs; `ToAstar/` to `ToAStar/` | D5 | medium: many files | 30 min |
-| 5 | Research scripts to their own folder | D11 | low | 20 min |
-| 6 | README sections, `README_DATA.md`, `README_IMAGES.md`, one demo in the root folder | D18, D19 | low; the second demo waits for the BoundaryXP list (W002) | 30 min |
+| 4, **done** | Rename the four functions that Sean chose (D014), with tests, callers and READMEs; `ToAstar/` to `ToAStar/` | D5 | medium: many files | 30 min |
+| 5, **done** | Research scripts to their own folder | D11 | low | 20 min |
+| 6, **done** | README sections, `README_DATA.md`, `README_IMAGES.md`, one demo in the root folder | D18, D19 | low; the second demo waits for the BoundaryXP list (W002) | 30 min |
 | 7 | The large file: remove, move to `LargeData/`, or record an exception. Removing it does not shrink the repo's history | D4 | Sean decides | 5 min |
 | Later | `FigNum=` options that also accept the old form; input checks without DebugTools; missing header parts | D13, D14, D16 | medium; its own work item, as the kit's rules say | not estimated |
 
 **What steps 1 to 3 left open:**
 - D10: six old functions stay on the path, because the tuning app calls them and can only be changed in App Designer (`Functions/DEPRECATED/README.md`).
-- D6: the test of `fcn_BoundedAStar_animateTimespacePathPlan` has the right name but cannot run (B024 in the work queue).
+- D6: the test of `fcn_BoundedAStar_animateTimespacePathPlan` had the right name but could not run; repaired on 2026-12-25 (B024).
 - D7: research scripts still use `gca` and `gcf`; the rule is for functions.
 - Seen, not in the table: `Functions/ToAstar/16-350 Planning Techniques for Robotics/` holds course files from outside. They are committed, and the folder is on the path.
 
@@ -139,6 +139,8 @@ Steps 1 to 3 make the code behave as the template expects. Steps 4 and 5 make th
   - **Q033,** what should happen to the 31 research scripts: (A), move them unchanged to `Studies/`, named `script_study_<topic>`. Not chosen: (B) leave them until each planner moves; (C) Sean marks them first.
 
 - 2026-12-25 00:10, Claude: steps 1 to 3 done on Sean's go (D015): commits 4e048e4, 2332fd2 and ddaec22. What was checked is in the work queue, Item notes, W024.
+
+- 2026-12-25 01:35, Claude: steps 4 to 6 done on Sean's go (D016, Q034 to Q042). The names are the drafts of section 3.1; of the other five names there, none changed. D19 stays open: the suite still tests only the functions directly in `Functions/`.
 
 ## Sources
 

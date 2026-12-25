@@ -41,6 +41,8 @@ As the Kit's request reports Sean's decision of 2026-12-20 (KIT-D065; not checke
 | `Functions/ToVisibility3D/` | 11 | 10 |
 | `Functions/DEPRECATED/` | 56 | 10 |
 
+**Since 2026-12-25 (W024):** the names below are the old ones for `AStarBounded` (now `planPath`), `AStarBoundedSetupForTiledPolytopes` (`planPathThroughPolytopes`), `polytopeCalculateDualPerimeters` (`calculateDualPerimeters`) and `polytopePointGapLocation` (`findGapOfPoint`). The study scripts are in `Studies/`.
+
 **Since 2026-12-24 (W024):** `Functions/DEPRECATED/` holds 6 functions, which only the tuning app calls. All other old functions are in `Archive/`, and no current script calls an old name. Where the tables below name scripts under "Old name still called by", that is over.
 
 ## 3. What is broken before any move

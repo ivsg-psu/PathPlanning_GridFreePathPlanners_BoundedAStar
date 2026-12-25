@@ -1,5 +1,5 @@
 # Work queue: BoundedAStar   (updated 2026-12-25)
-Next IDs: Q034 · S001 · W025 · D016 · T001 · B025 · L002 · R001
+Next IDs: Q043 · S001 · W025 · D017 · T001 · B025 · L002 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -14,7 +14,7 @@ Next IDs: Q034 · S001 · W025 · D016 · T001 · B025 · L002 · R001
 - **VGraph** (draft): the separate repo that now holds the 2D visibility graph functions.
 
 ## Priorities
-*As of: 2026-12-25 00:10*
+*As of: 2026-12-25 01:35*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 Sean has a plan for moving the supporting functions to the repos of their methods
@@ -33,61 +33,43 @@ Next IDs: Q034 · S001 · W025 · D016 · T001 · B025 · L002 · R001
 - **As of:** 2026-12-23 21:45
 - **ID:** W004
 
-### #2 Nothing left over from BoundaryXP is here by accident
-*BoundaryXP lives in its own repo (Sean, 2026-12-23). Claude has listed what is left of it here; nothing is removed.*
+### #2 No data file is here without a reason
+*The 27 files of BoundaryXP are in `Archive/BoundaryXP/` since 2026-12-25 (Sean, Q039). 24 files are left that nothing here uses and whose owner is not clear.*
 - **Status:** Now
 - **Goal:** G3 (draft)
-- **What:** Mark the file list under Item notes, W002: 27 files that look like BoundaryXP's by name, and 24 that nothing here uses.
-- **Why:** The BoundaryXP demo sets up functions that are no longer here, and because it sits in the root folder, the test suite's check for one demo fails.
-- **How:** Sean marks the list. Before anything is removed, someone checks that the BoundaryXP repo has the files.
-- **Then:** Claude removes only the marked files, in a commit that Sean reviews. The root folder holds one demo again.
+- **What:** Mark the 24 files under Item notes, W002: 9 maps with pictures, 5 data files with VGraph's name, and one saved workspace, which looks like BoundaryXP's (it holds wind variables).
+- **Why:** Newcomers cannot tell which data matters.
+- **How:** Sean says keep, archive, or ask Kaelea Hayes, who added the maps.
+- **Then:** Claude moves the marked files and updates `Data/README_DATA.md`.
 - **Next by:** Sean
-- **Next:** Mark the list: remove, keep, or ask BoundaryXP first.
+- **Next:** Mark the list. `Data/README_DATA.md` says what each file holds.
 - **Sean's part:** Light: one look at the list
 - **Duration:** Sean 5 min, Claude 5 min (estimates)
 - **Can start:** now
-- **As of:** 2026-12-23 21:45
+- **As of:** 2026-12-25 01:35
 - **ID:** W002
 
-### #3 The test suite runs every test it should, and its root-folder check passes
-*The suite finds a test for all six functions directly in `Functions/` since the last one got its full name back (Sean, D010), and that test checks results now (it found B017). The whole suite ran on 2026-12-24: 86 sections pass, none fail. One check is left.*
-- **Status:** Blocked
+### #3 The workarounds for MapGen's old faults are gone
+*MapGen repaired all three faults in its release MapGenClass_v2026_12_24. With it, the two studies that waited run to their end, and all function tests pass.*
+- **Status:** Now
 - **Goal:** G2
-- **What:** The suite's check for exactly one m-file in the root folder fails while `script_demo_BoundaryXp.m` is there.
-- **Why:** A check that always fails hides a new failure.
-- **How:** It ends when the BoundaryXP demo leaves.
-- **Then:** The suite runs without a FAILED line.
-- **Next by:** Sean
-- **Next:** Mark the BoundaryXP list (W002).
-- **Sean's part:** Light: the BoundaryXP list
-- **Duration:** Claude 5 min (estimate)
-- **Can start:** after the BoundaryXP leftovers are gone
-- **Waits on:** Sean's marks on the BoundaryXP list (W002)
-- **As of:** 2026-12-24 14:42
-- **ID:** W003
-
-### #4 MapGen repairs three small faults that stop scripts here
-*Found while repairing the exploratory scripts. MapGen took the request on 2026-12-24 (its W012): the first fault is fixed there, the other two are being fixed, all for one new release.*
-- **Status:** Blocked
-- **Goal:** G2
-- **What:** Waiting for a MapGen release that repairs a renamed statistics field, map files that are found only from MapGen's own folder, and map 6 with a boundary (request REQ_BoundedAStar_W014).
-- **Why:** `script_planning_performed_at_multiple_costs` and `script_test_linear_occupancy` stop until the first is fixed. With patched copies both run.
-- **How:** MapGen's session answers in a receipt; the fix comes in a release.
-- **Then:** Claude removes the workarounds here (search for `startFolder` in `Functions/`).
-- **Next by:** MapGenClassLibrary
-- **Next:** Publish the release.
-- **Sean's part:** Light: make the release when MapGen asks for it
-- **Duration:** Claude 5 min after the release (estimate)
-- **Can start:** after MapGen's release
-- **Waits on:** MapGenClassLibrary
-- **As of:** 2026-12-25 00:10
+- **What:** Remove the code that changes folder around `fcn_MapGen_loadTestMap` (search for `startFolder` in `Studies/`).
+- **Why:** It is not needed anymore and puzzles readers.
+- **How:** Claude removes it and runs the studies again. Whoever has an older MapGen must run the main demo again first.
+- **Then:** One line less in the Gotchas of CLAUDE.md.
+- **Next by:** Claude
+- **Next:** Remove the workarounds, on Sean's go.
+- **Sean's part:** Light: a go
+- **Duration:** Claude 10 min (estimate)
+- **Can start:** now
+- **As of:** 2026-12-25 01:35
 - **ID:** W014
 
-### #5 The last exploratory scripts run, or are retired
-*Claude tried the scripts that were not on Sean's list of 2026-12-23. The two potential-field scripts have run since the repair of B015, and the one that starts inside an obstacle since it uses the current planner; the others are unchanged.*
+### #4 The last studies run, or are retired
+*All 31 studies were run on 2026-12-25 under their new names, many with shorter loops or smaller maps. 27 reach their end; the other four stop as they did before.*
 - **Status:** Someday
 - **Goal:** G2
-- **What:** Four scripts: one stops with an error, one asks a question that a hidden run cannot answer, and two run on a small map but need too much time or memory at full size. The list is under Item notes, W013.
+- **What:** Four in `Studies/`: `..._voronoi_planning_alt_paths_local` and `..._alternate_path_generation` stop with an error; `..._planning_performed_on_drawn_map` calls a script that exists nowhere; `..._polytope_canyon_replan` stops only when its loops are shortened. Two timespace studies need too much time or memory at full size. Details under Item notes, W013.
 - **Why:** They hold research examples, but no test uses them, so nobody notices when they stop.
 - **How:** Sean says which to keep; Claude repairs those.
 - **Then:** The kept ones run from start to end; the others go to the Archive folder.
@@ -96,23 +78,23 @@ Next IDs: Q034 · S001 · W025 · D016 · T001 · B025 · L002 · R001
 - **Sean's part:** Light: one choice
 - **Duration:** Claude 20 min (estimate)
 - **Can start:** someday
-- **As of:** 2026-12-24 14:56
+- **As of:** 2026-12-25 01:35
 - **ID:** W016
 
-### #6 BoundedAStar follows the IVSG template, names included
-*Sean asked for the comparison on 2026-12-24. It found 19 differences and made a plan of 7 steps. Steps 1 to 3 are done (Sean, D015); 4 to 7 are open. The card stands last only because it is new; the rank is Sean's.*
+### #5 BoundedAStar follows the IVSG template, names included
+*The comparison of 2026-12-24 made a plan of 7 steps. Steps 1 to 6 are done (Sean, D015 and D016).*
 - **Status:** Now
 - **Goal:** G1
-- **What:** Carry out the plan in `Documents/Documentation_BoundedAStar_templateMigration.md`: still to do are the four names, the research scripts, the README parts and the large file.
-- **Why:** Newcomers still meet unfamiliar names, and research scripts among the functions.
-- **How:** Step by step on a branch, all function tests before and after each step.
-- **Then:** Later work: options by name (`FigNum=`) without breaking old calls, and input checks without DebugTools.
-- **Next by:** Sean
-- **Next:** Confirm the four new names (section 3.1 of the plan) and say go for step 4.
-- **Sean's part:** Light: one go, and later the large file and the BoundaryXP list
-- **Duration:** Claude about 1.5 h for steps 4 to 7 (estimate)
+- **What:** Step 7: `BoundedAStarData/AStarWorkspace.mat` (56.6 MB) goes to `LargeData/`, which git ignores (Sean, Q038).
+- **Why:** Files over 20 MB do not belong in the repo.
+- **How:** `git rm --cached` for the file, which asks for permission once; then the file moves on this PC.
+- **Then:** What the plan calls "Later", as items of their own: options by name (`FigNum=`) without breaking old calls, and input checks without DebugTools.
+- **Next by:** Claude
+- **Next:** Step 7. Then ask Sean whether the "Later" items are wanted.
+- **Sean's part:** Light: one permission, and a backup of `LargeData/`
+- **Duration:** Claude 5 min (estimate)
 - **Can start:** now
-- **As of:** 2026-12-25 00:10
+- **As of:** 2026-12-25 01:35
 - **ID:** W024
 
 ## Waiting on the user
@@ -132,7 +114,7 @@ Next IDs: Q034 · S001 · W025 · D016 · T001 · B025 · L002 · R001
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
-- **B024 The test of `fcn_BoundedAStar_animateTimespacePathPlan` cannot run.** Found 2026-12-24 at about 23:55 by running it. **Repro:** run `script_test_fcn_BoundedAStar_animateTimespacePathPlan`. **Expected:** it ends. **Actual:** it stops at line 87, "Unrecognized function or variable 'verts_with_ids'". Later lines also use `route_dense` and `polytopesNew`, which are never made. The file has one commit (fbf0994), so it never ran. Until now it was left out of every test run "because it writes a GIF", which hid this. The function itself does run, in the 3D scripts. Not repaired: a repair should also write its GIF to a temporary folder. (B001 to B023 are closed; see Item notes.)
+- None. (B001 to B024 are closed; see Item notes.)
 
 ## Rules learned (to place into the kit)
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
@@ -140,6 +122,13 @@ Next IDs: Q034 · S001 · W025 · D016 · T001 · B025 · L002 · R001
 
 ## Item notes
 *Longer records of cards, by ID, when a card would grow too long.*
+
+### W024, steps 4 to 6, with B024: 2026-12-25
+- **Step 4, commit 82a97de:** four functions renamed (Q035), folder `ToAStar/`. The old names warn once and call the new ones, for one release (Q036); each test checks that.
+- **B024 The test of `fcn_BoundedAStar_animateTimespacePathPlan` never ran.** Found 2026-12-24 at about 23:55. It used variables that were not made; it was left out of every test run "because it writes a GIF", which hid that. **Fix, commit fbf08fc:** the test plans a route past a moving wall and counts the GIF's frames, in a temporary folder. The function asked about overwriting whenever a GIF of the same name was anywhere on MATLAB's path; it now looks only in the current folder.
+- **Step 5, commit e0c656d:** 31 studies in `Studies/`; `Studies/README.md` holds old and new names.
+- **Step 6, commit 98ad4d9:** README parts, `README_DATA.md`, `README_IMAGES.md`, three style exceptions, BoundaryXP's 27 files to `Archive/`.
+- **Checked:** 441 test sections pass, none fail, with the old and the new MapGen release. Demo and suite run from a fresh copy, without a FAILED line. The tuning app was not opened.
 
 ### W024, steps 1 to 3, with B022 and B023: 2026-12-24
 - **Step 1, commit 4e048e4:** main demo on bootstrap v1.8, `dependencies.json` with five direct libraries (PlotRoad and GeomClass are not called here; VGraph brings them). From a fresh copy the demo ran twice.
@@ -247,6 +236,7 @@ The sections that did not pass, and why, are in this file's version of commit c1
 **The whole suite again, 2026-12-24 14:28** (`scratch\claudeRun_w003FullSuite.m`, in a snapshot, R2025b Update 7): 6 test scripts, 72 sections, 72 pass; at about 14:39, with the new cases, 86 of 86. Its own checks: "1 m-file in root folder" FAILED (2 found, W002), the others pass. It also warns that `polytopeCalculateDualPerimeters` and `polytopePointGapLocation` do not read this repo's own debug flags (`MATLABFLAG_BOUNDEDASTAR_…`); seen, not changed.
 
 ## Finished (newest first)
+- 2026-12-25 W003 The test suite runs every test it should and prints no FAILED line, since one demo is left in the root folder. Commit 98ad4d9 on branch claude/2026-12-24-astar-release, not merged yet.
 - 2026-12-24 W023 Three corridor-width scripts weigh the heuristic like the cost and find the cheapest routes (B021). On branch claude/2026-12-24-astar-release, not merged yet.
 - 2026-12-24 W022 `Astar`, `Astar3d` and `generateCostGraph` call AStar's library inside; the demo installs it (AStar's request REQ_AStar_W006). Commit 1245e9f on branch claude/2026-12-24-astar-release, not merged yet.
 - 2026-12-24 W021 Three medial-axis functions and 12 scripts call the current 2D planner. Same branch.

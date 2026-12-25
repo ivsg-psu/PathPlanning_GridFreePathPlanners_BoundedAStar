@@ -109,3 +109,17 @@ Affects: W024, Documentation_BoundedAStar_templateMigration.md. The plan's start
 Steps 1 to 3 of the template plan; steps 4 to 7 wait for a new go.
 Why: not stated.
 Affects: W024, B022, B023.
+
+## D016 · 2026-12-25 00:46 ET (when Claude recorded the click) · Sean Brennan (sbrennan@psu.edu)
+Clicked (A) for all nine questions, before leaving for the night.  ← Q034 to Q042
+- Q034: template steps 4 to 7 may run unattended, each tested, committed and pushed to the claude/ branch; nothing merged or deleted.
+- Q035: the four names as drafted: `planPath`, `planPathThroughPolytopes`, `calculateDualPerimeters`, `findGapOfPoint`.
+- Q036: the old names keep working for one release, with a warning.
+- Q037: all 31 research scripts go to `Studies/`; the five meant for MECC2025 are marked there.
+- Q038: `AStarWorkspace.mat` goes to `LargeData/`.
+- Q039: the 27 files of BoundaryXP go to `Archive/BoundaryXP/`.
+- Q040: a style exception for the 15 `fcn_MedialAxis_` and `fcn_Visibility_` functions until they move.
+- Q041: the animation test is repaired (B024).
+- Q042: the PC may be kept awake for this work.
+Why: not stated.
+Affects: W024, W002, W003, B024, style_exceptions.md.
