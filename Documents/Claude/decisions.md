@@ -90,3 +90,9 @@ Affects: W004, Archive/README.md.
 W021, then W022, without stopping between them, including the download of AStar's release into the scratch copy. The latest release was AStar_2026_12_24c.
 Why: not stated.
 Affects: W021, W022, the move plan's step 3, the demo's library list.
+
+## D013 · 2026-12-24 22:54 ET · Sean Brennan (sbrennan@psu.edu)
+"(A) Repair them"  ← Q031
+The three corridor-width scripts weigh the heuristic like the cost, so that they find the cheapest routes. Their routes differ from earlier results of the corridor-width study.
+Why: not stated.
+Affects: W023, B021.

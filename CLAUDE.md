@@ -42,7 +42,7 @@ Claude has run these only in scratch copies. Before any MATLAB run: skill `matla
 - `Utilities_gif/`, `Utilities_streamcolor/`, `Utilities_TriangleRayIntersection/`: outside code with its own licenses, kept in the repo. (the `license.txt` in each)
 
 ## Single sources ("one list in one place")
-- Libraries to install: `script_demo_BoundedAStar.m` lines 750–775, no EDIT HERE block. `script_demo_BoundaryXp.m` lines 86–107 holds a second copy of the list. (both read)
+- Libraries to install: `script_demo_BoundedAStar.m` lines 755–780, no EDIT HERE block. `script_demo_BoundaryXp.m` lines 86–107 holds a second copy of the list. (both read)
 - Planner modes (`legacy`, `through at vertices`, `through or around`, `straight through`): `Functions/fcn_BoundedAStar_AStarBounded.m` lines 187, 310, 370 and 445. The README's four modes match the code. (read)   <!-- Other files point to the list instead of copying it (example: "what never goes to the student repo: README.md, 'What stays in this repo'"). -->
 
 ## Conventions for this repo
@@ -53,7 +53,7 @@ Claude has run these only in scratch copies. Before any MATLAB run: skill `matla
 
 ## Related repos
 - Change requests to any repo go to the shared folder `%USERPROFILE%\Desktop\Claude\Requests\<that repo>\`, never into that repo (skill `change-requests`, KIT-D052).   <!-- kit line: update_repo_kit.ps1 keeps it current -->
-- The demo installs the six repos below, plus DebugTools, which its installer always adds. (`script_demo_BoundedAStar.m` lines 750–775) Folders on each PC: `CLAUDE.local.md`, waiting on Sean (Q008).
+- The demo installs the six repos below, plus DebugTools, which its installer always adds. (`script_demo_BoundedAStar.m` lines 755–780) Folders on each PC: `CLAUDE.local.md`, waiting on Sean (Q008).
 - `PathPlanning_GridFreePathPlanners_AStar`: the A\* search and the cost graph; `fcn_BoundedAStar_Astar`, `..._Astar3d` and `..._generateCostGraph` call it. (`fcn_AStar_` calls in `Functions/ToAstar/`; W022)
 - `PathPlanning_GridFreePathPlanners_VGraph`: visibility graphs; the planner calls it directly. (`fcn_VGraph_` calls in `Functions/fcn_BoundedAStar_AStarBounded.m` lines 244–312)
 - `PathPlanning_MapTools_MapGenClassLibrary`: obstacle maps. (demo script revision history, 2025_07_28 and 2025_11_06)

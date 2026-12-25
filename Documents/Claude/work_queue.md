@@ -1,5 +1,5 @@
 # Work queue: BoundedAStar   (updated 2026-12-24)
-Next IDs: Q032 · S001 · W024 · D013 · T001 · B022 · L002 · R001
+Next IDs: Q032 · S001 · W024 · D014 · T001 · B022 · L002 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -14,26 +14,10 @@ Next IDs: Q032 · S001 · W024 · D013 · T001 · B022 · L002 · R001
 - **VGraph** (draft): the separate repo that now holds the 2D visibility graph functions.
 
 ## Priorities
-*As of: 2026-12-24 22:41*
+*As of: 2026-12-24 22:59*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
-### #1 The corridor-width scripts find the route they ask for
-*Found while checking the new A\* planner (bug B021). Three research scripts weigh distance against corridor width, but tell the planner a remaining cost that is too high, so it stops at a route that is not the cheapest. The deprecated planner did the same. The rank is Claude's proposal.*
-- **Status:** Now
-- **Goal:** G2
-- **What:** One line in `script_test_polytope_canyon_corridor_width_incentive_weighting`, `script_animate_dilation_replan` and `script_test_polytope_canyon_replan_with_dilation`: weigh the heuristic as the cost graph is weighed (`hvec = w*hvec;`).
-- **Why:** With the present line, a route costs up to 1.8 times the cheapest one. The routes and figures of these scripts belong to the corridor-width study (README.md), so a repair changes its results.
-- **How:** Tried in a scratch copy: with the line, all 85 routes of the first and the third script are the cheapest (the second was not tried). The change is made here only on Sean's answer to Q031.
-- **Then:** Claude runs the three scripts again and lists which routes changed.
-- **Next by:** Sean
-- **Next:** Answer Q031.
-- **Sean's part:** Light: one choice
-- **Duration:** Claude 10 min (estimate)
-- **Can start:** now
-- **As of:** 2026-12-24 22:41
-- **ID:** W023
-
-### #2 Sean has a plan for moving the supporting functions to the repos of their methods
+### #1 Sean has a plan for moving the supporting functions to the repos of their methods
 *The Kit asked for this plan. Sean answered its questions on 2026-12-23, and the functions are sorted into staging folders in this repo. Nothing has moved to another repo.*
 - **Status:** Now
 - **Goal:** request from _Kit; also G3 (draft)
@@ -49,7 +33,7 @@ Next IDs: Q032 · S001 · W024 · D013 · T001 · B022 · L002 · R001
 - **As of:** 2026-12-23 21:45
 - **ID:** W004
 
-### #3 Nothing left over from BoundaryXP is here by accident
+### #2 Nothing left over from BoundaryXP is here by accident
 *BoundaryXP lives in its own repo (Sean, 2026-12-23). Claude has listed what is left of it here; nothing is removed.*
 - **Status:** Now
 - **Goal:** G3 (draft)
@@ -65,7 +49,7 @@ Next IDs: Q032 · S001 · W024 · D013 · T001 · B022 · L002 · R001
 - **As of:** 2026-12-23 21:45
 - **ID:** W002
 
-### #4 The test suite runs every test it should, and its root-folder check passes
+### #3 The test suite runs every test it should, and its root-folder check passes
 *The suite finds a test for all six functions directly in `Functions/` since the last one got its full name back (Sean, D010), and that test checks results now (it found B017). The whole suite ran on 2026-12-24: 86 sections pass, none fail. One check is left.*
 - **Status:** Blocked
 - **Goal:** G2
@@ -82,7 +66,7 @@ Next IDs: Q032 · S001 · W024 · D013 · T001 · B022 · L002 · R001
 - **As of:** 2026-12-24 14:42
 - **ID:** W003
 
-### #5 MapGen repairs three small faults that stop scripts here
+### #4 MapGen repairs three small faults that stop scripts here
 *Found while repairing the exploratory scripts. The request went to MapGen on 2026-12-23; there is no receipt yet.*
 - **Status:** Blocked
 - **Goal:** G2
@@ -99,7 +83,7 @@ Next IDs: Q032 · S001 · W024 · D013 · T001 · B022 · L002 · R001
 - **As of:** 2026-12-23 21:45
 - **ID:** W014
 
-### #6 The last exploratory scripts run, or are retired
+### #5 The last exploratory scripts run, or are retired
 *Claude tried the scripts that were not on Sean's list of 2026-12-23. The two potential-field scripts have run since the repair of B015, and the one that starts inside an obstacle since it uses the current planner; the others are unchanged.*
 - **Status:** Someday
 - **Goal:** G2
@@ -119,7 +103,6 @@ Next IDs: Q032 · S001 · W024 · D013 · T001 · B022 · L002 · R001
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- **Q031** May Claude repair the heuristic in the three corridor-width scripts (W023, B021)? (A) Yes: their routes become the cheapest for the weights, and differ from earlier results. (B) No: leave them, and note the fault in each script's header. (C) Leave them until the corridor-width study is finished or its authors are asked.
 - **Q006** Where does Sean back up `LargeData/`? The folder does not exist yet, so this can wait until it does.
 - **Q008** Which related repos may Claude read on this PC, and at which full paths? Candidates: MapGenClassLibrary, PathClassLibrary, PlotRoad, GeomClassLibrary, DebugTools. Goes in CLAUDE.local.md. Not needed so far: the installed releases in the scratch copy were enough.
 
@@ -133,8 +116,7 @@ Next IDs: Q032 · S001 · W024 · D013 · T001 · B022 · L002 · R001
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
-- **B021 Three corridor-width scripts can miss the cheapest route.** Found 2026-12-24, while checking W022. **Repro:** `script_test_polytope_canyon_corridor_width_incentive_weighting`, first mission, first weight. **Expected:** cost 5.82 (MATLAB's own shortest path). **Actual:** 10.33, with the old planner and the new one. **Cause:** the cost graph is multiplied by the weight `w`, the heuristic is not, so it is above the real cost still to go, and A\* may then stop too early. **Fix:** `hvec = w*hvec;`, tried in a scratch copy only (`scratch\claudeRun_w022Scaled.m`); waits for Q031.
-- (B001 to B020 are closed; see Item notes.)
+- None. (B001 to B021 are closed; see Item notes.)
 
 ## Rules learned (to place into the kit)
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
@@ -142,6 +124,9 @@ Next IDs: Q032 · S001 · W024 · D013 · T001 · B022 · L002 · R001
 
 ## Item notes
 *Longer records of cards, by ID, when a card would grow too long.*
+
+### B021 and W023: closed 2026-12-24
+- **B021 Three corridor-width scripts can miss the cheapest route.** Found 2026-12-24, while checking W022. **Repro:** `script_test_polytope_canyon_corridor_width_incentive_weighting`, first mission, first weight. **Expected:** cost 5.82 (MATLAB's own shortest path). **Actual:** 10.33, with the old planner and the new one. **Cause:** the cost graph is multiplied by the weight `w`, the heuristic is not, so it is above the real cost still to go, and A\* may then stop too early. **Fix:** `hvec = w*hvec;`, in all three scripts (Sean, Q031 A). **Checked:** all 90 routes that the three scripts plan here are the cheapest (`claudeRun_w023Part1.m` to `Part5.m`, compared by `claudeRun_w023Table.m`; the third script with 1 map, 1 mission and 3 obstacle sizes). **What changed:** in the weighting script 62 of 70 routes, all but one where the weight is below 1; the old ones cost up to 1.78 times the cheapest. In the two others the width-based first route, and with it the later steps: in the replanning script (map 7, mission 1) the smoothed first route is 38.8 long instead of 52.3, and the replanned rest costs 24.3 instead of 23.5; in the animation the smoothed route is 29.2 instead of 27.2 and the rest is unchanged. Where the plain distance is planned, nothing changed.
 
 ### W021 and W022: the A\* functions call AStar's library, 2026-12-24
 AStar's latest release that evening was AStar_2026_12_24c, one newer than its request names; all checks used it. "Best" is MATLAB's own shortest path (`distances`).
@@ -238,6 +223,7 @@ The sections that did not pass, and why, are in this file's version of commit c1
 **The whole suite again, 2026-12-24 14:28** (`scratch\claudeRun_w003FullSuite.m`, in a snapshot, R2025b Update 7): 6 test scripts, 72 sections, 72 pass; at about 14:39, with the new cases, 86 of 86. Its own checks: "1 m-file in root folder" FAILED (2 found, W002), the others pass. It also warns that `polytopeCalculateDualPerimeters` and `polytopePointGapLocation` do not read this repo's own debug flags (`MATLABFLAG_BOUNDEDASTAR_…`); seen, not changed.
 
 ## Finished (newest first)
+- 2026-12-24 W023 Three corridor-width scripts weigh the heuristic like the cost and find the cheapest routes (B021). On branch claude/2026-12-24-astar-release, not merged yet.
 - 2026-12-24 W022 `Astar`, `Astar3d` and `generateCostGraph` call AStar's library inside; the demo installs it (AStar's request REQ_AStar_W006). Commit 1245e9f on branch claude/2026-12-24-astar-release, not merged yet.
 - 2026-12-24 W021 Three medial-axis functions and 12 scripts call the current 2D planner. Same branch.
 - 2026-12-24 MRG5 merged as d2a6c0e, with W017, W018, W019 and W020 below, the skipped test's full name and first known answers (part of W003), and 15 more old functions in `Archive/`.

@@ -705,6 +705,11 @@
 %   % installed now too (needs AStar_2026_12_24b or newer)
 %   % * Routes can change where legs cost more than their length, such as with
 %   %   % corridor widths, and with several finishes: they are the cheapest now
+% - Three corridor-width scripts weigh the heuristic like the cost (bug B021).
+%   % Their routes differ from earlier results, and are the cheapest now
+%   % * script_test_polytope_canyon_corridor_width_incentive_weighting
+%   % * script_test_polytope_canyon_replan_with_dilation
+%   % * script_animate_dilation_replan
 
 % TO-DO:
 % 2025_07_28 - Sean Brennan

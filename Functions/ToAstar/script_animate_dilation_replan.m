@@ -29,6 +29,8 @@
 % - Loads its map from the MapGen library's folder, where the maps are now
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Calls fcn_BoundedAStar_Astar instead of the deprecated fcn_algorithm_Astar
+% - Fixed bug B021: the heuristic was not weighted like the cost, so the route
+%   % was not always the cheapest. Routes differ from earlier results
 
 
 % clear; close all; clc
@@ -112,6 +114,7 @@ for nominal_or_width_based = [1, 2]
         infinite_idx = find(inv_corridor_width==inf); % find inf
         inv_corridor_width(infinite_idx) = 10000; % set "infinity" to a large value so cost is finite
         cgraph = w*cgraph + (1-w)*inv_corridor_width;
+        hvec = w*hvec; % weigh the heuristic too, so that it is never above the real cost still to go
     end
     % plan initial route
     [init_cost, init_route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, polyPointsWithData, start, finish, [], -1);

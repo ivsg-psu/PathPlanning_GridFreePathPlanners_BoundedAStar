@@ -36,6 +36,8 @@
 % - Uses the new name of a statistics field, experimental_linear_density_mean
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Calls fcn_BoundedAStar_Astar instead of the deprecated fcn_algorithm_Astar
+% - Fixed bug B021: the heuristic was not weighted like the cost, so the route
+%   % was not always the cheapest. Routes differ from earlier results
 
 
 % clear; close all; clc
@@ -127,6 +129,7 @@ for map_idx = [7, 8, 9] % Halton maps
                     infinite_idx = find(inv_corridor_width==inf); % find inf
                     inv_corridor_width(infinite_idx) = 10000; % set "infinity" to a large value so cost is finite
                     cgraph = w*cgraph + (1-w)*inv_corridor_width;
+                    hvec = w*hvec; % weigh the heuristic too, so that it is never above the real cost still to go
                 end
                 % plan initial route
                 [init_cost, init_route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
