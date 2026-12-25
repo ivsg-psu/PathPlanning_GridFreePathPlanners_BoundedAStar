@@ -6,6 +6,7 @@
 %   % fcn_algorithm_setup_bound_Astar_for_tiled_polytopes, with a direct call
 %   % to fcn_BoundedAStar_AStarBounded
 % - Gives the map's stretch [1 1] in the right place; the script stopped there
+% - Calls the current functions instead of deprecated ones
 
 
 % %% add necessary directories
@@ -31,11 +32,12 @@ for i = 1:length(des_cost)
 
     % plot the map
     fig = 110+i; % figure to plot on
-    line_spec = 'b-'; % edge line plotting
     line_width = 2; % linewidth of the edge
     axes_limits = [0 1 0 1]; % x and y axes limits
     axis_style = 'square'; % plot axes style
-    fcn_plot_polytopes(shrunk_polytopes,fig,line_spec,line_width,axes_limits,axis_style);
+    fcn_MapGen_plotPolytopes(shrunk_polytopes,struct('Color',[0 0 1],'LineStyle','-','LineWidth',line_width),[1 0 0 1 0.3],fig);
+    axis(axes_limits); axis(axis_style);
+    xlabel(''); ylabel(''); % MapGen writes [m], but the unit is the map's own
 
     %% plan path
     % starting (A) and finish (B) coordinates

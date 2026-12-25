@@ -60,7 +60,7 @@ function [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, fin
 %
 % EXAMPLES:
 %
-% See the script: script_test_3d* and script_test_fcn_algorithm_astar
+% See the script: script_test_fcn_BoundedAStar_generateCostGraph
 % for a full test suite.
 %
 % This function was written on December 2023 by Steve Harnett
@@ -86,6 +86,7 @@ function [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, fin
 %   % change
 % - Fixed bug B023: this function read MapGen's switches for input checks and
 %   % debugging, not this repo's
+% - The header names the present test script
 %
 % TO DO:
 %

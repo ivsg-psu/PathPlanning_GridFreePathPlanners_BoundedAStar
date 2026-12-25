@@ -7,6 +7,8 @@
 %   % fcn_MapGen_polytopesShrinkToGapSize
 % - Gives start and finish as [x y], as the setup function needs now
 % - Sets two variables that were used but never given a value
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Calls the current functions instead of deprecated ones
 
 % % add necessary directories
 % addpath([pwd '\..\Example_Map_Generation_Code'])
@@ -127,11 +129,12 @@ for gap_idx = 1:1:14%1:length(des_gap_size)
 
         if flag_do_plot
             % plot the map
-            line_spec = 'b-'; % edge line plotting
             line_width = 2; % linewidth of the edge
             axes_limits = [0 1 0 1]; % x and y axes limits
             axis_style = 'square'; % plot axes style
-            fcn_plot_polytopes(shrunk_polytopes,fig,line_spec,line_width,axes_limits,axis_style);
+            fcn_MapGen_plotPolytopes(shrunk_polytopes,struct('Color',[0 0 1],'LineStyle','-','LineWidth',line_width),[1 0 0 1 0.3],fig);
+            axis(axes_limits); axis(axis_style);
+            xlabel(''); ylabel(''); % MapGen writes [m], but the unit is the map's own
         end
         unocc_ests = fcn_MapGen_polytopesPredictUnoccupancyRatio(trim_polytopes,shrunk_polytopes,gap_size);
         est_avg_circ_min_rad_est1_this_rd = [est_avg_circ_min_rad_est1_this_rd, unocc_ests.L_unocc_est_avg_circle_min_rad_est_1];

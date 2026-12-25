@@ -9,6 +9,8 @@
 % -- copied example into new script 
 % -- updated formatting
 % -- moved plotting into fcn
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Calls the current functions instead of deprecated ones
 
 %% Set up the workspace
 close all
@@ -43,7 +45,7 @@ init_route = [start; mid_route; finish];
 
 % test function
 desired_spacing = 0.25;
-route_dense = fcn_BoundedAStar_interpolateRouteSpatially(init_route, desired_spacing, fig_num);
+route_dense = fcn_BoundedAStar_interpolateRouteSpatially(init_route(:,1:2), desired_spacing, fig_num);
 
 sgtitle(titleString, 'Interpreter','none');
 

@@ -20,6 +20,7 @@
 % - Replaced the deprecated fcn_algorithm_Astar3d with
 %   % fcn_BoundedAStar_Astar3d (bug B015)
 % - Internal functions are named as in the IVSG template (fcn_INTERNAL_)
+% - Calls the current functions instead of deprecated ones
 
 % clear; close all; clc
 % 
@@ -64,11 +65,11 @@ tic
 %% make 2D spatial polytopes into 3D timespace polytopes with velocities, then break into triangular surfels
 max_translation_distance = 0.15;
 final_time = 20;
-time_space_polytopes = fcn_make_timespace_polyhedra_from_polygons(shrunk_polytopes, max_translation_distance, final_time);
+time_space_polytopes = fcn_BoundedAStar_makeTimespacePolyhedrafromPolygons(shrunk_polytopes, max_translation_distance, final_time);
 
-time_space_polytopes = fcn_make_facets_from_verts(time_space_polytopes);
+time_space_polytopes = fcn_BoundedAStar_makeFacetsFromVerts(time_space_polytopes);
 
-all_surfels = fcn_make_triangular_surfels_from_facets(time_space_polytopes);
+all_surfels = fcn_BoundedAStar_makeTriangularSurfelsFromFacets(time_space_polytopes);
 
 if flag_do_plot
     figure; hold on; box on; title('polytopes in timespace')
@@ -97,7 +98,7 @@ for finish_idx = 1:5
     starts = [start(1)*ones(num_finish_pts,1) start(2)*ones(num_finish_pts,1) start(3)*ones(num_finish_pts,1)];
 
     %% interpolate vertices in time and form all_pts matrix
-    [verts, time_space_polytopes] = fcn_interpolate_polytopes_in_time(time_space_polytopes,dt);
+    [verts, time_space_polytopes] = fcn_BoundedAStar_interpolatePolytopesInTime(time_space_polytopes,dt);
 
     verts = verts(:,1:3);
     all_pts = [verts; start; finish];
@@ -222,10 +223,10 @@ for finish_idx = 1:5
         view([1 0 0])
     end
 
-    route_dense = fcn_interpolate_route_in_time(route,dt);
+    route_dense = fcn_BoundedAStar_interpolateRouteInTime(route,dt);
     toc
     if flag_do_animation
-        fcn_animate_timespace_path_plan(start, finish, time_space_polytopes, route_dense, dt, [0 1], [0 1]);
+        fcn_BoundedAStar_animateTimespacePathPlan(start, finish, time_space_polytopes, route_dense, dt, [0 1], [0 1]);
     end
 end
 figure; hold on; box on;

@@ -23,6 +23,8 @@
 % - Replaced fcn_MapGen_polytopesShrinkFromEdges, which no longer exists, with
 %   % fcn_MapGen_polytopesShrinkToGapSize
 % - Uses the current inputs of fcn_MapGen_plotPolytopes
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Calls the current functions instead of deprecated ones
 
 
 % clear; close all; clc
@@ -87,11 +89,12 @@ resolution_scale = 20; % this map has many fine features and resolution can be 1
 polytopes = shrunk_polytopes;
 if flag_do_plot
     fig = 99; % figure to plot on
-    line_spec = 'b-'; % edge line plotting
     line_width = 2; % linewidth of the edge
     axes_limits = [1025 1055 -4726 -4710]; % x and y axes limits
     axis_style = 'square'; % plot axes style
-    fcn_plot_polytopes(polytopes(2:end),fig,line_spec,line_width,axes_limits,axis_style);
+    fcn_MapGen_plotPolytopes(polytopes(2:end),struct('Color',[0 0 1],'LineStyle','-','LineWidth',line_width),[1 0 0 1 0.3],fig);
+    axis(axes_limits); axis(axis_style);
+    xlabel(''); ylabel(''); % MapGen writes [m], but the unit is the map's own
     hold on
     box on
     xlabel('x [km]')

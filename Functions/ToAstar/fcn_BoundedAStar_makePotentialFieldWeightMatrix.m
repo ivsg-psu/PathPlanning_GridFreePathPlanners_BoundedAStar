@@ -31,7 +31,7 @@ function weight_matrix = fcn_BoundedAStar_makePotentialFieldWeightMatrix(vgraph,
 %
 % EXAMPLES:
 %
-% See the script: script_test_potential_field_hybrid
+% See the script: script_test_fcn_BoundedAStar_makePotentialFieldWeightMatrix
 %
 % This function was written by Steve Harnett, as
 % fcn_make_potential_field_weight_matrix

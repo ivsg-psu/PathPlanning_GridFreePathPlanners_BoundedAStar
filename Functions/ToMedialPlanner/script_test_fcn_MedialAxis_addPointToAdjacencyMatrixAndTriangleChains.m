@@ -1,9 +1,12 @@
-% script_test_fcn_MedialAxis_addPointToAdjacencyMatrixAndTriangle
+% script_test_fcn_MedialAxis_addPointToAdjacencyMatrixAndTriangleChains
 % Tests: fcn_MedialAxis_addPointToAdjacencyMatrixAndTriangleChains
 
 % REVISION HISTORY:
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - First write of this test, with answers worked out by hand
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - This script has the full name of its function (69 characters) now, so that a
+%   % search by name finds it
 
 % TO DO:
 % - The function has no fast mode, so there are no FAST cases

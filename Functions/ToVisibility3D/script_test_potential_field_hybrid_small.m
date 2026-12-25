@@ -12,6 +12,7 @@
 % - Replaced the deprecated fcn_algorithm_Astar3d with
 %   % fcn_BoundedAStar_Astar3d (bug B015), and added the cost graph it needs
 % - Internal functions are named as in the IVSG template (fcn_INTERNAL_)
+% - Calls the current functions instead of deprecated ones
 
 % clear; close all; clc
 % addpath 'C:\Users\sjhar\OneDrive\Desktop\TriangleRayIntersection'
@@ -34,10 +35,10 @@ verts = [2 4 0 1; 2 5 0 2; 2.5 5 0 3; 2 6 20 1; 2 7 20 2; 2.5 7 20 3; 2 4 30 1; 
 time_space_polytopes(3).vertices = verts;
 
 %% turn polytopes from vertices into facets
-time_space_polytopes = fcn_make_facets_from_verts(time_space_polytopes);
+time_space_polytopes = fcn_BoundedAStar_makeFacetsFromVerts(time_space_polytopes);
 
 %% turn polytopes into triangular surfels for intersection checking
-all_surfels = fcn_make_triangular_surfels_from_facets(time_space_polytopes);
+all_surfels = fcn_BoundedAStar_makeTriangularSurfelsFromFacets(time_space_polytopes);
 if flag_do_plot
     figure; hold on; box on; title('triangular surfels of polytopes in timespace')
     fig = gcf;
@@ -52,12 +53,12 @@ start = [2.5 7 0];
 % finish = [1.5*ones(6,1) -1*ones(6,1) (21:2:31)']; % multiple time static finish
 finish = [1.5 -1 21; 2 -1 31]; % moving finish
 dt = 1;
-finish = fcn_interpolate_route_in_time(finish,dt);
+finish = fcn_BoundedAStar_interpolateRouteInTime(finish,dt);
 num_finish_pts = size(finish,1);
 starts = [2*ones(num_finish_pts,1) 2*ones(num_finish_pts,1) zeros(num_finish_pts,1)];
 
 %% interpolate polytopes in time
-[verts, time_space_polytopes] = fcn_interpolate_polytopes_in_time(time_space_polytopes,dt);
+[verts, time_space_polytopes] = fcn_BoundedAStar_interpolatePolytopesInTime(time_space_polytopes,dt);
 
 %% make all_pts matrix
 verts = verts(:,1:3);
@@ -194,11 +195,11 @@ if flag_do_plot
     view([1 0 0])
 end
 
-route_dense = fcn_interpolate_route_in_time(route,dt);
+route_dense = fcn_BoundedAStar_interpolateRouteInTime(route,dt);
 toc
 
 if flag_do_animation
-    fcn_animate_timespace_path_plan(start, finish, time_space_polytopes, route_dense, dt, [1 3], [-2 8]);
+    fcn_BoundedAStar_animateTimespacePathPlan(start, finish, time_space_polytopes, route_dense, dt, [1 3], [-2 8]);
 end
 
 function fcn_INTERNAL_formatTimespacePlot()

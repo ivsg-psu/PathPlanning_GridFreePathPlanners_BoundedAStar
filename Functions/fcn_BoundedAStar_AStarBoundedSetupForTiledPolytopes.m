@@ -102,6 +102,8 @@ function [path,cost,flagsAtLeastOnePointIsInPoly] = fcn_BoundedAStar_AStarBounde
 %   % route straight through obstacles
 % - Turned off a leftover debug plot (figure 9999) that opened on every call,
 %   % also in fast mode, and could take the route line meant for figNum
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Calls the current functions instead of deprecated ones
 
 % TO DO:
 % -- input checking and description in header for polytopes
@@ -205,7 +207,7 @@ flagEdgeCheck = 1; % checks for start or finish on polytope edges
 
  % check that start and end are outside of obstacles
 [flagsAtLeastOnePointIsInPoly, startPolys, finishPolys] = ...
-    fcn_BoundedAStar_polytopePointsInPolytopes(startXY, finishXY, polytopes, flagThrowError, flagEdgeCheck, -1);
+    fcn_VGraph_polytopePointsInPolytopes(startXY, finishXY, polytopes, flagThrowError, flagEdgeCheck, -1);
 
 % flagsAtLeastOnePointIsInPoly = 0; 
 

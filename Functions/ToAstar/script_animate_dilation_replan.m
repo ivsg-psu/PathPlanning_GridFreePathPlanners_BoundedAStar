@@ -31,6 +31,7 @@
 % - Calls fcn_BoundedAStar_Astar instead of the deprecated fcn_algorithm_Astar
 % - Fixed bug B021: the heuristic was not weighted like the cost, so the route
 %   % was not always the cheapest. Routes differ from earlier results
+% - Calls the current functions instead of deprecated ones
 
 
 % clear; close all; clc
@@ -327,11 +328,11 @@ for nominal_or_width_based = [1, 2]
 
     spacing = 0.25;
     dt = spacing;
-    init_route_dense = fcn_interpolate_route_spatially(init_route, spacing);
+    init_route_dense = fcn_BoundedAStar_interpolateRouteSpatially(init_route(:,1:2), spacing);
     % find closest route point to midpoint
     [~, midway_idx] = min((start_midway(1)-init_route_dense(:,1)).^2+(start_midway(2)-init_route_dense(:,2)).^2);
     init_route_dense_to_midway = init_route_dense(1:midway_idx,:);
-    replan_route_dense = fcn_interpolate_route_spatially(replan_route, spacing);
+    replan_route_dense = fcn_BoundedAStar_interpolateRouteSpatially(replan_route(:,1:2), spacing);
     actual_route_dense = [init_route_dense_to_midway; replan_route_dense];
     num_frames = size(init_route_dense_to_midway,1) + size(replan_route_dense,1);
     num_frames_before_replan = size(init_route_dense_to_midway,1);

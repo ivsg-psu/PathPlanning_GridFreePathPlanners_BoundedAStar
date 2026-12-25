@@ -6,6 +6,8 @@
 % - Replaced fcn_MapGen_polytopesShrinkFromEdges, which no longer exists, with
 %   % fcn_MapGen_polytopesShrinkToGapSize
 % - Gives start and finish as [x y], as the setup function needs now
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Calls the current functions instead of deprecated ones
 
 
 % clear
@@ -80,7 +82,7 @@ for Halton_seed = 1:20:101
             all_rlc = [all_rlc, cost];
             % num_predicted_obs_traversals_this_rd = [num_predicted_obs_traversals_this_rd, num_predicted_obs_traversals];
             [obs_around, obs_through] =...
-                fcn_general_calculation_count_obs_in_path(path);
+                fcn_BoundedAStar_countObstaclesInPath(path);
             all_obs_through = [all_obs_through, obs_through];
             all_obs_around = [all_obs_around, obs_around];
 

@@ -33,6 +33,7 @@
 % - Replaced the deprecated setup function,
 %   % fcn_algorithm_setup_bound_Astar_for_tiled_polytopes, with
 %   % fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes
+% - Calls the current functions instead of deprecated ones
 
 
 % TO DO:
@@ -208,11 +209,12 @@ polytopes(5) = fcn_MapGen_polytopesFillFieldsFromVertices(polytopes(5), 1);
 
 if flag_do_plot
     fig = 101; % figure to plot on
-    line_spec = 'b-'; % edge line plotting
     line_width = 2; % linewidth of the edge
     axes_limits = [0 1 0 1]; % x and y axes limits
     axis_style = 'square'; % plot axes style
-    fcn_plot_polytopes(polytopes,fig,line_spec,line_width,axes_limits,axis_style);
+    fcn_MapGen_plotPolytopes(polytopes,struct('Color',[0 0 1],'LineStyle','-','LineWidth',line_width),[1 0 0 1 0.3],fig);
+    axis(axes_limits); axis(axis_style);
+    xlabel(''); ylabel(''); % MapGen writes [m], but the unit is the map's own
     hold on
     box on
     xlabel('x [km]')

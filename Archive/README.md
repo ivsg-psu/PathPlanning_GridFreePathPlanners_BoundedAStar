@@ -1,6 +1,6 @@
 # Archive: old functions waiting for review
 
-These 38 functions were in `Functions/DEPRECATED/`: 23 moved on 2026-12-23, 15 on 2026-12-24 (second table). No current code in this repo calls them. They are kept here, off MATLAB's path, until Sean has reviewed each one (Q017, 2026-12-23). Nothing here is deleted before that. Their old tests are beside them.
+These 51 functions were in `Functions/`, nearly all in `Functions/DEPRECATED/`: 23 moved on 2026-12-23, 15 on 2026-12-24 (second table), and 13 more that night (third table). No current code in this repo calls them. They are kept here, off MATLAB's path, until Sean has reviewed each one (Q017, 2026-12-23). Nothing here is deleted before that. Their old tests are beside them.
 
 The "Replaced by" column comes from the names and the deprecation messages; it was not tested.
 
@@ -30,7 +30,7 @@ The "Replaced by" column comes from the names and the deprecation messages; it w
 | `fcn_visibility_graph_add_obstacle` | not known (perhaps in VGraph) | |
 | `fcn_visibility_graph_remove_obstacle` | not known (perhaps in VGraph) | |
 
-The old test `Functions/OLD_code/script_test_fcn_algorithm_Astar.m` calls one of these (`fcn_general_calculation_euclidean_point_to_point_distance`), so it no longer runs with the normal path.
+The old test `script_test_fcn_algorithm_Astar.m` (here too) calls one of these (`fcn_general_calculation_euclidean_point_to_point_distance`), so it no longer runs with the normal path.
 
 ## Moved on 2026-12-24
 
@@ -54,4 +54,26 @@ The old bounded planner with everything that only it used, and two old 3D functi
 | `fcn_algorithm_Astar3d` | `fcn_BoundedAStar_Astar3d` | wrong cost with several goals (B015) | |
 | `fcn_visibility_graph_3d_global` | `fcn_Visibility_3dGraphGlobal` | can let an edge into an obstacle through a corner (B014) | |
 
-The old script `Functions/OLD_code/script_test_3d.m` calls the last two, so it no longer runs with the normal path.
+The old script `script_test_3d.m` calls the last two, so it no longer runs with the normal path.
+
+## Moved in the night of 2026-12-24
+
+The last old functions that current scripts still called; the scripts call the replacements now. Here "Replaced by" was tested: the old and the new function gave the same results on the same inputs, except where a note says otherwise.
+
+| Function | Replaced by | Note | Sean's review |
+|---|---|---|---|
+| `fcn_BoundedAStar_greedyPlanner` | `fcn_Greedy_greedyPlanner` (Greedy repo; other inputs) | not compared | |
+| `fcn_BoundedAStar_polytopePointsInPolytopes` | `fcn_VGraph_polytopePointsInPolytopes` | the old one counts points on an edge as inside even when told not to | |
+| `fcn_algorithm_create_phantom_goal` | `fcn_BoundedAStar_createPhantomGoal` | | |
+| `fcn_general_calculation_count_obs_in_path` | `fcn_BoundedAStar_countObstaclesInPath` | | |
+| `fcn_interpolate_polytopes_in_time` | `fcn_BoundedAStar_interpolatePolytopesInTime` | | |
+| `fcn_interpolate_route_in_time` | `fcn_BoundedAStar_interpolateRouteInTime` | | |
+| `fcn_interpolate_route_spatially` | `fcn_BoundedAStar_interpolateRouteSpatially` | the new one takes only x and y; the old one ignored other columns | |
+| `fcn_make_facets_from_verts` | `fcn_BoundedAStar_makeFacetsFromVerts` | | |
+| `fcn_make_potential_field_weight_matrix` | `fcn_BoundedAStar_makePotentialFieldWeightMatrix` | | |
+| `fcn_make_timespace_polyhedra_from_polygons` | `fcn_BoundedAStar_makeTimespacePolyhedrafromPolygons` | | |
+| `fcn_make_triangular_surfels_from_facets` | `fcn_BoundedAStar_makeTriangularSurfelsFromFacets` | | |
+| `fcn_plot_polytopes` | `fcn_MapGen_plotPolytopes` (other inputs) | the same picture; the new one also writes axis labels | |
+| `fcn_animate_timespace_path_plan` | `fcn_BoundedAStar_animateTimespacePathPlan` | compared by reading only: the same steps | |
+
+With them came the two scripts of `Functions/OLD_code/` and three old tests. Six old functions stay in `Functions/DEPRECATED/`, because an app needs them; the README there says which.

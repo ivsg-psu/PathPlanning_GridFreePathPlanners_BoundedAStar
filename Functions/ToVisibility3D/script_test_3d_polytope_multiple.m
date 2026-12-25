@@ -9,6 +9,7 @@
 % - Replaced the deprecated fcn_algorithm_Astar3d with
 %   % fcn_BoundedAStar_Astar3d (bug B015)
 % - Internal functions are named as in the IVSG template (fcn_INTERNAL_)
+% - Calls the current functions instead of deprecated ones
 
 clear; close all; clc
 % script_test_3d_polytope_multiple
@@ -73,7 +74,7 @@ for time_sample_iter = 1:number_of_time_samples
     start = [0 0.5 0];
     finish = [1 0.5 0; 0.7 0.2 20]; % moving finish
     dt = 5;
-    finish = fcn_interpolate_route_in_time(finish,dt);
+    finish = fcn_BoundedAStar_interpolateRouteInTime(finish,dt);
     num_finish_pts = size(finish,1);
     starts = [start(1)*ones(num_finish_pts,1) start(2)*ones(num_finish_pts,1) start(3)*ones(num_finish_pts,1)];
 
@@ -121,7 +122,7 @@ for time_sample_iter = 1:number_of_time_samples
     %% plan route
     inner_time = tic;
     if do_phantom
-        [vgraph_phantom, cgraph_phantom, hvec_phantom, finish_phantom, all_pts_with_ids_no_start_and_fin_phantom] = fcn_algorithm_create_phantom_goal(vgraph, cgraph, hvec, finish_with_ids, all_pts_with_ids_no_start_and_fin);
+        [vgraph_phantom, cgraph_phantom, hvec_phantom, finish_phantom, all_pts_with_ids_no_start_and_fin_phantom] = fcn_BoundedAStar_createPhantomGoal(vgraph, cgraph, hvec, finish_with_ids, all_pts_with_ids_no_start_and_fin);
         [cost, route] = fcn_BoundedAStar_Astar3d(vgraph_phantom, cgraph_phantom, 0*hvec_phantom, all_pts_with_ids_no_start_and_fin_phantom, start_with_ids, finish_phantom);
     else
         [cost, route] = fcn_BoundedAStar_Astar3d(vgraph, cgraph, hvec, all_pts_with_ids_no_start_and_fin, start_with_ids, finish_with_ids);
@@ -213,17 +214,17 @@ for time_sample_iter = 1:number_of_time_samples
         view([1 0 0])
     end
     return
-    route_dense = fcn_interpolate_route_in_time(route,dt);
+    route_dense = fcn_BoundedAStar_interpolateRouteInTime(route,dt);
     time2 = toc(outer_time)
     times2(time_sample_iter) = time2;
 end
 if flag_do_animation
     %% change some things for the animation...
     dt = 0.25; % use denser interpolation for more frames
-    route_dense = fcn_interpolate_route_in_time(route,dt); % interpolate the route
-    [verts, time_space_polytopes] = fcn_interpolate_polytopes_in_time(time_space_polytopes,dt); % interpolate the polytopes
-    finish = fcn_interpolate_route_in_time(finish,dt); % interpolate the finish
-    fcn_animate_timespace_path_plan(start, finish, time_space_polytopes, route_dense, dt, [0 1], [0 1]);
+    route_dense = fcn_BoundedAStar_interpolateRouteInTime(route,dt); % interpolate the route
+    [verts, time_space_polytopes] = fcn_BoundedAStar_interpolatePolytopesInTime(time_space_polytopes,dt); % interpolate the polytopes
+    finish = fcn_BoundedAStar_interpolateRouteInTime(finish,dt); % interpolate the finish
+    fcn_BoundedAStar_animateTimespacePathPlan(start, finish, time_space_polytopes, route_dense, dt, [0 1], [0 1]);
 end
 
 function fcn_INTERNAL_formatTimespacePlot()

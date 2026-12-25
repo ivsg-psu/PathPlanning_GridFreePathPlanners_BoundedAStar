@@ -16,6 +16,7 @@
 %   % fcn_Visibility_3dGraphGlobal (bug B014)
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Internal functions are named as in the IVSG template (fcn_INTERNAL_)
+% - Calls the current functions instead of deprecated ones
 
 %% Set up the workspace
 close all
@@ -59,7 +60,7 @@ start = [2 0 0];
 finish = [2*ones(6,1) 2*ones(6,1) (11:2:21)']; % multiple time static finish
 % finish = [2 2 11; 1.25 1.25 21]; % moving finish
 dt = 1;
-finish = fcn_interpolate_route_in_time(finish,dt);
+finish = fcn_BoundedAStar_interpolateRouteInTime(finish,dt);
 num_finish_pts = size(finish,1);
 starts = [2*ones(num_finish_pts,1) 2*ones(num_finish_pts,1) zeros(num_finish_pts,1)];
 
@@ -85,7 +86,7 @@ end
 verts_orig = verts;
 verts = [1 1 0 1; 2 1 0 2;  3 1 20 2; 2 1 20 1]; % add IDs to vertices
 time_space_polytopes(1).vertices = verts; % create a single polytope for the line
-[verts, time_space_polytopes] = fcn_interpolate_polytopes_in_time(time_space_polytopes,dt);
+[verts, time_space_polytopes] = fcn_BoundedAStar_interpolatePolytopesInTime(time_space_polytopes,dt);
 
 %% this code is required to vectorize the edge, triangle intersection checking
 verts = verts(:,1:3);
@@ -208,11 +209,11 @@ end
 if flag_do_animation
     %% change some things for the animation...
     dt = 0.25; % use denser interpolation for more frames
-    route_dense = fcn_interpolate_route_in_time(route,dt); % interpolate the route
-    [verts, time_space_polytopes] = fcn_interpolate_polytopes_in_time(time_space_polytopes,dt); % interpolate the polytopes
+    route_dense = fcn_BoundedAStar_interpolateRouteInTime(route,dt); % interpolate the route
+    [verts, time_space_polytopes] = fcn_BoundedAStar_interpolatePolytopesInTime(time_space_polytopes,dt); % interpolate the polytopes
     finish = [2*ones(11,1) 2*ones(11,1) (0:2:21)']; % show the finish at all times
-    finish = fcn_interpolate_route_in_time(finish,dt); % interpolate the finish
-    fcn_animate_timespace_path_plan(start, finish, time_space_polytopes, route_dense, dt,[0 4], [-1 3]);
+    finish = fcn_BoundedAStar_interpolateRouteInTime(finish,dt); % interpolate the finish
+    fcn_BoundedAStar_animateTimespacePathPlan(start, finish, time_space_polytopes, route_dense, dt,[0 4], [-1 3]);
 end
 
 

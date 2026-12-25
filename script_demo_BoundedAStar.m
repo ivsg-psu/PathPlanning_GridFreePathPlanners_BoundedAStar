@@ -738,6 +738,15 @@
 % - In script_test_all_functions
 %   % * Fixed bug where it stopped with an error: it called a DebugTools function
 %   %   % that recent releases no longer have (bug B022)
+% - 20 functions listen to this repo's own switches for input checks and
+%   % debugging, not to MapGen's (bug B023)
+% - Internal functions are named fcn_INTERNAL_, as in the template, and the plot
+%   % formatting is given its axes
+% - Current code calls no deprecated functions anymore. 13 of them, and the
+%   % scripts of Functions/OLD_code, moved to Archive, which is off the path
+%   % * Six stay in Functions/DEPRECATED: the cost tuning app calls them
+% - The test of fcn_BoundedAStar_makePotentialFieldWeightMatrix has its name and
+%   % checks known answers
 
 % TO-DO:
 % 2025_07_28 - Sean Brennan
