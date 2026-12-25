@@ -25,7 +25,7 @@ As the Kit's request reports Sean's decision of 2026-12-20 (KIT-D065; not checke
 **How it was made** (so that it can be made again after a move and compared):
 - A MATLAB script reads all 177 `.m` files and the code inside the one app (`app_gui_cost_function_tuning_front_end.mlapp`). It is kept on Sean's PC, in Claude's work folder: `Project_BoundedAStar\scratch\claudeRun_w004DependencyMap.m`.
 - It cuts away comments, then looks for function names twice: in the code, and inside quotes. The second search finds names built or mentioned in text.
-- It checks each name against this repo and the six libraries the demo installs (releases of 2026-12-22: DebugTools_2026_12_14, MapGenClass_v2025_11_21, VGraph_v2025_11_21, PathClass_v2026_06_01, PlotRoad_v2026_12_20, GeometryClass_v2026_06_01).
+- It checks each name against this repo and the six libraries the demo installs (releases of 2026-12-22: DebugTools_2026_12_14, MapGenClass_v2025_11_21, VGraph_v2025_11_21, PathClass_v2026_06_01, PlotRoad_v2026_12_20, GeometryClass_v2026_06_01), and since 2026-12-24 against the seventh, AStar_2026_12_24c.
 - To compare: run it again and look at the git difference of the map file. A move should change only the lines of the functions that moved and their callers.
 
 **Names built in text:** no planner function is called through `feval`, `evalc`, `str2func`, `startsWith` or a function handle. The exceptions are the installer (a function handle in both demo scripts) and `script_test_all_functions.m`, which builds test names from the file listing: **a function or test that is renamed without its partner is silently skipped** (this is W003).
@@ -40,6 +40,10 @@ As the Kit's request reports Sean's decision of 2026-12-20 (KIT-D065; not checke
 | `Functions/ToMedialPlanner/` | 11 | 0 |
 | `Functions/ToVisibility3D/` | 11 | 10 |
 | `Functions/DEPRECATED/` | 56 | 10 |
+
+**Since 2026-12-25 (W024):** the names below are the old ones for `AStarBounded` (now `planPath`), `AStarBoundedSetupForTiledPolytopes` (`planPathThroughPolytopes`), `polytopeCalculateDualPerimeters` (`calculateDualPerimeters`) and `polytopePointGapLocation` (`findGapOfPoint`). The study scripts are in `Studies/`.
+
+**Since 2026-12-24 (W024):** `Functions/DEPRECATED/` holds 6 functions, which only the tuning app calls. All other old functions are in `Archive/`, and no current script calls an old name. Where the tables below name scripts under "Old name still called by", that is over.
 
 ## 3. What is broken before any move
 
@@ -83,10 +87,10 @@ New names are proposals; the sibling repos' own naming decides (Q014). "Callers"
 
 | Function (`fcn_BoundedAStar_…`) | Proposed name | Test | Callers | Old name still called by |
 |---|---|---|---|---|
-| `Astar` | `fcn_AStar_planPath` | yes, calls missing names | 2 scripts | `fcn_algorithm_Astar`: 3 medial-axis functions, the app, 12 scripts |
-| `Astar3d` | `fcn_AStar_planPath3d` | yes | 10 scripts | none (since 2026-12-24, B015) |
-| `generateCostGraph` | `fcn_AStar_generateCostGraph` | yes, calls a missing name | 21 scripts | `fcn_algorithm_generate_cost_graph`: the app |
-| `createPhantomGoal` | `fcn_AStar_createPhantomGoal` | yes | 2 scripts | `fcn_algorithm_create_phantom_goal`: 1 script |
+| `Astar` | `fcn_AStar_planPath`: **done**, called inside | yes | 3 medial-axis functions, 14 scripts | `fcn_algorithm_Astar`: the app |
+| `Astar3d` | `fcn_AStar_planPath`: **done**, called inside | yes | 10 scripts | none (since 2026-12-24, B015) |
+| `generateCostGraph` | `fcn_AStar_generateCostGraph`: **done**, called inside | yes | 21 scripts | `fcn_algorithm_generate_cost_graph`: the app |
+| `createPhantomGoal` | none: not needed anymore; retire with its callers | yes | 2 scripts | `fcn_algorithm_create_phantom_goal`: 1 script |
 | `makePotentialFieldWeightMatrix` | none: retire, or keep here as an example | only for the old name | none | `fcn_make_potential_field_weight_matrix`: 1 script |
 
 - The potential field is written into the code of the last one (a center at 2.2, 3), so it is an example more than a tool. AStar's agent also advises against moving it.
@@ -94,7 +98,8 @@ New names are proposals; the sibling repos' own naming decides (Q014). "Callers"
 - The name `fcn_AStar_planPath` is free: AStar renamed its old planner to `fcn_AStar_planPathAroundPolytopes`. (AStar's request W014, 2026-12-24)
 - AStar has an installer, tests and a release now, AStar_2026_12_24. (the same request; not checked here)
 - Three faults that AStar reported in `Astar` and `generateCostGraph` are repaired here (B018 to B020, 2026-12-24). AStar also designs a planner that stops only when a finish is the best open point; this one stops as soon as it sees a finish, so its route may not be the cheapest. (the same request)
-- AStar's release AStar_2026_12_24b holds that planner. `fcn_AStar_planPath` replaces both `Astar` and `Astar3d` and takes several finishes, so `planPath3d` and `createPhantomGoal` are no longer needed there; `fcn_AStar_generateCostGraph` replaces the cost graph function. It waits for Sean's go here (W022). (AStar's request W006, 2026-12-24; not checked here)
+- AStar's release AStar_2026_12_24b holds that planner. `fcn_AStar_planPath` replaces both `Astar` and `Astar3d` and takes several finishes, so `planPath3d` and `createPhantomGoal` are no longer needed there; `fcn_AStar_generateCostGraph` replaces the cost graph function. (AStar's request W006, 2026-12-24)
+- **Done on 2026-12-24, on Sean's go (D012, W022):** the three old names call AStar's two functions inside, and give rows of points as before. They are not deprecated: they check the inputs, translate between point tables and point numbers, and draw the obstacles. The checks are in the work queue, Item notes, W021 and W022.
 
 ### 4.3 Visibility: to the VGraph repo
 
@@ -142,13 +147,13 @@ All 11 functions already carry the prefix `fcn_MedialAxis_`, so they keep their 
 | `makeCostGraphAndAllPoints`, `processRoute` | both wrappers and `generateAltRoutesFromNode`, 4 scripts each |
 | `removeDeadEnds`, `removeThroughNodes` | `pruneGraph` |
 
-They depend on A\* (through the deprecated `fcn_algorithm_Astar`) and on `checkReachability`.
+They depend on A\* (through `fcn_BoundedAStar_Astar`, since 2026-12-24) and on `checkReachability`.
 
 ### 4.7 The 56 deprecated functions
 
 | Group | Count | Proposal |
 |---|---|---|
-| Called directly by current code | 17 | change each caller to the current name first, then retire |
+| Called directly by current code | 17, since W024 only 5, by the app | the other 12 are in `Archive/`; the 5 follow when the app is changed |
 | Reached only through those 17 | 1 | retire with them |
 | Not reached by current code, in `Archive/` | 38 | retire, after Sean's review of each (Q017) |
 
@@ -209,8 +214,8 @@ Sean, 2026-12-23 (Q015): "Stage each into folders within this repo, and when rea
 | Method | Folder | Holds | Still missing for a repo of its own |
 |---|---|---|---|
 | Straight planner | `Functions/ToStraightPlanner/` | 1 function, its test, 3 study scripts | a demo; the shared `polytopesNearLine` must have a home first |
-| Medial axis | `Functions/ToMedialPlanner/` | 11 functions, a test for each (new, 2026-12-23), 7 scripts | a demo; `fcn_algorithm_Astar` (deprecated) replaced by the current A\*; `checkReachability` must have a home first; blocked corridors are kept in a global variable |
-| Timespace | `Functions/ToVisibility3D/` | 7 functions and an older copy of one, the three 3D visibility functions, 10 tests, 8 scripts | the scripts still call the old names; the older copy retired; the animation test must stop writing into the repo; the license of `TriangleRayIntersection` settled |
+| Medial axis | `Functions/ToMedialPlanner/` | 11 functions, a test for each (new, 2026-12-23), 7 scripts | a demo; `checkReachability` must have a home first; blocked corridors are kept in a global variable |
+| Timespace | `Functions/ToVisibility3D/` | 7 functions, the three 3D visibility functions, 10 tests, 8 scripts | the animation test must be repaired (B024) and stop writing into the repo; the license of `TriangleRayIntersection` settled |
 
 The bounded planner's three own helpers are back beside it in `Functions/`. `Astar3d` stays with the A\* functions, as AStar's agent agreed (section 4.9).
 
@@ -235,7 +240,7 @@ Small groups, in this order. Each starts only on Sean's go, and each receiving r
 | 0 | Nothing: repair the calls to missing names, and the planner's route through obstacles (Q018). This is BoundedAStar's own work, outside the Kit's request | the W003 baseline |
 | 1 | A trial with functions that have already moved: `polytopePointsInPolytopes` (VGraph) and the greedy planner (Greedy) | saved outputs for both; for the greedy planner, Greedy's answer on its call line (the VGraph pair is compared and matches) |
 | 2 | Shared functions: `checkReachability` first, then `calculatePointToLineDistSquared` and `polytopesNearLine`, then `linePolytopeIntersections` | Q019; saved outputs; the GeomClass and MapGen agents asked; for `linePolytopeIntersections`, VGraph's next release and a working test |
-| 3 | A\*: `Astar`, `Astar3d`, `generateCostGraph`, `createPhantomGoal` | an installer and tests in AStar; saved outputs, including the 3D case; working tests for `Astar`, `Astar3d` and `generateCostGraph`; the app opened once by a person |
+| 3 | **Done 2026-12-24, except the app.** A\*: `Astar`, `Astar3d`, `generateCostGraph`, `createPhantomGoal` | an installer and tests in AStar; saved outputs, including the 3D case; working tests for `Astar`, `Astar3d` and `generateCostGraph`; the app opened once by a person |
 | 4 | Timespace: section 4.5, and the two 3D visibility functions | Q015; saved outputs; an animation test that writes only to a temporary folder |
 | 5 | Medial axis: all 11 together | Q015; first tests ever: at least one end-to-end case through `plannerWrapper` and one through `replanWrapper` |
 | 6 | Straight planner | Q015; a working `straightPlanner` test; `AStarBounded` in mode `straight through` checked before and after |
@@ -304,6 +309,7 @@ AStar and VGraph now have the kit and an agent of their own (both answered on 20
 - 2026-12-24 14:56, Claude: the last four scripts moved from the deprecated bounded planner to the current one; sections 4.1 and 4.7 and the map follow. 13 more deprecated functions have no current caller left.
 - 2026-12-24 17:42, Claude: 15 unused deprecated functions moved to `Archive/` (Sean's go); section 4.7 and the map follow. Section 4.2 updated from AStar's request W014.
 - 2026-12-24 20:37, Claude: section 4.2 updated from AStar's request W006 (its release with the replacements).
+- 2026-12-24 22:42, Claude: step 3 done, except the app (W021, W022, Sean's go D012); sections 2, 4.2, 4.6, 6 and 8 and the map follow.
 
 ## Sources
 

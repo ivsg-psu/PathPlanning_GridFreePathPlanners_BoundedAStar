@@ -2,7 +2,7 @@ function [route_full, route_length, route_choke] = fcn_MedialAxis_plannerWrapper
 % fcn_MedialAxis_plannerWrapper
 %
 % This function wraps the basic call stack to perform planning in the medial axis graph.
-% The functions called herein are called individually in script_test_voronoi_planning.m
+% The functions called herein are called individually in script_study_voronoi_planning.m
 %
 % FORMAT:
 %
@@ -50,13 +50,13 @@ function [route_full, route_length, route_choke] = fcn_MedialAxis_plannerWrapper
 %   fcn_MedialAxis_addPointToAdjacencyMatrixAndTriangleChains
 %   fcn_MedialAxis_makeCostGraphAndAllPoints
 %   fcn_BoundedAStar_checkReachability
-%   fcn_algorithm_Astar
+%   fcn_BoundedAStar_Astar
 %   fcn_MedialAxis_processRoute
 %
 % EXAMPLES:
 %
-% See the script: script_test_voronoi_planning_interface for an example of the script in use.
-%        script_test_voronoi_planning - shows the functions wrapped by fcn_MedialAxis_plannerWrapper in use independently
+% See the script: script_study_voronoi_planning_interface for an example of the script in use.
+%        script_study_voronoi_planning - shows the functions wrapped by fcn_MedialAxis_plannerWrapper in use independently
 % See ../Documentation/medial_axis_planning.pptx for a flow chart of the medial axis/voronoi planning stack
 %
 % This function was written Nov 2024 by Steve Harnett
@@ -72,6 +72,8 @@ function [route_full, route_length, route_choke] = fcn_MedialAxis_plannerWrapper
 %    % replaced with fcn_BoundedAStar_checkReachability
 % -- removed calls to fcn_MapGen_fillPolytopeFieldsFromVertices,
 %    % replaced with fcn_MapGen_polytopesFillFieldsFromVertices
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Calls fcn_BoundedAStar_Astar instead of the deprecated fcn_algorithm_Astar
 %
 % TO DO:
 %
@@ -136,7 +138,7 @@ function [route_full, route_length, route_choke] = fcn_MedialAxis_plannerWrapper
     hvec = zeros(1,num_nodes);
 
     % plan a path
-    [cost, route] = fcn_algorithm_Astar(vgraph, cgraph, hvec, all_pts, start, finish);
+    [cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
     medial_axis_graph.route = route;
     % expand route nodes into actual path
     [route_full, route_length, route_choke, route_triangle_chain, route_triangle_chain_ids] = fcn_MedialAxis_processRoute(route, triangle_chains, best_chain_idx_matrix, xcc, ycc, start_xy, finish_xy);

@@ -1,0 +1,27 @@
+# Old functions that the tuning app still needs
+
+Don't use these in new code. Only the app `Functions/ToAStar/app_gui_cost_function_tuning_front_end.mlapp` calls them, and an app can be changed only in MATLAB's App Designer. They stay on MATLAB's path so that the app can find them.
+
+| Function | Use this instead |
+|---|---|
+| `fcn_algorithm_Astar` | `fcn_BoundedAStar_Astar` |
+| `fcn_algorithm_generate_cost_graph` | `fcn_BoundedAStar_generateCostGraph` |
+| `fcn_algorithm_generate_dilation_robustness_matrix` | `fcn_VGraph_generateDilationRobustnessMatrix` |
+| `fcn_check_reachability` | `fcn_BoundedAStar_checkReachability` |
+| `fcn_visibility_clear_and_blocked_points_global` | `fcn_VGraph_clearAndBlockedPointsGlobal` |
+| `fcn_visibility_clear_and_blocked_points` | `fcn_VGraph_clearAndBlockedPoints` (called by the one above) |
+
+`fcn_algorithm_Astar` never ends when there is no route, and can report a wrong cost (bugs B018 and B019, repaired in the current function).
+
+When the app calls the functions on the right, this folder can move to `Archive/`, where the other old functions are.
+
+## Four old names of current functions
+
+These four files only warn once and call the function under its new name, so that code outside this repo still works. They stay for one release (Sean, 2026-12-25).
+
+| Old name | New name |
+|---|---|
+| `fcn_BoundedAStar_AStarBounded` | `fcn_BoundedAStar_planPath` |
+| `fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes` | `fcn_BoundedAStar_planPathThroughPolytopes` |
+| `fcn_BoundedAStar_polytopeCalculateDualPerimeters` | `fcn_BoundedAStar_calculateDualPerimeters` |
+| `fcn_BoundedAStar_polytopePointGapLocation` | `fcn_BoundedAStar_findGapOfPoint` |

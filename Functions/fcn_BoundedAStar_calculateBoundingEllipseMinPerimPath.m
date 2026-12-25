@@ -81,6 +81,8 @@ function [bugCrawlDistance] = fcn_BoundedAStar_calculateBoundingEllipseMinPerimP
 % - Fixed bug B017: when the line met an obstacle exactly in a corner, the
 %   % result could be shorter than the best route, or even than the straight
 %   % line, and the planner could find no route
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Calls functions by their new names (IVSG template)
 
 % TO-DO:
 % (none)
@@ -309,7 +311,7 @@ try % try block the entire function so if it fails for being inside a polytope, 
         %         obstacles(rem_ind) = []; % remove obstacle
         %     end
         % calculate the perimeters
-        [perimeter1,perimeter2] = fcn_BoundedAStar_polytopeCalculateDualPerimeters(polytope,xing1,xing2);
+        [perimeter1,perimeter2] = fcn_BoundedAStar_calculateDualPerimeters(polytope,xing1,xing2);
         % add the smallest perimeter to the bugCrawlDistance
         if perimeter1 < perimeter2
             bugCrawlDistance = bugCrawlDistance + perimeter1;

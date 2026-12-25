@@ -1,5 +1,5 @@
-# Work queue: BoundedAStar   (updated 2026-12-24)
-Next IDs: Q030 · S001 · W023 · D012 · T001 · B021 · L002 · R001
+# Work queue: BoundedAStar   (updated 2026-12-25)
+Next IDs: Q043 · S001 · W026 · D017 · T001 · B025 · L002 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -14,42 +14,10 @@ Next IDs: Q030 · S001 · W023 · D012 · T001 · B021 · L002 · R001
 - **VGraph** (draft): the separate repo that now holds the 2D visibility graph functions.
 
 ## Priorities
-*As of: 2026-12-24 20:37*
+*As of: 2026-12-25 01:35*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
-### #1 The medial-axis planner and the 2D scripts use the repaired 2D planner
-*Found while repairing B018 and B019. Their deprecated copy, `fcn_algorithm_Astar`, has the same two faults in its code (read, not run), and nearly all callers still use the copy: three functions, 12 scripts and one app. The repaired planner is on main. The rank is Claude's proposal.*
-- **Status:** Now
-- **Goal:** G2
-- **What:** In three medial-axis functions and the scripts that call `fcn_algorithm_Astar`, call `fcn_BoundedAStar_Astar`. The function map names every caller. The app `app_gui_cost_function_tuning_front_end.mlapp` calls it too, and can only be changed in MATLAB's App Designer.
-- **Why:** On a map without a route these never end, and where the cost graph holds more than distance (such as corridor width) the reported cost can be wrong.
-- **How:** The current function takes one more input (the obstacles, for its plot) and checks for points with 5 columns. Old and new are compared side by side, as for the 3D planner. Costs may change where the old ones were wrong.
-- **Then:** Only the app still calls the deprecated copy. The move to AStar's planner (the next card) then needs a change in one function instead of in every caller.
-- **Next by:** Sean
-- **Next:** Say go.
-- **Sean's part:** Light: one go
-- **Duration:** Claude 20 min (estimate)
-- **Can start:** now
-- **As of:** 2026-12-24 20:37
-- **ID:** W021
-
-### #2 The A* functions here call AStar's released planner
-*AStar reports (request REQ_AStar_W006, 2026-12-24) that its release AStar_2026_12_24b holds two functions that replace four here, and that Sean chose their design. It is step 3 of the move plan. AStar says itself that this is information, not a go-ahead. Nothing of it has been checked here.*
-- **Status:** Now
-- **Goal:** request from AStar; also G3 (draft)
-- **What:** The old names `fcn_BoundedAStar_Astar`, `..._Astar3d` and `..._generateCostGraph` stay, but call `fcn_AStar_planPath` and `fcn_AStar_generateCostGraph` inside. `..._createPhantomGoal` is no longer needed, since the new planner takes several goals at once.
-- **Why:** One home for the A* code. The planners here stop at the first goal they see, so with several goals the route may not be the cheapest; AStar reports that its planner finds a cheaper one in 182 of 1,000 random cases with three goals, and a dearer one in none.
-- **How:** Install AStar's release in a scratch copy, compare old and new on the same graphs and scripts, then change the insides of the functions here. The new planner gives point numbers, not table rows, and plots no obstacles, so the functions here must translate both. The demo's installer gets one more library.
-- **Then:** Done in the receipt for AStar. Costs and routes may change with several goals.
-- **Next by:** Sean
-- **Next:** Say go, which includes downloading AStar's release from GitHub into the scratch copy.
-- **Sean's part:** Light: one go
-- **Duration:** Claude 45 min (estimate)
-- **Can start:** now; better after the card above
-- **As of:** 2026-12-24 20:37
-- **ID:** W022
-
-### #3 Sean has a plan for moving the supporting functions to the repos of their methods
+### #1 Sean has a plan for moving the supporting functions to the repos of their methods
 *The Kit asked for this plan. Sean answered its questions on 2026-12-23, and the functions are sorted into staging folders in this repo. Nothing has moved to another repo.*
 - **Status:** Now
 - **Goal:** request from _Kit; also G3 (draft)
@@ -65,61 +33,43 @@ Next IDs: Q030 · S001 · W023 · D012 · T001 · B021 · L002 · R001
 - **As of:** 2026-12-23 21:45
 - **ID:** W004
 
-### #4 Nothing left over from BoundaryXP is here by accident
-*BoundaryXP lives in its own repo (Sean, 2026-12-23). Claude has listed what is left of it here; nothing is removed.*
+### #2 No data file is here without a reason
+*The 27 files of BoundaryXP are in `Archive/BoundaryXP/` since 2026-12-25 (Sean, Q039). 24 files are left that nothing here uses and whose owner is not clear.*
 - **Status:** Now
 - **Goal:** G3 (draft)
-- **What:** Mark the file list under Item notes, W002: 27 files that look like BoundaryXP's by name, and 24 that nothing here uses.
-- **Why:** The BoundaryXP demo sets up functions that are no longer here, and because it sits in the root folder, the test suite's check for one demo fails.
-- **How:** Sean marks the list. Before anything is removed, someone checks that the BoundaryXP repo has the files.
-- **Then:** Claude removes only the marked files, in a commit that Sean reviews. The root folder holds one demo again.
+- **What:** Mark the 24 files under Item notes, W002: 9 maps with pictures, 5 data files with VGraph's name, and one saved workspace, which looks like BoundaryXP's (it holds wind variables).
+- **Why:** Newcomers cannot tell which data matters.
+- **How:** Sean says keep, archive, or ask Kaelea Hayes, who added the maps.
+- **Then:** Claude moves the marked files and updates `Data/README_DATA.md`.
 - **Next by:** Sean
-- **Next:** Mark the list: remove, keep, or ask BoundaryXP first.
+- **Next:** Mark the list. `Data/README_DATA.md` says what each file holds.
 - **Sean's part:** Light: one look at the list
 - **Duration:** Sean 5 min, Claude 5 min (estimates)
 - **Can start:** now
-- **As of:** 2026-12-23 21:45
+- **As of:** 2026-12-25 01:35
 - **ID:** W002
 
-### #5 The test suite runs every test it should, and its root-folder check passes
-*The suite finds a test for all six functions directly in `Functions/` since the last one got its full name back (Sean, D010), and that test checks results now (it found B017). The whole suite ran on 2026-12-24: 86 sections pass, none fail. One check is left.*
-- **Status:** Blocked
+### #3 The workarounds for MapGen's old faults are gone
+*MapGen repaired all three faults in its release MapGenClass_v2026_12_24. With it, the two studies that waited run to their end, and all function tests pass.*
+- **Status:** Now
 - **Goal:** G2
-- **What:** The suite's check for exactly one m-file in the root folder fails while `script_demo_BoundaryXp.m` is there.
-- **Why:** A check that always fails hides a new failure.
-- **How:** It ends when the BoundaryXP demo leaves.
-- **Then:** The suite runs without a FAILED line.
-- **Next by:** Sean
-- **Next:** Mark the BoundaryXP list (W002).
-- **Sean's part:** Light: the BoundaryXP list
-- **Duration:** Claude 5 min (estimate)
-- **Can start:** after the BoundaryXP leftovers are gone
-- **Waits on:** Sean's marks on the BoundaryXP list (W002)
-- **As of:** 2026-12-24 14:42
-- **ID:** W003
-
-### #6 MapGen repairs three small faults that stop scripts here
-*Found while repairing the exploratory scripts. The request went to MapGen on 2026-12-23; there is no receipt yet.*
-- **Status:** Blocked
-- **Goal:** G2
-- **What:** Waiting for a MapGen release that repairs a renamed statistics field, map files that are found only from MapGen's own folder, and map 6 with a boundary (request REQ_BoundedAStar_W014).
-- **Why:** `script_planning_performed_at_multiple_costs` and `script_test_linear_occupancy` stop until the first is fixed. With patched copies both run.
-- **How:** MapGen's session answers in a receipt; the fix comes in a release.
-- **Then:** Claude removes the workarounds here (search for `startFolder` in `Functions/`).
-- **Next by:** MapGenClassLibrary
-- **Next:** Take the request.
-- **Sean's part:** Light: open a MapGen session some day, so that it sees the request
-- **Duration:** Claude 5 min after the release (estimate)
-- **Can start:** after MapGen's release
-- **Waits on:** MapGenClassLibrary
-- **As of:** 2026-12-23 21:45
+- **What:** Remove the code that changes folder around `fcn_MapGen_loadTestMap` (search for `startFolder` in `Studies/`).
+- **Why:** It is not needed anymore and puzzles readers.
+- **How:** Claude removes it and runs the studies again. Whoever has an older MapGen must run the main demo again first.
+- **Then:** One line less in the Gotchas of CLAUDE.md.
+- **Next by:** Claude
+- **Next:** Remove the workarounds, on Sean's go.
+- **Sean's part:** Light: a go
+- **Duration:** Claude 10 min (estimate)
+- **Can start:** now
+- **As of:** 2026-12-25 01:35
 - **ID:** W014
 
-### #7 The last exploratory scripts run, or are retired
-*Claude tried the scripts that were not on Sean's list of 2026-12-23. The two potential-field scripts have run since the repair of B015, and the one that starts inside an obstacle since it uses the current planner; the others are unchanged.*
+### #4 The last studies run, or are retired
+*All 31 studies were run on 2026-12-25 under their new names, many with shorter loops or smaller maps. 27 reach their end; the other four stop as they did before.*
 - **Status:** Someday
 - **Goal:** G2
-- **What:** Four scripts: one stops with an error, one asks a question that a hidden run cannot answer, and two run on a small map but need too much time or memory at full size. The list is under Item notes, W013.
+- **What:** Four in `Studies/`: `..._voronoi_planning_alt_paths_local` and `..._alternate_path_generation` stop with an error; `..._planning_performed_on_drawn_map` calls a script that exists nowhere; `..._polytope_canyon_replan` stops only when its loops are shortened. Two timespace studies need too much time or memory at full size. Details under Item notes, W013.
 - **Why:** They hold research examples, but no test uses them, so nobody notices when they stop.
 - **How:** Sean says which to keep; Claude repairs those.
 - **Then:** The kept ones run from start to end; the others go to the Archive folder.
@@ -128,18 +78,34 @@ Next IDs: Q030 · S001 · W023 · D012 · T001 · B021 · L002 · R001
 - **Sean's part:** Light: one choice
 - **Duration:** Claude 20 min (estimate)
 - **Can start:** someday
-- **As of:** 2026-12-24 14:56
+- **As of:** 2026-12-25 01:35
 - **ID:** W016
+
+### #5 The functions take options by name, as new IVSG code does
+*Left from the template plan (W024), which called it "Later".*
+- **Status:** Someday
+- **Goal:** G1
+- **What:** Three differences of `Documents/Documentation_BoundedAStar_templateMigration.md`: options by name (`FigNum=`) in 29 functions, input checks with MATLAB's own functions, missing header parts.
+- **Why:** The template asks it of new code only; for old code it is a preference.
+- **How:** Functions that accept both forms, so that no old call breaks.
+- **Then:** The code reads like that of the other IVSG repos.
+- **Next by:** Sean
+- **Next:** Say whether this is wanted, and for which functions first. Those that move to other repos can wait for the move.
+- **Sean's part:** Light: one choice
+- **Duration:** not estimated
+- **Can start:** someday
+- **As of:** 2026-12-25 01:41
+- **ID:** W025
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- **Q006** Where does Sean back up `LargeData/`? The folder does not exist yet, so this can wait until it does.
+- **Q006** Where does Sean back up `LargeData/`? Since 2026-12-25 it holds one file, `AStarWorkspace.mat` (56.6 MB). The only other copy is in git's history.
 - **Q008** Which related repos may Claude read on this PC, and at which full paths? Candidates: MapGenClassLibrary, PathClassLibrary, PlotRoad, GeomClassLibrary, DebugTools. Goes in CLAUDE.local.md. Not needed so far: the installed releases in the scratch copy were enough.
 
 ### Reviews
-- `Archive/README.md`: 38 old functions, one row each, for Sean's review (Q017, D009, D011). Nothing is deleted before that.
+- `Archive/README.md`: 51 old functions, one row each, for Sean's review (Q017, D009, D011). Nothing is deleted before that.
 - `Project_BoundedAStar\delete_ready.txt`: 75 of Claude's old test copies, about 2.7 GB (listed 2026-12-24 20:39; the earlier list is done). Sean runs the kit's clean-up script when it suits.
 
 ### Tests to run
@@ -148,7 +114,7 @@ Next IDs: Q030 · S001 · W023 · D012 · T001 · B021 · L002 · R001
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
-- None. (B001 to B020 are closed; see Item notes.)
+- None. (B001 to B024 are closed; see Item notes.)
 
 ## Rules learned (to place into the kit)
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
@@ -156,6 +122,36 @@ Next IDs: Q030 · S001 · W023 · D012 · T001 · B021 · L002 · R001
 
 ## Item notes
 *Longer records of cards, by ID, when a card would grow too long.*
+
+### W024, steps 4 to 6, with B024: 2026-12-25
+- **Step 4, commit 82a97de:** four functions renamed (Q035), folder `ToAStar/`. The old names warn once and call the new ones, for one release (Q036); each test checks that.
+- **B024 The test of `fcn_BoundedAStar_animateTimespacePathPlan` never ran.** Found 2026-12-24 at about 23:55. It used variables that were not made; it was left out of every test run "because it writes a GIF", which hid that. **Fix, commit fbf08fc:** the test plans a route past a moving wall and counts the GIF's frames, in a temporary folder. The function asked about overwriting whenever a GIF of the same name was anywhere on MATLAB's path; it now looks only in the current folder.
+- **Step 5, commit e0c656d:** 31 studies in `Studies/`; `Studies/README.md` holds old and new names.
+- **Step 6, commit 98ad4d9:** README parts, `README_DATA.md`, `README_IMAGES.md`, three style exceptions, BoundaryXP's 27 files to `Archive/`.
+- **Checked:** 441 test sections pass, none fail, with the old and the new MapGen release. Demo and suite run from a fresh copy, without a FAILED line. The tuning app was not opened.
+
+### W024, steps 1 to 3, with B022 and B023: 2026-12-24
+- **Step 1, commit 4e048e4:** main demo on bootstrap v1.8, `dependencies.json` with five direct libraries (PlotRoad and GeomClass are not called here; VGraph brings them). From a fresh copy the demo ran twice.
+- **B022 The test suite stopped with recent DebugTools releases,** which no longer have `fcn_DebugTools_directoryStringQuery`. **Fix:** the suite searches the files itself. **Checked:** it runs to its end in a fresh copy.
+- **B023 20 functions listened to MapGen's switches (`MATLABFLAG_MAPGEN_…`), not this repo's.** **Fix, commit 2332fd2:** `MATLABFLAG_BOUNDEDASTAR_…`. **Guard:** BUG case 90023 in the test of `generateCostGraph`, which fails with the old function.
+- **Step 2, same commit:** headers, axes given to plot calls, helper names. 13 plots and the animation's frames are the same pixel by pixel.
+- **Step 3, commit ddaec22:** 13 old functions, two old scripts and three old tests to `Archive/`; six old functions stay for the tuning app (`Functions/DEPRECATED/README.md`). Old and new gave the same results on the same inputs (`scratch\claudeRun_w024OldNew.m`), except two compared otherwise or not at all: see `Archive/README.md`.
+- **Checked after step 3:** 426 test sections pass, none fail (without the animation test, B024). The demo and the suite run from a fresh copy. 12 of the 13 changed scripts that were run reach their end, the 3D ones on 4 obstacles; `script_test_linear_occupancy` stops in MapGen as before (W014).
+
+### B021 and W023: closed 2026-12-24
+- **B021 Three corridor-width scripts can miss the cheapest route.** Found 2026-12-24, while checking W022. **Repro:** `script_test_polytope_canyon_corridor_width_incentive_weighting`, first mission, first weight. **Expected:** cost 5.82 (MATLAB's own shortest path). **Actual:** 10.33, with the old planner and the new one. **Cause:** the cost graph is multiplied by the weight `w`, the heuristic is not, so it is above the real cost still to go, and A\* may then stop too early. **Fix:** `hvec = w*hvec;`, in all three scripts (Sean, Q031 A). **Checked:** all 90 routes that the three scripts plan here are the cheapest (`claudeRun_w023Part1.m` to `Part5.m`, compared by `claudeRun_w023Table.m`; the third script with 1 map, 1 mission and 3 obstacle sizes). **What changed:** in the weighting script 62 of 70 routes, all but one where the weight is below 1; the old ones cost up to 1.78 times the cheapest. In the two others the width-based first route, and with it the later steps: in the replanning script (map 7, mission 1) the smoothed first route is 38.8 long instead of 52.3, and the replanned rest costs 24.3 instead of 23.5; in the animation the smoothed route is 29.2 instead of 27.2 and the rest is unchanged. Where the plain distance is planned, nothing changed.
+
+### W021 and W022: the A\* functions call AStar's library, 2026-12-24
+AStar's latest release that evening was AStar_2026_12_24c, one newer than its request names; all checks used it. "Best" is MATLAB's own shortest path (`distances`).
+- **W021, 15 files** (3 medial-axis functions, 12 scripts): every route is the same as with the deprecated planner. Its costs were wrong wherever the heuristic was zero, as on the whole medial axis (B019), and are right now. (`scratch\claudeRun_w021CompareA.m` to `C.m`)
+- **Random graphs:** 900 cost graphs, all identical. 6,000 planning problems, in 2D and 3D: the new functions give the best cost in all, the old ones in 5,794 (they miss with several finishes, or with legs that cost more than their length). (`claudeRun_w022Random.m`)
+- **3D scripts, on 4 obstacles, and the 3D demo:** same cost everywhere; one route differs, with the same cost (a tie). (`claudeRun_w022CompareD.m`)
+- **Medial axis:** all routes are the best now. 8 of the 35 checked changed: 6 of 11 in `script_test_voronoi_planning` (up to 12 percent cheaper) and 2 in `script_test_voronoi_planning_alt_paths_from_node`. (`claudeRun_w022CompareB.m`)
+- **2D scripts:** no route changed. Where the weights are used, the route is often not the best, before and after: B021. There the old cost also held the start point's own entry in the cost graph (9010 instead of 10); no script uses that number. (`claudeRun_w022CompareA.m`, `E.m`)
+- **`script_test_polytope_canyon` and `..._canyon_replan`** add reachability to the heuristic on purpose, so a route there need not be the cheapest either; not a fault, not changed.
+- **Tests:** 37 scripts, 416 sections pass, none fail (the animation test is left out). Two new cases fail with the old functions. The whole demo ran from a fresh copy with its installer: 64 s, 310.8 MB of libraries.
+- **Stop with an error, before and after:** `script_test_polytope_canyon_replan` when its loops are shortened as here, `script_test_voronoi_planning_alt_paths_local` (W016), and `script_test_alternate_path_generation`, in a MapGen call ("Buffer distance argument must be ... finite"), which was not on any list before. (`claudeRun_w022OldStops.m`)
+- **Left:** the app `app_gui_cost_function_tuning_front_end.mlapp` still calls the deprecated copy; it can only be changed in App Designer. `script_demo_BoundaryXp.m` has its own library list and was not given AStar (W002).
 
 ### B014 to B020: closed 2026-12-24, merged as d2a6c0e (MRG5)
 *Written before the merge: "waits for the merge" below is over.*
@@ -240,6 +236,11 @@ The sections that did not pass, and why, are in this file's version of commit c1
 **The whole suite again, 2026-12-24 14:28** (`scratch\claudeRun_w003FullSuite.m`, in a snapshot, R2025b Update 7): 6 test scripts, 72 sections, 72 pass; at about 14:39, with the new cases, 86 of 86. Its own checks: "1 m-file in root folder" FAILED (2 found, W002), the others pass. It also warns that `polytopeCalculateDualPerimeters` and `polytopePointGapLocation` do not read this repo's own debug flags (`MATLABFLAG_BOUNDEDASTAR_…`); seen, not changed.
 
 ## Finished (newest first)
+- 2026-12-25 W024 The repo follows the IVSG template: all 7 steps of the plan (D014 to D016). On branch claude/2026-12-24-astar-release, not merged yet. What was left for later is W025.
+- 2026-12-25 W003 The test suite runs every test it should and prints no FAILED line, since one demo is left in the root folder. Commit 98ad4d9 on branch claude/2026-12-24-astar-release, not merged yet.
+- 2026-12-24 W023 Three corridor-width scripts weigh the heuristic like the cost and find the cheapest routes (B021). On branch claude/2026-12-24-astar-release, not merged yet.
+- 2026-12-24 W022 `Astar`, `Astar3d` and `generateCostGraph` call AStar's library inside; the demo installs it (AStar's request REQ_AStar_W006). Commit 1245e9f on branch claude/2026-12-24-astar-release, not merged yet.
+- 2026-12-24 W021 Three medial-axis functions and 12 scripts call the current 2D planner. Same branch.
 - 2026-12-24 MRG5 merged as d2a6c0e, with W017, W018, W019 and W020 below, the skipped test's full name and first known answers (part of W003), and 15 more old functions in `Archive/`.
 - 2026-12-24 W020 AStar's request REQ_AStar_W014: three faults in the 2D A* functions repaired (B018 to B020). Its fourth point, stopping at the first goal seen, goes with W022.
 - 2026-12-24 W019 Six 3D scripts call the current 3D planner (B015, B016).

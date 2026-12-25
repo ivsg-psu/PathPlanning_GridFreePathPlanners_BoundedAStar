@@ -22,6 +22,8 @@
 % -- created a load/save structure for testing (very slow without this)
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Added BUG case 90003: a call with only the 3 required inputs (bug B003)
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Internal functions are named as in the IVSG template (fcn_INTERNAL_)
 
 % TO DO:
 % -- set up fast mode tests
@@ -125,7 +127,7 @@ else
 
     % if flag_do_plot
     %     figure; hold on; box on; title('all vertices and start and finish')
-    %     INTERNAL_fcn_format_timespace_plot();
+    %     fcn_INTERNAL_formatTimespacePlot();
     %     plot3(start(1),start(2),start(3),'gx');
     %     plot3(finish(:,1),finish(:,2),finish(:,3),'rx');
     %     plot3(verts(:,1),verts(:,2),verts(:,3),'cx')

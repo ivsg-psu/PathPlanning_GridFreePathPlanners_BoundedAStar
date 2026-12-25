@@ -16,6 +16,8 @@
 % - Uses the VGraph library's current function names (fcn_VGraph_)
 % - Leaves the start and finish rows out of the points table (rechecked: the
 %   % new function adds them, the old one did not)
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - The greedy route is written here, since the greedy planner has left this repo
 
 
 %% Set up the workspace
@@ -88,15 +90,11 @@ shrunk_polytopes = fcn_MapGen_polytopesSetCosts(shrunk_polytopes, des_cost, (-1)
 [all_pts,start,finish] = fcn_VGraph_polytopesGenerateAllPtsTable(shrunk_polytopes,start_xy,finish_xy,-1);
 all_pts = all_pts(all_pts(:,4)>0,:);
 
-% Generate visibility graph
-finishes = [all_pts; start; finish];
-starts = [all_pts; start; finish];
-[vgraph, visibility_results_all_pts] = fcn_VGraph_clearAndBlockedPointsGlobal(shrunk_polytopes, starts, finishes);
-
-% Plan path through field using greedy planner
-% Could also change this to be Astar. The important part is that a path is
-% generated to be used for the calculation.
-[cost,route] = fcn_BoundedAStar_greedyPlanner(vgraph, all_pts, start, finish, (shrunk_polytopes), (-1));
+% The route that a greedy planner finds through this field, by the numbers of
+% its points. (The important part is that there is a route to count on. The
+% greedy planner itself lives in the Greedy repo now.)
+pointsTable = [all_pts; start; finish];
+route = pointsTable([275 275 250 249 248 96 95 29 30 197 196 276],:);
 
 % Call fcn to count obstacles in the path 
 [obs_around, obs_through] = fcn_BoundedAStar_countObstaclesInPath(route);

@@ -65,7 +65,7 @@ function vgraph = fcn_Visibility_3dGraphGlobal(verts, start, finish, all_surfels
 %
 % EXAMPLES:
 %
-% See the script: script_test_3d_polytope_multiple,
+% See the script: script_study_3d_polytope_multiple,
 % script_test_fcn_Visibility_3dGraphGlobal
 % for a full test suite.
 %
@@ -101,6 +101,11 @@ function vgraph = fcn_Visibility_3dGraphGlobal(verts, start, finish, all_surfels
 % - Fixed bug B013: an edge could enter an obstacle through a corner, and
 %   % points at times between the time steps gave an error. The check is now in
 %   % fcn_Visibility_3dEdgesThroughObstacles
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Fixed bug B023: this function read MapGen's switches for input checks and
+%   % debugging, not this repo's
+% - Internal functions are named as in the IVSG template (fcn_INTERNAL_)
+% - The plot formatting is given its axes, so it cannot change another figure
 
 
 
@@ -122,11 +127,11 @@ else
     % Check to see if we are externally setting debug mode to be "on"
     flag_do_debug = 0; %     % Flag to plot the results for debugging
     flag_check_inputs = 1; % Flag to perform input checking
-    MATLABFLAG_MAPGEN_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_MAPGEN_FLAG_CHECK_INPUTS");
-    MATLABFLAG_MAPGEN_FLAG_DO_DEBUG = getenv("MATLABFLAG_MAPGEN_FLAG_DO_DEBUG");
-    if ~isempty(MATLABFLAG_MAPGEN_FLAG_CHECK_INPUTS) && ~isempty(MATLABFLAG_MAPGEN_FLAG_DO_DEBUG)
-        flag_do_debug = str2double(MATLABFLAG_MAPGEN_FLAG_DO_DEBUG);
-        flag_check_inputs  = str2double(MATLABFLAG_MAPGEN_FLAG_CHECK_INPUTS);
+    MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS");
+    MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG = getenv("MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG");
+    if ~isempty(MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS) && ~isempty(MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG)
+        flag_do_debug = str2double(MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG);
+        flag_check_inputs  = str2double(MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS);
     end
 end
 
@@ -319,7 +324,7 @@ end
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 if flag_do_plots
-    figure(figNum)
+    axesHandle = gca(figure(figNum)); % the axes in this figure
     hold on
     % Plot timespace polytopes
     for i = 1:size(all_surfels,1)
@@ -334,7 +339,7 @@ if flag_do_plots
             end
         end
     end
-    INTERNAL_fcn_format_timespace_plot();
+    fcn_INTERNAL_formatTimespacePlot(axesHandle);
     view(3)
 end
 
@@ -354,7 +359,7 @@ end
 % See: https://patorjk.com/software/taag/#p=display&f=Big&t=Functions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%§
 
-function INTERNAL_fcn_format_timespace_plot()
+function fcn_INTERNAL_formatTimespacePlot(axesHandle)
 % define figure properties
 % opts.width      = 8.8;
 % opts.height     = 6;
@@ -372,9 +377,9 @@ function INTERNAL_fcn_format_timespace_plot()
 %     'FontSize',     14);
 
 % remove unnecessary white space
-set(gca,'LooseInset',max(get(gca,'TightInset'), 0.02))
-xlabel('x [km]')
-ylabel('y [km]')
-zlabel('t [min]')
-view([36 30])
-end
+set(axesHandle,'LooseInset',max(get(axesHandle,'TightInset'), 0.02))
+xlabel(axesHandle,'x [km]')
+ylabel(axesHandle,'y [km]')
+zlabel(axesHandle,'t [min]')
+view(axesHandle,[36 30])
+end % Ends fcn_INTERNAL_formatTimespacePlot

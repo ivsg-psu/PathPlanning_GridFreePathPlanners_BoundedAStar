@@ -1,8 +1,8 @@
 function [dist_sq,cross_sign] = fcn_BoundedAStar_calculatePointToLineDistSquared(pt,vert1,vert2,varargin)
-% fcn_BoundAStar_calculatePointToLineDistSquared calculate distance to 
+% fcn_BoundedAStar_calculatePointToLineDistSquared calculate distance to 
 % point from a line between vert1 and vert2
 %
-% [dist_sq]=fcn_BoundAStar_calculatePointToLineDistSquared(pt,vert1,vert2,(fig_num))
+% [dist_sq]=fcn_BoundedAStar_calculatePointToLineDistSquared(pt,vert1,vert2,(fig_num))
 %
 % INPUTS:
 %   pt: n-by-3 matrix of xyz coordinates of points around the line
@@ -35,6 +35,10 @@ function [dist_sq,cross_sign] = fcn_BoundedAStar_calculatePointToLineDistSquared
 % 2025_08_15 - K. Hayes
 % -- updated fcn header and formatting
 % -- added plotting to fcn debug section
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Fixed bug B023: this function read MapGen's switches for input checks and
+%   % debugging, not this repo's
+% - The header gives this function's right name
 
 %% Debugging and Input checks
 % Check if flag_max_speed set. This occurs if the fig_num variable input
@@ -50,11 +54,11 @@ else
     % Check to see if we are externally setting debug mode to be "on"
     flag_do_debug = 0; %     % Flag to plot the results for debugging
     flag_check_inputs = 1; % Flag to perform input checking
-    MATLABFLAG_MAPGEN_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_MAPGEN_FLAG_CHECK_INPUTS");
-    MATLABFLAG_MAPGEN_FLAG_DO_DEBUG = getenv("MATLABFLAG_MAPGEN_FLAG_DO_DEBUG");
-    if ~isempty(MATLABFLAG_MAPGEN_FLAG_CHECK_INPUTS) && ~isempty(MATLABFLAG_MAPGEN_FLAG_DO_DEBUG)
-        flag_do_debug = str2double(MATLABFLAG_MAPGEN_FLAG_DO_DEBUG);
-        flag_check_inputs  = str2double(MATLABFLAG_MAPGEN_FLAG_CHECK_INPUTS);
+    MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS");
+    MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG = getenv("MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG");
+    if ~isempty(MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS) && ~isempty(MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG)
+        flag_do_debug = str2double(MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG);
+        flag_check_inputs  = str2double(MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS);
     end
 end
 

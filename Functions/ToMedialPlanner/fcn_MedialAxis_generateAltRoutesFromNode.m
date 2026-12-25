@@ -75,7 +75,7 @@ function [alternate_routes, alternate_routes_nodes, alternate_routes_chain_ids, 
 %        and the second column is the y-coordinate. Each route (cell) may have a different R_P.
 %
 %    alternate_routes_nodes: 1xN_R cell array where each cell contains the matrix as produced by
-%       fcn_algorithm_Astar consisting of nodes.  The matrix is R_Nx3.  Each row is a
+%       fcn_BoundedAStar_Astar consisting of nodes.  The matrix is R_Nx3.  Each row is a
 %       node, and each column is x, y, and point ID.  Each route (cell) may have a different R_N.
 %
 %    alternate_routes_chain_ids: 1xN_R cell array where each cell contains the triangle chain
@@ -95,13 +95,13 @@ function [alternate_routes, alternate_routes_nodes, alternate_routes_chain_ids, 
 %
 %   fcn_MedialAxis_makeCostGraphAndAllPoints
 %   fcn_BoundedAStar_checkReachability
-%   fcn_algorithm_Astar
+%   fcn_BoundedAStar_Astar
 %   fcn_MedialAxis_processRoute
 %
 % EXAMPLES:
 %
-% See the script: script_test_voronoi_planning* for examples of the script in use.
-%        script_test_voronoi_planning - basic example of medial axis planning
+% See the script: script_study_voronoi_planning* for examples of the script in use.
+%        script_study_voronoi_planning - basic example of medial axis planning
 %        ||_alt_paths - example of generating several paths from the start to the finish using different corridors
 %        ||_alt_paths_from_node - example of generating several paths from an arbitrary node to the finish using different corridors
 %        ||_alt_paths_local - example of generating several paths from an each node along the initial route to the finish.  This
@@ -121,6 +121,8 @@ function [alternate_routes, alternate_routes_nodes, alternate_routes_chain_ids, 
 % 2025_10_06 - S. Brennan
 % -- removed calls to fcn_check_reachability,
 %    % replaced with fcn_BoundedAStar_checkReachability
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Calls fcn_BoundedAStar_Astar instead of the deprecated fcn_algorithm_Astar
 
 % TO DO:
 %
@@ -174,7 +176,7 @@ function [alternate_routes, alternate_routes_nodes, alternate_routes_chain_ids, 
         hvec = zeros(1,num_nodes);
 
         % plan a path
-        [cost, route] = fcn_algorithm_Astar(vgraph, cgraph, hvec, all_pts, start, finish);
+        [cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
 
         [route_full, route_length, route_choke, route_triangle_chain, route_triangle_chain_ids] = fcn_MedialAxis_processRoute(route, triangle_chains, best_chain_idx_matrix_small, xcc, ycc, start_xy, finish_xy);
 

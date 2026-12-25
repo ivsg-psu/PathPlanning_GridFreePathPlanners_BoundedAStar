@@ -5,12 +5,12 @@ This documents features and demonstrations for planning along the Voronoi diagra
 
 ### Scripts Demonstrating Applications
 The main scripts demonstrating this behavior are:
-- `script_test_voronoi_planning` - the base example case of planning along a Voronoi diagram's edges (the medial axis graph)
-- `script_test_voronoi_planning_alt_paths` - an example like the above but generating a series of alternate routes from the global start to the global finish, each with wider corridors
-- `script_test_voronoi_planning_alt_paths_from_node` - an example like `script_test_voronoi_planning_alt_paths` but alternate paths are generated from arbitrary nodes along the initial path rather than from the global start
-- `script_test_voronoi_planning_alt_paths_local` - an example like  `script_test_voronoi_planning_alt_paths` but alternate paths are generated from all nodes along the initial path rather than from the global start.  This script can be run in different modes to block only the next segment in the initial path, all segments in the initial path, or all segments in all previously planned alternate path (as in coverage path planning)
-- `script_test_voronoi_planning_hill` - this is an example like `script_test_voronoi_planning` but rather than using a corridor width incentive, elevation data is incorporated into the graph and ascending hills is avoided
-- `script_test_voronoi_compare_vgraph_corridor_width` - demo script comparing corridor width as estimtated from vgraph to corridor width as estiamted from medial axis.  See Section 8.3 of Stephen Harnett's PhD dissertation for discussion of results.
+- `script_study_voronoi_planning` - the base example case of planning along a Voronoi diagram's edges (the medial axis graph)
+- `script_study_voronoi_planning_alt_paths` - an example like the above but generating a series of alternate routes from the global start to the global finish, each with wider corridors
+- `script_study_voronoi_planning_alt_paths_from_node` - an example like `script_study_voronoi_planning_alt_paths` but alternate paths are generated from arbitrary nodes along the initial path rather than from the global start
+- `script_study_voronoi_planning_alt_paths_local` - an example like  `script_study_voronoi_planning_alt_paths` but alternate paths are generated from all nodes along the initial path rather than from the global start.  This script can be run in different modes to block only the next segment in the initial path, all segments in the initial path, or all segments in all previously planned alternate path (as in coverage path planning)
+- `script_study_voronoi_planning_hill` - this is an example like `script_study_voronoi_planning` but rather than using a corridor width incentive, elevation data is incorporated into the graph and ascending hills is avoided
+- `script_study_voronoi_compare_vgraph_corridor_width` - demo script comparing corridor width as estimtated from vgraph to corridor width as estiamted from medial axis.  See Section 8.3 of Stephen Harnett's PhD dissertation for discussion of results.
 ### Implemented Features
 The key feature described here is medial axis graph (Voronoi diagram edge) planning.  This process is broken into several functions.
 A full flow chart of the tool chain described in the following functions is in: [Documentation/medial_axis_planning.pptx](https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_BoundedAStar/blob/main/Documentation/medial_axis_planning.pptx).  The chart is reproduced here:

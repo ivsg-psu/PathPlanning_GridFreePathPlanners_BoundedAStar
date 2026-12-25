@@ -84,3 +84,42 @@ Affects: W003, G2.
 The 15 deprecated functions that no current code calls since 14:56 join `Archive/`, off the path, under the terms of D009: Sean reviews each one, and nothing is deleted before that.
 Why: not stated.
 Affects: W004, Archive/README.md.
+
+## D012 · 2026-12-24 21:23 ET · Sean Brennan (sbrennan@psu.edu)
+"(B) but make sure to use latest AStar release"  ← Q030
+W021, then W022, without stopping between them, including the download of AStar's release into the scratch copy. The latest release was AStar_2026_12_24c.
+Why: not stated.
+Affects: W021, W022, the move plan's step 3, the demo's library list.
+
+## D013 · 2026-12-24 22:54 ET · Sean Brennan (sbrennan@psu.edu)
+"(A) Repair them"  ← Q031
+The three corridor-width scripts weigh the heuristic like the cost, so that they find the cheapest routes. Their routes differ from earlier results of the corridor-width study.
+Why: not stated.
+Affects: W023, B021.
+
+## D014 · 2026-12-24 23:23 ET (when Claude recorded it) · Sean Brennan (sbrennan@psu.edu)
+Clicked: Q032 "(A) Four now"; Q033 "(A) Studies folder".  ← Q032, Q033
+- Four functions that stay in this repo get names in the template's style, and the folder `ToAstar` becomes `ToAStar`. The planners that will move get their final names when they move.
+- The 31 research scripts move, with their code unchanged, to a new folder `Studies/`, named `script_study_<topic>`. The choice also approved a recorded exception, since the template has no such folder.
+Why: not stated.
+Affects: W024, Documentation_BoundedAStar_templateMigration.md. The plan's start still waits for Sean's go; the exceptions are written into style_exceptions.md when the files move.
+
+## D015 · 2026-12-24 23:25 ET · Sean Brennan (sbrennan@psu.edu)
+"Do these steps in order, then stop: 1. Main demo to the current bootstrap, dependencies.json, library list checked 2. Repair the switches, file headers, plotting calls and helper names 3. Old code off the path; missing test and test name; Laps leftovers out"
+Steps 1 to 3 of the template plan; steps 4 to 7 wait for a new go.
+Why: not stated.
+Affects: W024, B022, B023.
+
+## D016 · 2026-12-25 00:46 ET (when Claude recorded the click) · Sean Brennan (sbrennan@psu.edu)
+Clicked (A) for all nine questions, before leaving for the night.  ← Q034 to Q042
+- Q034: template steps 4 to 7 may run unattended, each tested, committed and pushed to the claude/ branch; nothing merged or deleted.
+- Q035: the four names as drafted: `planPath`, `planPathThroughPolytopes`, `calculateDualPerimeters`, `findGapOfPoint`.
+- Q036: the old names keep working for one release, with a warning.
+- Q037: all 31 research scripts go to `Studies/`; the five meant for MECC2025 are marked there.
+- Q038: `AStarWorkspace.mat` goes to `LargeData/`.
+- Q039: the 27 files of BoundaryXP go to `Archive/BoundaryXP/`.
+- Q040: a style exception for the 15 `fcn_MedialAxis_` and `fcn_Visibility_` functions until they move.
+- Q041: the animation test is repaired (B024).
+- Q042: the PC may be kept awake for this work.
+Why: not stated.
+Affects: W024, W002, W003, B024, style_exceptions.md.

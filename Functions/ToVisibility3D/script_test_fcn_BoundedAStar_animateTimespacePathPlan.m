@@ -1,14 +1,18 @@
 % script_test_fcn_BoundedAStar_animateTimespacePathPlan
 
-% a test of 
+% tests fcn_BoundedAStar_animateTimespacePathPlan
 
 % Revision history
 % 2025_08_25 - K. Hayes, kxh1031@psu.edu
 % -- first write of script, using
 % script_test_fcn_Visibility_3dGraphGlobal as a starter
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Fixed bug B024: this script never ran. It used variables that were not made,
+%   % and checked numbers of another script. It plans a route now, and counts
+%   % the frames of the GIF, which goes to a temporary folder
 
 % TO DO:
-% -- set up fast mode tests
+% (none)
 
 %% Set up the workspace
 close all
@@ -30,80 +34,55 @@ close all
 
 close all;
 fprintf(1,'Figure: 1XXXXXX: DEMO cases\n');
-%% DEMO case: generate a 3d visibility graph
+%% DEMO case: plan a route past a moving wall, and animate it
 fig_num = 10001;
-titleString = sprintf('DEMO case: generate a 3d visibility graph');
+titleString = sprintf('DEMO case: plan a route past a moving wall, and animate it');
 fprintf(1,'Figure %.0f: %s\n',fig_num, titleString);
-figure(fig_num); clf;
 
-% NOTE: basic structure of this demo lifted from
-% script_test_3d_polytope_multiple
-
-% Create polytope field
-polytopes = fcn_MapGen_generatePolysFromSeedGeneratorNames('haltonset', [1 25],[], ([100 100]), (-1));
-
-% Trim polytopes on edge of boundary
-trim_polytopes = fcn_MapGen_polytopesDeleteByAABB( polytopes, [0.1 0.1 99.9 99.9], (-1));
-
-% Shrink polytopes to form obstacle field
-shrunk_polytopes = fcn_MapGen_polytopesShrinkEvenly(trim_polytopes, 2.5, (-1));
-
-% Make obstacles in timespace from 2d polytopes
-max_translation_distance = 5;
-final_time = 20;
-time_space_polytopes = fcn_BoundedAStar_makeTimespacePolyhedrafromPolygons(shrunk_polytopes, max_translation_distance, final_time);
+% The wall, one row per corner: x, y, time and corner number. It moves up by
+% 2 from time 0 to time 10
+verts = [4 0 0 1; 4 4 0 2; 5 4 0 3; 5 0 0 4; 4 2 10 1; 4 6 10 2; 5 6 10 3; 5 2 10 4];
+clear time_space_polytopes
+time_space_polytopes(1).vertices = verts;
 time_space_polytopes = fcn_BoundedAStar_makeFacetsFromVerts(time_space_polytopes);
-
-% Make surfels from timespace polytopes
 all_surfels = fcn_BoundedAStar_makeTriangularSurfelsFromFacets(time_space_polytopes);
 
-% Interpolate vertices in time to form 3d obstacles
-start = [0 0.5 0];
-finish = [0.7 0.2 20]; % moving finish
-dt = 5;
-
+start  = [0 3 0];  % x, y and time
+finish = [9 3 10];
+dt = 2;            % the time between two frames
 [verts, time_space_polytopes] = fcn_BoundedAStar_interpolatePolytopesInTime(time_space_polytopes,dt);
-
-% Recover vertices of polytopes in x,y,t + store all_pts 
 verts = verts(:,1:3);
-all_pts = [verts; start; finish];
 
-% Form vgraph
-speed_limit = 1;
-vgraph = fcn_Visibility_3dGraphGlobal(verts, start, finish, all_surfels, speed_limit, time_space_polytopes, dt,(-1));
-
-% make rgraph
-start_with_ids = [all_pts(end-1, :) -1];
-finish_with_ids = [all_pts(end, :) -1];
-
-for j = 1:length(time_space_polytopes)
-    
-end
-
-% make cgraph
-% mode = "xy spatial only";
-% mode = 'time or z only';
-mode = "xyz or xyt";
-[cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(verts_with_ids, start_with_ids, finish_with_ids, mode);
-
-% plan route
+% The visibility graph, the costs, and the route
+speed_limit = 3;
+vgraph = fcn_Visibility_3dGraphGlobal(verts, start, finish, all_surfels, speed_limit, time_space_polytopes, dt, (-1));
+num_verts = size(verts,1);
+verts_with_ids  = [verts (1:num_verts)'];
+start_with_ids  = [start num_verts+1];
+finish_with_ids = [finish num_verts+2];
+[cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(verts_with_ids, start_with_ids, finish_with_ids, 'xyz or xyt');
 [cost, route] = fcn_BoundedAStar_Astar3d(vgraph, cgraph, hvec, verts_with_ids, start_with_ids, finish_with_ids);
+route_dense = fcn_BoundedAStar_interpolateRouteInTime(route,dt);
 
-% create animation
-fcn_BoundedAStar_animateTimespacePathPlan(start, finish, time_space_polytopes, route_dense, dt, [0 100], [0 100]);
+% For automatic testing only: the GIF file goes to a temporary folder
+testFolder = tempname; mkdir(testFolder); oldFolder = cd(testFolder);
+goBack = onCleanup(@() cd(oldFolder));
 
-sgtitle(titleString, 'Interpreter','none');
+% Create the animation: x from -1 to 10, y from -1 to 8
+fcn_BoundedAStar_animateTimespacePathPlan(start, finish, time_space_polytopes, route_dense, dt, [-1 10], [-1 8]);
 
 % Check variable types
-assert(isnumeric(vgraph));
+assert(isnumeric(route_dense));
 
-% Check variable sizes
-Npolys = length(shrunk_polytopes)+1;
-assert(isequal(Npolys,length(polytopesNew))); 
+% Check variable sizes: one frame for each time from 0 to 10
+assert(isequal((0:dt:10)',route_dense(:,3)));
+assert(isequal(size(route_dense,1),length(imfinfo('timespace_animation.gif'))));
 
-% Make sure plot opened up
-assert(isequal(get(gcf,'Number'),fig_num));
+% Check variable values: the wall is in the way, so the route has a corner
+assert(size(route,1)>2);
+assert(cost > norm(finish-start));
 
+clear goBack % back to the folder from before
 
 %% Test cases start here. These are very simple, usually trivial
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -124,12 +103,43 @@ assert(isequal(get(gcf,'Number'),fig_num));
 close all;
 fprintf(1,'Figure: 2XXXXXX: TEST mode cases\n');
 
-%% TEST case: zero gap between polytopes
+%% TEST case: a known route, three frames
 fig_num = 20001;
-titleString = sprintf('TEST case: zero gap between polytopes');
-fprintf(1,'Figure %.0f: %s\n',fig_num, titleString);
-figure(fig_num); clf;
+fprintf(1,'Figure %.0f: TEST case: a known route, three frames\n',fig_num);
 
+% A box that stands still, and a straight route beside it
+corners = [4 4 1; 4 6 2; 6 6 3; 6 4 4]; % x, y and corner number
+clear time_space_polytopes
+time_space_polytopes(1).dense_vertices = [];
+for thisTime = 0:5:10
+    time_space_polytopes(1).dense_vertices = [time_space_polytopes(1).dense_vertices; ...
+        corners(:,1:2) thisTime*ones(4,1) corners(:,3)];
+end
+route_dense = [0 0 0 1; 5 0 5 1; 10 0 10 1];
+
+testFolder = tempname; mkdir(testFolder); oldFolder = cd(testFolder);
+goBack = onCleanup(@() cd(oldFolder));
+fcn_BoundedAStar_animateTimespacePathPlan(route_dense(1,1:3), route_dense(3,1:3), time_space_polytopes, route_dense, 5, [-1 11], [-1 11]);
+
+% Three frames, and they differ, because the vehicle moves
+[frames,colorMap] = imread('timespace_animation.gif','Frames','all');
+assert(isequal(3,size(frames,4)));
+assert(~isempty(colorMap));
+assert(~isequal(frames(:,:,1,1),frames(:,:,1,2)));
+assert(~isequal(frames(:,:,1,2),frames(:,:,1,3)));
+clear goBack
+
+%% TEST case: too few inputs are refused
+fig_num = 20002;
+fprintf(1,'Figure %.0f: TEST case: too few inputs are refused\n',fig_num);
+
+flagWasRefused = false;
+try
+    fcn_BoundedAStar_animateTimespacePathPlan([0 0 0], [1 1 1], struct);
+catch ME
+    flagWasRefused = strcmp(ME.identifier,'MATLAB:narginchk:notEnoughInputs');
+end
+assert(flagWasRefused);
 
 %% Fast Mode Tests
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -149,61 +159,7 @@ figure(fig_num); clf;
 close all;
 fprintf(1,'Figure: 8XXXXXX: FAST mode cases\n');
 
-%% Basic example - NO FIGURE
-fig_num = 80001;
-fprintf(1,'Figure: %.0f: FAST mode, empty fig_num\n',fig_num);
-figure(fig_num); close(fig_num);
-
-%% Compare speeds of pre-calculation versus post-calculation versus a fast variant
-fig_num = 80003;
-fprintf(1,'Figure: %.0f: FAST mode comparisons\n',fig_num);
-figure(fig_num);
-close(fig_num);
-
-% map_name = "HST 1 100 SQT 0 1 0 1 SMV 0.01 0.001 1e-6 1111";
-% plot_flag = 1; 
-% disp_name = 0; 
-% 
-% line_style = 'r-';
-% line_width = 2;
-% 
-% Niterations = 10;
-% 
-% % Do calculation without pre-calculation
-% tic;
-% for ith_test = 1:Niterations
-%     % Call the function
-%     [polytopes, h_fig] = fcn_MapGen_generatePolysFromName(map_name, plot_flag, disp_name, ([]), (line_style), (line_width));
-% end
-% slow_method = toc;
-% 
-% % Do calculation with pre-calculation, FAST_MODE on
-% tic;
-% for ith_test = 1:Niterations
-%     % Call the function
-%     [polytopes, h_fig] = fcn_MapGen_generatePolysFromName(map_name, plot_flag, disp_name, (-1), (line_style), (line_width));
-% end
-% fast_method = toc;
-% 
-% % Make sure plot did NOT open up
-% figHandles = get(groot, 'Children');
-% assert(~any(figHandles==fig_num));
-% 
-% % Plot results as bar chart
-% figure(373737);
-% clf;
-% hold on;
-% 
-% X = categorical({'Normal mode','Fast mode'});
-% X = reordercats(X,{'Normal mode','Fast mode'}); % Forces bars to appear in this exact order, not alphabetized
-% Y = [slow_method fast_method ]*1000/Niterations;
-% bar(X,Y)
-% ylabel('Execution time (Milliseconds)')
-% 
-% 
-% % Make sure plot did NOT open up
-% figHandles = get(groot, 'Children');
-% assert(~any(figHandles==fig_num));
+% (none: the function always draws, since drawing is its purpose)
 
 %% BUG cases
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

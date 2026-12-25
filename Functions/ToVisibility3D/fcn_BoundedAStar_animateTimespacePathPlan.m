@@ -44,7 +44,7 @@ function fcn_BoundedAStar_animateTimespacePathPlan(start, finish, time_space_pol
 %
 % EXAMPLES:
 %
-% See the script: script_test_3d* files for examples of function calls. See
+% See the script: script_study_3d* files for examples of function calls. See
 % script_test_fcn_BoundedAStar_animateTimespacePathPlan for more use cases.
 % Example outputs are shown in the README for this repo
 %
@@ -61,6 +61,14 @@ function fcn_BoundedAStar_animateTimespacePathPlan(start, finish, time_space_pol
 %    follow library conventions
 % 2025_08_25 - K. Hayes
 % -- updated fcn header and formatting
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Fixed bug B023: this function read MapGen's switches for input checks and
+%   % debugging, not this repo's
+% - The frames are drawn in a figure and axes named by their handles
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - No longer prints the figure's position for every frame
+% - Asks before replacing a GIF only if it is in the current folder. Before, a
+%   % GIF of the same name anywhere on MATLAB's path was enough (bug B024)
 %
 % TO DO:
 
@@ -78,11 +86,11 @@ else
     % Check to see if we are externally setting debug mode to be "on"
     flag_do_debug = 0; %     % Flag to plot the results for debugging
     flag_check_inputs = 1; % Flag to perform input checking
-    MATLABFLAG_MAPGEN_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_MAPGEN_FLAG_CHECK_INPUTS");
-    MATLABFLAG_MAPGEN_FLAG_DO_DEBUG = getenv("MATLABFLAG_MAPGEN_FLAG_DO_DEBUG");
-    if ~isempty(MATLABFLAG_MAPGEN_FLAG_CHECK_INPUTS) && ~isempty(MATLABFLAG_MAPGEN_FLAG_DO_DEBUG)
-        flag_do_debug = str2double(MATLABFLAG_MAPGEN_FLAG_DO_DEBUG);
-        flag_check_inputs  = str2double(MATLABFLAG_MAPGEN_FLAG_CHECK_INPUTS);
+    MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS = getenv("MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS");
+    MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG = getenv("MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG");
+    if ~isempty(MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS) && ~isempty(MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG)
+        flag_do_debug = str2double(MATLABFLAG_BOUNDEDASTAR_FLAG_DO_DEBUG);
+        flag_check_inputs  = str2double(MATLABFLAG_BOUNDEDASTAR_FLAG_CHECK_INPUTS);
     end
 end
 
@@ -156,25 +164,28 @@ end
     dense_times = route_dense(:,3); % extract time column from route
     num_dense_times = length(dense_times); % deduplicate
 
+    figHandle = figure; % all frames are drawn in this figure
+
     % loop through all time steps
     for i = 1:num_dense_times
+        axesHandle = axes('Parent',figHandle); % new axes for each frame
         hold on; box on; title(sprintf('Animation of timespace path planning\n %.2f min per frame', dt))
         % define figure properties
-        pose = [1000 458 560 420]
+        pose = [1000 458 560 420];
         opts.fontType   = 'Helvetica';
         opts.fontSize   = 10;
-        fig = gcf;
+        fig = figHandle;
         % scaling
         fig.Units               = 'pixels';
         fig.Position         = pose;
-        set(gcf,'color','white')
+        set(figHandle,'color','white')
         % set text properties
         set(fig.Children, ...
             'FontName',     'Helvetica', ...
             'FontSize',     10);
 
         % remove unnecessary white space
-        set(gca,'LooseInset',max(get(gca,'TightInset'), 0.02))
+        set(axesHandle,'LooseInset',max(get(axesHandle,'TightInset'), 0.02))
         xlabel('x [km]')
         ylabel('y [km]')
         ylim(ylims)
@@ -207,12 +218,13 @@ end
         % first call of the gif function is different from subsequent calls
         if i == 1
             % gif('timespace_animation.gif','LoopCount',1,'DelayTime',dt/10) % notice frame duration is dt/10 to speed up animations for convenient viewing
-            gif('timespace_animation.gif','DelayTime',dt/10) % notice frame duration is dt/10 to speed up animations for convenient viewing
+            % The full name keeps the gif library from finding a file of the same name elsewhere on MATLAB's path
+            gif(fullfile(pwd,'timespace_animation.gif'),'DelayTime',dt/10) % notice frame duration is dt/10 to speed up animations for convenient viewing
         else
             gif
         end
         % delete graphics objects before beginning to plot the next frame
-        delete(gca)
+        delete(axesHandle)
         delete(p_route)
         delete(p_pose)
         delete(p_start)

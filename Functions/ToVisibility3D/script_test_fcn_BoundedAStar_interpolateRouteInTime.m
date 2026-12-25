@@ -5,6 +5,8 @@
 % Revision history
 % 2025_08_13 - K. Hayes, kxh1031@psu.edu
 % -- first write of script
+% 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Internal functions are named as in the IVSG template (fcn_INTERNAL_)
 
 % TO DO:
 % -- set up fast mode tests
@@ -59,7 +61,7 @@ all_surfels = fcn_BoundedAStar_makeTriangularSurfelsFromFacets(time_space_polyto
 %     for i = 1:size(all_surfels,1)
 %         fill3([all_surfels(i,1) all_surfels(i,4) all_surfels(i,7)], [all_surfels(i,2) all_surfels(i,5) all_surfels(i,8)], [all_surfels(i,3) all_surfels(i,6) all_surfels(i,9)],rand(1,3),'FaceAlpha',0.3);
 %     end
-%     INTERNAL_fcn_format_timespace_plot();
+%     fcn_INTERNAL_formatTimespacePlot();
 % end
 
 % define start and finish
