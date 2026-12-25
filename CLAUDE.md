@@ -73,7 +73,7 @@ Claude has run these only in scratch copies. Before any MATLAB run: skill `matla
 
 ## Gotchas
 (Found by reading, 2026-12-22; none tested by running.)
-- MapGen's `fcn_MapGen_loadTestMap` finds maps 1 to 6 only when the current folder is MapGen's own; the scripts here change folder around the call. (run, 2026-12-23; W014)
+- Loading maps 1 to 6 needs MapGenClass_v2026_12_24 or newer; older releases find them only from MapGen's own folder. The `cost` of maps 2 to 6 is random at every call. (run, 2026-12-25; W014)
 - The medial-axis planner keeps its graph and the list of blocked corridors in global variables; clear `denylist_route_chain_ids` before planning on another map. (read, 2026-12-23)
 - BoundaryXP lives in its own repo (Sean, D009); what was left of it here is in `Archive/BoundaryXP/`. (Q039)
 - The test suite silently skips a test whose name does not match its function exactly, capitals included. (`Functions/script_test_all_functions.m` line 381; it happened, W003)

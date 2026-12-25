@@ -35,6 +35,8 @@
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Moved to Studies and renamed from script_animate_dilation_replan,
 %   % since it is a study, not the test of a function
+% - Loads its map from any folder: MapGen finds its own files since release
+%   % MapGenClass_v2026_12_24, so this script no longer changes folder
 
 
 % clear; close all; clc
@@ -53,11 +55,8 @@ flag_save_plots = 1;
 navigated_portion = 0.4; % portion of initial path to be completed prior to triggering replanning
 
 map_idx = 6; %
-% The map files are in the MapGen library, which looks for them in the current folder
-startFolder = cd(fileparts(fileparts(which('fcn_MapGen_loadTestMap'))));
 [shrunk_polytopes, start_inits, finish_inits,~, length_cost_weights] = ...
     fcn_MapGen_loadTestMap(map_idx); % relative weighting of cost function, cost = w*length_cost + (1-w)*dilation_robustness_cost
-cd(startFolder);
 
 mission_idx = 4;
 

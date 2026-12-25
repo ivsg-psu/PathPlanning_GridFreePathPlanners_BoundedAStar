@@ -24,6 +24,8 @@
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Moved to Studies and renamed from script_test_voronoi_planning,
 %   % since it is a study, not the test of a function
+% - Loads its map from any folder: MapGen finds its own files since release
+%   % MapGenClass_v2026_12_24, so this script no longer changes folder
 
 
 % clear; close all; clc
@@ -37,11 +39,9 @@ flag_do_plot = 1;
 flag_do_animation = 0;
 flag_do_plot_slow = 0;
 num_time_trials = 1; % repeat iterations of map creation to get timing data
-% The map files are in the MapGen library, which looks for them in the current folder
-startFolder = cd(fileparts(fileparts(which('fcn_MapGen_loadTestMap'))));
 [shrunk_polytopes, start_init, finish_init, resolution_scale] = fcn_MapGen_loadTestMap(map_idx);
-cd(startFolder);
-% Add the boundary here: MapGen's own option for it stops with an error on this map
+% Add the boundary here. MapGen's own option draws another one, larger and
+% tilted, which would change the results
 margin = 2; % [km]
 low  = min([[shrunk_polytopes.xv]' [shrunk_polytopes.yv]']) - margin;
 high = max([[shrunk_polytopes.xv]' [shrunk_polytopes.yv]']) + margin;

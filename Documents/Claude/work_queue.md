@@ -1,5 +1,5 @@
 # Work queue: BoundedAStar   (updated 2026-12-25)
-Next IDs: Q043 · S001 · W026 · D017 · T001 · B025 · L002 · R001
+Next IDs: Q043 · S001 · W026 · D018 · T001 · B025 · L002 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -49,23 +49,7 @@ Next IDs: Q043 · S001 · W026 · D017 · T001 · B025 · L002 · R001
 - **As of:** 2026-12-25 01:35
 - **ID:** W002
 
-### #3 The workarounds for MapGen's old faults are gone
-*MapGen repaired all three faults in its release MapGenClass_v2026_12_24. With it, the two studies that waited run to their end, and all function tests pass.*
-- **Status:** Now
-- **Goal:** G2
-- **What:** Remove the code that changes folder around `fcn_MapGen_loadTestMap` (search for `startFolder` in `Studies/`).
-- **Why:** It is not needed anymore and puzzles readers.
-- **How:** Claude removes it and runs the studies again. Whoever has an older MapGen must run the main demo again first.
-- **Then:** One line less in the Gotchas of CLAUDE.md.
-- **Next by:** Claude
-- **Next:** Remove the workarounds, on Sean's go.
-- **Sean's part:** Light: a go
-- **Duration:** Claude 10 min (estimate)
-- **Can start:** now
-- **As of:** 2026-12-25 01:35
-- **ID:** W014
-
-### #4 The last studies run, or are retired
+### #3 The last studies run, or are retired
 *All 31 studies were run on 2026-12-25 under their new names, many with shorter loops or smaller maps. 27 reach their end; the other four stop as they did before.*
 - **Status:** Someday
 - **Goal:** G2
@@ -81,7 +65,7 @@ Next IDs: Q043 · S001 · W026 · D017 · T001 · B025 · L002 · R001
 - **As of:** 2026-12-25 01:35
 - **ID:** W016
 
-### #5 The functions take options by name, as new IVSG code does
+### #4 The functions take options by name, as new IVSG code does
 *Left from the template plan (W024), which called it "Later".*
 - **Status:** Someday
 - **Goal:** G1
@@ -236,6 +220,7 @@ The sections that did not pass, and why, are in this file's version of commit c1
 **The whole suite again, 2026-12-24 14:28** (`scratch\claudeRun_w003FullSuite.m`, in a snapshot, R2025b Update 7): 6 test scripts, 72 sections, 72 pass; at about 14:39, with the new cases, 86 of 86. Its own checks: "1 m-file in root folder" FAILED (2 found, W002), the others pass. It also warns that `polytopeCalculateDualPerimeters` and `polytopePointGapLocation` do not read this repo's own debug flags (`MATLABFLAG_BOUNDEDASTAR_…`); seen, not changed.
 
 ## Finished (newest first)
+- 2026-12-25 W014 MapGen's release MapGenClass_v2026_12_24 repairs the three faults reported from here (REQ_BoundedAStar_W014). Four studies no longer change folder to load their map (Sean, D017). Checked: maps 1 to 9 have the same shapes, starts and finishes from any folder; only the cost of maps 2 to 6 differs, which is random at every call. `script_study_voronoi_planning` keeps its own boundary, since MapGen's is larger and tilted. On branch claude/2026-12-25-after-mrg6.
 - 2026-12-25 W024 The repo follows the IVSG template: all 7 steps of the plan (D014 to D016). Merged as dea1b3f (MRG6). What was left for later is W025.
 - 2026-12-25 W003 The test suite runs every test it should and prints no FAILED line, since one demo is left in the root folder. Commit 98ad4d9, merged as dea1b3f (MRG6).
 - 2026-12-24 W023 Three corridor-width scripts weigh the heuristic like the cost and find the cheapest routes (B021). Merged as dea1b3f (MRG6).

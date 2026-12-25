@@ -123,3 +123,9 @@ Clicked (A) for all nine questions, before leaving for the night.  ← Q034 to Q
 - Q042: the PC may be kept awake for this work.
 Why: not stated.
 Affects: W024, W002, W003, B024, style_exceptions.md.
+
+## D017 · 2026-12-25 01:47 ET · Sean Brennan (sbrennan@psu.edu)
+"Remove them"
+The code in the studies that worked around MapGen's old faults. Whoever has an older MapGen release must run the main demo again first.
+Why: not stated.
+Affects: W014.

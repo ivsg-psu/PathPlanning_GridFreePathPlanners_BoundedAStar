@@ -27,6 +27,8 @@
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Moved to Studies and renamed from script_test_polytope_canyon,
 %   % since it is a study, not the test of a function
+% - Loads its map from any folder: MapGen finds its own files since release
+%   % MapGenClass_v2026_12_24, so this script no longer changes folder
 
 
 % addpath 'C:\Users\sjhar\OneDrive\Desktop\TriangleRayIntersection'
@@ -39,10 +41,7 @@
 %% load the polytope map
 % Two polytope fields with a canyon choke point between them: map 1 of the
 % MapGen library, whose function says how it was made
-% The map files are in the MapGen library, which looks for them in the current folder
-startFolder = cd(fileparts(fileparts(which('fcn_MapGen_loadTestMap'))));
 shrunk_polytopes = fcn_MapGen_loadTestMap(1);
-cd(startFolder);
 
 tic
 
