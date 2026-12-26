@@ -100,6 +100,7 @@ function [bound_polytopes,bound_box,bound_pts,all_bound]= fcn_BoundedAStar_calcu
 % - Input checks use MATLAB's own functions, not DebugTools
 % - Every plot command is given its axes
 % - Removed an internal function that nothing called
+% - The plot has solid lines only
 %
 % TO-DO:
 % - (none)
@@ -233,12 +234,12 @@ if flag_do_plots
     plotFormat.Color = 'Red';
     plotFormat.LineWidth = 2;
     fcn_MapGen_plotPolytopes(polytopes,plotFormat, [1 1 0 0 1],figNum);
-    plot(axesHandle,[start(1) finish(1)],[start(2) finish(2)],'k--','LineWidth',2)
+    plot(axesHandle,[start(1) finish(1)],[start(2) finish(2)],'k-','LineWidth',2)
     plotFormat.Color = 'Blue';
     if ~isempty(bound_polytopes)
         fcn_MapGen_plotPolytopes(bound_polytopes,plotFormat,[1 0 0 1 1], figNum);
     end
-    plot(axesHandle,bound_box([1:end 1],1),bound_box([1:end 1],2),'k--','LineWidth',2)
+    plot(axesHandle,bound_box([1:end 1],1),bound_box([1:end 1],2),'k-','LineWidth',2)
     plot(axesHandle,bound_pts(:,1),bound_pts(:,2),'go','LineWidth',1)
 end % Ends the flag_do_plots if statement
 

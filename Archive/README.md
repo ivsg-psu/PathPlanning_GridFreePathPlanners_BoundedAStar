@@ -1,6 +1,6 @@
 # Archive: old functions waiting for review
 
-These 51 functions were in `Functions/`, nearly all in `Functions/DEPRECATED/`: 23 moved on 2026-12-23, 15 on 2026-12-24 (second table), and 13 more that night (third table). No current code in this repo calls them. They are kept here, off MATLAB's path. **Reviewed by Sean on 2026-12-25 (Q049):** they stay until the next release of BoundedAStar; Claude then asks Sean once before removing them. Their old tests are beside them.
+These 51 functions were in `Functions/`, nearly all in `Functions/DEPRECATED/`: 23 moved on 2026-12-23, 15 on 2026-12-24 (second table), and 13 more that night (third table). No current code in this repo calls them. They are kept here, off MATLAB's path. **Reviewed by Sean on 2026-12-25 (Q049):** they are in the release BoundedAStar_2026_12_26, and are removed right after it (Sean, Q054). Their old tests are beside them.
 
 The "Replaced by" column comes from the names and the deprecation messages; it was not tested. Every replacement named `fcn_VGraph_` or `fcn_MapGen_` exists in the releases installed on 2026-12-25.
 

@@ -160,3 +160,11 @@ Three clicked answers.  ← Q051, Q052, Q053
 - Q053 A: the other university's course files leave the repo, for `LargeData/` on Sean's PC.
 Why: not stated.
 Affects: W031, W032, Documentation_BoundedAStar_functionMoves.md, Documentation_BoundedAStar_templateMigration.md.
+
+## D021 · 2026-12-26 05:35 ET · Sean Brennan (sbrennan@psu.edu)
+"The demos look good. Minor comment: avoid dotted lines please. After this please prepare for merge, release, then work queue updated, then handoff and shutdon"
+Then clicked: Q054 "(A) Remove after release".  ← Q054
+- The first release of BoundedAStar is prepared. Its name, BoundedAStar_2026_12_26, is Claude's, after the form of the other IVSG releases.
+- The 51 old functions in Archive/ stay in this release and are removed in the first commit after it. This answers what Q049 left open.
+Why: not stated.
+Affects: T001, L002, W033, README.md, CLAUDE.md.
