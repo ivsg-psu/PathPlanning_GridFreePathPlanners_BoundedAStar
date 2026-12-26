@@ -5,7 +5,7 @@ Running now: nothing
 Next step: nothing is open. The next moves of the plan (medial axis, timespace, straight planner; 3D visibility to VGraph) each need Sean's own go. At the next release: ask once before removing the 51 archived functions; the nine old-name files go to Archive/
 Open questions: none
 Waiting on the user: the clean-up of delete_ready.txt
-Requests: REQ_BoundedAStar_W026: the Kit's receipt says Taken, its Done is still to come; the Kit was told on 2026-12-26 that the release is in use here
+Requests: REQ_BoundedAStar_W026 Done (the Kit's receipt, 2026-12-26 01:43); its hold on BoundedAStar's own release is lifted. No request is open
 Gotchas found this session: MapGen releases before MapGenClass_v2026_12_25b give wrong starts and finishes for maps 4, 5 and 6 (CLAUDE.md, Gotchas). Keep scratch\w024_fresh_2026_12_26_020135 (libraries for the checks, fcn_INTERNAL_w024Path.m), w026_plannertools and w014_explore_2026-12-24_212557049; older claudeRun_ scripts that load w003_copy or w024_fresh_2026_12_25_010554 no longer run
 Commit message ready: none
 Context not carried over: none
