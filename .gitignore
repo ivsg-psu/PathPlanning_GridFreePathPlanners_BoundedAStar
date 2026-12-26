@@ -38,6 +38,9 @@ PathPlanning_GeomTools_GeomClassLibrary/
 #Utilities folder
 Utilities/
 
+# Which demos the demo menu has shown (one person's marks)
+Data/answersSoFar_*.mat
+
 # --- Claude_BrennanStarterKit (core) ---
 # Personal Claude notes and settings for this repo (one per computer and person)
 CLAUDE.local.md

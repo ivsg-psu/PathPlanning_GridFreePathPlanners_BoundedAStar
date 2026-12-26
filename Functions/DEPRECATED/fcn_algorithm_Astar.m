@@ -2,7 +2,7 @@ function [cost, route] = fcn_algorithm_Astar(vgraph, cgraph, hvec, all_pts, star
 
 warning('on','backtrace');
 warning(['fcn_algorithm_Astar is being deprecated. ' ...
-    'Use fcn_BoundedAStar_Astar instead.']);
+    'Use fcn_BoundedAStar_planPathOnGraph instead.']);
 
 % fcn_algorithm_Astar
 %
@@ -64,6 +64,8 @@ warning(['fcn_algorithm_Astar is being deprecated. ' ...
 % -- changed demo script 
 %    from: script_test_fcn_algorithm_Astar
 %    to:   script_demo_fcn_BoundedAStar_Astar
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Calls the graph planners by their new names (IVSG template)
 %
 % TO DO:
 %

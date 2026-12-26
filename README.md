@@ -12,14 +12,23 @@ The repo for grid-free path planning using Bounded A-star algorithm, first start
    git clone https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_BoundedAStar
    ```
 
-3. Run `script_demo_BoundedAStar` in the root folder. The first run downloads the libraries listed in `dependencies.json` from GitHub into a `Utilities` folder (about 330 MB), so it needs the internet once. It then puts everything on the MATLAB path and runs two demos.
-4. If no error appears and the demos' figures open, it works. The 2D demo plans a route around obstacles; the 3D demo plans around moving obstacles, with time as the third axis.
+3. Run `script_demo_BoundedAStar` in the root folder. The first run downloads the libraries listed in `dependencies.json` from GitHub into a `Utilities` folder (about 370 MB), so it needs the internet once. It then puts everything on the MATLAB path and opens a menu of demos.
+4. If no error appears and the menu opens, it works. Click a demo, or type its number:
+
+| Demo | What it shows |
+|---|---|
+| 1 `script_demo_BoundedAStar_boundedSearch` | the shortest route through a field of obstacles, and how the search is limited to an ellipse |
+| 2 `script_demo_BoundedAStar_plannerModes` | an obstacle that can be crossed at a cost, in each of the four planner modes |
+| 3 `script_demo_BoundedAStar_movingWall` | getting past a moving wall, with time as the third axis |
+
+Each demo has an explanation in `Documents/`, named `Documentation_BoundedAStar_DemoExplanation_<topic>.md`.
 
 ### Directories
 
-- `Functions/` - the bounded A* planner and its helpers. Subfolders hold the other planners until they move to repos of their own: `ToAStar/`, `ToStraightPlanner/`, `ToMedialPlanner/` (see `README_MEDIALAXIS.md`), `ToVisibility3D/` (planning in space and time, see `README3D.md`) and `ToPlannerHelpers/`. `DEPRECATED/` holds old names that still work.
-- `Studies/` - research scripts, listed in `Studies/README.md`.
-- `Data/`, `Test_Fixtures/`, `BoundedAStarData/` - saved maps and test cases, described in `Data/README_DATA.md`.
+- `Functions/` - the bounded A* planner and its helpers, and planning on a ready-made graph with the AStar library. Subfolders hold other planners until they move to other repos: `ToStraightPlanner/`, `ToMedialPlanner/` (see `README_MEDIALAXIS.md`) and `ToVisibility3D/` (planning in space and time, see `README3D.md`). `DEPRECATED/` holds old names that still work.
+- `DemoScripts/` - the demos of the menu.
+- `Studies/` - research scripts and the cost tuning app, listed in `Studies/README.md`.
+- `Data/`, `Test_Fixtures/` - saved maps and test cases, described in `Data/README_DATA.md`.
 - `Images/` - the images of the READMEs, listed in `Images/README_IMAGES.md`.
 - `Documents/` - slides, notes and design documents.
 - `Archive/` - old code that nothing here calls, not on the MATLAB path.
@@ -36,11 +45,13 @@ The main script installs these, and the libraries they need in turn:
 - [PathClass](https://github.com/ivsg-psu/PathPlanning_PathTools_PathClassLibrary) - path tools
 - [VGraph](https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_VGraph) - visibility graphs. Release VGraph_v2026_12_23 or newer: with older ones, routes can go through obstacles.
 - [AStar](https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_AStar) - the A* search. Release AStar_2026_12_24b or newer.
+- [PlannerTools](https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_PlannerTools) - small functions that several planners share, such as which obstacles are near a line
 
 
 ## General Architecture
 
 - `fcn_BoundedAStar_planPath.m` – core planning algorithm
+- `fcn_BoundedAStar_planPathOnGraph.m` and `fcn_BoundedAStar_planPathOnGraph3D.m` – plan on a map whose visibility graph is already known, in x and y, or in x, y and time.  The A* search in them is the AStar library's.  `fcn_BoundedAStar_generateCostGraph.m` makes the costs for them.
 - `fcn_BoundedAStar_straightPlanner.m` – alternative planner that only plans a straight path without diverting around obstacles
 - `fcn_BoundedAStar_planPathThroughPolytopes.m` – wraps and calls planning algorithms.  This is generally the entry point for calling the planner stack.  One purpose of this code is to find the search space boundary which will be explained later.
 - `fcn_VGraph_clearAndBlockedPoints.m` (VGraph library) – creates the visibility graph for the polytope field from the given location.  An optional `isConcave` argument  allows for performing self-visibility checks between points on the same polytope which, for convex polytopes, were typically not checked.
@@ -111,12 +122,12 @@ The argument `planner_mode` for `fcn_BoundedAStar_planPath` and `fcn_BoundedASta
 ![image](https://user-images.githubusercontent.com/67085752/200880027-b5f986d4-0c2b-436c-836d-2c4f9f303293.png)
 
 ## Cost Functions
-There are numerous cost functions that can be used when planning.  To see how some of these behave, there is an interactive GUI here for tuning cost function terms and viewing the resulting paths: `Functions\ToAStar\app_gui_cost_function_tuning_front_end.mlapp`.
+There are numerous cost functions that can be used when planning.  To see how some of these behave, there is an interactive GUI here for tuning cost function terms and viewing the resulting paths: `Studies\app_gui_cost_function_tuning_front_end.mlapp`.
 An outline of some of the cost functions and tools available for incentivizing different planner behaviors is below.  Note this is not an apples-to-apples list of different objective functions that can be interchanged with each other as some of these are fundamentally different planning paradigms. For example, the length cost matrix in row 1 and the visibility cost matrix in row 5 are both nxn matrices and can be linearly combined but the Pagan Path Planner in row 3 is a route post processer that operates in a fundamentally different manner.  The path angle penalty in row 4 is a cost placed on every pair of edges rather than a cost placed on each individual edge, like length cost, so while it can be used at the same time as length cost to reduce path length and path turns, they are not 1:1 cost functions that can be directly compared or interchanged.
 | Problem   |      Goal      |  Cost Function/tool | Location |
 |----------|---------|------|------|
-| in a spatial or timespace map, long paths can be slow to navigate and costly in terms of fuel | penalize path length | path length cost | `Functions\ToAStar\fcn_BoundedAStar_generateCostGraph.m` |
-| in a timespace map, high mission duration is undesirable | penalize expected path navigation time | path time cost | `Functions\ToAStar\fcn_BoundedAStar_generateCostGraph.m` |
+| in a spatial or timespace map, long paths can be slow to navigate and costly in terms of fuel | penalize path length | path length cost | `Functions\fcn_BoundedAStar_generateCostGraph.m` |
+| in a timespace map, high mission duration is undesirable | penalize expected path navigation time | path time cost | `Functions\fcn_BoundedAStar_generateCostGraph.m` |
 | in a spatial map, speed at which the mission is executed should be increaed | modify a point to point path to navigate it at maximum speed | Pagan Path Planner for transforming linear path segments to high-speed curves | `fcn_HISSS_solveThreePointNObstacles` in `PathPlanning_GridFreePathPlanners_HighSpeedSteadyState` |
 | turning can slow down vehicles and be energy expensive in the case of skid-steer vehicles | limit turns in the path | add a cost term for change in angle between path segments | alpha version of this functionality is here: `Functions\fcn_BoundedAStar_planPath.m`, in the "experimental curveyness penalty" section (switched off) |
 | obstacles that are not mapped can block edges that were thought to be available at the time of planning thus making rerouting difficult |  want to methodically lower the cost of visiting nodes with more departing edges | visibility/rechability based cost function | Example of this is in use here: `Studies\script_study_polytope_canyon_replan.m` |
@@ -124,9 +135,9 @@ An outline of some of the cost functions and tools available for incentivizing d
 | obstacle fields may not be binary obstacle and free space maps, there may be zones with higher cost | need to represent cost scaling via polytopes that are traversable | cost function scaled by polytope cost | alpha version of this functionality is here: `Functions\fcn_BoundedAStar_planPath.m`, in the planner mode `through at vertices`; multiple layers of overlapping polytopes can also be flattened to have their costs combined: `PathPlanning_MapTools_MapGenClassLibrary\Functions\fcn_MapGen_polytopesFlattenMap.m` |
 
 ## Usage
-Each function has a test script beside it, named `script_test_` and the function's name; its DEMO cases show how to call it. `help` and the function's name show the inputs and outputs. A figure number of -1 as the last input skips input checks and plots, for speed. (`fcn_Visibility_3dEdgesThroughObstacles` takes it as `FigNum=-1`.)
+Each function has a test script beside it, named `script_test_` and the function's name; its DEMO cases show how to call it. `help` and the function's name show the inputs and outputs. A figure number of -1 skips input checks and plots, for speed. The functions directly in `Functions/` take options by name, such as `FigNum=1`; the others take the figure number as their last input.
 
-`script_test_all_functions`, run from the root folder after the main script, tests the functions directly in `Functions/`, but not those in its subfolders.
+`script_test_all_functions`, run from the root folder after the main script, tests all functions in `Functions/` and its subfolders, except `DEPRECATED/`. It takes a few minutes.
 
 ## License
 Distributed under the MIT License; see `LICENSE`. The three folders of outside code named above have their own licenses.
@@ -135,22 +146,39 @@ Distributed under the MIT License; see `LICENSE`. The three folders of outside c
 ### In progress (not released yet)
 **What's new**
 - The A* functions use the AStar library inside. Where legs cost more than their length, or with several finishes, routes can change: they are the cheapest now.
+- The main script opens a menu of three demos, which play step by step in one figure. Each has an explanation in `Documents/`.
 - The research scripts are in `Studies/` and are named `script_study_`.
+- The functions directly in `Functions/` take options by name, such as `FigNum=1`. Older calls work as before.
+- Five functions that several planners share are in a library of their own, PlannerTools, which the main script installs. The planners get the same answers from them as before.
 
 **Fixed**
 - The bounded planner no longer returns routes straight through obstacles, and finds routes past long walls that it missed before.
 - The 3D visibility functions no longer let an edge pass through a corner of an obstacle.
 - Three corridor-width studies now give the cheapest routes. Their results differ from earlier ones.
+- The study of alternate paths showed routes of its first mission in the plots of all later ones.
+- The reachability check gave the number of points as its number of steps; it gives the fewest steps now.
+- `script_study_polytope_canyon_replan` plans inside its map, with MapGenClass_v2026_12_25b or newer. Before, the start and finish points that MapGen gave it were far outside, so its earlier results should not be used.
+- Asking for a figure no longer stops the planner when there is no route, or when the start is inside an obstacle.
+- The straight planner no longer stops, or counts the side as inside, when a path runs along a slanted side of an obstacle.
+- `fcn_BoundedAStar_calculateDualPerimeters` gave a wrong length for an obstacle whose list of corners does not end with the first one again.
 
 **What may break**
-- Four functions have new names. The old names still work for one release, with a warning:
+- `fcn_BoundedAStar_createPhantomGoal` and `fcn_BoundedAStar_makePotentialFieldWeightMatrix` are in `Archive/` and not on the path anymore. Give all finishes to the planner at once instead of a phantom goal.
+- Eleven functions have new names, five of them in PlannerTools. The old names still work for one release, with a warning:
 
 | Old name | New name |
 |---|---|
 | `fcn_BoundedAStar_AStarBounded` | `fcn_BoundedAStar_planPath` |
 | `fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes` | `fcn_BoundedAStar_planPathThroughPolytopes` |
+| `fcn_BoundedAStar_Astar` | `fcn_BoundedAStar_planPathOnGraph` |
+| `fcn_BoundedAStar_Astar3d` | `fcn_BoundedAStar_planPathOnGraph3D` |
 | `fcn_BoundedAStar_polytopeCalculateDualPerimeters` | `fcn_BoundedAStar_calculateDualPerimeters` |
 | `fcn_BoundedAStar_polytopePointGapLocation` | `fcn_BoundedAStar_findGapOfPoint` |
+| `fcn_BoundedAStar_checkReachability` | `fcn_PlannerTools_checkReachability` |
+| `fcn_BoundedAStar_calculatePointToLineDistSquared` | `fcn_PlannerTools_calculatePointToLineDistSquared` |
+| `fcn_BoundedAStar_polytopesNearLine` | `fcn_PlannerTools_polytopesNearLine` |
+| `fcn_BoundedAStar_countObstaclesInPath` | `fcn_PlannerTools_countObstaclesInPath` |
+| `fcn_Visibility_linePolytopeIntersections` | `fcn_PlannerTools_linePolytopeIntersections` |
 
 - Most functions whose names begin with `fcn_algorithm_`, `fcn_visibility_`, `fcn_interpolate_` or `fcn_make_` are in `Archive/` and not on the path anymore. `Archive/README.md` names the replacements.
 

@@ -1,5 +1,5 @@
-% script_test_fcn_BoundedAStar_Astar3d
-% tests fcn_BoundedAStar_Astar3d
+% script_test_fcn_BoundedAStar_planPathOnGraph3D
+% tests fcn_BoundedAStar_planPathOnGraph3D
 
 % Revision history
 % 2025_08_18 - K. Hayes, kxh1031@psu.edu
@@ -14,6 +14,13 @@
 % - TEST case 20001, which was empty, compares random graphs with several goals
 %   % with MATLAB's own shortest path
 % - Removed commented-out tests that were left from the Laps library
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Calls the graph planners by their new names (IVSG template)
+% - Renamed from script_test_fcn_BoundedAStar_Astar3d, with its function
+% - Added TEST cases: the old name still works; the figure number by name; and
+%   % wrong inputs are refused
+% - BUG case 90016 makes its phantom goal itself, since the function that made
+%   % it is in Archive now
 
 %% Set up the workspace
 close all
@@ -86,7 +93,7 @@ mode = 'xyz or xyt';
 [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, finish, mode, -1);
 
 % plan path
-[cost, route] = fcn_BoundedAStar_Astar3d(vgraph, cgraph, hvec, all_pts, start, finish, fig_num);
+[cost, route] = fcn_BoundedAStar_planPathOnGraph3D(vgraph, cgraph, hvec, all_pts, start, finish, fig_num);
 
 
 sgtitle(titleString, 'Interpreter','none');
@@ -154,7 +161,7 @@ for ith_graph = 1:300
         cgraph = cgraph.*(1+3*rand(Npoints));
     end
 
-    [cost, route] = fcn_BoundedAStar_Astar3d(vgraph, cgraph, hvec, points, start, finish, -1);
+    [cost, route] = fcn_BoundedAStar_planPathOnGraph3D(vgraph, cgraph, hvec, points, start, finish, -1);
 
     expectedCost = min(distances(digraph(cgraph.*vgraph), start(4), finish(:,4)));
     if isinf(expectedCost)
@@ -170,6 +177,61 @@ for ith_graph = 1:300
 end
 assert(Nunreachable>5 && Nunreachable<295); % both kinds were tested
 
+
+%% TEST case: the old name still works, and warns
+fig_num = 20091;
+fprintf(1,'Figure %.0f: TEST case: the old name still works, and warns\n',fig_num);
+
+all_pts = [3 4 0 1];
+start   = [0 0 0 2];
+finish  = [6 8 0 3];
+[cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, finish, 'xyz or xyt', -1);
+inputs = {[1 1 1; 1 1 0; 1 0 1], cgraph, hvec, all_pts, start, finish};
+newAnswers = cell(1,2); oldAnswers = newAnswers;
+[newAnswers{:}] = fcn_BoundedAStar_planPathOnGraph3D(inputs{:});
+
+clear fcn_BoundedAStar_Astar3d % it warns only at its first use
+lastwarn('');
+[oldAnswers{:}] = fcn_BoundedAStar_Astar3d(inputs{:});
+[~,warningName] = lastwarn;
+
+assert(abs(newAnswers{1}-10)<1e-9);
+assert(isequaln(newAnswers,oldAnswers));
+assert(strcmp(warningName,'BoundedAStar:renamedFunction'));
+
+%% TEST case: the figure number by name and by position, and wrong inputs
+fig_num = 20092;
+fprintf(1,'Figure %.0f: TEST case: the figure number by name and by position, and wrong inputs\n',fig_num);
+
+all_pts = [3 4 0 1];
+start   = [0 0 0 2];
+finish  = [6 8 0 3];
+[cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, finish, 'xyz or xyt', -1);
+inputs = {[1 1 1; 1 1 0; 1 0 1], cgraph, hvec, all_pts, start, finish};
+answers = cell(3,2);
+[answers{1,:}] = fcn_BoundedAStar_planPathOnGraph3D(inputs{:},-1);
+[answers{2,:}] = fcn_BoundedAStar_planPathOnGraph3D(inputs{:},FigNum=-1);
+close all;
+[answers{3,:}] = fcn_BoundedAStar_planPathOnGraph3D(inputs{:},FigNum=fig_num);
+assert(isequaln(answers(1,:),answers(2,:)));
+assert(isequaln(answers(1,:),answers(3,:)));
+assert(~isempty(findall(groot,'Type','figure','Number',fig_num)));
+
+% Each call must be refused with its own message
+badCalls = {
+    [inputs {fig_num, 'FigNum', fig_num}],            'BoundedAStar:planPathOnGraph3D:optionGivenTwice'
+    [inputs(1:3) {all_pts(:,1:3)} inputs(5:6)],       'BoundedAStar:planPathOnGraph3D:allPts'
+    [inputs(1:4) {[0 nan 0 2]} inputs(6)],            'BoundedAStar:planPathOnGraph3D:start'
+    [inputs(1:5) {'finish'}],                         'BoundedAStar:planPathOnGraph3D:finish'};
+for ith_bad = 1:size(badCalls,1)
+    foundName = 'no error';
+    try
+        fcn_BoundedAStar_planPathOnGraph3D(badCalls{ith_bad,1}{:});
+    catch ME
+        foundName = ME.identifier;
+    end
+    assert(strcmp(foundName,badCalls{ith_bad,2}));
+end
 
 %% Fast Mode Tests
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -225,19 +287,19 @@ finish  = [6 8 0 3];
 
 % The finish is seen from the start: go straight, and plot it
 vgraph = ones(3);
-[cost, route] = fcn_BoundedAStar_Astar3d(vgraph, cgraph, hvec, all_pts, start, finish, fig_num);
+[cost, route] = fcn_BoundedAStar_planPathOnGraph3D(vgraph, cgraph, hvec, all_pts, start, finish, fig_num);
 assert(abs(cost-10)<1e-9);
 assert(isequal(route,[start; finish]));
 
 % The finish is seen only from point 1: go through it
 vgraph = [1 1 1; 1 1 0; 1 0 1];
-[cost, route] = fcn_BoundedAStar_Astar3d(vgraph, cgraph, hvec, all_pts, start, finish, -1);
+[cost, route] = fcn_BoundedAStar_planPathOnGraph3D(vgraph, cgraph, hvec, all_pts, start, finish, -1);
 assert(abs(cost-10)<1e-9);
 assert(isequal(route,[start; all_pts; finish]));
 
 % The finish is seen from nowhere: stop, with no route
 vgraph = [1 1 0; 1 1 0; 0 0 1];
-[cost, route] = fcn_BoundedAStar_Astar3d(vgraph, cgraph, hvec, all_pts, start, finish, -1);
+[cost, route] = fcn_BoundedAStar_planPathOnGraph3D(vgraph, cgraph, hvec, all_pts, start, finish, -1);
 assert(isinf(cost));
 assert(isempty(route));
 
@@ -252,7 +314,7 @@ start   = [0 0 0 2];
 finish  = [0 1 0 3; 6 8 0 4];
 [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, finish, 'xyz or xyt', -1);
 vgraph = [1 1 0 1; 1 1 0 0; 0 0 1 0; 1 0 0 1];
-[cost, route] = fcn_BoundedAStar_Astar3d(vgraph, cgraph, hvec, all_pts, start, finish, -1);
+[cost, route] = fcn_BoundedAStar_planPathOnGraph3D(vgraph, cgraph, hvec, all_pts, start, finish, -1);
 assert(isequal(route,[start; all_pts; finish(2,:)]));
 assert(abs(cost-10)<1e-9);
 
@@ -267,20 +329,24 @@ start   = [0 0 0 2];
 finish  = [3 4 0 3; 6 8 0 4];
 [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, finish, 'xyz or xyt', -1);
 vgraph = ones(4);
-[vgraph, cgraph, hvec, phantomGoal, phantomPoints] = fcn_BoundedAStar_createPhantomGoal(vgraph, cgraph, hvec, finish, all_pts, -1);
+phantomGoal = [nan nan nan 5];
+phantomPoints = [all_pts; finish]; % the real goals are points on the way now
+vgraph(5,5) = 1; vgraph(3:4,5) = 1;
+cgraph(3:4,5) = 0;
+hvec = [hvec 0];
 assert(all(isnan(phantomGoal(1:3)))); % the phantom goal is a row of NaN with an ID
 
 % Checking the inputs is on here, since there is no -1 at the end
-[cost, route] = fcn_BoundedAStar_Astar3d(vgraph, cgraph, 0*hvec, phantomPoints, start, phantomGoal);
+[cost, route] = fcn_BoundedAStar_planPathOnGraph3D(vgraph, cgraph, 0*hvec, phantomPoints, start, phantomGoal);
 assert(abs(cost-5)<1e-9);
 assert(isequaln(route,[start; finish(1,:); phantomGoal]));
 
 % A goal without an ID is still refused
 flagWasRefused = false;
 try
-    fcn_BoundedAStar_Astar3d(vgraph, cgraph, 0*hvec, phantomPoints, start, [6 8 0 nan]);
+    fcn_BoundedAStar_planPathOnGraph3D(vgraph, cgraph, 0*hvec, phantomPoints, start, [6 8 0 nan]);
 catch ME
-    flagWasRefused = strcmp(ME.identifier,'BoundedAStar:Astar3d:finish');
+    flagWasRefused = strcmp(ME.identifier,'BoundedAStar:planPathOnGraph3D:finish');
 end
 assert(flagWasRefused);
 

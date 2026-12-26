@@ -15,6 +15,8 @@
 %   %   % obstacle ID of -1 cannot be used as an index (bug B001)
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Removed commented-out tests that were left from the Laps library
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Added a TEST case: options by name and by position give the same answer
 
 
 %% Set up the workspace
@@ -107,6 +109,39 @@ fprintf(1,'Figure %.0f: %s\n',fig_num, titleString);
 figure(fig_num); clf;
 
 
+
+%% TEST case: options by name and by position give the same answer
+fig_num = 20092;
+fprintf(1,'Figure %.0f: TEST case: options by name and by position give the same answer\n',fig_num);
+
+clear box
+box.vertices = [40 45; 60 45; 60 70; 40 70; 40 45];
+box = fcn_MapGen_polytopesFillFieldsFromVertices(box);
+[all_pts, start, finish] = fcn_VGraph_polytopesGenerateAllPtsTable(box, [0 50], [100 50], -1);
+all_pts = all_pts(all_pts(:,4)>0,:); % leave out the start and finish
+inputs = {start,finish,box,all_pts,all_pts,[15 15],[2 2]};
+
+answers = cell(3,4);
+[answers{1,:}] = fcn_BoundedAStar_calculateBoundingEllipsePolytope(inputs{:},-1);
+[answers{2,:}] = fcn_BoundedAStar_calculateBoundingEllipsePolytope(inputs{:},FigNum=-1);
+[answers{3,:}] = fcn_BoundedAStar_calculateBoundingEllipsePolytope(inputs{:},FigNum=[]);
+assert(~isempty(answers{1,1}));
+assert(isequaln(answers(1,:),answers(2,:)));
+assert(isequaln(answers(1,:),answers(3,:)));
+
+% A figure number given by name opens that figure, as by position
+close all;
+fcn_BoundedAStar_calculateBoundingEllipsePolytope(inputs{:},FigNum=fig_num);
+assert(~isempty(findall(groot,'Type','figure','Number',fig_num)));
+
+% The same option in both forms at once is refused
+flagWasRefused = false;
+try
+    fcn_BoundedAStar_calculateBoundingEllipsePolytope(inputs{:},fig_num,FigNum=fig_num);
+catch ME
+    flagWasRefused = strcmp(ME.identifier,'BoundedAStar:calculateBoundingEllipsePolytope:optionGivenTwice');
+end
+assert(flagWasRefused);
 
 %% Fast Mode Tests
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

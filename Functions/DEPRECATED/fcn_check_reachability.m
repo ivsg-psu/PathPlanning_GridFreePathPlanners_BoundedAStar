@@ -1,7 +1,7 @@
 function [is_reachable, num_steps, rgraph_total] = fcn_check_reachability(vgraph,start_id,finish_id)
 
 warning(['fcn_check_reachability is being deprecated.' ...
-    ' Use fcn_BoundedAStar_checkReachability instead.']);
+    ' Use fcn_PlannerTools_checkReachability instead.']);
 
 % fcn_check_reachability
 %
@@ -51,6 +51,8 @@ warning(['fcn_check_reachability is being deprecated.' ...
 %
 % 2023, summer by Steve Harnett
 % -- first write of function
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - The warning names the current function, which is in the PlannerTools library
 %
 % TO DO:
 %

@@ -16,6 +16,9 @@
 % - Calls functions by their new names (IVSG template)
 % - Moved to Studies and renamed from script_planning_performed_at_multiple_costs,
 %   % since it is a study, not the test of a function
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the PlannerTools library, where these functions live now:
+%   % * fcn_PlannerTools_countObstaclesInPath
 
 % clear
 % clc
@@ -116,7 +119,7 @@ for Halton_seed = 1%:20:101
                 total_lengths = [total_lengths, total_length];
                 % num_predicted_obs_traversals_this_rd = [num_predicted_obs_traversals_this_rd, num_predicted_obs_traversals];
                 [obs_around, obs_through] =...
-                    fcn_BoundedAStar_countObstaclesInPath(path);
+                    fcn_PlannerTools_countObstaclesInPath(path);
                 obs_around_all = [obs_around_all, obs_around];
                 obs_through_all = [obs_through_all, obs_through];
 

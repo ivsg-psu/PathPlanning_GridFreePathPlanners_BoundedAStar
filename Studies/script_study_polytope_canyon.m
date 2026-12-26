@@ -27,6 +27,12 @@
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Moved to Studies and renamed from script_test_polytope_canyon,
 %   % since it is a study, not the test of a function
+% - Loads its map from any folder: MapGen finds its own files since release
+%   % MapGenClass_v2026_12_24, so this script no longer changes folder
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the PlannerTools library, where these functions live now:
+%   % * fcn_PlannerTools_checkReachability
+% - Calls the graph planners by their new names (IVSG template)
 
 
 % addpath 'C:\Users\sjhar\OneDrive\Desktop\TriangleRayIntersection'
@@ -39,10 +45,7 @@
 %% load the polytope map
 % Two polytope fields with a canyon choke point between them: map 1 of the
 % MapGen library, whose function says how it was made
-% The map files are in the MapGen library, which looks for them in the current folder
-startFolder = cd(fileparts(fileparts(which('fcn_MapGen_loadTestMap'))));
 shrunk_polytopes = fcn_MapGen_loadTestMap(1);
-cd(startFolder);
 
 tic
 
@@ -85,7 +88,7 @@ finishes = [all_pts; start; finish];
 starts = [all_pts; start; finish];
 [vgraph, visibility_results_all_pts] = fcn_VGraph_clearAndBlockedPointsGlobal(shrunk_polytopes, starts, finishes);
 
-[is_reachable, num_steps, rgraph] = fcn_BoundedAStar_checkReachability(vgraph,start(3),finish(3));
+[is_reachable, num_steps, rgraph] = fcn_PlannerTools_checkReachability(vgraph,start(3),finish(3));
 
 % new experimental cost function prioritizing reachability
 reachable_nodes_from_each_node = sum(rgraph,2);
@@ -103,7 +106,7 @@ mode = "xy spatial only";
 
 hvec = hvec + inv_reach_cost + inv_vis_cost;
 
-[cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
+[cost, route] = fcn_BoundedAStar_planPathOnGraph(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
 
 if flag_do_plot
     hold on

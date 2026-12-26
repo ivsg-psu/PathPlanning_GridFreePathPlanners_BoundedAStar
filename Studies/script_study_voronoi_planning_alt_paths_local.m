@@ -15,6 +15,13 @@
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Moved to Studies and renamed from script_test_voronoi_planning_alt_paths_local,
 %   % since it is a study, not the test of a function
+% - Repaired: it gave the planner all starts of the map at once and stopped with
+%   % an error. It uses the first start and finish now, as the other studies of
+%   % alternate paths do
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the PlannerTools library, where these functions live now:
+%   % * fcn_PlannerTools_checkReachability
+% - Calls the graph planners by their new names (IVSG template)
 
 % clear; close all; clc
 % addpath(strcat(pwd,'\..\..\PathPlanning_PathTools_PathClassLibrary\Functions'));
@@ -43,8 +50,8 @@ flag_do_plot_slow = 0;
 [triangle_chains, max_side_lengths_per_tri] = fcn_MedialAxis_addCostsToTriangleChains(triangle_chains, nodes, xcc, ycc, tr, shrunk_polytopes, flag_do_plot);
 
 %% planning through triangle graph
-start_xy = start_init;
-finish_xy = finish_init;
+start_xy = start_init(1,1:2); % the map has several starts and finishes; this study uses the first pair
+finish_xy = finish_init(1,1:2);
 % add start and finish to nearest medial axis edge
 % TODO add zcc as optional input
 [adjacency_matrix, triangle_chains, nodes, start_closest_tri, start_closest_node] = fcn_MedialAxis_addPointToAdjacencyMatrixAndTriangleChains(start_xy, adjacency_matrix, triangle_chains, nodes, xcc, ycc, max_side_lengths_per_tri);
@@ -85,7 +92,7 @@ while backstep < init_route_num_nodes - 1
     num_nodes = length(nodes);
     vgraph(1:num_nodes+1:end) = 1;
     % check reachability
-    [is_reachable, num_steps, rgraph] = fcn_BoundedAStar_checkReachability(vgraph,start(3),finish(3));
+    [is_reachable, num_steps, rgraph] = fcn_PlannerTools_checkReachability(vgraph,start(3),finish(3));
     if ~is_reachable
         % if this iteration is not possible, issue a warning and try again
         my_warn = sprintf('alternate route %i planning not possible',iterations);
@@ -107,7 +114,7 @@ while backstep < init_route_num_nodes - 1
     hvec = zeros(1,num_nodes);
 
     % plan a path
-    [cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
+    [cost, route] = fcn_BoundedAStar_planPathOnGraph(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
     % turn route of nodes into route of x-y positions
     [route_full, route_length, route_choke, route_triangle_chain, route_triangle_chain_ids] = fcn_MedialAxis_processRoute(route, triangle_chains, best_chain_idx_matrix, xcc, ycc, start_xy, finish_xy);
 

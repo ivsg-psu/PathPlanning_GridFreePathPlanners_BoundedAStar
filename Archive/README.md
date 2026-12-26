@@ -1,23 +1,23 @@
 # Archive: old functions waiting for review
 
-These 51 functions were in `Functions/`, nearly all in `Functions/DEPRECATED/`: 23 moved on 2026-12-23, 15 on 2026-12-24 (second table), and 13 more that night (third table). No current code in this repo calls them. They are kept here, off MATLAB's path, until Sean has reviewed each one (Q017, 2026-12-23). Nothing here is deleted before that. Their old tests are beside them.
+These 51 functions were in `Functions/`, nearly all in `Functions/DEPRECATED/`: 23 moved on 2026-12-23, 15 on 2026-12-24 (second table), and 13 more that night (third table). No current code in this repo calls them. They are kept here, off MATLAB's path. **Reviewed by Sean on 2026-12-25 (Q049):** they stay until the next release of BoundedAStar; Claude then asks Sean once before removing them. Their old tests are beside them.
 
-The "Replaced by" column comes from the names and the deprecation messages; it was not tested.
+The "Replaced by" column comes from the names and the deprecation messages; it was not tested. Every replacement named `fcn_VGraph_` or `fcn_MapGen_` exists in the releases installed on 2026-12-25.
 
 | Function | Replaced by | Sean's review |
 |---|---|---|
-| `fcn_BoundedAStar_Astar3dOLD` | `fcn_BoundedAStar_Astar3d` | |
-| `fcn_BoundedAStar_AstarOLD` | `fcn_BoundedAStar_Astar` | |
-| `fcn_BoundedAStar_convertPolytopetoDedupedPoints` | not known | |
+| `fcn_BoundedAStar_Astar3dOLD` | `fcn_BoundedAStar_planPathOnGraph3D` | |
+| `fcn_BoundedAStar_AstarOLD` | `fcn_BoundedAStar_planPathOnGraph` | |
+| `fcn_BoundedAStar_convertPolytopetoDedupedPoints` | `fcn_VGraph_convertPolytopetoDedupedPoints` | |
 | `fcn_BoundedAStar_generateDilationRobustnessMatrix` | `fcn_VGraph_generateDilationRobustnessMatrix` | |
 | `fcn_BoundedAStar_loadTestMap` | `fcn_MapGen_loadTestMap` | |
 | `fcn_BoundedAStar_plotPolytopes` | `fcn_MapGen_plotPolytopes` | |
 | `fcn_BoundedAStar_polytopeEditingShrinkEvenly` | `fcn_MapGen_polytopesShrinkEvenly` | |
 | `fcn_BoundedAStar_polytopesGenerateAllPtsTable` | `fcn_VGraph_polytopesGenerateAllPtsTable` (which adds the start and finish rows) | |
-| `fcn_Map_Generation_map_name_to_map` | not known | |
+| `fcn_Map_Generation_map_name_to_map` | `fcn_MapGen_generatePolysFromName` | |
 | `fcn_algorithm_greedy_planner` | `fcn_Greedy_greedyPlanner` (Greedy repo; other inputs) | |
-| `fcn_convert_polytope_struct_to_deduped_points` | `fcn_BoundedAStar_convertPolytopetoDedupedPoints` (also here) | |
-| `fcn_find_edge_weights` | not known | |
+| `fcn_convert_polytope_struct_to_deduped_points` | `fcn_VGraph_convertPolytopetoDedupedPoints` | |
+| `fcn_find_edge_weights` | `fcn_VGraph_findEdgeWeights` | |
 | `fcn_general_calculation_euclidean_point_to_point_distance` | MATLAB: `sum((a-b).^2,2).^0.5` | |
 | `fcn_polytope_calculation_centroid_and_area` | `fcn_MapGen_polytopeCentroidAndArea` | |
 | `fcn_polytope_editing_remove_edge_polytopes` | `fcn_MapGen_polytopesDeleteByAABB` (a guess) | |
@@ -27,8 +27,8 @@ The "Replaced by" column comes from the names and the deprecation messages; it w
 | `fcn_polytopes_generate_all_pts_table` | `fcn_VGraph_polytopesGenerateAllPtsTable` | |
 | `fcn_util_load_test_map` | `fcn_MapGen_loadTestMap` | |
 | `fcn_visibility_graph_3d_add_points` | `fcn_Visibility_3dGraphAddPoints` | |
-| `fcn_visibility_graph_add_obstacle` | not known (perhaps in VGraph) | |
-| `fcn_visibility_graph_remove_obstacle` | not known (perhaps in VGraph) | |
+| `fcn_visibility_graph_add_obstacle` | `fcn_VGraph_addObstacle` | |
+| `fcn_visibility_graph_remove_obstacle` | `fcn_VGraph_removeObstacle` | |
 
 The old test `script_test_fcn_algorithm_Astar.m` (here too) calls one of these (`fcn_general_calculation_euclidean_point_to_point_distance`), so it no longer runs with the normal path.
 
@@ -43,15 +43,15 @@ The old bounded planner with everything that only it used, and two old 3D functi
 | `fcn_bounding_ellipse_min_perimeter_path` | `fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath` | the planner can miss a route (B017) | |
 | `fcn_bounding_ellipse_polytope_bounding_box` | `fcn_BoundedAStar_calculateBoundingEllipsePolytope` | | |
 | `fcn_algorithm_straight_planner` | `fcn_BoundedAStar_straightPlanner` | | |
-| `fcn_polytope_calculation_polytopes_near_the_line` | `fcn_BoundedAStar_polytopesNearLine` | | |
-| `fcn_general_calculation_point_to_line_distances_squared` | `fcn_BoundedAStar_calculatePointToLineDistSquared` | | |
+| `fcn_polytope_calculation_polytopes_near_the_line` | `fcn_PlannerTools_polytopesNearLine` | | |
+| `fcn_general_calculation_point_to_line_distances_squared` | `fcn_PlannerTools_calculatePointToLineDistSquared` | | |
 | `fcn_polytope_calculation_dual_perimeters` | `fcn_BoundedAStar_polytopeCalculateDualPerimeters` | | |
 | `fcn_polytope_calculation_point_gap_location` | `fcn_BoundedAStar_polytopePointGapLocation` | | |
 | `fcn_general_calculation_points_on_lines` | `fcn_VGraph_calculatePointsOnLines` | | |
 | `fcn_polytope_calculation_points_in_polytopes` | `fcn_VGraph_polytopePointsInPolytopes` | | |
-| `fcn_visibility_line_polytope_intersections` | `fcn_Visibility_linePolytopeIntersections` | | |
+| `fcn_visibility_line_polytope_intersections` | `fcn_PlannerTools_linePolytopeIntersections` | | |
 | `fcn_visibility_self_blocked_pts` | `fcn_VGraph_selfBlockedPoints` | | |
-| `fcn_algorithm_Astar3d` | `fcn_BoundedAStar_Astar3d` | wrong cost with several goals (B015) | |
+| `fcn_algorithm_Astar3d` | `fcn_BoundedAStar_planPathOnGraph3D` | wrong cost with several goals (B015) | |
 | `fcn_visibility_graph_3d_global` | `fcn_Visibility_3dGraphGlobal` | can let an edge into an obstacle through a corner (B014) | |
 
 The old script `script_test_3d.m` calls the last two, so it no longer runs with the normal path.
@@ -65,7 +65,7 @@ The last old functions that current scripts still called; the scripts call the r
 | `fcn_BoundedAStar_greedyPlanner` | `fcn_Greedy_greedyPlanner` (Greedy repo; other inputs) | not compared | |
 | `fcn_BoundedAStar_polytopePointsInPolytopes` | `fcn_VGraph_polytopePointsInPolytopes` | the old one counts points on an edge as inside even when told not to | |
 | `fcn_algorithm_create_phantom_goal` | `fcn_BoundedAStar_createPhantomGoal` | | |
-| `fcn_general_calculation_count_obs_in_path` | `fcn_BoundedAStar_countObstaclesInPath` | | |
+| `fcn_general_calculation_count_obs_in_path` | `fcn_PlannerTools_countObstaclesInPath` | | |
 | `fcn_interpolate_polytopes_in_time` | `fcn_BoundedAStar_interpolatePolytopesInTime` | | |
 | `fcn_interpolate_route_in_time` | `fcn_BoundedAStar_interpolateRouteInTime` | | |
 | `fcn_interpolate_route_spatially` | `fcn_BoundedAStar_interpolateRouteSpatially` | the new one takes only x and y; the old one ignored other columns | |
@@ -81,3 +81,36 @@ With them came the two scripts of `Functions/OLD_code/` and three old tests. Six
 ## BoundaryXP: moved on 2026-12-25
 
 BoundaryXP has a repo of its own (Sean, D009). The 27 files left of it here are in `BoundaryXP/` (Sean, Q039): its demo and README, 14 wind map files and 11 test cases. Whether that repo has copies of them was not checked, so look before anything is deleted. The demo does not run from here: it lists folders that no longer exist.
+
+## Unused data: moved on 2026-12-25
+
+24 files in `UnusedData/` that no code here uses (Sean, Q043). Compared with the libraries installed that day:
+
+| Files | What they are |
+|---|---|
+| `Polytope_Maps/map_idx_1` to `map_idx_9` (`.mat` and `.png`) | nine maps, added by Kaelea Hayes on 2025-08-21. The obstacles of 2, 3, 4, 5, 6 and 8 are the same as in MapGen's maps of those numbers; 4, 5 and 6 have other starts and finishes. The shapes of 1, 7 and 9 differ from MapGen's |
+| `Data/DATA_fcn_VGraph_…` (2) and `Data/DATA_testing_fcn_VGraph_findEdgeWeights.mat` | exact copies of files in the VGraph library |
+| `Data/DATA_fcn_Visibility_…` (2) | 10 obstacles each; not in any installed library |
+| `Data/matlab_workspace.mat` | a saved workspace about growing a region under wind; origin not known |
+
+## A study: moved on 2026-12-25
+
+`script_study_planning_performed_on_drawn_map.m` calls `script_ui_manuallyDefineMapLayers`, which exists nowhere, so it cannot run (Sean, Q044).
+
+## What was left in `Functions/ToAStar/`: moved on 2026-12-26
+
+The A\* search is in the AStar library since 2026-12-24, so the folder was emptied. The three functions that call that library are in `Functions/`. The rest is here:
+
+| Folder | What | Why it is not needed |
+|---|---|---|
+| `AStarExtras/` | `fcn_BoundedAStar_createPhantomGoal` and its test | the planners take several finishes at once now. The last study that used it gives the same route without it (compared on 4 and 6 obstacles) |
+| `AStarExtras/` | `fcn_BoundedAStar_makePotentialFieldWeightMatrix` and its test | nothing calls it; its field is written into the code, so it is an example more than a tool |
+| `OldDemos/` | `script_demo_fcn_BoundedAStar_Astar` and `..._Astar3d` | the demos in `DemoScripts/` took their place |
+
+Files of another university's planning course were in that folder too (a web page, three PDFs, a zip of 24 MB). They are not in the repo anymore, except in its history; Sean Brennan has them (Q053).
+
+Two unused pictures and an old test log joined `UnusedData/` the same day.
+
+## Five shared functions: moved on 2026-12-26
+
+In `PlannerHelpers/`, with their tests and one data file. They live in the PlannerTools library now (Sean, Q046 and Q048; W026); its first release has them under the names in the README there. Old and new were run on the same inputs, at every call of the function tests and the studies: each answer that the code here uses was the same.

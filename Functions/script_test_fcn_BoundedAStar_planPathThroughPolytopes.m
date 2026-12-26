@@ -27,6 +27,10 @@
 % - Renamed from script_test_fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes,
 %   % so that the name starts with a verb, as the IVSG template asks
 % - Added a TEST case: the old name still works and gives the same answer
+% - Added a TEST case: options by name and by position give the same answer
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Added BUG case 90025 (a plot without a route, bug B025), and a TEST case
+%   % where wrong inputs are refused
 
 % TO DO:
 % (none)
@@ -182,6 +186,39 @@ lastwarn('');
 assert(isequaln(newAnswers,oldAnswers));
 assert(strcmp(warningName,'BoundedAStar:renamedFunction'));
 
+%% TEST case: options by name and by position give the same answer
+fig_num = 20092;
+fprintf(1,'Figure %.0f: TEST case: options by name and by position give the same answer\n',fig_num);
+
+clear box
+box.vertices = [40 45; 60 45; 60 70; 40 70; 40 45];
+box = fcn_MapGen_polytopesFillFieldsFromVertices(box);
+inputs = {box,[0 50],[100 50],'legacy'};
+% These bounds leave only the way over the box
+firstOption = [0 46; 100 46; 100 90; 0 90];
+
+answers = cell(3,3);
+[answers{1,:}] = fcn_BoundedAStar_planPathThroughPolytopes(inputs{:},firstOption,-1);
+[answers{2,:}] = fcn_BoundedAStar_planPathThroughPolytopes(inputs{:},Bounds=firstOption,FigNum=-1);
+[answers{3,:}] = fcn_BoundedAStar_planPathThroughPolytopes(inputs{:},Bounds=firstOption,FigNum=[]);
+assert(~isempty(answers{1,1}));
+assert(isequaln(answers(1,:),answers(2,:)));
+assert(isequaln(answers(1,:),answers(3,:)));
+
+% A figure number given by name opens that figure, as by position
+close all;
+fcn_BoundedAStar_planPathThroughPolytopes(inputs{:},FigNum=fig_num);
+assert(~isempty(findall(groot,'Type','figure','Number',fig_num)));
+
+% The same option in both forms at once is refused
+flagWasRefused = false;
+try
+    fcn_BoundedAStar_planPathThroughPolytopes(inputs{:},firstOption,fig_num,FigNum=fig_num);
+catch ME
+    flagWasRefused = strcmp(ME.identifier,'BoundedAStar:planPathThroughPolytopes:optionGivenTwice');
+end
+assert(flagWasRefused);
+
 %% Fast Mode Tests
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
@@ -225,6 +262,41 @@ fprintf(1,'Figure: 8XXXXXX: FAST mode cases\n');
 % close all;
 
 %% BUG 
+
+%% BUG case: a plot when the start is inside an obstacle (B025)
+figNum = 90025;
+fprintf(1,'Figure: %.0f: BUG case, a plot when the start is inside an obstacle\n',figNum);
+
+% The function gives no route then, but the plot of it stopped with an error
+clear box
+box.vertices = [40 45; 60 45; 60 70; 40 70; 40 45];
+box = fcn_MapGen_polytopesFillFieldsFromVertices(box);
+[route, cost, err] = fcn_BoundedAStar_planPathThroughPolytopes(box, [50 50], [100 50], 'legacy', FigNum=figNum);
+assert(isempty(route));
+assert(isempty(cost));
+assert(any(err));
+assert(~isempty(findall(groot,'Type','figure','Number',figNum)));
+
+%% TEST case: wrong inputs are refused
+figNum = 20003;
+fprintf(1,'Figure: %.0f: TEST case, wrong inputs are refused\n',figNum);
+
+clear box
+box.vertices = [40 45; 60 45; 60 70; 40 70; 40 45];
+box = fcn_MapGen_polytopesFillFieldsFromVertices(box);
+badCalls = {
+    {3, [0 50], [100 50], 'legacy'},          'BoundedAStar:planPathThroughPolytopes:polytopes'
+    {box, [0 50 1], [100 50], 'legacy'},      'BoundedAStar:planPathThroughPolytopes:startXY'
+    {box, [0 50], [100 nan], 'legacy'},       'BoundedAStar:planPathThroughPolytopes:finishXY'};
+for ith_bad = 1:size(badCalls,1)
+    foundName = 'no error';
+    try
+        fcn_BoundedAStar_planPathThroughPolytopes(badCalls{ith_bad,1}{:});
+    catch ME
+        foundName = ME.identifier;
+    end
+    assert(strcmp(foundName,badCalls{ith_bad,2}));
+end
 
 %% Fail conditions
 if 1==0

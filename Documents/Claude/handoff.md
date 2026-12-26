@@ -1,11 +1,11 @@
-# Handoff — 2026-12-25 01:41 ET
-Was doing: the template plan (W024), all 7 steps, the last four unattended, on Sean's go (D016, all nine answers A). They are done and pushed on branch claude/2026-12-24-astar-release, not merged. The branch also holds W021 to W023. It has more than 10 commits, so a merge request is due (L001, MRG6)
+# Handoff — 2026-12-26 05:07 ET
+Was doing: sent the requests for the last moves (W030 VGraph, W031 Kit, W032 PlannerTools), on Sean's answers D020; repaired B027. On branch claude/2026-12-25-after-mrg6, pushed. Merge request MRG7 is posted in the chat, not merged yet
 Files touched (uncommitted): none after the push
 Running now: nothing
-Next step: Sean merges MRG6 (the text is in the chat; the pull request holds the whole branch). Then, on Sean's go, W014: remove the MapGen workarounds (startFolder in Studies/)
-Open questions: Q006 (LargeData backup; matters now), Q008 (work_queue.md, Waiting on the user)
-Waiting on the user: the merge; 24 data files (W002); a go for removing the MapGen workarounds (W014); the move plan (W004); W016; Archive/README.md; delete_ready.txt
-Requests: REQ_AStar_W006 Done; REQ_BoundedAStar_W014 Done (MapGenClass_v2026_12_24); the Kit's W097 taken as W004
-Gotchas found this session: a file on MATLAB's path is found by exist() from any folder; use a full name to test for a file. Libraries for the scratch checks are now those of scratch\w024_fresh_2026_12_25_010554 (fcn_INTERNAL_w024Path.m). The snapshots since 2026-12-24 evening (w009_*, w014_*, w021_*, w022_*, w024_*) are not on delete_ready.txt yet; keep that one and w014_explore_2026-12-24_212557049. The rest: CLAUDE.md, Gotchas
+Next step: after the merge, git fetch origin, check it (git diff --stat <branch tip> origin/main is empty), start a new branch and note the merge. When a release arrives, do that move: install, compare old and new at every call (scratch\claudeRun_w026MakeShim.m is the pattern), relay files
+Open questions: none
+Waiting on the user: MRG7; T001 (the three demos); the clean-up of delete_ready.txt; later the two new repos on GitHub, when the Kit asks
+Requests: REQ_BoundedAStar_W030 to VGraph, W031 to the Kit, W032 to PlannerTools; no receipts yet
+Gotchas found this session: Sean ran the main demo in this repo at 04:03, so MATLAB on this PC may have the old folders on its path; run the main demo again. Keep scratch\w024_fresh_2026_12_26_020135 (libraries, and the code before this work), w026_plannertools, repro_W030 (VGraph's reference file) and w014_explore_2026-12-24_212557049
 Commit message ready: none
 Context not carried over: none

@@ -47,8 +47,8 @@ function [route_full, route_length, route_choke] = fcn_MedialAxis_replanWrapper(
 %   fcn_MedialAxis_addCostsToTriangleChains
 %   fcn_MedialAxis_addPointToAdjacencyMatrixAndTriangleChains
 %   fcn_MedialAxis_makeCostGraphAndAllPoints
-%   fcn_BoundedAStar_checkReachability
-%   fcn_BoundedAStar_Astar
+%   fcn_PlannerTools_checkReachability
+%   fcn_BoundedAStar_planPathOnGraph
 %   fcn_MedialAxis_processRoute
 %
 % EXAMPLES:
@@ -75,6 +75,10 @@ function [route_full, route_length, route_choke] = fcn_MedialAxis_replanWrapper(
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Calls fcn_BoundedAStar_Astar instead of the deprecated fcn_algorithm_Astar
 % - The header gives this function's right name
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the PlannerTools library, where these functions live now:
+%   % * fcn_PlannerTools_checkReachability
+% - Calls the graph planners by their new names (IVSG template)
 
 % TO DO:
 %
@@ -169,7 +173,7 @@ function [route_full, route_length, route_choke] = fcn_MedialAxis_replanWrapper(
     num_nodes = length(nodes);
     vgraph(1:num_nodes+1:end) = 1;
     % check reachability
-    [is_reachable, num_steps, rgraph] = fcn_BoundedAStar_checkReachability(vgraph,start(3),finish(3));
+    [is_reachable, num_steps, rgraph] = fcn_PlannerTools_checkReachability(vgraph,start(3),finish(3));
     if ~is_reachable
         error('start and finish are not connected in medial axis graph')
     end
@@ -177,7 +181,7 @@ function [route_full, route_length, route_choke] = fcn_MedialAxis_replanWrapper(
     hvec = zeros(1,num_nodes);
 
     % plan a path
-    [cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
+    [cost, route] = fcn_BoundedAStar_planPathOnGraph(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
 
     % expand route nodes into actual path
     [route_full, route_length, route_choke, route_triangle_chain, route_triangle_chain_ids] = fcn_MedialAxis_processRoute(route, triangle_chains, best_chain_idx_matrix, xcc, ycc, start_xy, finish_xy);

@@ -75,7 +75,7 @@ function [alternate_routes, alternate_routes_nodes, alternate_routes_chain_ids, 
 %        and the second column is the y-coordinate. Each route (cell) may have a different R_P.
 %
 %    alternate_routes_nodes: 1xN_R cell array where each cell contains the matrix as produced by
-%       fcn_BoundedAStar_Astar consisting of nodes.  The matrix is R_Nx3.  Each row is a
+%       fcn_BoundedAStar_planPathOnGraph consisting of nodes.  The matrix is R_Nx3.  Each row is a
 %       node, and each column is x, y, and point ID.  Each route (cell) may have a different R_N.
 %
 %    alternate_routes_chain_ids: 1xN_R cell array where each cell contains the triangle chain
@@ -94,8 +94,8 @@ function [alternate_routes, alternate_routes_nodes, alternate_routes_chain_ids, 
 % DEPENDENCIES:
 %
 %   fcn_MedialAxis_makeCostGraphAndAllPoints
-%   fcn_BoundedAStar_checkReachability
-%   fcn_BoundedAStar_Astar
+%   fcn_PlannerTools_checkReachability
+%   fcn_BoundedAStar_planPathOnGraph
 %   fcn_MedialAxis_processRoute
 %
 % EXAMPLES:
@@ -123,6 +123,10 @@ function [alternate_routes, alternate_routes_nodes, alternate_routes_chain_ids, 
 %    % replaced with fcn_BoundedAStar_checkReachability
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Calls fcn_BoundedAStar_Astar instead of the deprecated fcn_algorithm_Astar
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the PlannerTools library, where these functions live now:
+%   % * fcn_PlannerTools_checkReachability
+% - Calls the graph planners by their new names (IVSG template)
 
 % TO DO:
 %
@@ -158,7 +162,7 @@ function [alternate_routes, alternate_routes_nodes, alternate_routes_chain_ids, 
         num_nodes = length(nodes);
         vgraph(1:num_nodes+1:end) = 1;
         % check reachability
-        [is_reachable, num_steps, rgraph] = fcn_BoundedAStar_checkReachability(vgraph,start(3),finish(3));
+        [is_reachable, num_steps, rgraph] = fcn_PlannerTools_checkReachability(vgraph,start(3),finish(3));
         if ~is_reachable
             % if this iteration is not possible, issue a warning and try again
             my_warn = sprintf('alternate route %i planning not possible',iterations);
@@ -176,7 +180,7 @@ function [alternate_routes, alternate_routes_nodes, alternate_routes_chain_ids, 
         hvec = zeros(1,num_nodes);
 
         % plan a path
-        [cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
+        [cost, route] = fcn_BoundedAStar_planPathOnGraph(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
 
         [route_full, route_length, route_choke, route_triangle_chain, route_triangle_chain_ids] = fcn_MedialAxis_processRoute(route, triangle_chains, best_chain_idx_matrix_small, xcc, ycc, start_xy, finish_xy);
 

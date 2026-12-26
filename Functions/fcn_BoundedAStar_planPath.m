@@ -1,4 +1,4 @@
-function [cost,route] = fcn_BoundedAStar_planPath(start,finish,polytopes,all_pts,bound_pts,planner_mode,varargin)
+function [cost,route] = fcn_BoundedAStar_planPath(start,finish,polytopes,all_pts,bound_pts,planner_mode,ellipse_polytopes,fig_num,options)
 % fcn_BoundedAStar_planPath
 %
 % performs Astar path planning algorithm from
@@ -6,7 +6,12 @@ function [cost,route] = fcn_BoundedAStar_planPath(start,finish,polytopes,all_pts
 %
 % FORMAT:
 %
-% [cost,route] = fcn_BoundedAStar_planPath(start,finish,polytopes,all_pts,bound_pts,planner_mode,(ellipse_polytopes),(fig_num))
+%    [cost,route] = fcn_BoundedAStar_planPath(...
+%        start, finish, polytopes, all_pts, bound_pts, planner_mode, ...
+%        EllipsePolytopes=ellipse_polytopes, FigNum=fig_num)
+%
+% The options, such as FigNum, can be left out. The older form still works, with
+% the options by position: ..., (ellipse_polytopes), (fig_num)). It will be removed later.
 %
 % INPUTS:
 %
@@ -15,7 +20,10 @@ function [cost,route] = fcn_BoundedAStar_planPath(start,finish,polytopes,all_pts
 %     finish: the finish point matrix of all valid finishes where each row
 %     is a single finish point vector (x, y, id, obs_id, beg_end)
 %
-%     polytopes:
+%     polytopes: the obstacles, a structure array with the fields that the
+%     MapGen library makes (vertices, xv, yv, distances, mean, area,
+%     max_radius, cost). The modes that go through obstacles need cost: how
+%     much harder it is to cross than free space (0.2 is 20 percent)
 %
 %     all_pts: the p-by-5 matrix of all the points except start and finish
 %
@@ -51,9 +59,9 @@ function [cost,route] = fcn_BoundedAStar_planPath(start,finish,polytopes,all_pts
 %
 % fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath
 % fcn_BoundedAStar_calculateBoundingEllipsePolytope
-% fcn_BoundedAStar_polytopesNearLine
+% fcn_PlannerTools_polytopesNearLine
 % fcn_BoundedAStar_straightPlanner
-% fcn_Visibility_linePolytopeIntersections
+% fcn_PlannerTools_linePolytopeIntersections
 % fcn_VGraph_clearAndBlockedPoints
 % fcn_VGraph_selfBlockedPoints
 % fcn_MapGen_plotPolytopes
@@ -67,7 +75,9 @@ function [cost,route] = fcn_BoundedAStar_planPath(start,finish,polytopes,all_pts
 % Cleaned code for Git and rewrote example on 2021_04_28 by Seth Tau
 % Questions or comments? sat5340@psu.edu
 %
-% Revision history
+% IVSG template: function v1.2 (2026-12-16)
+
+% REVISION HISTORY:
 % 2025_07_17 - K. Hayes, kxh1031@psu.edu
 % -- created renamed version of function to match convention from
 %    fcn_algorithm_bound_Astar.m
@@ -95,17 +105,52 @@ function [cost,route] = fcn_BoundedAStar_planPath(start,finish,polytopes,all_pts
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Renamed from fcn_BoundedAStar_AStarBounded,
 %   % so that the name starts with a verb, as the IVSG template asks
+% - Options can be given by name, such as FigNum=1 (IVSG template). Older calls,
+%   % with the options by position, work as before
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the PlannerTools library, where these functions live now:
+%   % * fcn_PlannerTools_polytopesNearLine
+%   % * fcn_PlannerTools_linePolytopeIntersections
+% - Fixed bug B025: a figure number gave an error when no route was found
+% - Every plot command is given its axes, and the start and finish are plotted
+%   % as two points of different color
+% - The polytopes input is described in the header
 
-% TO DO:
+% TO-DO:
 % (none)
 
+arguments
+    start
+    finish
+    polytopes
+    all_pts
+    bound_pts
+    planner_mode
+    ellipse_polytopes = [] % by position, as in older code
+    fig_num = [] % by position, as in older code
+    options.EllipsePolytopes = [] % by name
+    options.FigNum = [] % by name
+end
+
+%% Take each option from the form that was used
+if ~isempty(options.EllipsePolytopes)
+    if ~isempty(ellipse_polytopes)
+        error('BoundedAStar:planPath:optionGivenTwice','EllipsePolytopes was given twice, by position and by name.');
+    end
+    ellipse_polytopes = options.EllipsePolytopes;
+end
+if ~isempty(options.FigNum)
+    if ~isempty(fig_num)
+        error('BoundedAStar:planPath:optionGivenTwice','FigNum was given twice, by position and by name.');
+    end
+    fig_num = options.FigNum;
+end
+
 %% Debugging and Input checks
-% Check if flag_max_speed set. This occurs if the fig_num variable input
-% argument (varargin) is given a number of -1, which is not a valid figure
-% number.
-MAX_NARGIN = 8; % The largest Number of argument inputs to the function
+% Check if flag_max_speed set. This occurs if the figure number is -1, which
+% is not a valid figure number.
 flag_max_speed = 0;
-if (nargin==MAX_NARGIN && isequal(varargin{end},-1))
+if isequal(fig_num,-1)
     flag_do_debug = 0; %     % Flag to plot the results for debugging
     flag_check_inputs = 0; % Flag to perform input checking
     flag_max_speed = 1;
@@ -126,9 +171,6 @@ end
 if flag_do_debug
     st = dbstack; %#ok<*UNRCH>
     fprintf(1,'STARTING function: %s, in file: %s\n',st(1).name,st(1).file);
-    debug_fig_num = 999978; %#ok<NASGU>
-else
-    debug_fig_num = []; %#ok<NASGU>
 end
 %% check input arguments?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -145,9 +187,6 @@ end
 
 if 0==flag_max_speed
     if flag_check_inputs
-        % Are there the right number of inputs?
-        narginchk(6,MAX_NARGIN);
-
         % Check the all_pts, start and finish inputs, make sure they have 5
         % columns of numbers
         if ~isnumeric(all_pts) || size(all_pts,2)~=5 || any(isnan(all_pts),'all')
@@ -164,24 +203,15 @@ if 0==flag_max_speed
 end
 
 % Does user want to specify the ellipse_polytopes input?
-ellipse_polytopes = polytopes; % Default is 1
-if 7 <= nargin
-    temp = varargin{1};
-    if ~isempty(temp)
-        ellipse_polytopes = temp;
-    end
+if isempty(ellipse_polytopes)
+    ellipse_polytopes = polytopes; % Default is all polytopes
 end
 
 
 % Does user want to show the plots?
 flag_do_plots = 0; % Default is to NOT show plots
-if (0==flag_max_speed) && (MAX_NARGIN == nargin)
-    temp = varargin{end};
-    if ~isempty(temp) % Did the user NOT give an empty figure number?
-        fig_num = temp;
-        figure(fig_num);
-        flag_do_plots = 1;
-    end
+if (0==flag_max_speed) && ~isempty(fig_num) % Did the user give a figure number?
+    flag_do_plots = 1;
 end
 
 %% Main code
@@ -250,14 +280,14 @@ else
         %%% Step 1: Find intersections from start to finish and intersection points
 
         % find polytopes that could be intersected
-        close_polytopes  = fcn_BoundedAStar_polytopesNearLine(cur_pt,finish,ellipse_polytopes);
+        close_polytopes  = fcn_PlannerTools_polytopesNearLine(cur_pt,finish,ellipse_polytopes);
         %%%%%%%%%%%%% polytopes changed to ellipse_polytopes
         % TODO @sjharnett put boundary call here instead of in while loop
         % rebrand in new function called fast bounded A*
         % find if finish is blocked and any intersection data
         if ~isempty(close_polytopes) % if there's close obstacles
             [~,blocked_pts,D,di,~,num_int,xiP,yiP,xiQ,yiQ,xjP,yjP] = fcn_VGraph_clearAndBlockedPoints(close_polytopes,cur_pt,finish);
-            xings = fcn_Visibility_linePolytopeIntersections(xiP,yiP,xiQ,yiQ,xjP,yjP,D,di,num_int,close_polytopes);
+            xings = fcn_PlannerTools_linePolytopeIntersections(xiP,yiP,xiQ,yiQ,xjP,yjP,D,di,num_int,close_polytopes);
         else % no close obstacles
             blocked_pts = []; % no blocked points
         end
@@ -483,20 +513,20 @@ end % Ends if statement
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if flag_do_plots
 
-    figure(fig_num);
-    hold on
+    axesHandle = gca(figure(fig_num)); % the axes in this figure
+    hold(axesHandle,'on');
 
-    allPointsPlotted = all_pts(:,1:2);
+    allPointsPlotted = [all_pts(:,1:2); start(1:2); finish(:,1:2)];
     minX = min(allPointsPlotted(:,1));
     minY = min(allPointsPlotted(:,2));
     maxX = max(allPointsPlotted(:,1));
     maxY = max(allPointsPlotted(:,2));
 
-    scaleX = maxX - minX;
-    scaleY = maxY - minY;
+    scaleX = max(maxX - minX, eps); % never zero, which axis would refuse
+    scaleY = max(maxY - minY, 0.1*scaleX);
     percentLarger = 0.3;
     new_axis = [minX-scaleX*percentLarger maxX+scaleX*percentLarger minY-scaleY*percentLarger maxY+scaleY*percentLarger];
-    axis(new_axis);
+    axis(axesHandle,new_axis);
 
 
     % Plot results
@@ -509,13 +539,16 @@ if flag_do_plots
     fillFormat = [];
     h_plot = fcn_MapGen_plotPolytopes(polytopes, (plotFormat),(fillFormat),(fig_num));
     set(h_plot,'DisplayName','Input: polytopes');
-    plot([start(1) finish(1)],[start(2) finish(2)],'rx','LineWidth',2,'DisplayName','Input: start and end pts')
-    plot(route(:,1),route(:,2),'k-','linewidth',2,'DisplayName','Output: route');
-    box on
-    xlabel('X Position')
-    ylabel('Y Position')
+    plot(axesHandle,start(1),start(2),'gx','LineWidth',2,'DisplayName','Input: start');
+    plot(axesHandle,finish(:,1),finish(:,2),'rx','LineWidth',2,'DisplayName','Input: finish');
+    if ~isempty(route)
+        plot(axesHandle,route(:,1),route(:,2),'k-','LineWidth',2,'DisplayName','Output: route');
+    end
+    box(axesHandle,'on');
+    xlabel(axesHandle,'X Position');
+    ylabel(axesHandle,'Y Position');
 
-    legend('Interpreter','none','Location','best');
+    legend(axesHandle,'Interpreter','none','Location','best');
 
 end % Ends the flag_do_plot if statement
 

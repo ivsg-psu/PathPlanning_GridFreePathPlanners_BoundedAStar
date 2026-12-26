@@ -24,6 +24,12 @@
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Moved to Studies and renamed from script_test_voronoi_planning,
 %   % since it is a study, not the test of a function
+% - Loads its map from any folder: MapGen finds its own files since release
+%   % MapGenClass_v2026_12_24, so this script no longer changes folder
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the PlannerTools library, where these functions live now:
+%   % * fcn_PlannerTools_checkReachability
+% - Calls the graph planners by their new names (IVSG template)
 
 
 % clear; close all; clc
@@ -37,11 +43,9 @@ flag_do_plot = 1;
 flag_do_animation = 0;
 flag_do_plot_slow = 0;
 num_time_trials = 1; % repeat iterations of map creation to get timing data
-% The map files are in the MapGen library, which looks for them in the current folder
-startFolder = cd(fileparts(fileparts(which('fcn_MapGen_loadTestMap'))));
 [shrunk_polytopes, start_init, finish_init, resolution_scale] = fcn_MapGen_loadTestMap(map_idx);
-cd(startFolder);
-% Add the boundary here: MapGen's own option for it stops with an error on this map
+% Add the boundary here. MapGen's own option draws another one, larger and
+% tilted, which would change the results
 margin = 2; % [km]
 low  = min([[shrunk_polytopes.xv]' [shrunk_polytopes.yv]']) - margin;
 high = max([[shrunk_polytopes.xv]' [shrunk_polytopes.yv]']) + margin;
@@ -135,7 +139,7 @@ for w = 0:0.1:1
     num_nodes = length(nodes);
     vgraph(1:num_nodes+1:end) = 1;
     % check reachability
-    [is_reachable, num_steps, rgraph] = fcn_BoundedAStar_checkReachability(vgraph,start(3),finish(3));
+    [is_reachable, num_steps, rgraph] = fcn_PlannerTools_checkReachability(vgraph,start(3),finish(3));
     if ~is_reachable
         error('initial mission, prior to edge deletion, is not possible')
     end
@@ -143,7 +147,7 @@ for w = 0:0.1:1
     hvec = zeros(1,num_nodes);
 
     % plan a path
-    [cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
+    [cost, route] = fcn_BoundedAStar_planPathOnGraph(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
 
     % expand route nodes into actual path
     [route_full, route_length, route_choke, route_triangle_chain, route_triangle_chain_ids] = fcn_MedialAxis_processRoute(route, triangle_chains, best_chain_idx_matrix, xcc, ycc, start_xy, finish_xy);

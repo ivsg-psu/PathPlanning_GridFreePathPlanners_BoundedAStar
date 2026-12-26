@@ -12,6 +12,9 @@
 % - Calls functions by their new names (IVSG template)
 % - Moved to Studies and renamed from script_generate_through_at_vertices_data,
 %   % since it is a study, not the test of a function
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the PlannerTools library, where these functions live now:
+%   % * fcn_PlannerTools_countObstaclesInPath
 
 
 % clear
@@ -86,7 +89,7 @@ for Halton_seed = 1:20:101
             all_rlc = [all_rlc, cost];
             % num_predicted_obs_traversals_this_rd = [num_predicted_obs_traversals_this_rd, num_predicted_obs_traversals];
             [obs_around, obs_through] =...
-                fcn_BoundedAStar_countObstaclesInPath(path);
+                fcn_PlannerTools_countObstaclesInPath(path);
             all_obs_through = [all_obs_through, obs_through];
             all_obs_around = [all_obs_around, obs_around];
 

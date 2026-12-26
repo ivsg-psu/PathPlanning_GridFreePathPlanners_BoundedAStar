@@ -1,14 +1,46 @@
 # Design: moving BoundedAStar's supporting functions to the method repos
 
-*The plan for W004, answering the Kit's request REQ__Kit_W097. Nothing has moved to another repo. On 2026-12-23 the functions were sorted into staging folders inside this repo (section 6); no name changed.*
+*The plan for W004, answering the Kit's request REQ__Kit_W097. The first five functions moved to PlannerTools on 2026-12-26. On 2026-12-23 the functions were sorted into staging folders inside this repo (section 6); no name changed.*
 
-**Status:** DESIGN, drafted by Claude 2026-12-22; Sean answered its questions on 2026-12-23. The move table itself is not yet reviewed.
+**Status:** DESIGN, drafted by Claude 2026-12-22; Sean answered its questions on 2026-12-23. The homes in "Review now" are approved (Q045 to Q048, 2026-12-25).
 
 ## Review now
 
-1. Section 4, the move table: are the target repos right?
-2. Section 5: Claude's advice on the shared functions, which Sean asked for.
-3. `Archive/README.md`: the review list of the 23 old functions.
+Nothing waits for review. The table is the plan that Sean approved on 2026-12-25, with the answers of 2026-12-26 (Q051, Q052). The tables in sections 2 to 5 are older; where they differ, this one is right.
+
+**What is left in the staging folders** (2026-12-26):
+
+| Folder | Holds | Goes to | What it waits for |
+|---|---|---|---|
+| `ToAStar/` | nothing: emptied on 2026-12-26 | | done |
+| `ToPlannerHelpers/` | nothing: emptied on 2026-12-26 (W026) | | done |
+| `ToVisibility3D/` | 3 functions `fcn_Visibility_3d…` | VGraph | VGraph's release; asked for by REQ_BoundedAStar_W030 |
+| `ToVisibility3D/` | 7 timespace functions | `PathPlanning_GridFreePathPlanners_Timespace` | the new repo and its first release; asked for by REQ_BoundedAStar_W031 |
+| `ToMedialPlanner/` | 11 functions | `PathPlanning_GridFreePathPlanners_MedialAxis` | the same (W031) |
+| `ToStraightPlanner/` | 1 function | PlannerTools | PlannerTools' release; asked for by REQ_BoundedAStar_W032 |
+
+The repo had 38 functions of its own when this table was made. "Shared" means that two or more planners use them.
+
+| Group | Functions | Proposed home | State | Question |
+|---|---|---|---|---|
+| Bounded A\* | `planPath`, `planPathThroughPolytopes`, `calculateDualPerimeters`, `findGapOfPoint`, `calculateBoundingEllipseMinPerimPath`, `calculateBoundingEllipsePolytope` | stay here | in place | Q045 |
+| A\* | `planPathOnGraph` (was `Astar`), `planPathOnGraph3D` (was `Astar3d`), `generateCostGraph` | the AStar repo does the work; these stay here and call it | done; in `Functions/` since 2026-12-26 | Q045 |
+| A\* extras | `createPhantomGoal`, `makePotentialFieldWeightMatrix` | nowhere: in `Archive/AStarExtras/` | done 2026-12-26 (W029) | Q045 |
+| Visibility in 3D | `3dGraphGlobal`, `3dGraphAddPoints`, `3dEdgesThroughObstacles` | VGraph | can go now: since B013 they need no timespace function (checked 2026-12-26). VGraph is asked (W030) | Q045 |
+| Medial axis | 11 functions `fcn_MedialAxis_…` | the new repo MedialAxis | all tested; the Kit is asked (W031) | Q045, Q052 |
+| Timespace | 7 functions in `Functions/ToVisibility3D/` | the new repo Timespace | all tested; the Kit is asked (W031) | Q045, Q052 |
+| Straight planner | `straightPlanner` | PlannerTools | tested; no longer needs PathClass (B027); PlannerTools is asked (W032) | Q051 |
+| **Shared** | `checkReachability`, `linePolytopeIntersections` | **PlannerTools**, a new repo (Q046, Q048) | done 2026-12-26 (W026) | Q046 |
+| **Shared** | `calculatePointToLineDistSquared` | **PlannerTools**, a new repo (Q046, Q048) | done 2026-12-26 (W026) | Q046 |
+| **Shared** | `polytopesNearLine` | **PlannerTools**, a new repo (Q046, Q048) | done 2026-12-26 (W026) | Q046 |
+| **Shared** | `countObstaclesInPath` | **PlannerTools**, a new repo (Q046, Q048) | done 2026-12-26 (W026) | Q046 |
+
+- **Q045** Are these homes right? (Sean: A, yes. Each move still needs its own go.)
+- **Q046** Where do the shared functions go? (Sean: B, one new repo for planner helpers.)
+- **Q047** May the first move start? (Sean: A, yes. With Q046 B this became one request to the Kit, REQ_BoundedAStar_W026, for the new repo, instead of three to VGraph, GeomClass and MapGen.)
+- **Q048** Its name? (Sean: B, `PathPlanning_GridFreePathPlanners_PlannerTools`, functions `fcn_PlannerTools_…`.)
+
+**The first move is done** (2026-12-26): release PlannerTools_2026_12_26 is in `dependencies.json`, all code here calls it, and the five old names pass their calls on. **The weakest point:** whether code outside this repo uses the old names was not checked; they go after the next release.
 
 ## 1. What it is for
 
@@ -258,6 +290,18 @@ AStar and VGraph now have the kit and an agent of their own (both answered on 20
 
 ### Question list
 
+**Q051.** Where does the straight planner go? It is one function, `fcn_BoundedAStar_straightPlanner`, and the bounded planner calls it. Sean chose a repo of its own (Q045) before PlannerTools existed.
+- (A) *Recommended.* PlannerTools. A repo for one function is one more release to keep up. The cost: PlannerTools needs no library today, and this function uses PathClass to find where a line crosses a wall. That part could be replaced by PlannerTools' own function for crossings (a guess, not tried).
+- (B) A repo of its own, as decided.
+- (C) It stays here for good, in `Functions/`, beside the planner that calls it.
+- (Answered, Sean, 2026-12-26: A. The guess was right in part: plain MATLAB replaces PathClass, and a fault was found and repaired on the way, B027.)
+
+**Q052.** What are the new repos for the medial axis (11 functions) and timespace (7 functions) called? Sean makes them on GitHub; the Kit then sets them up, as it did PlannerTools.
+- (A) *Recommended.* `PathPlanning_GridFreePathPlanners_MedialAxis` and `PathPlanning_GridFreePathPlanners_Timespace`. The 11 functions already start with `fcn_MedialAxis_`, so they keep their names.
+- (B) Only MedialAxis now. The timespace functions wait until VGraph has the 3D visibility functions.
+- (C) Not now: both stay staged here.
+- (Answered, Sean, 2026-12-26: A, "Both repos".)
+
 **Q014.** May Claude read the sibling repos on this PC, read only: AStar, Dijkstra, Greedy, HighSpeedSteadyState, VGraph and BoundaryXP?
 - (A) *Recommended.* Yes, all six; Sean gives the folder that holds them, or each path. Claude then checks every target, name and input in section 4, and finds calls from the siblings into this repo.
 - (B) Only some; Sean names them.
@@ -311,8 +355,13 @@ AStar and VGraph now have the kit and an agent of their own (both answered on 20
 - 2026-12-24 20:37, Claude: section 4.2 updated from AStar's request W006 (its release with the replacements).
 - 2026-12-24 22:42, Claude: step 3 done, except the app (W021, W022, Sean's go D012); sections 2, 4.2, 4.6, 6 and 8 and the map follow.
 
+- 2026-12-25 02:53, Claude: Q045 to Q048 answered (Sean); "Review now" holds the approved plan. In section 8, step 2 now goes to PlannerTools.
+- 2026-12-26 04:49, Claude: `ToAStar/` is empty (W029), and the 3D visibility functions no longer wait for the timespace ones (W030). "Review now" lists what is left in each folder; Q051 and Q052 added. The map is made again.
+- 2026-12-26 05:06, Claude: Q051 and Q052 answered (Sean); requests sent to the Kit (W031) and to PlannerTools (W032).
+
 ## Sources
 
 - The Kit's request REQ__Kit_W097.
 - The generated map, `Documentation_BoundedAStar_functionMoves_map.md`.
 - The W003 baseline, `Documents/Claude/work_queue.md`, Item notes.
+- 2026-12-26, Claude: the five shared functions are in PlannerTools; "Review now" says so. Sections 2 to 8 were not rewritten.

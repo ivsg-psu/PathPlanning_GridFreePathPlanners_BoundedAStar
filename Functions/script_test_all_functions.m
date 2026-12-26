@@ -23,6 +23,9 @@
 % - Looks for "REVISION HISTORY" in the main demo, as the IVSG template writes it
 % - Fixed bug B022: fcn_DebugTools_directoryStringQuery is no longer in
 %   % DebugTools. An internal function does the search now
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Tests the functions in the subfolders of Functions too, except DEPRECATED
+% - Prints the total at the end, and names each test that did not pass
 
 
 % clearvars; 
@@ -90,7 +93,7 @@ else
 end
 
 %% Checking existence of key folders
-expectedFolders = {'Functions', 'Data', 'Documents', 'Installer', 'Images'};
+expectedFolders = {'Functions', 'DemoScripts', 'Data', 'Documents', 'Installer', 'Images'};
 for ith_expectedFolder = 1:length(expectedFolders)
     thisFolder = expectedFolders{ith_expectedFolder};
     fcn_DebugTools_cprintf('*blue','\tChecking that there is a %s subfolder: ', thisFolder);
@@ -135,11 +138,12 @@ end
 
 %% Now check the Functions folder
 
-functionsDirectoryQuery = fullfile(pwd,'Functions','*.*');
-% Use the following instead, if wish to do subdirectories
-% directoryQuery = fullfile(pwd,'Functions','**','*.*');
+% The subfolders too: they hold the planners that will move to other repos. But
+% not DEPRECATED, whose old functions have no tests of their own
+functionsDirectoryQuery = fullfile(pwd,'Functions','**','*.m');
 
 fileListFunctionsFolder = dir(functionsDirectoryQuery); %cat(2,'.',filesep,filesep,'script_test_fcn_*.m'));
+fileListFunctionsFolder = fileListFunctionsFolder(~contains({fileListFunctionsFolder.folder},[filesep 'DEPRECATED']));
 
 % Filter out directories from the list
 fileListFunctionsFolderNoDirectories = fileListFunctionsFolder(~[fileListFunctionsFolder.isdir]);
@@ -273,6 +277,15 @@ for ith_testScript = 1:NtestScripts
     allResults{ith_testScript,1} = run(suite);
     telapsed = toc(tstart);
     testing_times(ith_testScript) = telapsed;
+end
+
+% Sum up all results, and name what did not pass
+allResultsTogether = [allResults{:}];
+flagsPassed = [allResultsTogether.Passed];
+fprintf(1,'\nTOTAL: %.0f test sections in %.0f scripts, %.0f passed, %.0f did not.\n', ...
+    length(flagsPassed), NtestScripts, sum(flagsPassed), sum(~flagsPassed));
+for ith_notPassed = find(~flagsPassed)
+    fprintf(1,'\tDID NOT PASS: %s\n',allResultsTogether(ith_notPassed).Name);
 end
 diary off
 

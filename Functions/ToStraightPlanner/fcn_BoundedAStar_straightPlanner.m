@@ -46,9 +46,8 @@ function [cost,distance_in_polys,distance_outside_polys,num_polys_traversed] = .
 %       num_polys_traversed: the integer number of polytopes encountered and traversed
 %
 % DEPENDENCIES:
-%   fcn_BoundedAStar_polytopesNearLine
-%   fcn_MapGen_plotPolytopes
-%   fcn_Path_findSensorHitOnWall
+%   fcn_PlannerTools_polytopesNearLine
+%   fcn_MapGen_plotPolytopes (only for the plot)
 %
 % EXAMPLES:
 %
@@ -75,6 +74,14 @@ function [cost,distance_in_polys,distance_outside_polys,num_polys_traversed] = .
 %   % stops with an error; only paths through the inside are counted
 % - Input checks now use MATLAB's own functions
 % - Debug flags are now this repo's own (they were MapGen's)
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the PlannerTools library, where these functions live now:
+%   % * fcn_PlannerTools_polytopesNearLine
+% - Fixed bug B027: a path along a slanted side could stop with an error, or
+%   % count the side as inside the polytope
+% - Also handles a path that starts or ends inside a polytope, and one that
+%   % goes in and out of a polytope several times. These stopped with an error
+% - No longer needs the PathClass library
 
 % TO DO
 % (none)
@@ -175,7 +182,7 @@ distance_outside_polys = 0;
 num_polys_traversed = 0;
 a_b = sum((start(1:2) - finish(1:2)).^2,2).^0.5;
 % determine which polys are near the straight path
-close_polytopes = fcn_BoundedAStar_polytopesNearLine(start,finish,polytopes);
+close_polytopes = fcn_PlannerTools_polytopesNearLine(start,finish,polytopes);
 
 % obtain equation for line from a (start) to b (finish)
 % for each poly:
@@ -183,41 +190,10 @@ close_polytopes = fcn_BoundedAStar_polytopesNearLine(start,finish,polytopes);
 %         note poly as straddling the line
 % for each of those polytopes...
 for i = 1:length(close_polytopes)
-    % determine if the straight path crosses the side
-    wall_starts_xy = close_polytopes(i).vertices(1:end-1,1:2);
-    wall_ends_xy = close_polytopes(i).vertices(2:end,1:2);
-    % find all intersections (option 1), only where the path and side overlap (option 0)
-    [~,locations_of_crossings] = ...
-        fcn_Path_findSensorHitOnWall(wall_starts_xy,wall_ends_xy,...
-        start(1:2),finish(1:2),(1),(0),([]),(-1));
-    % no crossing is returned as a row of NaN values
-    locations_of_crossings = locations_of_crossings(~any(isnan(locations_of_crossings),2),:);
-    % a crossing at a corner is found once for each of the two sides
-    if size(locations_of_crossings,1) > 1
-        locations_of_crossings = uniquetol(locations_of_crossings,1e-9,'ByRows',true);
-    end
-    % there are 0 crossings, 1 (the path touches a corner), or 2
-    assert(size(locations_of_crossings,1) <= 2);
-
-    distance_through_poly = 0;
-    if size(locations_of_crossings,1) == 2
-        % the path goes through the polytope if the point halfway between the
-        % crossings is inside it. If not, the path only runs along one side
-        midpoint = mean(locations_of_crossings,1);
-        [flag_is_in,flag_is_on] = inpolygon(midpoint(1),midpoint(2),...
-            close_polytopes(i).vertices(:,1),close_polytopes(i).vertices(:,2));
-        if flag_is_in && ~flag_is_on
-            % note the distance between intersection points
-            distance_through_poly = sum((locations_of_crossings(1,:) - locations_of_crossings(2,:)).^2,2).^0.5;
-            % increment traversed polytope counter
-            num_polys_traversed = num_polys_traversed + 1;
-        end
-    elseif size(locations_of_crossings,1) == 1
-        % one crossing is also what a path gives that starts or ends inside a
-        % polytope, which this function does not handle
-        [flags_are_in,flags_are_on] = inpolygon([start(1) finish(1)],[start(2) finish(2)],...
-            close_polytopes(i).vertices(:,1),close_polytopes(i).vertices(:,2));
-        assert(~any(flags_are_in & ~flags_are_on));
+    distance_through_poly = fcn_INTERNAL_distanceInside(start(1:2),finish(1:2),close_polytopes(i).vertices(:,1:2));
+    if distance_through_poly > 0
+        % increment traversed polytope counter
+        num_polys_traversed = num_polys_traversed + 1;
     end
 
     % add to total distance_in_polys
@@ -274,3 +250,46 @@ end
 %
 % See: https://patorjk.com/software/taag/#p=display&f=Big&t=Functions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%§
+
+%% fcn_INTERNAL_distanceInside
+function distance_inside = fcn_INTERNAL_distanceInside(from_xy, to_xy, vertices)
+% How much of the straight way between two points is inside a polytope, whose
+% corners are listed in order with the first one again at the end. Touching a
+% corner, or going along a side, is not inside.
+%
+% How: the way can go in or out only where it meets a side. So it is cut at
+% each of these places, and the middle of each piece tells whether that piece
+% is inside
+distance_inside = 0;
+way = to_xy - from_xy;
+way_length = norm(way);
+if way_length == 0
+    return
+end
+side_starts = vertices(1:end-1,:);
+sides = vertices(2:end,:) - side_starts;
+
+% Both the way and the side are written as start + portion * vector, and
+% solved for the two portions. A side parallel to the way gives no cut: the
+% sides next to it do
+to_side = side_starts - from_xy;
+divisor = way(1)*sides(:,2) - way(2)*sides(:,1);
+portion_of_way  = (to_side(:,1).*sides(:,2) - to_side(:,2).*sides(:,1))./divisor;
+portion_of_side = (to_side(:,1)*way(2) - to_side(:,2)*way(1))./divisor;
+is_met = divisor~=0 & portion_of_way>0 & portion_of_way<1 & portion_of_side>=-1e-9 & portion_of_side<=1+1e-9;
+cuts = unique([0; portion_of_way(is_met); 1]);
+
+% Rounding errors grow with the size of the coordinates, so the tolerance does too
+tolerance = 1e-9*max([1; abs(vertices(:)); abs(from_xy(:)); abs(to_xy(:))]);
+middles = from_xy + (cuts(1:end-1)+cuts(2:end))/2*way;
+flags_inside = inpolygon(middles(:,1),middles(:,2),vertices(:,1),vertices(:,2));
+for ith_piece = find(flags_inside)'
+    % The distance from the middle to the nearest side
+    from_starts = middles(ith_piece,:) - side_starts;
+    portions = min(max(sum(from_starts.*sides,2)./max(sum(sides.^2,2),realmin),0),1);
+    nearest = min(vecnorm(from_starts - portions.*sides,2,2));
+    if nearest > tolerance
+        distance_inside = distance_inside + (cuts(ith_piece+1)-cuts(ith_piece))*way_length;
+    end
+end
+end % Ends fcn_INTERNAL_distanceInside

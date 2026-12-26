@@ -17,6 +17,8 @@
 %   % * Sets obstacle costs, and checks the distances and the cost
 % - Added TEST case 20001, five paths with known answers
 % - Added TEST case 20002, bad inputs
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Added BUG case 90027 (paths along slanted sides, bug B027) and TEST case 20003
 
 
 % TO DO:
@@ -268,6 +270,58 @@ close(fig_num);
 % close all;
 
 %% BUG
+
+%% BUG case: paths along slanted sides are not inside (B027)
+fig_num = 90027;
+fprintf(1,'Figure: %.0f: BUG case, paths along slanted sides\n',fig_num);
+
+% 500 obstacles with corners on a circle, each with a path along its first side.
+% With rounding errors, some paths stopped with an error, and some counted the
+% side as inside
+rng(27);
+for ith_test = 1:500
+    angles = 2*pi*((1:5)' + 0.8*rand(5,1))/5;
+    corners = 100*rand(1,2) + (5+30*rand)*[cos(angles) sin(angles)];
+    clear obstacle
+    obstacle.vertices = corners([1:end 1],:);
+    obstacle = fcn_MapGen_polytopesFillFieldsFromVertices(obstacle);
+    obstacle.cost = 0.4;
+    alongSide = (corners(2,:)-corners(1,:))/norm(corners(2,:)-corners(1,:));
+    start  = [corners(1,:)-90*alongSide 1 -1 1];
+    finish = [corners(2,:)+90*alongSide 2 -1 1];
+    [cost,distance_in_polys,~,num_polys_traversed] = ...
+        fcn_BoundedAStar_straightPlanner(start,finish,zeros(0,5),obstacle,(-1));
+    assert(isequal(0,distance_in_polys));
+    assert(isequal(0,num_polys_traversed));
+    assert(abs(cost-norm(finish(1:2)-start(1:2)))<1e-9);
+end
+
+%% TEST case: in and out twice, and a start inside
+fig_num = 20003;
+fprintf(1,'Figure: %.0f: TEST case, in and out twice, and a start inside\n',fig_num);
+
+% An obstacle shaped like a U, with arms from x = 0 to 10 and from 30 to 40
+clear obstacle
+obstacle.vertices = [0 0; 40 0; 40 30; 30 30; 30 10; 10 10; 10 30; 0 30; 0 0];
+obstacle = fcn_MapGen_polytopesFillFieldsFromVertices(obstacle, 1); % 1: corners may point inward
+obstacle.cost = 0.5;
+testCases = {
+    [-10 20], [50 20], 20 % through both arms, 10 each
+    [-10  5], [50  5], 40 % through the bottom
+    [-10 30], [50 30],  0 % along the ends of both arms
+    [  5 20], [50 20], 15 % the start is inside the first arm
+    };
+for ith_case = 1:size(testCases,1)
+    start  = [testCases{ith_case,1} 1 -1 1];
+    finish = [testCases{ith_case,2} 2 -1 1];
+    [cost,distance_in_polys,distance_outside_polys] = ...
+        fcn_BoundedAStar_straightPlanner(start,finish,zeros(0,5),obstacle,(-1));
+    expected = testCases{ith_case,3};
+    fullLength = norm(finish(1:2)-start(1:2));
+    assert(abs(distance_in_polys-expected)<1e-9);
+    assert(abs(distance_outside_polys-(fullLength-expected))<1e-9);
+    assert(abs(cost-(fullLength+0.5*expected))<1e-9);
+end
 
 %% Fail conditions
 if 1==0

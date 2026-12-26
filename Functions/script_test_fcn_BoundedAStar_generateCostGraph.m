@@ -23,6 +23,8 @@
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Added BUG case 90020: a figure number (bug B020)
 % - Added BUG case 90023: the switch for input checks (bug B023)
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Added a TEST case: the figure number by name, and wrong inputs
 
 
 % TO DO:
@@ -203,6 +205,35 @@ close(fig_num);
 % % Make sure plot did NOT open up
 % figHandles = get(groot, 'Children');
 % assert(~any(figHandles==fig_num));
+
+%% TEST case: the figure number by name and by position, and wrong inputs
+fig_num = 20092;
+fprintf(1,'Figure %.0f: TEST case: the figure number by name and by position, and wrong inputs\n',fig_num);
+
+inputs = {[3 4 1 1 1], [0 0 2 -1 0], [6 8 3 -1 0], 'xy spatial only'};
+answers = cell(3,2);
+[answers{1,:}] = fcn_BoundedAStar_generateCostGraph(inputs{:},-1);
+[answers{2,:}] = fcn_BoundedAStar_generateCostGraph(inputs{:},FigNum=-1);
+close all;
+[answers{3,:}] = fcn_BoundedAStar_generateCostGraph(inputs{:},FigNum=fig_num);
+assert(max(abs(answers{1,1}-[0 5 5; 5 0 10; 5 10 0]),[],'all')<1e-9);
+assert(isequaln(answers(1,:),answers(2,:)));
+assert(isequaln(answers(1,:),answers(3,:)));
+assert(~isempty(findall(groot,'Type','figure','Number',fig_num)));
+
+% Each call must be refused with its own message
+badCalls = {
+    [inputs {fig_num, 'FigNum', fig_num}],    'BoundedAStar:generateCostGraph:optionGivenTwice'
+    [inputs(1:3) {'no such mode'}],           'BoundedAStar:generateCostGraph:mode'};
+for ith_bad = 1:size(badCalls,1)
+    foundName = 'no error';
+    try
+        fcn_BoundedAStar_generateCostGraph(badCalls{ith_bad,1}{:});
+    catch ME
+        foundName = ME.identifier;
+    end
+    assert(strcmp(foundName,badCalls{ith_bad,2}));
+end
 
 %% BUG cases
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

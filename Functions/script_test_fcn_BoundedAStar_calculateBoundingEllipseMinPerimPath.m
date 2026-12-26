@@ -17,6 +17,10 @@
 %   % BUG case 90017. Before, this script only plotted
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Calls functions by their new names (IVSG template)
+% - Added a TEST case: options by name and by position give the same answer
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the PlannerTools library, where these functions live now:
+%   % * fcn_PlannerTools_linePolytopeIntersections
 
 % TO DO:
 % (none)
@@ -66,7 +70,7 @@ finish = [100 50 point_tot+2 -1 0];
 [clear_pts,blocked_pts,D,di,dj,num_int,xiP,yiP,xiQ,yiQ,xjP,yjP,xjQ,yjQ] = fcn_VGraph_clearAndBlockedPoints(shrunk_polytopes,start,finish);
 
 % Determine polytopes that have intersections with the visibility graph (?)
-intersections=fcn_Visibility_linePolytopeIntersections(xiP,yiP,xiQ,yiQ,xjP,yjP,D,di,num_int,shrunk_polytopes);
+intersections=fcn_PlannerTools_linePolytopeIntersections(xiP,yiP,xiQ,yiQ,xjP,yjP,D,di,num_int,shrunk_polytopes);
 intersectedPolytopes = shrunk_polytopes(intersections(end).obstacles);
 
 % Call function to calcluate the minimum perimeter path (?)
@@ -204,6 +208,41 @@ for ith_line = 1:40
     assert(abs(max_dist-fcn_INTERNAL_separateWalk(polytopes,startXY,finishXY))<1e-6);
 end
 
+%% TEST case: options by name and by position give the same answer
+fig_num = 20092;
+fprintf(1,'Figure %.0f: TEST case: options by name and by position give the same answer\n',fig_num);
+
+clear intersections
+clear box
+box.vertices = [40 45; 60 45; 60 70; 40 70; 40 45];
+box = fcn_MapGen_polytopesFillFieldsFromVertices(box);
+intersections.points = [40 50; 60 50];
+intersections.index = [1 1];
+intersections.obstacles = [1 1];
+inputs = {box([1 1]),intersections,[0 50 5 0 0],[100 50 6 -1 0]};
+
+answers = cell(3,1);
+[answers{1,:}] = fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath(inputs{:},-1);
+[answers{2,:}] = fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath(inputs{:},FigNum=-1);
+[answers{3,:}] = fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath(inputs{:},FigNum=[]);
+assert(~isempty(answers{1,1}));
+assert(isequaln(answers(1,:),answers(2,:)));
+assert(isequaln(answers(1,:),answers(3,:)));
+
+% A figure number given by name works as by position. (This function takes one,
+% but draws nothing, so no figure is expected)
+assert(isequaln(answers{1,1},fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath(inputs{:},FigNum=fig_num)));
+assert(isequaln(answers{1,1},fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath(inputs{:},fig_num)));
+
+% The same option in both forms at once is refused
+flagWasRefused = false;
+try
+    fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath(inputs{:},fig_num,FigNum=fig_num);
+catch ME
+    flagWasRefused = strcmp(ME.identifier,'BoundedAStar:calculateBoundingEllipseMinPerimPath:optionGivenTwice');
+end
+assert(flagWasRefused);
+
 %% Fast Mode Tests
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
@@ -316,7 +355,7 @@ Npoints = length([polytopes.xv]);
 start  = [startXY  Npoints+1  0 0];
 finish = [finishXY Npoints+2 -1 0];
 [~,~,D,di,~,num_int,xiP,yiP,xiQ,yiQ,xjP,yjP] = fcn_VGraph_clearAndBlockedPoints(polytopes,start,finish);
-intersections = fcn_Visibility_linePolytopeIntersections(xiP,yiP,xiQ,yiQ,xjP,yjP,D,di,num_int,polytopes);
+intersections = fcn_PlannerTools_linePolytopeIntersections(xiP,yiP,xiQ,yiQ,xjP,yjP,D,di,num_int,polytopes);
 intersections = intersections(end);
 max_dist = fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath(polytopes(intersections.obstacles),intersections,start,finish);
 end % Ends fcn_INTERNAL_walk

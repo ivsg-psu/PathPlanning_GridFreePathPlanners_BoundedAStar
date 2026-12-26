@@ -13,6 +13,12 @@
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Moved to Studies and renamed from script_test_3d_polytope_multiple,
 %   % since it is a study, not the test of a function
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the PlannerTools library, where these functions live now:
+%   % * fcn_PlannerTools_checkReachability
+% - Gives all finishes to the planner at once. The phantom goal, which joined
+%   % them into one, is not needed anymore
+% - Calls the graph planners by their new names (IVSG template)
 
 clear; close all; clc
 % script_study_3d_polytope_multiple
@@ -35,7 +41,6 @@ flag_do_plot = 1;
 flag_do_slow_plot = 0;
 
 flag_do_animation = 0;
-do_phantom = 1;
 rng(10)
 
 if flag_do_plot
@@ -114,7 +119,7 @@ for time_sample_iter = 1:number_of_time_samples
     all_pts_with_ids_no_start_and_fin = all_pts(1:num_verts,:);
 
     %% form reachability graph
-    [is_reachable, num_steps, rgraph] = fcn_BoundedAStar_checkReachability(vgraph, start_with_ids(:,4), finish_with_ids(:,4));
+    [is_reachable, num_steps, rgraph] = fcn_PlannerTools_checkReachability(vgraph, start_with_ids(:,4), finish_with_ids(:,4));
 
     %% make cgraph
     % mode = "xy spatial only";
@@ -124,18 +129,9 @@ for time_sample_iter = 1:number_of_time_samples
 
     %% plan route
     inner_time = tic;
-    if do_phantom
-        [vgraph_phantom, cgraph_phantom, hvec_phantom, finish_phantom, all_pts_with_ids_no_start_and_fin_phantom] = fcn_BoundedAStar_createPhantomGoal(vgraph, cgraph, hvec, finish_with_ids, all_pts_with_ids_no_start_and_fin);
-        [cost, route] = fcn_BoundedAStar_Astar3d(vgraph_phantom, cgraph_phantom, 0*hvec_phantom, all_pts_with_ids_no_start_and_fin_phantom, start_with_ids, finish_phantom);
-    else
-        [cost, route] = fcn_BoundedAStar_Astar3d(vgraph, cgraph, hvec, all_pts_with_ids_no_start_and_fin, start_with_ids, finish_with_ids);
-    end
+    [cost, route] = fcn_BoundedAStar_planPathOnGraph3D(vgraph, cgraph, hvec, all_pts_with_ids_no_start_and_fin, start_with_ids, finish_with_ids);
     time1 = toc(inner_time);
     times1(time_sample_iter) = time1;
-    if do_phantom
-        assert(isnan(route(end,1)))
-        route = route(1:end-1,:);
-    end
     % route metrics follow
     total_time = max(route(:,3));
     route_x = route(:,1);

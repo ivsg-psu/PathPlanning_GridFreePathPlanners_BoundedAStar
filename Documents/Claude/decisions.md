@@ -123,3 +123,40 @@ Clicked (A) for all nine questions, before leaving for the night.  ← Q034 to Q
 - Q042: the PC may be kept awake for this work.
 Why: not stated.
 Affects: W024, W002, W003, B024, style_exceptions.md.
+
+## D017 · 2026-12-25 01:47 ET · Sean Brennan (sbrennan@psu.edu)
+"Remove them"
+The code in the studies that worked around MapGen's old faults. Whoever has an older MapGen release must run the main demo again first.
+Why: not stated.
+Affects: W014.
+
+## D018 · 2026-12-25 02:40 ET (when Claude recorded the last click) · Sean Brennan (sbrennan@psu.edu)
+Nine clicked answers in three groups.  ← Q006, Q043 to Q050
+- Q043 A: the 24 unused data files go to `Archive/UnusedData/`.
+- Q044 A: two studies are repaired, the one with a missing script goes to `Archive/`.
+- Q006 A: no separate backup of `LargeData/`; GitHub's history is enough for its one file.
+- Q045 A: the homes of the non-shared functions are approved as proposed. Each move needs its own go.
+- Q046 B: the shared helper functions go into one new repo.
+- Q047 A: the first move may start. Claude reads it, after Q046 B, as one request to the Kit for the new repo; Sean was told so in the chat before Q048.
+- Q048 B: the repo is `PathPlanning_GridFreePathPlanners_PlannerTools`.
+- Q049 A: the 51 old functions count as reviewed and stay in `Archive/` until the next release; Claude asks once before removing them.
+- Q050 B: the six functions that stay here take options by name now.
+- Q008 (reading other repos) withdrawn by Claude: not needed so far.
+Why: not stated.
+Affects: W002, W004, W016, W025, W026.
+
+## D019 · 2026-12-26 04:06 ET · Sean Brennan (sbrennan@psu.edu)
+"Please identify remaining items to get this repo in alignment with the templates (prep of demos, for example). As well, many of the "ToXXX" folders still exist - please ID items here that need to move to other repos, and where the repos exist - AStar for example - please coordinate their move. Please start all fixes in unattended mode."
+How Claude read it, unattended:
+- It is the go for the demos, the function template and the clean-up here, and for the move to VGraph, the one receiving repo that exists (Q045). Repos that do not exist yet wait for Sean (Q051, Q052).
+- `fcn_BoundedAStar_Astar` and `..._Astar3d` stay in this repo for good (Q045), so they got their final names now: `planPathOnGraph` and `planPathOnGraph3D`, Claude's drafts of 2026-12-24. The old names work for one release. Sean has not confirmed the two names.
+Why: not stated.
+Affects: W027 to W031, B025, B026, Documentation_BoundedAStar_functionMoves.md, Documentation_BoundedAStar_templateMigration.md.
+
+## D020 · 2026-12-26 05:00 ET (when Claude recorded the last click) · Sean Brennan (sbrennan@psu.edu)
+Three clicked answers.  ← Q051, Q052, Q053
+- Q052 "(A) Both repos": `PathPlanning_GridFreePathPlanners_MedialAxis` and `PathPlanning_GridFreePathPlanners_Timespace`. Sean makes them on GitHub.
+- Q051 A: the straight planner goes to PlannerTools. This replaces the repo of its own (D009, Q045).
+- Q053 A: the other university's course files leave the repo, for `LargeData/` on Sean's PC.
+Why: not stated.
+Affects: W031, W032, Documentation_BoundedAStar_functionMoves.md, Documentation_BoundedAStar_templateMigration.md.

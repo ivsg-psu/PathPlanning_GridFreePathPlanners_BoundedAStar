@@ -42,6 +42,10 @@
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Moved to Studies and renamed from script_test_polytope_canyon_replan_with_dilation,
 %   % since it is a study, not the test of a function
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the PlannerTools library, where these functions live now:
+%   % * fcn_PlannerTools_checkReachability
+% - Calls the graph planners by their new names (IVSG template)
 
 
 % clear; close all; clc
@@ -109,7 +113,7 @@ for map_idx = [7, 8, 9] % Halton maps
                 orig_vgraph = vgraph; % note the original to compare it to the reduced vgraph
 
                 % find rgraph
-                [is_reachable, num_steps, rgraph] = fcn_BoundedAStar_checkReachability(vgraph,start(3),finish(3));
+                [is_reachable, num_steps, rgraph] = fcn_PlannerTools_checkReachability(vgraph,start(3),finish(3));
                 if ~is_reachable
                     warning('initial mission, prior to edge deletion, is not possible')
                     continue
@@ -136,7 +140,7 @@ for map_idx = [7, 8, 9] % Halton maps
                     hvec = w*hvec; % weigh the heuristic too, so that it is never above the real cost still to go
                 end
                 % plan initial route
-                [init_cost, init_route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
+                [init_cost, init_route] = fcn_BoundedAStar_planPathOnGraph(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
 
                 if flag_do_threadpulling && nominal_or_width_based==2
                     % backup initial route for comparison
@@ -158,7 +162,7 @@ for map_idx = [7, 8, 9] % Halton maps
                     starts_tp = [all_pts_tp; start_tp; finish_tp];
                     [vgraph_tp, visibility_results_tp] = fcn_VGraph_clearAndBlockedPointsGlobal(shrunk_polytopes, starts_tp, finishes_tp,1);
                     % make rgraph again
-                    [is_reachable_tp, num_steps_tp, rgraph_tp] = fcn_BoundedAStar_checkReachability(vgraph_tp,start_tp(3),finish_tp(3));
+                    [is_reachable_tp, num_steps_tp, rgraph_tp] = fcn_PlannerTools_checkReachability(vgraph_tp,start_tp(3),finish_tp(3));
                     if ~is_reachable_tp
                         % we don't want to break if replanning is impossible, we want to save the data for what caused this
                         warning('threadpulling is impossible')
@@ -168,7 +172,7 @@ for map_idx = [7, 8, 9] % Halton maps
                     mode = "xy spatial only";
                     [cgraph_tp, hvec_tp] = fcn_BoundedAStar_generateCostGraph(all_pts_tp, start_tp, finish_tp, mode);
                     % replan path
-                    [cost_tp, route_tp] = fcn_BoundedAStar_Astar(vgraph_tp, cgraph_tp, hvec_tp, all_pts_tp, start_tp, finish_tp, [], -1);
+                    [cost_tp, route_tp] = fcn_BoundedAStar_planPathOnGraph(vgraph_tp, cgraph_tp, hvec_tp, all_pts_tp, start_tp, finish_tp, [], -1);
                     % overwrite route and length with threadpulled versions of these
                     init_route = route_tp;
                     init_cost = cost_tp;
@@ -230,7 +234,7 @@ for map_idx = [7, 8, 9] % Halton maps
                 num_edges_removed = num_edges_initially - num_edges_finally;
                 pct_edges_removed = (num_edges_removed)/num_edges_initially*100;
                 % make rgraph again
-                [is_reachable, num_steps, rgraph] = fcn_BoundedAStar_checkReachability(new_vgraph,start(3),finish(3));
+                [is_reachable, num_steps, rgraph] = fcn_PlannerTools_checkReachability(new_vgraph,start(3),finish(3));
                 if ~is_reachable
                     % we don't want to break if replanning is impossible, we want to save the data for what caused this
                     warning('mission replanning is impossible')
@@ -244,7 +248,7 @@ for map_idx = [7, 8, 9] % Halton maps
                 mode = "xy spatial only";
                 [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts_new, start, finish, mode);
                 % replan path
-                [replan_cost, replan_route] = fcn_BoundedAStar_Astar(new_vgraph, cgraph, hvec, all_pts_new, start, finish, [], -1);
+                [replan_cost, replan_route] = fcn_BoundedAStar_planPathOnGraph(new_vgraph, cgraph, hvec, all_pts_new, start, finish, [], -1);
 
                 % find replan route length
                 route_x = replan_route(:,1);

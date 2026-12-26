@@ -34,6 +34,14 @@
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Moved to Studies and renamed from script_test_alternate_path_generation,
 %   % since it is a study, not the test of a function
+% - Repaired: it stopped with an error when a route passed no corridor, since
+%   % obstacles cannot be enlarged by an infinite distance
+% - Fixed the list of routes: it kept the routes of earlier missions, so from
+%   % the second mission on, the plots showed alternate routes of the first
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the PlannerTools library, where these functions live now:
+%   % * fcn_PlannerTools_checkReachability
+% - Calls the graph planners by their new names (IVSG template)
 
 
 % clear; close all; clc
@@ -71,7 +79,7 @@ for mission_idx = 1:size(start_inits,1)
     [vgraph, visibility_results_all_pts] = fcn_VGraph_clearAndBlockedPointsGlobal(shrunk_polytopes, starts, finishes,1);
     orig_vgraph = vgraph;
     % make rgraph
-    [is_reachable, num_steps, rgraph] = fcn_BoundedAStar_checkReachability(vgraph,start(3),finish(3));
+    [is_reachable, num_steps, rgraph] = fcn_PlannerTools_checkReachability(vgraph,start(3),finish(3));
     if ~is_reachable
         error('initial mission, prior to edge deletion, is not possible')
     end
@@ -88,8 +96,9 @@ for mission_idx = 1:size(start_inits,1)
     dilation_robustness_matrix_for_variance(isinf(dilation_robustness_matrix_for_variance)) = []; % remove infs
     variance_of_corridor_widths = var(dilation_robustness_matrix_for_variance); % find variance of corridor width/dilation robustness
     % plan init route
-    [init_cost, init_route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
-    routes{1} = init_route; % store in cell array of all alt routes
+    [init_cost, init_route] = fcn_BoundedAStar_planPathOnGraph(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
+    routes = {init_route}; % store in cell array of all alt routes. A new list for
+    % each mission: the routes of the one before must not stay in it
     % find init route length
     route_x = init_route(:,1);
     route_y = init_route(:,2);
@@ -126,7 +135,7 @@ for mission_idx = 1:size(start_inits,1)
         pct_edges_removed = (num_edges_removed)/num_edges_initially*100;
         %% plan alternate route
         % find rgraph again
-        [is_reachable, num_steps, rgraph] = fcn_BoundedAStar_checkReachability(new_vgraph,start(3),finish(3));
+        [is_reachable, num_steps, rgraph] = fcn_PlannerTools_checkReachability(new_vgraph,start(3),finish(3));
         if ~is_reachable
             warning(sprintf('mission planning is impossible with > %3f size corridors',smallest_corridor_in_init_path));
             routes{end+1} = nan;
@@ -134,7 +143,7 @@ for mission_idx = 1:size(start_inits,1)
         end % end is_reachable condition for replanning
         % make cgraph again
         % plan alternate route
-        [replan_cost, replan_route] = fcn_BoundedAStar_Astar(new_vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
+        [replan_cost, replan_route] = fcn_BoundedAStar_planPathOnGraph(new_vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
         % store this in list of all routes
         routes{end+1} = replan_route;
         init_route = replan_route; % make current alt route new baseline route for next iteration of the loop
@@ -179,6 +188,11 @@ end % end mission (i.e., start goal pair) loop
 
 %% enlarge polytopes and see if the same path results
 for enlarge_idx = 1:(num_paths)
+    % a route that passes no corridor has no smallest one, so there is nothing to enlarge by
+    if ~isfinite(smallest_corridors(enlarge_idx))
+        warning('route %.0f has no corridor of a finite width: no enlargement is tried',enlarge_idx)
+        continue
+    end
     % enlarge polytopes by the distance, below which corridors were filtered out, halved (because you dilate polytopes on both side of the corridor)
     enlarged_polytopes = fcn_MapGen_polytopesExpandEvenlyForConcave(shrunk_polytopes,(smallest_corridors(enlarge_idx))/2);
 
@@ -200,7 +214,7 @@ for enlarge_idx = 1:(num_paths)
     [new_vgraph, visibility_results_all_pts_new] = fcn_VGraph_clearAndBlockedPointsGlobal(enlarged_polytopes, starts, finishes,1);
     reduced_vgraph = new_vgraph;
     % make rgraph for enlarged map
-    [is_reachable, num_steps, rgraph] = fcn_BoundedAStar_checkReachability(new_vgraph,start(3),finish(3));
+    [is_reachable, num_steps, rgraph] = fcn_PlannerTools_checkReachability(new_vgraph,start(3),finish(3));
     if ~is_reachable
         warning(sprintf('mission planning impossible at enlargement %.3f',smallest_corridors(enlarge_idx)))
         continue
@@ -209,7 +223,7 @@ for enlarge_idx = 1:(num_paths)
     mode = "xy spatial only";
     [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts_new, start, finish, mode);
     % plan route for enlarged map
-    [replan_cost, replan_route] = fcn_BoundedAStar_Astar(new_vgraph, cgraph, hvec, all_pts_new, start, finish, [], -1);
+    [replan_cost, replan_route] = fcn_BoundedAStar_planPathOnGraph(new_vgraph, cgraph, hvec, all_pts_new, start, finish, [], -1);
 
     %% plot path for dilated obstacle field
     if flag_do_plot

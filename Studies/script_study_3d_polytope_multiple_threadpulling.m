@@ -20,6 +20,10 @@
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Moved to Studies and renamed from script_test_3d_polytope_multiple_threadpulling,
 %   % since it is a study, not the test of a function
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the PlannerTools library, where these functions live now:
+%   % * fcn_PlannerTools_checkReachability
+% - Calls the graph planners by their new names (IVSG template)
 
 % 
 % addpath 'C:\Users\sjhar\OneDrive\Desktop\TriangleRayIntersection'
@@ -126,7 +130,7 @@ finish_with_ids = all_pts(num_verts+num_starts+1:num_verts+num_starts+num_finish
 all_pts_with_ids_no_start_and_fin = all_pts(1:num_verts,:);
 
 %% form reachability graph
-[is_reachable, num_steps, rgraph] = fcn_BoundedAStar_checkReachability(vgraph, start_with_ids(:,4), finish_with_ids(:,4));
+[is_reachable, num_steps, rgraph] = fcn_PlannerTools_checkReachability(vgraph, start_with_ids(:,4), finish_with_ids(:,4));
 
 %% make cgraph
 mode = "xy spatial only";
@@ -135,7 +139,7 @@ mode = "xy spatial only";
 [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts_with_ids_no_start_and_fin, start_with_ids, finish_with_ids, mode);
 
 %% plan route
-[cost, route] = fcn_BoundedAStar_Astar3d(vgraph, cgraph, hvec, all_pts_with_ids_no_start_and_fin, start_with_ids, finish_with_ids);
+[cost, route] = fcn_BoundedAStar_planPathOnGraph3D(vgraph, cgraph, hvec, all_pts_with_ids_no_start_and_fin, start_with_ids, finish_with_ids);
 % route metrics follow
 total_time = max(route(:,3));
 route_x = route(:,1);
@@ -200,7 +204,7 @@ if second_pass_with_new_verts
 
 
     %% make rgraph
-    [is_reachable, num_steps, new_rgraph] = fcn_BoundedAStar_checkReachability(new_vgraph, start_with_ids(:,4), finish_with_ids(:,4));
+    [is_reachable, num_steps, new_rgraph] = fcn_PlannerTools_checkReachability(new_vgraph, start_with_ids(:,4), finish_with_ids(:,4));
 
     %% make cgraph
     mode = "xy spatial only";
@@ -209,7 +213,7 @@ if second_pass_with_new_verts
     [new_cgraph, new_hvec] = fcn_BoundedAStar_generateCostGraph(verts_with_ids, start_with_ids, finish_with_ids, mode);
 
     %% plan route
-    [cost, route] = fcn_BoundedAStar_Astar3d(new_vgraph, new_cgraph, new_hvec, verts_with_ids, start_with_ids, finish_with_ids);
+    [cost, route] = fcn_BoundedAStar_planPathOnGraph3D(new_vgraph, new_cgraph, new_hvec, verts_with_ids, start_with_ids, finish_with_ids);
 
     %% plot path on surfels
     if flag_do_plot
@@ -258,7 +262,7 @@ if threadpulling
     %% make vgraph
     new_vgraph = fcn_Visibility_3dGraphGlobal(verts_with_ids(:,1:3), start(:,1:3), finish(:,1:3), all_surfels, speed_limit, time_space_polytopes,dt);
     %% make rgraph
-    [is_reachable, num_steps, new_rgraph] = fcn_BoundedAStar_checkReachability(new_vgraph, start(:,4), finish(:,4));
+    [is_reachable, num_steps, new_rgraph] = fcn_PlannerTools_checkReachability(new_vgraph, start(:,4), finish(:,4));
     %% make cgraph
     mode = "xy spatial only";
     % mode = 'time or z only';
@@ -266,7 +270,7 @@ if threadpulling
     [new_cgraph, new_hvec] = fcn_BoundedAStar_generateCostGraph(verts_with_ids, start, finish, mode);
 
     %% plan route
-    [cost, new_route] = fcn_BoundedAStar_Astar3d(new_vgraph, new_cgraph, new_hvec, verts_with_ids, start, finish);
+    [cost, new_route] = fcn_BoundedAStar_planPathOnGraph3D(new_vgraph, new_cgraph, new_hvec, verts_with_ids, start, finish);
 
     if flag_do_plot
         figure; hold on; box on;
