@@ -41,7 +41,7 @@ Next IDs: Q051 · S001 · W027 · D019 · T001 · B025 · L002 · R001
 - None.
 
 ### Reviews
-- `Project_BoundedAStar\delete_ready.txt`: 147 of Claude's old test copies, about 6.7 GB (added to on 2026-12-25). Sean runs the kit's clean-up script when it suits.
+- None.
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
