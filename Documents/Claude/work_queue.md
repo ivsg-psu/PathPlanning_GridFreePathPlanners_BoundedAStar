@@ -1,5 +1,5 @@
 # Work queue: BoundedAStar   (updated 2026-12-26)
-Next IDs: Q054 · S001 · W032 · D020 · T002 · B027 · L002 · R001
+Next IDs: Q054 · S001 · W033 · D021 · T002 · B028 · L002 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -14,25 +14,26 @@ Next IDs: Q054 · S001 · W032 · D020 · T002 · B027 · L002 · R001
 - **VGraph** (draft): the separate repo that now holds the 2D visibility graph functions.
 
 ## Priorities
-*As of: 2026-12-26 04:53*
+*As of: 2026-12-26 05:06*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The planners staged in the `To…` folders live in repos of their own
-*`Functions/ToAStar/` and `ToPlannerHelpers/` are empty. Three folders are left, with 22 functions: 3 for VGraph, 18 for two repos that do not exist yet, and the straight planner.*
+*`Functions/ToAStar/` and `ToPlannerHelpers/` are empty. Three folders are left, with 22 functions: 3 for VGraph, 1 for PlannerTools, 18 for two repos that do not exist yet. Sean has decided every home, and each receiving repo is asked.*
 - **Status:** Now
 - **Goal:** G3
-- **What:** Move the 3D visibility functions to VGraph, and the medial-axis, timespace and straight planners to homes that Sean chooses.
+- **What:** Move the 3D visibility functions to VGraph, the straight planner to PlannerTools, and the medial-axis and timespace planners to new repos.
 - **Why:** This repo should hold only bounded A\* work. Each function also gets its final name and the current template form only when it moves.
 - **How:** As with PlannerTools: the receiving repo copies from `main`, renames, tests and releases; this repo then installs the release, compares old and new at every call, and keeps the old names for one release.
 - **Then:** The staging folders go, and Claude asks Sean about a release of BoundedAStar.
 - **Next by:** Sean
-- **Next:** Answer Q051 and Q052
-- **Sean's part:** Light: two clicks, then making the new repos on GitHub (about 5 min each)
+- **Next:** Merge MRG7, since the receiving repos copy from `main`
+- **Sean's part:** Light: the merge, then making the two new repos on GitHub when the Kit asks (about 5 min each)
 - **Duration:** Claude about 1 hour per move, Sean 15 min
 - **Can start:** now
-- **As of:** 2026-12-26 04:53
+- **As of:** 2026-12-26 05:06
 - **W-items:**
-  - W031 (Sean, light): medial axis, timespace and straight planner have a home; next: Q051 and Q052, then a request to the Kit
+  - W031 (Claude, waiting): the medial-axis and timespace planners come from the new repos MedialAxis and Timespace; Resumes when: the first of them has a release (asked by REQ_BoundedAStar_W031, to the Kit)
+  - W032 (Claude, waiting): the straight planner comes from PlannerTools; Resumes when: a PlannerTools release has it (asked by REQ_BoundedAStar_W032)
   - W030 (Claude, waiting): BoundedAStar uses VGraph's 3D visibility functions; Resumes when: a VGraph release has them (asked by REQ_BoundedAStar_W030)
 
 ### #2 The demos look right to a person
@@ -54,12 +55,11 @@ Next IDs: Q054 · S001 · W032 · D020 · T002 · B027 · L002 · R001
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- **Q051** Where does the straight planner go, one function that the bounded planner calls? (A) *Recommended:* PlannerTools. (B) A repo of its own, as decided before PlannerTools existed. (C) It stays here for good. (`Documentation_BoundedAStar_functionMoves.md`, Question list)
-- **Q052** What are the new repos for the medial axis (11 functions) and timespace (7) called? (A) *Recommended:* `PathPlanning_GridFreePathPlanners_MedialAxis` and `..._Timespace`. (B) Only MedialAxis now. (C) Not now. (same place)
-- **Q053** What should happen to another university's course files in `Archive/OutsideMaterial/`, among them a zip of 24 MB, in this public repo? (A) *Recommended:* out of the repo, into `LargeData/` on Sean's PC. (B) Only the zip goes. (C) Keep them, with a recorded exception. (`Documentation_BoundedAStar_templateMigration.md`, Question list)
+- None.
 
 ### Reviews
-- `Project_BoundedAStar\delete_ready.txt`: Claude's test copies of 2026-12-26, and four empty folders in the repo. Sean runs the kit's clean-up script when it suits.
+- The merge request MRG7, posted in the chat on 2026-12-26: branch claude/2026-12-25-after-mrg6 into `main`.
+- `Project_BoundedAStar\delete_ready.txt`: Claude's test copies of 2026-12-26, and five empty folders in the repo. Sean runs the kit's clean-up script when it suits.
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
@@ -67,7 +67,7 @@ Next IDs: Q054 · S001 · W032 · D020 · T002 · B027 · L002 · R001
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
-- None. (B001 to B026 are closed; see Item notes.)
+- None. (B001 to B027 are closed; see Item notes.)
 
 ## Rules learned (to place into the kit)
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
@@ -75,6 +75,12 @@ Next IDs: Q054 · S001 · W032 · D020 · T002 · B027 · L002 · R001
 
 ## Item notes
 *Longer records of cards, by ID, when a card would grow too long.*
+
+### B027: the straight planner beside slanted sides, 2026-12-26
+Found about 05:01 while checking, for W032, whether `fcn_BoundedAStar_straightPlanner` can do without PathClass.
+- **Repro:** a path that runs along a slanted side of a convex obstacle. **Expected:** no distance inside. **Actual:** on 2,150 random paths, one stopped with an error and one counted 64.4 inside. **Cause:** rounding: the crossings with a side parallel to the path were found at odd places.
+- **Fix:** the path is cut where it meets a side, and the middle of each piece is tested, with a tolerance (as in B013). In plain MATLAB, without PathClass. It also handles a start or finish inside an obstacle, and U-shaped obstacles, which stopped before.
+- **Checked:** the other 2,148 answers are the same as before, to 1e-13; a separate calculation agrees on all; as fast as before (0.08 ms). **Guard:** BUG case 90027 and TEST case 20003; both fail with the old code. All function tests: 479 sections pass, none fail. The nine studies that plan straight or basic maps run to their end. (`scratch\claudeRun_w031Clip.m`)
 
 ### W027 to W029, with B025 and B026: demos, function template, `ToAStar/`, 2026-12-26
 - **B025 A figure number stopped the planner when there was no route.** `fcn_BoundedAStar_planPath`: no route found. `fcn_BoundedAStar_planPathThroughPolytopes`: the start or finish inside an obstacle. **Expected:** a plot of the map. **Actual:** errors "Index in position 1 exceeds array bounds" and "Unrecognized function or variable 'pointsWithData'". **Guard:** BUG cases 90025 in both tests; they fail with the old code.

@@ -17,7 +17,7 @@ Compared again with the Templates repo on 2026-12-26: its release is still v1.10
 | R3 | No template version line in the older tests (D12), and some tests have no fast-mode cases | 31 test scripts | low value; each is brought up when its function changes |
 | R4 | Variable names with underscores (D15) | nearly all functions | the template asks it of new code only |
 | R5 | Six old functions on the path, for the tuning app (D10) | `Functions/DEPRECATED/` | the app can be changed only in App Designer, by a person |
-| R6 | A zip of 24 MB with another university's course files; the limit is 20 MB, and this repo is public | `Archive/OutsideMaterial/` | Sean decides (Q053) |
+| R6 | **Done 2026-12-26:** another university's course files, among them a zip of 24 MB (the limit is 20 MB), are out of the repo | `LargeData/` on Sean's PC | the repo's history still has them (Q053) |
 
 ## 1. What it is for
 
@@ -145,6 +145,7 @@ Steps 1 to 3 make the code behave as the template expects. Steps 4 and 5 make th
 - (A) *Recommended.* Take them out of the repo, into `LargeData/` on Sean's PC. The repo's history on GitHub still has them.
 - (B) Take out only the zip.
 - (C) Keep them, with a recorded exception for the size.
+- (Answered, Sean, 2026-12-26: A. Done.)
 
 ## Change log
 

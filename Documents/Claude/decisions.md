@@ -152,3 +152,11 @@ How Claude read it, unattended:
 - `fcn_BoundedAStar_Astar` and `..._Astar3d` stay in this repo for good (Q045), so they got their final names now: `planPathOnGraph` and `planPathOnGraph3D`, Claude's drafts of 2026-12-24. The old names work for one release. Sean has not confirmed the two names.
 Why: not stated.
 Affects: W027 to W031, B025, B026, Documentation_BoundedAStar_functionMoves.md, Documentation_BoundedAStar_templateMigration.md.
+
+## D020 · 2026-12-26 05:00 ET (when Claude recorded the last click) · Sean Brennan (sbrennan@psu.edu)
+Three clicked answers.  ← Q051, Q052, Q053
+- Q052 "(A) Both repos": `PathPlanning_GridFreePathPlanners_MedialAxis` and `PathPlanning_GridFreePathPlanners_Timespace`. Sean makes them on GitHub.
+- Q051 A: the straight planner goes to PlannerTools. This replaces the repo of its own (D009, Q045).
+- Q053 A: the other university's course files leave the repo, for `LargeData/` on Sean's PC.
+Why: not stated.
+Affects: W031, W032, Documentation_BoundedAStar_functionMoves.md, Documentation_BoundedAStar_templateMigration.md.

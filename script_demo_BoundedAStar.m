@@ -797,6 +797,9 @@
 %   % to plot a map without a route
 % - Fixed bug B026: fcn_BoundedAStar_calculateDualPerimeters was wrong for
 %   % vertices that do not repeat the first corner
+% - Fixed bug B027: fcn_BoundedAStar_straightPlanner could stop, or count a side
+%   % as inside, when a path runs along a slanted side. It no longer uses the
+%   % PathClass library
 
 % TO-DO:
 % 2025_07_28 - Sean Brennan

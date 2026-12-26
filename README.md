@@ -159,6 +159,7 @@ Distributed under the MIT License; see `LICENSE`. The three folders of outside c
 - The reachability check gave the number of points as its number of steps; it gives the fewest steps now.
 - `script_study_polytope_canyon_replan` plans inside its map, with MapGenClass_v2026_12_25b or newer. Before, the start and finish points that MapGen gave it were far outside, so its earlier results should not be used.
 - Asking for a figure no longer stops the planner when there is no route, or when the start is inside an obstacle.
+- The straight planner no longer stops, or counts the side as inside, when a path runs along a slanted side of an obstacle.
 - `fcn_BoundedAStar_calculateDualPerimeters` gave a wrong length for an obstacle whose list of corners does not end with the first one again.
 
 **What may break**

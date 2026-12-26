@@ -9,7 +9,7 @@
 
 ## Git
 - **Git mode: branch mode**   <!-- "branch mode" (default: Claude commits and pushes only claude/… branches; the repo owner merges into main) or "owner commits" (opt-out: Claude never commits). The two modes differ in .claude/settings.json. To switch modes, the repo owner runs the kit's update_repo_kit.ps1 -GitMode branch (or owner): it changes this line and the settings together, keeping the repo's own rules. Details: skill git-workflow. -->
-- File sizes: under 20 MB may be committed; over 20 MB goes to `LargeData/` (never committed) unless the repo owner approves an exception, recorded in `Documents/Claude/style_exceptions.md` (KIT-D030). (GitHub warns at 50 MB and refuses 100 MB.) `LargeData/` is backed up by the repo owner, by hand: no separate backup (Sean, Q006): it holds one file, `AStarWorkspace.mat`, which commit f572f88 on GitHub still has. Ask again when something new goes in; Claude reminds them after major data changes and weekly.
+- File sizes: under 20 MB may be committed; over 20 MB goes to `LargeData/` (never committed) unless the repo owner approves an exception, recorded in `Documents/Claude/style_exceptions.md` (KIT-D030). (GitHub warns at 50 MB and refuses 100 MB.) `LargeData/` is backed up by the repo owner, by hand: no separate backup (Sean, Q006): it holds `AStarWorkspace.mat`, which commit f572f88 on GitHub still has, and outside course files (Q053), which commit dea1b3f still has. Ask again when something new goes in; Claude reminds them after major data changes and weekly.
 
 ## Purpose
 *(Sources are in parentheses at the end of each line, here and below. "Read" means the code was read, not run. Drafted 2026-12-22.)*
@@ -59,7 +59,7 @@ Claude has run these only in scratch copies. Before any MATLAB run: skill `matla
 - `PathPlanning_GridFreePathPlanners_PlannerTools`: five small functions that several planners share, taken from this repo; the bounded planner calls two of them. It needs no other library. (`fcn_PlannerTools_` calls; W026)
 - `PathPlanning_GridFreePathPlanners_VGraph`: visibility graphs; the planner calls it directly. (`fcn_VGraph_` calls in `Functions/fcn_BoundedAStar_planPath.m` lines 244–312)
 - `PathPlanning_MapTools_MapGenClassLibrary`: obstacle maps. (demo script revision history, 2025_07_28 and 2025_11_06)
-- `PathPlanning_PathTools_PathClassLibrary`: path tools, used by the replanning studies and the straight planner. (`fcn_Path_` calls)
+- `PathPlanning_PathTools_PathClassLibrary`: path tools, used by three replanning studies. (`fcn_Path_` calls)
 - `PathPlanning_GeomTools_GeomClassLibrary` and `FieldDataCollection_VisualizingFieldData_PlotRoad`: installed only because other libraries need them; nothing here calls them. (search, 2026-12-24 and 2026-12-26)
 
 ## Glossary

@@ -106,7 +106,8 @@ The A\* search is in the AStar library since 2026-12-24, so the folder was empti
 | `AStarExtras/` | `fcn_BoundedAStar_createPhantomGoal` and its test | the planners take several finishes at once now. The last study that used it gives the same route without it (compared on 4 and 6 obstacles) |
 | `AStarExtras/` | `fcn_BoundedAStar_makePotentialFieldWeightMatrix` and its test | nothing calls it; its field is written into the code, so it is an example more than a tool |
 | `OldDemos/` | `script_demo_fcn_BoundedAStar_Astar` and `..._Astar3d` | the demos in `DemoScripts/` took their place |
-| `OutsideMaterial/` | files of another university's course on planning (a web page, three PDFs, a zip of 24 MB) | reading material, not code |
+
+Files of another university's planning course were in that folder too (a web page, three PDFs, a zip of 24 MB). They are not in the repo anymore, except in its history; Sean Brennan has them (Q053).
 
 Two unused pictures and an old test log joined `UnusedData/` the same day.
 
