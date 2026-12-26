@@ -12,6 +12,8 @@
 %   % so that the name starts with a verb, as the IVSG template asks
 % - Added a TEST case: the old name still works and gives the same answer
 % - Added a TEST case: options by name and by position give the same answer
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Added BUG case 90026 (vertices that are not closed, bug B026)
 
 %% Set up the workspace
 close all
@@ -404,6 +406,29 @@ ylabel('Execution time (Milliseconds)')
 % close all;
 
 %% BUG 
+
+%% BUG case: vertices that do not repeat the first corner (B026)
+fig_num = 90026;
+fprintf(1,'Figure: %.0f: BUG case, vertices that do not repeat the first corner\n',fig_num);
+
+% A box, 20 wide and 25 high, entered on its left side and left on its right
+% side at y = 50: 5+20+5 along the bottom, 20+20+20 along the top
+clear closedBox
+closedBox.vertices = [40 45; 60 45; 60 70; 40 70; 40 45];
+closedBox.distances = [20; 25; 20; 25];
+openBox = closedBox;
+openBox.vertices = closedBox.vertices(1:4,:);
+expected = [30 60];
+
+[perimeter1, perimeter2] = fcn_BoundedAStar_calculateDualPerimeters(closedBox,[40 50],[60 50]);
+assert(max(abs(sort([perimeter1 perimeter2])-expected))<1e-9);
+[perimeter1, perimeter2] = fcn_BoundedAStar_calculateDualPerimeters(openBox,[40 50],[60 50]);
+assert(max(abs(sort([perimeter1 perimeter2])-expected))<1e-9);
+
+% The same with the sides as a row, as this function's help describes them
+openBox.distances = openBox.distances';
+[perimeter1, perimeter2] = fcn_BoundedAStar_calculateDualPerimeters(openBox,[40 50],[60 50]);
+assert(max(abs(sort([perimeter1 perimeter2])-expected))<1e-9);
 
 %% Fail conditions
 if 1==0

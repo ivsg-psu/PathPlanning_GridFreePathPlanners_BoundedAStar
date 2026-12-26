@@ -41,6 +41,7 @@
 % 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Uses the PlannerTools library, where these functions live now:
 %   % * fcn_PlannerTools_checkReachability
+% - Calls the graph planners by their new names (IVSG template)
 
 
 % clear; close all; clc
@@ -95,7 +96,7 @@ for mission_idx = 1:size(start_inits,1)
     dilation_robustness_matrix_for_variance(isinf(dilation_robustness_matrix_for_variance)) = []; % remove infs
     variance_of_corridor_widths = var(dilation_robustness_matrix_for_variance); % find variance of corridor width/dilation robustness
     % plan init route
-    [init_cost, init_route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
+    [init_cost, init_route] = fcn_BoundedAStar_planPathOnGraph(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
     routes = {init_route}; % store in cell array of all alt routes. A new list for
     % each mission: the routes of the one before must not stay in it
     % find init route length
@@ -142,7 +143,7 @@ for mission_idx = 1:size(start_inits,1)
         end % end is_reachable condition for replanning
         % make cgraph again
         % plan alternate route
-        [replan_cost, replan_route] = fcn_BoundedAStar_Astar(new_vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
+        [replan_cost, replan_route] = fcn_BoundedAStar_planPathOnGraph(new_vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
         % store this in list of all routes
         routes{end+1} = replan_route;
         init_route = replan_route; % make current alt route new baseline route for next iteration of the loop
@@ -222,7 +223,7 @@ for enlarge_idx = 1:(num_paths)
     mode = "xy spatial only";
     [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts_new, start, finish, mode);
     % plan route for enlarged map
-    [replan_cost, replan_route] = fcn_BoundedAStar_Astar(new_vgraph, cgraph, hvec, all_pts_new, start, finish, [], -1);
+    [replan_cost, replan_route] = fcn_BoundedAStar_planPathOnGraph(new_vgraph, cgraph, hvec, all_pts_new, start, finish, [], -1);
 
     %% plot path for dilated obstacle field
     if flag_do_plot

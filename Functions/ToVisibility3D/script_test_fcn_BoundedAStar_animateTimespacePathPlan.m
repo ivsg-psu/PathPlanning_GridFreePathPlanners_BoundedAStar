@@ -10,6 +10,8 @@
 % - Fixed bug B024: this script never ran. It used variables that were not made,
 %   % and checked numbers of another script. It plans a route now, and counts
 %   % the frames of the GIF, which goes to a temporary folder
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Calls the graph planners by their new names (IVSG template)
 
 % TO DO:
 % (none)
@@ -61,7 +63,7 @@ verts_with_ids  = [verts (1:num_verts)'];
 start_with_ids  = [start num_verts+1];
 finish_with_ids = [finish num_verts+2];
 [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(verts_with_ids, start_with_ids, finish_with_ids, 'xyz or xyt');
-[cost, route] = fcn_BoundedAStar_Astar3d(vgraph, cgraph, hvec, verts_with_ids, start_with_ids, finish_with_ids);
+[cost, route] = fcn_BoundedAStar_planPathOnGraph3D(vgraph, cgraph, hvec, verts_with_ids, start_with_ids, finish_with_ids);
 route_dense = fcn_BoundedAStar_interpolateRouteInTime(route,dt);
 
 % For automatic testing only: the GIF file goes to a temporary folder

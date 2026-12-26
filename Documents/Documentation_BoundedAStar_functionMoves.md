@@ -6,16 +6,27 @@
 
 ## Review now
 
-Nothing waits for review. Sean answered on 2026-12-25; the table below is the approved plan. The tables in sections 2 to 5 are older; where they differ, this one is right.
+Two questions wait for Sean: **Q051** (where the straight planner goes) and **Q052** (the names of the new repos), both under "Question list". The rest of the table is the plan that Sean approved on 2026-12-25. The tables in sections 2 to 5 are older; where they differ, this one is right.
 
-The repo has 38 current functions. "Shared" means that two or more planners use them.
+**What is left in the staging folders** (2026-12-26):
+
+| Folder | Holds | Goes to | What it waits for |
+|---|---|---|---|
+| `ToAStar/` | nothing: emptied on 2026-12-26 | | done |
+| `ToPlannerHelpers/` | nothing: emptied on 2026-12-26 (W026) | | done |
+| `ToVisibility3D/` | 3 functions `fcn_Visibility_3d…` | VGraph | VGraph's release; asked for by REQ_BoundedAStar_W030 |
+| `ToVisibility3D/` | 7 timespace functions | a new repo | Sean makes the repo (Q052) |
+| `ToMedialPlanner/` | 11 functions | a new repo | Sean makes the repo (Q052) |
+| `ToStraightPlanner/` | 1 function | a new repo, or PlannerTools | Q051 |
+
+The repo had 38 functions of its own when this table was made. "Shared" means that two or more planners use them.
 
 | Group | Functions | Proposed home | State | Question |
 |---|---|---|---|---|
 | Bounded A\* | `planPath`, `planPathThroughPolytopes`, `calculateDualPerimeters`, `findGapOfPoint`, `calculateBoundingEllipseMinPerimPath`, `calculateBoundingEllipsePolytope` | stay here | in place | Q045 |
-| A\* | `Astar`, `Astar3d`, `generateCostGraph` | the AStar repo does the work; these names stay here and call it | done, merged | Q045 |
-| A\* extras | `createPhantomGoal`, `makePotentialFieldWeightMatrix` | nowhere: to `Archive/` later, when no study needs them | one study still calls the first; nothing calls the second | Q045 |
-| Visibility in 3D | `3dGraphGlobal`, `3dGraphAddPoints`, `3dEdgesThroughObstacles` | VGraph | cannot go first: `3dGraphGlobal` needs a timespace function | Q045 |
+| A\* | `planPathOnGraph` (was `Astar`), `planPathOnGraph3D` (was `Astar3d`), `generateCostGraph` | the AStar repo does the work; these stay here and call it | done; in `Functions/` since 2026-12-26 | Q045 |
+| A\* extras | `createPhantomGoal`, `makePotentialFieldWeightMatrix` | nowhere: in `Archive/AStarExtras/` | done 2026-12-26 (W029) | Q045 |
+| Visibility in 3D | `3dGraphGlobal`, `3dGraphAddPoints`, `3dEdgesThroughObstacles` | VGraph | can go now: since B013 they need no timespace function (checked 2026-12-26). VGraph is asked (W030) | Q045 |
 | Medial axis | 11 functions `fcn_MedialAxis_…` | a new repo of their own (Sean, Q015) | all tested; still needs a demo | Q045 |
 | Timespace | 7 functions in `Functions/ToVisibility3D/` | a new repo of their own (Sean, Q015) | all tested; still needs a demo | Q045 |
 | Straight planner | `straightPlanner` | a new repo of its own (Sean, Q015) | tested; still needs a demo | Q045 |
@@ -279,6 +290,16 @@ AStar and VGraph now have the kit and an agent of their own (both answered on 20
 
 ### Question list
 
+**Q051.** Where does the straight planner go? It is one function, `fcn_BoundedAStar_straightPlanner`, and the bounded planner calls it. Sean chose a repo of its own (Q045) before PlannerTools existed.
+- (A) *Recommended.* PlannerTools. A repo for one function is one more release to keep up. The cost: PlannerTools needs no library today, and this function uses PathClass to find where a line crosses a wall. That part could be replaced by PlannerTools' own function for crossings (a guess, not tried).
+- (B) A repo of its own, as decided.
+- (C) It stays here for good, in `Functions/`, beside the planner that calls it.
+
+**Q052.** What are the new repos for the medial axis (11 functions) and timespace (7 functions) called? Sean makes them on GitHub; the Kit then sets them up, as it did PlannerTools.
+- (A) *Recommended.* `PathPlanning_GridFreePathPlanners_MedialAxis` and `PathPlanning_GridFreePathPlanners_Timespace`. The 11 functions already start with `fcn_MedialAxis_`, so they keep their names.
+- (B) Only MedialAxis now. The timespace functions wait until VGraph has the 3D visibility functions.
+- (C) Not now: both stay staged here.
+
 **Q014.** May Claude read the sibling repos on this PC, read only: AStar, Dijkstra, Greedy, HighSpeedSteadyState, VGraph and BoundaryXP?
 - (A) *Recommended.* Yes, all six; Sean gives the folder that holds them, or each path. Claude then checks every target, name and input in section 4, and finds calls from the siblings into this repo.
 - (B) Only some; Sean names them.
@@ -333,6 +354,7 @@ AStar and VGraph now have the kit and an agent of their own (both answered on 20
 - 2026-12-24 22:42, Claude: step 3 done, except the app (W021, W022, Sean's go D012); sections 2, 4.2, 4.6, 6 and 8 and the map follow.
 
 - 2026-12-25 02:53, Claude: Q045 to Q048 answered (Sean); "Review now" holds the approved plan. In section 8, step 2 now goes to PlannerTools.
+- 2026-12-26 04:49, Claude: `ToAStar/` is empty (W029), and the 3D visibility functions no longer wait for the timespace ones (W030). "Review now" lists what is left in each folder; Q051 and Q052 added. The map is made again.
 
 ## Sources
 

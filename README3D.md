@@ -143,9 +143,9 @@ The following are the top level directories within the repository:
 
 The following are the core algorithms that make 3D planning possible:
 
-`fcn_BoundedAStar_Astar3d.m` : The main path planner.  It takes the points of a timespace map and plans with the A* graph search algorithm of the AStar library (`fcn_AStar_planPath`), which the demo installs.  With several finishes, the route goes to the one that costs least to reach.  The costs are inputs, so it is easy to use other cost functions or heuristic costs.
+`fcn_BoundedAStar_planPathOnGraph3D.m` : The main path planner.  It takes the points of a timespace map and plans with the A* graph search algorithm of the AStar library (`fcn_AStar_planPath`), which the demo installs.  With several finishes, the route goes to the one that costs least to reach.  The costs are inputs, so it is easy to use other cost functions or heuristic costs.
 
-`fcn_BoundedAStar_Astar.m` : A 2D implementation of the above.
+`fcn_BoundedAStar_planPathOnGraph.m` : A 2D implementation of the above.
 
 `fcn_Visibility_3dGraphGlobal` : Forms the 3D visibility graph, the edges of which connect nodes that are connected by straight, collision-free path segments.  This leverages the Moller-Trumbore algorithm to check potential graph edges for intersections with the 3D obstacles.  The visibility graph can also take in a speed limit, which in the case of XYT rather than XYZ is useful for pruning edges that would go backwards in time or traverse too much distance in too short of a time.
 
@@ -168,7 +168,7 @@ The following are the core algorithms that make 3D planning possible:
 
 `fcn_PlannerTools_checkReachability.m` (PlannerTools library) : Raises the visibility graph to the powers 1 through N where N is the number of nodes.  The visibility graph raised to the Nth power describes nodes reachable in N steps.  Thus this function can tell whether or not the goal is reachable from the start, and the minimum number of steps to perform this mission.
 
-`fcn_BoundedAStar_createPhantomGoal.m` : Connects all input finishes to a single "phantom goal" point and outputs a new modified vgraph, cost matrix, heuristic vector, points table, and finish point for use with `fcn_BoundedAStar_Astar3d.m`.  The phantom goal transforms the multi-goal problem to a single goal problem. See function docstring for citations to relevant literature.  `fcn_BoundedAStar_Astar3d.m` does not need it anymore: since December 2026 it finds the cheapest of several finishes by itself.
+Phantom goal: earlier versions connected all finishes to a single "phantom goal" point (`fcn_BoundedAStar_createPhantomGoal.m`, now in `Archive/AStarExtras`), which transforms the multi-goal problem to a single goal problem. See that function's docstring for citations to relevant literature.  It is not needed anymore: since December 2026, `fcn_BoundedAStar_planPathOnGraph3D.m` finds the cheapest of several finishes by itself.  The figure shows what goes wrong without either.
 
 <pre align="center">
 <img src=".\Images\phantom_goal_distance.png">
@@ -233,9 +233,9 @@ also link to more resources. -->
 
 The following are scripts that demonstrate 3D planning capabilites
 
-#### script_demo_fcn_BoundedAStar_Astar3d
+#### script_demo_BoundedAStar_movingWall
 
-This script sets up a timespace map consisting of a two point moving wall in between the start and the goal.  It runs the planner on this map and plots the results.
+This demo sets up a timespace map consisting of a two point moving wall in between the start and the goal.  It runs the planner on this map and shows the result step by step.  The images below are from an older version, with other numbers.
 <pre align="center">
 <img src=".\Images\moving_wall_still.png ">
 <figcaption>Route around a two point moving wall shown in timespace.</figcaption>

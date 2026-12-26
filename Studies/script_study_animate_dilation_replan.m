@@ -40,6 +40,7 @@
 % 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Uses the PlannerTools library, where these functions live now:
 %   % * fcn_PlannerTools_checkReachability
+% - Calls the graph planners by their new names (IVSG template)
 
 
 % clear; close all; clc
@@ -123,7 +124,7 @@ for nominal_or_width_based = [1, 2]
         hvec = w*hvec; % weigh the heuristic too, so that it is never above the real cost still to go
     end
     % plan initial route
-    [init_cost, init_route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, polyPointsWithData, start, finish, [], -1);
+    [init_cost, init_route] = fcn_BoundedAStar_planPathOnGraph(vgraph, cgraph, hvec, polyPointsWithData, start, finish, [], -1);
 
     if nominal_or_width_based==2
         % backup initial route for comparison
@@ -154,7 +155,7 @@ for nominal_or_width_based = [1, 2]
         mode = "xy spatial only";
         [cgraph_tp, hvec_tp] = fcn_BoundedAStar_generateCostGraph(all_pts_tp, start_tp, finish_tp, mode);
         % replan path
-        [cost_tp, route_tp] = fcn_BoundedAStar_Astar(vgraph_tp, cgraph_tp, hvec_tp, all_pts_tp, start_tp, finish_tp, [], -1);
+        [cost_tp, route_tp] = fcn_BoundedAStar_planPathOnGraph(vgraph_tp, cgraph_tp, hvec_tp, all_pts_tp, start_tp, finish_tp, [], -1);
         % overwrite route and length with threadpulled versions of these
         init_route = route_tp;
         init_cost = cost_tp;
@@ -229,7 +230,7 @@ for nominal_or_width_based = [1, 2]
     mode = "xy spatial only";
     [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(polyPointsWithData_new, start, finish, mode);
     % replan path
-    [replan_cost, replan_route] = fcn_BoundedAStar_Astar(new_vgraph, cgraph, hvec, polyPointsWithData_new, start, finish, [], -1);
+    [replan_cost, replan_route] = fcn_BoundedAStar_planPathOnGraph(new_vgraph, cgraph, hvec, polyPointsWithData_new, start, finish, [], -1);
 
     % find replan route length
     route_x = replan_route(:,1);

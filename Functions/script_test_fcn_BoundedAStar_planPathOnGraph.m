@@ -1,5 +1,5 @@
-% script_test_fcn_BoundedAStar_Astar.m
-% tests fcn_BoundedAStar_Astar.m
+% script_test_fcn_BoundedAStar_planPathOnGraph.m
+% tests fcn_BoundedAStar_planPathOnGraph.m
 
 % Revision history
 % 2025_07_28 - sbrennan@psu.edu
@@ -20,6 +20,11 @@
 %   % shortest path
 % - Added BUG cases 90018 (no route) and 90019 (cost of the last leg)
 % - Added TEST case 20002 (legs that cost more, and several finishes)
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Calls the graph planners by their new names (IVSG template)
+% - Renamed from script_test_fcn_BoundedAStar_Astar, with its function
+% - Added TEST cases: the old name still works; the figure number by name; and
+%   % wrong inputs are refused
 
 
 %% Set up the workspace
@@ -102,7 +107,7 @@ if 1==1
     [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts(1:end-2,:), all_pts(end-1,:), all_pts(end,:), mode, -1);
 
     % Call the A-star algorithm to do the path plan
-    [cost, path] = fcn_BoundedAStar_Astar(...
+    [cost, path] = fcn_BoundedAStar_planPathOnGraph(...
         vgraph, cgraph, hvec, all_pts(1:end-2,:), all_pts(end-1,:), all_pts(end,:), shrunk_polytopes, (fig_num));
 
 else
@@ -133,7 +138,7 @@ else
     % [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, finish, mode, -1);
     % 
     % % Call the A-star algorithm to do the path plan
-    % [cost, path] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts, start, finish, shrunk_polytopes, (fig_num));
+    % [cost, path] = fcn_BoundedAStar_planPathOnGraph(vgraph, cgraph, hvec, all_pts, start, finish, shrunk_polytopes, (fig_num));
 
 end
 
@@ -186,7 +191,7 @@ for ith_graph = 1:300
     vgraph(1:Npoints+1:end) = 1; % each point sees itself
     [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts(1:end-2,:), all_pts(end-1,:), all_pts(end,:), 'xy spatial only', -1);
 
-    [cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts(1:end-2,:), all_pts(end-1,:), all_pts(end,:), [], -1);
+    [cost, route] = fcn_BoundedAStar_planPathOnGraph(vgraph, cgraph, hvec, all_pts(1:end-2,:), all_pts(end-1,:), all_pts(end,:), [], -1);
 
     expectedCost = distances(digraph(cgraph.*vgraph), Npoints-1, Npoints); % inf if there is no route
     if isinf(expectedCost)
@@ -221,7 +226,7 @@ for ith_graph = 1:300
     [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(points, start, finish, 'xy spatial only', -1);
     cgraph = cgraph.*(1+3*rand(Npoints));
 
-    [cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, points, start, finish, [], -1);
+    [cost, route] = fcn_BoundedAStar_planPathOnGraph(vgraph, cgraph, hvec, points, start, finish, [], -1);
 
     expectedCost = min(distances(digraph(cgraph.*vgraph), start(3), finish(:,3)));
     if isinf(expectedCost)
@@ -235,6 +240,63 @@ for ith_graph = 1:300
     end
 end
 
+
+%% TEST case: the old name still works, and warns
+fig_num = 20091;
+fprintf(1,'Figure %.0f: TEST case: the old name still works, and warns\n',fig_num);
+
+all_pts = [3 4 1 1 1];
+start   = [0 0 2 -1 0];
+finish  = [6 8 3 -1 0];
+[cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, finish, 'xy spatial only', -1);
+inputs = {[1 1 1; 1 1 0; 1 0 1], cgraph, hvec, all_pts, start, finish, []};
+newAnswers = cell(1,2); oldAnswers = newAnswers;
+[newAnswers{:}] = fcn_BoundedAStar_planPathOnGraph(inputs{:});
+
+clear fcn_BoundedAStar_Astar % it warns only at its first use
+lastwarn('');
+[oldAnswers{:}] = fcn_BoundedAStar_Astar(inputs{:});
+[~,warningName] = lastwarn;
+
+assert(abs(newAnswers{1}-10)<1e-9);
+assert(isequaln(newAnswers,oldAnswers));
+assert(strcmp(warningName,'BoundedAStar:renamedFunction'));
+
+%% TEST case: the figure number by name and by position, and wrong inputs
+fig_num = 20092;
+fprintf(1,'Figure %.0f: TEST case: the figure number by name and by position, and wrong inputs\n',fig_num);
+
+all_pts = [3 4 1 1 1];
+start   = [0 0 2 -1 0];
+finish  = [6 8 3 -1 0];
+[cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, finish, 'xy spatial only', -1);
+inputs = {[1 1 1; 1 1 0; 1 0 1], cgraph, hvec, all_pts, start, finish, []};
+answers = cell(3,2);
+[answers{1,:}] = fcn_BoundedAStar_planPathOnGraph(inputs{:},-1);
+[answers{2,:}] = fcn_BoundedAStar_planPathOnGraph(inputs{:},FigNum=-1);
+close all;
+[answers{3,:}] = fcn_BoundedAStar_planPathOnGraph(inputs{:},FigNum=fig_num);
+assert(isequaln(answers(1,:),answers(2,:)));
+assert(isequaln(answers(1,:),answers(3,:)));
+assert(~isempty(findall(groot,'Type','figure','Number',fig_num)));
+
+% Each call must be refused with its own message
+badCosts = cgraph; badCosts(2,1) = nan;
+badCalls = {
+    [inputs {fig_num, 'FigNum', fig_num}],                      'BoundedAStar:planPathOnGraph:optionGivenTwice'
+    [inputs(1:3) {all_pts(:,1:4)} inputs(5:7)],                 'BoundedAStar:planPathOnGraph:allPts'
+    [inputs(1:4) {[0 nan 2 -1 0]} inputs(6:7)],                 'BoundedAStar:planPathOnGraph:start'
+    [inputs(1:5) {'finish'} inputs(7)],                         'BoundedAStar:planPathOnGraph:finish'
+    [inputs(1) {badCosts} inputs(3:7)],                         'BoundedAStar:planPathOnGraph:cgraph'};
+for ith_bad = 1:size(badCalls,1)
+    foundName = 'no error';
+    try
+        fcn_BoundedAStar_planPathOnGraph(badCalls{ith_bad,1}{:});
+    catch ME
+        foundName = ME.identifier;
+    end
+    assert(strcmp(foundName,badCalls{ith_bad,2}));
+end
 
 %% Fast Mode Tests
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -267,7 +329,7 @@ all_pts = fcn_VGraph_polytopesGenerateAllPtsTable(box, [0 50], [100 50], -1);
 vgraph = fcn_VGraph_clearAndBlockedPointsGlobal(box, all_pts, all_pts, [], -1);
 [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts(1:end-2,:), all_pts(end-1,:), all_pts(end,:), 'xy spatial only', -1);
 
-[cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts(1:end-2,:), all_pts(end-1,:), all_pts(end,:), box, ([]));
+[cost, route] = fcn_BoundedAStar_planPathOnGraph(vgraph, cgraph, hvec, all_pts(1:end-2,:), all_pts(end-1,:), all_pts(end,:), box, ([]));
 
 % Check variable values
 assert(isequal(4,size(route,1)));
@@ -291,7 +353,7 @@ all_pts = fcn_VGraph_polytopesGenerateAllPtsTable(box, [0 50], [100 50], -1);
 vgraph = fcn_VGraph_clearAndBlockedPointsGlobal(box, all_pts, all_pts, [], -1);
 [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts(1:end-2,:), all_pts(end-1,:), all_pts(end,:), 'xy spatial only', -1);
 
-[cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts(1:end-2,:), all_pts(end-1,:), all_pts(end,:), box, (-1));
+[cost, route] = fcn_BoundedAStar_planPathOnGraph(vgraph, cgraph, hvec, all_pts(1:end-2,:), all_pts(end-1,:), all_pts(end,:), box, (-1));
 
 % Check variable values
 assert(isequal(4,size(route,1)));
@@ -321,14 +383,14 @@ Niterations = 50;
 % Do calculation in normal mode
 tic;
 for ith_test = 1:Niterations
-    [cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts(1:end-2,:), all_pts(end-1,:), all_pts(end,:), box, ([]));
+    [cost, route] = fcn_BoundedAStar_planPathOnGraph(vgraph, cgraph, hvec, all_pts(1:end-2,:), all_pts(end-1,:), all_pts(end,:), box, ([]));
 end
 slow_method = toc;
 
 % Do calculation with FAST_MODE on
 tic;
 for ith_test = 1:Niterations
-    [cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts(1:end-2,:), all_pts(end-1,:), all_pts(end,:), box, (-1));
+    [cost, route] = fcn_BoundedAStar_planPathOnGraph(vgraph, cgraph, hvec, all_pts(1:end-2,:), all_pts(end-1,:), all_pts(end,:), box, (-1));
 end
 fast_method = toc;
 
@@ -374,14 +436,14 @@ start   = [0 0 2 -1 0];
 finish  = [6 8 3 -1 0];
 [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, finish, 'xy spatial only', -1);
 vgraph = [1 1 0; 1 1 0; 0 0 1];
-[cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
+[cost, route] = fcn_BoundedAStar_planPathOnGraph(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
 assert(isinf(cost));
 assert(isempty(route));
 
 % The same with a plot, which then shows no route
 box.vertices = [2 4; 4 4; 4 6; 2 6; 2 4];
 box = fcn_MapGen_polytopesFillFieldsFromVertices(box);
-[cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts, start, finish, box, fig_num);
+[cost, route] = fcn_BoundedAStar_planPathOnGraph(vgraph, cgraph, hvec, all_pts, start, finish, box, fig_num);
 assert(isinf(cost));
 assert(isempty(route));
 
@@ -396,7 +458,7 @@ start   = [0 0 2 -1 0];
 finish  = [6 8 3 -1 0];
 cgraph = fcn_BoundedAStar_generateCostGraph(all_pts, start, finish, 'xy spatial only', -1);
 vgraph = [1 1 1; 1 1 0; 1 0 1];
-[cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, zeros(1,3), all_pts, start, finish, [], -1);
+[cost, route] = fcn_BoundedAStar_planPathOnGraph(vgraph, cgraph, zeros(1,3), all_pts, start, finish, [], -1);
 assert(isequal(route,[start; all_pts; finish]));
 assert(abs(cost-10)<1e-9);
 

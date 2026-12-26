@@ -1,10 +1,10 @@
 # Old functions that the tuning app still needs
 
-Don't use these in new code. Only the app `Functions/ToAStar/app_gui_cost_function_tuning_front_end.mlapp` calls them, and an app can be changed only in MATLAB's App Designer. They stay on MATLAB's path so that the app can find them.
+Don't use these in new code. Only the app `Studies/app_gui_cost_function_tuning_front_end.mlapp` calls them, and an app can be changed only in MATLAB's App Designer. They stay on MATLAB's path so that the app can find them.
 
 | Function | Use this instead |
 |---|---|
-| `fcn_algorithm_Astar` | `fcn_BoundedAStar_Astar` |
+| `fcn_algorithm_Astar` | `fcn_BoundedAStar_planPathOnGraph` |
 | `fcn_algorithm_generate_cost_graph` | `fcn_BoundedAStar_generateCostGraph` |
 | `fcn_algorithm_generate_dilation_robustness_matrix` | `fcn_VGraph_generateDilationRobustnessMatrix` |
 | `fcn_check_reachability` | `fcn_PlannerTools_checkReachability` (PlannerTools library) |
@@ -15,12 +15,14 @@ Don't use these in new code. Only the app `Functions/ToAStar/app_gui_cost_functi
 
 When the app calls the functions on the right, this folder can move to `Archive/`, where the other old functions are.
 
-## Nine old names of current functions
+## Eleven old names of current functions
 
-These nine files only warn once and call the function under its new name, so that code outside this repo still works. They stay for one release (Sean, 2026-12-25). The last five functions are in the PlannerTools library since 2026-12-26 (W026).
+These eleven files only warn once and call the function under its new name, so that code outside this repo still works. They stay for one release (Sean, 2026-12-25). The last five functions are in the PlannerTools library since 2026-12-26 (W026).
 
 | Old name | New name |
 |---|---|
+| `fcn_BoundedAStar_Astar` | `fcn_BoundedAStar_planPathOnGraph` |
+| `fcn_BoundedAStar_Astar3d` | `fcn_BoundedAStar_planPathOnGraph3D` |
 | `fcn_BoundedAStar_AStarBounded` | `fcn_BoundedAStar_planPath` |
 | `fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes` | `fcn_BoundedAStar_planPathThroughPolytopes` |
 | `fcn_BoundedAStar_polytopeCalculateDualPerimeters` | `fcn_BoundedAStar_calculateDualPerimeters` |

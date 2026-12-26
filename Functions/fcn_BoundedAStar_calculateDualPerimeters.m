@@ -13,11 +13,6 @@ function [perimeter1,perimeter2] = fcn_BoundedAStar_calculateDualPerimeters(poly
 %
 % The options, such as FigNum, can be left out. The older form still works, with
 % the options by position: ..., (fig_num)). It will be removed later.
-% OUTPUTS:
-%
-% perimeter1: the distance around the obstacle in direction 1
-%
-% perimeter2: the distance around the obstacle in direction 2
 %
 % INPUTS:
 %
@@ -45,14 +40,28 @@ function [perimeter1,perimeter2] = fcn_BoundedAStar_calculateDualPerimeters(poly
 % variable types to be displayed as output and as well makes the input
 % check process verbose
 %
-% This function was written on 2018_11_28 by Seth Tau
-% Questions or comments? sat5340@psu.edu 
+% OUTPUTS:
+%
+% perimeter1: the distance around the obstacle in direction 1
+%
+% perimeter2: the distance around the obstacle in direction 2
 %
 % DEPENDENCIES:
 %
-% fcn_MapGen_plotPolytopes
+% fcn_BoundedAStar_findGapOfPoint
+% fcn_MapGen_plotPolytopes (only for the plot)
 %
-% REVISION HISTORY: 
+% EXAMPLES:
+%
+% See the script: script_test_fcn_BoundedAStar_calculateDualPerimeters
+% for a full test suite.
+%
+% This function was written on 2018_11_28 by Seth Tau
+% Questions or comments? sat5340@psu.edu
+%
+% IVSG template: function v1.2 (2026-12-16)
+
+% REVISION HISTORY:
 % 2025_07_09 - K. Hayes, kxh1031@psu.edu
 % -- Replaced fcn_general_calculation_euclidean_point_to_point_distance
 %    with vector sum method 
@@ -70,8 +79,13 @@ function [perimeter1,perimeter2] = fcn_BoundedAStar_calculateDualPerimeters(poly
 %   % so that the name starts with a verb, as the IVSG template asks
 % - Options can be given by name, such as FigNum=1 (IVSG template). Older calls,
 %   % with the options by position, work as before
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Fixed bug B026: vertices that do not repeat the first corner at the end gave
+%   % an error or a wrong length
+% - Input errors have their own IDs
+% - Every plot command is given its axes
 %
-% TO DO:
+% TO-DO:
 % -- fix 'perimeter path' calculation
 
 arguments
@@ -115,9 +129,6 @@ end
 if flag_do_debug
     st = dbstack; %#ok<*UNRCH>
     fprintf(1,'STARTING function: %s, in file: %s\n',st(1).name,st(1).file);
-    debug_fig_num = 999978; %#ok<NASGU>
-else
-    debug_fig_num = []; %#ok<NASGU>
 end
 
 %% check input arguments?
@@ -136,7 +147,12 @@ end
 if 0==flag_max_speed
     if flag_check_inputs
         % Check the polytope input, make sure it is a struct
-        assert(isstruct(polytope));
+        if ~isstruct(polytope) || ~isfield(polytope,'vertices')
+            error('BoundedAStar:calculateDualPerimeters:polytope','The polytope input must be a structure with the field vertices.');
+        end
+        if ~isnumeric(xing1) || size(xing1,2)~=2 || ~isnumeric(xing2) || size(xing2,2)~=2
+            error('BoundedAStar:calculateDualPerimeters:crossings','The xing1 and xing2 inputs must each have 2 columns of numbers.');
+        end
 
     end
 end
@@ -144,7 +160,6 @@ end
 % Does user want to show the plots?
 flag_do_plots = 0; % Default is to NOT show plots
 if (0==flag_max_speed) && ~isempty(fig_num) % Did the user give a figure number?
-    figure(fig_num);
     flag_do_plots = 1;
 end
 
@@ -164,7 +179,7 @@ end
 %% repeat the first values of vertices and distances if it does not close itself
 if sum(polytope.vertices(1,:)==polytope.vertices(end,:)) ~= 2
     check.v = [polytope.vertices; polytope.vertices(1,:)];
-    check.d = [polytope.distances; sum((check.v(end-1) - check.v(end)).^2,2).^0.5];
+    check.d = sum(diff(check.v).^2,2).^0.5; % every side, the closing one included
 else
     check.v = polytope.vertices;
     check.d = polytope.distances;
@@ -196,11 +211,10 @@ gap2 = fcn_BoundedAStar_findGapOfPoint(xing2,check.v);
 
 if flag_do_plots
    
-    figure(fig_num)
+    axesHandle = gca(figure(fig_num)); % the axes in this figure
+    hold(axesHandle,'on');
+    box(axesHandle,'on');
 
-    hold on
-    box on
-    
     plotFormat.LineWidth = 3;
     plotFormat.Color = 'black';
     plotFormat.DisplayName = 'Polytope';
@@ -208,14 +222,18 @@ if flag_do_plots
     % fcn_BoundedAStar_plotPolytopes(polytope,[],'k-',4,[-3 3 -3 3],'square');
     % plot(path1(:,1),path1(:,2),'g--','linewidth',2)
     % plot(path2(:,1),path2(:,2),'r--','linewidth',2)
-    plot(xing1(1),xing1(2),'gx','linewidth',2,'DisplayName','Entry point');
-    plot(xing2(1),xing2(2),'rx','linewidth',2, 'DisplayName', 'Exit point');
+    plot(axesHandle,xing1(1),xing1(2),'gx','LineWidth',2,'DisplayName','Entry point');
+    plot(axesHandle,xing2(1),xing2(2),'rx','LineWidth',2, 'DisplayName', 'Exit point');
 
-    legend
+    legend(axesHandle);
 
-end % end function
+end % Ends the flag_do_plots if statement
 
+if flag_do_debug
+    fprintf(1,'ENDING function: %s, in file: %s\n\n',st(1).name,st(1).file);
 end
+
+end % Ends main function
 
 %% Functions follow
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

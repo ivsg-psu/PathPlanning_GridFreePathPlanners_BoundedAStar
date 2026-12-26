@@ -40,6 +40,7 @@
 % 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Added TEST case 20093: the five old names of functions that live in the
 %   % PlannerTools library now still work
+% - Added BUG case 90025 (a plot when there is no route, bug B025)
 
 
 % TO DO:
@@ -440,6 +441,23 @@ ylabel('Execution time (Milliseconds)')
 % close all;
 
 %% BUG 
+
+%% BUG case: a plot when there is no route (B025)
+fig_num = 90025;
+fprintf(1,'Figure: %.0f: BUG case, a plot when there is no route\n',fig_num);
+
+% A box stands on the straight line, and the planner may use none of its
+% corners, so there is no route. The plot of it stopped with an error
+clear box
+box.vertices = [40 45; 60 45; 60 70; 40 70; 40 45];
+box = fcn_MapGen_polytopesFillFieldsFromVertices(box);
+[all_pts, start, finish] = fcn_VGraph_polytopesGenerateAllPtsTable(box, [0 50], [100 50], -1);
+all_pts = all_pts(all_pts(:,4)>0,:); % leave out the start and finish
+noPoints = zeros(0,5);
+[cost, route] = fcn_BoundedAStar_planPath(start,finish,box,all_pts,noPoints,'legacy',FigNum=fig_num);
+assert(isinf(cost));
+assert(isempty(route));
+assert(~isempty(findall(groot,'Type','figure','Number',fig_num)));
 
 %% Fail conditions
 if 1==0

@@ -32,6 +32,7 @@
 % 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Uses the PlannerTools library, where these functions live now:
 %   % * fcn_PlannerTools_checkReachability
+% - Calls the graph planners by their new names (IVSG template)
 
 
 % addpath 'C:\Users\sjhar\OneDrive\Desktop\TriangleRayIntersection'
@@ -105,7 +106,7 @@ mode = "xy spatial only";
 
 hvec = hvec + inv_reach_cost + inv_vis_cost;
 
-[cost, route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
+[cost, route] = fcn_BoundedAStar_planPathOnGraph(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
 
 if flag_do_plot
     hold on

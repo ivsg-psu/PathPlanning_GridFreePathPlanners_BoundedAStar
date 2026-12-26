@@ -1,11 +1,11 @@
-# Handoff — 2026-12-26 03:47 ET
-Was doing: W026, finished: the five shared functions come from the PlannerTools library. On branch claude/2026-12-25-after-mrg6, pushed, not merged (no merge request yet, L001; count with git log --oneline origin/main..HEAD)
+# Handoff — 2026-12-26 04:53 ET
+Was doing: W027 to W030, finished on Sean's go (D019): demo menu with three demos, functions that stay follow the template, `ToAStar/` emptied, VGraph asked to take the 3D visibility functions. On branch claude/2026-12-25-after-mrg6, pushed, not merged (count with git log --oneline origin/main..HEAD)
 Files touched (uncommitted): none after the push
 Running now: nothing
-Next step: nothing is open. The next moves of the plan (medial axis, timespace, straight planner; 3D visibility to VGraph) each need Sean's own go. At the next release: ask once before removing the 51 archived functions; the nine old-name files go to Archive/
-Open questions: none
-Waiting on the user: nothing (Sean ran the clean-up of delete_ready.txt on 2026-12-26 at 03:46: 31 folders to the Recycle Bin)
-Requests: REQ_BoundedAStar_W026 Done (the Kit's receipt, 2026-12-26 01:43); its hold on BoundedAStar's own release is lifted. No request is open
-Gotchas found this session: MapGen releases before MapGenClass_v2026_12_25b give wrong starts and finishes for maps 4, 5 and 6 (CLAUDE.md, Gotchas). Keep scratch\w024_fresh_2026_12_26_020135 (libraries for the checks, fcn_INTERNAL_w024Path.m), w026_plannertools and w014_explore_2026-12-24_212557049; older claudeRun_ scripts that load w003_copy or w024_fresh_2026_12_25_010554 no longer run
+Next step: when Sean answers Q051 and Q052, write the request to the Kit for the new repos (as REQ_BoundedAStar_W026 was). When VGraph releases the 3D visibility functions, do W030: install, compare old and new at every call (scratch\claudeRun_w026MakeShim.m is the pattern), relay files
+Open questions: Q051, Q052, Q053
+Waiting on the user: Q051 to Q053; T001 (the three demos); the clean-up of delete_ready.txt
+Requests: REQ_BoundedAStar_W030 to VGraph, no receipt yet
+Gotchas found this session: Sean ran the main demo in this repo at 04:03, so MATLAB on this PC may have the old folders on its path; run the main demo again. Keep scratch\w024_fresh_2026_12_26_020135 (libraries, and the code before this work), w026_plannertools, repro_W030 (VGraph's reference file) and w014_explore_2026-12-24_212557049
 Commit message ready: none
 Context not carried over: none

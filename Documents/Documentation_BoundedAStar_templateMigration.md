@@ -1,10 +1,23 @@
 # Design: making BoundedAStar consistent with the IVSG template
 
-**Status:** all 7 steps of section 6 are done (D015, D016). What section 6 calls "Later" is W025. Sections 2 to 4 describe the repo before step 1.
+**Status:** all 7 steps of section 6 are done (D015, D016), and since 2026-12-26 also the demos and the functions that stay here (D019). Sections 2 to 4 describe the repo before step 1.
 
 ## Review now
 
-1. Whether the items under "Later" in section 6 are wanted.
+Compared again with the Templates repo on 2026-12-26: its release is still v1.10.
+
+**Done on 2026-12-26** (W027 to W029): the demo menu and three demos with explanations (the main demo had none); the nine functions that stay in `Functions/` follow function template v1.2; `script_test_all_functions` tests the subfolders too (D19); the last two names that did not start with a verb (`Astar`, `Astar3d`); `Functions/ToAStar/`, `BoundedAStarData/` and `Figures/` are gone.
+
+**What still differs:**
+
+| # | Difference | Where | Why it is left |
+|---|---|---|---|
+| R1 | Old form of options and input checks; the medial-axis functions have no switches for checks (D13, D14, D16) | the 22 functions in the three `To…` folders | they get the new form in the repo they move to (Q050) |
+| R2 | Names without this repo's name, or not verb first (D5) | the same | the same (Q040) |
+| R3 | No template version line in the older tests (D12), and some tests have no fast-mode cases | 31 test scripts | low value; each is brought up when its function changes |
+| R4 | Variable names with underscores (D15) | nearly all functions | the template asks it of new code only |
+| R5 | Six old functions on the path, for the tuning app (D10) | `Functions/DEPRECATED/` | the app can be changed only in App Designer, by a person |
+| R6 | A zip of 24 MB with another university's course files; the limit is 20 MB, and this repo is public | `Archive/OutsideMaterial/` | Sean decides (Q053) |
 
 ## 1. What it is for
 
@@ -128,7 +141,10 @@ Steps 1 to 3 make the code behave as the template expects. Steps 4 and 5 make th
 
 ### Question list
 
-(none)
+**Q053.** What should happen to the course files in `Archive/OutsideMaterial/`? They are from another university's planning course: a web page, three PDFs and a zip of 24 MB. Nothing here uses them, and the repo is public. Whether they may be passed on was not checked.
+- (A) *Recommended.* Take them out of the repo, into `LargeData/` on Sean's PC. The repo's history on GitHub still has them.
+- (B) Take out only the zip.
+- (C) Keep them, with a recorded exception for the size.
 
 ## Change log
 
@@ -142,6 +158,8 @@ Steps 1 to 3 make the code behave as the template expects. Steps 4 and 5 make th
 - 2026-12-25 01:35, Claude: steps 4 to 6 done on Sean's go (D016, Q034 to Q042). The names are the drafts of section 3.1; of the other five names there, none changed. D19 stays open: the suite still tests only the functions directly in `Functions/`.
 
 - 2026-12-25 01:41, Claude: step 7 done: the file is in `LargeData/` on Sean's PC (Q038).
+
+- 2026-12-26 04:49, Claude: compared again, on Sean's go (D019). "Review now" says what was done and what still differs; Q053 added.
 
 ## Sources
 

@@ -29,6 +29,7 @@
 % 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Uses the PlannerTools library, where these functions live now:
 %   % * fcn_PlannerTools_checkReachability
+% - Calls the graph planners by their new names (IVSG template)
 
 % addpath(strcat(pwd,'\..\..\PathPlanning_PathTools_PathClassLibrary\Functions'));
 % addpath(strcat(pwd,'\..\..\PathPlanning_MapTools_MapGenClassLibrary\Functions'));
@@ -97,7 +98,7 @@ mode = "xy spatial only";
 % mode = "xyz or xyt";
 [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, finish, mode);
 init_planning_time = tic;
-[init_cost, init_route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
+[init_cost, init_route] = fcn_BoundedAStar_planPathOnGraph(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
 toc(init_planning_time)
 
 %% compress vgraph
@@ -119,7 +120,7 @@ if ~is_reachable
     error('compressed map does not contain path from start to goal')
 end
 compressed_planning_time = tic;
-[compressed_cost, compressed_route] = fcn_BoundedAStar_Astar(compressed_vgraph, compressed_cgraph, hvec, all_pts, start, finish, [], -1);
+[compressed_cost, compressed_route] = fcn_BoundedAStar_planPathOnGraph(compressed_vgraph, compressed_cgraph, hvec, all_pts, start, finish, [], -1);
 toc(compressed_planning_time)
 
 sprintf('initial route IDs \n')

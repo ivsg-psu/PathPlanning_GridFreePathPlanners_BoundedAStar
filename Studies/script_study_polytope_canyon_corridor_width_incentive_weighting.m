@@ -39,6 +39,7 @@
 % 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Uses the PlannerTools library, where these functions live now:
 %   % * fcn_PlannerTools_checkReachability
+% - Calls the graph planners by their new names (IVSG template)
 
 
 % clear; close all; clc
@@ -116,7 +117,7 @@ for mission_idx = 1:size(start_inits,1)
         hvec = w*hvec; % weigh the heuristic too, so that it is never above the real cost still to go
         
         % plan route
-        [init_cost, init_route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
+        [init_cost, init_route] = fcn_BoundedAStar_planPathOnGraph(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
 
         % find route length
         route_x = init_route(:,1);

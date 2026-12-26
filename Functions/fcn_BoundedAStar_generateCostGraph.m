@@ -1,4 +1,4 @@
-function [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, finish, mode, varargin)
+function [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, finish, mode, fig_num, options)
 % fcn_BoundedAStar_generateCostGraph
 %
 % A function for generating a cost matrix and heuristic cost vector.  The
@@ -9,14 +9,18 @@ function [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, fin
 % the actual cost (see:
 % http://theory.stanford.edu/~amitp/GameProgramming/Heuristics.html).  Note
 % using this function is completely optional.  It is commonly used prior to
-% calling a planner such as Astar to conveniently generate a cost map but
-% it may be circumvented if the user wishes to generate their own cost
-% function and cost function matrix
-%
+% calling a planner such as fcn_BoundedAStar_planPathOnGraph to conveniently
+% generate a cost map but it may be circumvented if the user wishes to
+% generate their own cost function and cost function matrix
 %
 % FORMAT:
-% [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, finish, mode, (fig_num))
 %
+%    [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(...
+%        all_pts, start, finish, mode, ...
+%        (FigNum=fig_num))
+%
+% The option FigNum can be left out. The older form still works, with the
+% option by position: ..., (fig_num)). It will be removed later.
 %
 % INPUTS:
 %
@@ -36,11 +40,9 @@ function [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, fin
 %
 %   (optional inputs)
 % 
-%   fig_num: a figure number to plot results. If set to -1, skips any
+%   FigNum: a figure number to plot results. If set to -1, skips any
 %   input checking or debugging, no figures will be generated, and sets
-%   up code to maximize speed. As well, if given, this forces the
-%   variable types to be displayed as output and as well makes the input
-%   check process verbose
+%   up code to maximize speed.
 %
 % OUTPUTS:
 %
@@ -66,6 +68,8 @@ function [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, fin
 % This function was written on December 2023 by Steve Harnett
 % Questions or comments? contact sjharnett@psu.edu
 %
+% IVSG template: function v1.2 (2026-12-16)
+
 % REVISION HISTORY:
 %
 % December 2023 by Steve Harnett
@@ -87,18 +91,36 @@ function [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, fin
 % - Fixed bug B023: this function read MapGen's switches for input checks and
 %   % debugging, not this repo's
 % - The header names the present test script
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - The figure number can be given by name, FigNum=1 (IVSG template). Older
+%   % calls, with the figure number by position, work as before
+% - A wrong mode gives an error with its own ID
 %
-% TO DO:
-%
-% -- fill in to-do items here.
+% TO-DO:
+% - (none)
+
+arguments
+    all_pts
+    start
+    finish
+    mode
+    fig_num = [] % by position, as in older code
+    options.FigNum = [] % by name
+end
+
+%% Take each option from the form that was used
+if ~isempty(options.FigNum)
+    if ~isempty(fig_num)
+        error('BoundedAStar:generateCostGraph:optionGivenTwice','FigNum was given twice, by position and by name.');
+    end
+    fig_num = options.FigNum;
+end
 
 %% Debugging and Input checks
-% Check if flag_max_speed set. This occurs if the fig_num variable input
-% argument (varargin) is given a number of -1, which is not a valid figure
-% number.
-MAX_NARGIN = 5; % The largest Number of argument inputs to the function
+% Check if flag_max_speed set. This occurs if the figure number is -1, which
+% is not a valid figure number.
 flag_max_speed = 0;
-if (nargin==MAX_NARGIN && isequal(varargin{end},-1))
+if isequal(fig_num,-1)
     flag_do_debug = 0; %     % Flag to plot the results for debugging
     flag_check_inputs = 0; % Flag to perform input checking
     flag_max_speed = 1;
@@ -119,9 +141,6 @@ end
 if flag_do_debug
     st = dbstack; %#ok<*UNRCH>
     fprintf(1,'STARTING function: %s, in file: %s\n',st(1).name,st(1).file);
-    debug_fig_num = 999978; %#ok<NASGU>
-else
-    debug_fig_num = []; %#ok<NASGU>
 end
 
 %% check input arguments?
@@ -139,9 +158,6 @@ end
 
 if 0==flag_max_speed
     if flag_check_inputs
-        % Are there the right number of inputs?
-        narginchk(4,MAX_NARGIN);
-
         % Check the start, finish and all_pts inputs, make sure they are
         % numbers with the same 3 (x,y,id), 4 (x,y,t,id) or 5
         % (x,y,id,obs_id,beg_end) columns
@@ -160,13 +176,8 @@ end
 
 % Does user want to show the plots?
 flag_do_plots = 0; % Default is to NOT show plots
-if (0==flag_max_speed) && (MAX_NARGIN == nargin) 
-    temp = varargin{end};
-    if ~isempty(temp) % Did the user NOT give an empty figure number?
-        fig_num = temp;
-        figure(fig_num);
-        flag_do_plots = 1;
-    end
+if (0==flag_max_speed) && ~isempty(fig_num) % Did the user give a figure number?
+    flag_do_plots = 1;
 end
 
 
@@ -199,7 +210,7 @@ end
         columns = 1:2;
     else
         % if the mode string is not a valid value, throw an error with explanation and suggestion
-        error('The mode argument must be a string with the value "xyz or xyt", or "time or z only", "xy spatial only". You may make a cost matrix manually and circumvent using this function by creating as well by making square N-dimensional matrix where N is the numebr of nodes including starts and goals.  Element i-j has a value corresponding to the cost of going form node i to node j.')
+        error('BoundedAStar:generateCostGraph:mode','The mode argument must be a string with the value "xyz or xyt", or "time or z only", "xy spatial only". You may make a cost matrix manually and circumvent using this function by creating as well by making square N-dimensional matrix where N is the numebr of nodes including starts and goals.  Element i-j has a value corresponding to the cost of going form node i to node j.')
     end
 
     % cgraph (g in A* parlance) is the distance of every point from all others;
@@ -237,7 +248,11 @@ if flag_do_plots
     axis(axesHandle, 'equal');
 end % Ends the flag_do_plots if statement
 
-end % end function
+if flag_do_debug
+    fprintf(1,'ENDING function: %s, in file: %s\n\n',st(1).name,st(1).file);
+end
+
+end % Ends main function
 
 %% Functions follow
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

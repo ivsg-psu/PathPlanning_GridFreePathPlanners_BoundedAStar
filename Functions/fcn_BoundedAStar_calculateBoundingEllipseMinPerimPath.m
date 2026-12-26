@@ -53,12 +53,21 @@ function [bugCrawlDistance] = fcn_BoundedAStar_calculateBoundingEllipseMinPerimP
 %
 % DEPENDENCIES:
 %
-%   fcn_DebugTools_checkInputsToFunctions
+%   fcn_BoundedAStar_calculateDualPerimeters
+%   fcn_MapGen_plotPolytopes (only for the plot)
+%
+% EXAMPLES:
+%
+% See the script:
+% script_test_fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath
+% for a full test suite.
 %
 % This function was written on 2018_11_17 by Seth Tau
 % Questions or comments? sat5340@psu.edu
+%
+% IVSG template: function v1.2 (2026-12-16)
 
-% Revision history:
+% REVISION HISTORY:
 % As: fcn_bounding_ellipse_min_perimeter_path
 % 2018_11_17 by Seth Tau
 % - first write of the code
@@ -89,6 +98,10 @@ function [bugCrawlDistance] = fcn_BoundedAStar_calculateBoundingEllipseMinPerimP
 % - Calls functions by their new names (IVSG template)
 % - Options can be given by name, such as FigNum=1 (IVSG template). Older calls,
 %   % with the options by position, work as before
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Input checks use MATLAB's own functions, not DebugTools
+% - A figure number shows the line and the obstacles it crosses (before, it
+%   % showed nothing)
 
 % TO-DO:
 % (none)
@@ -135,9 +148,6 @@ end
 if flag_do_debug
     st = dbstack; %#ok<*UNRCH>
     fprintf(1,'STARTING function: %s, in file: %s\n',st(1).name,st(1).file);
-    debug_figNum = 999978; %#ok<NASGU>
-else
-    debug_figNum = []; %#ok<NASGU>
 end
 
 %% check input arguments?
@@ -155,13 +165,13 @@ end
 
 if 0==flag_max_speed
     if flag_check_inputs
-        % Check the startPointData input, make sure it has 5 columns
-        fcn_DebugTools_checkInputsToFunctions(...
-            startPointData, '5column_of_numbers');
-
-        % Check the finish input, make sure it has 5 columns
-        fcn_DebugTools_checkInputsToFunctions(...
-            finishPointData, '5column_of_numbers');
+        % Check the start and finish inputs, make sure they have 5 columns
+        if ~isnumeric(startPointData) || size(startPointData,2)~=5 || any(isnan(startPointData),'all')
+            error('BoundedAStar:calculateBoundingEllipseMinPerimPath:startPointData','The startPointData input must have 5 columns of numbers.');
+        end
+        if ~isnumeric(finishPointData) || size(finishPointData,2)~=5 || any(isnan(finishPointData),'all')
+            error('BoundedAStar:calculateBoundingEllipseMinPerimPath:finishPointData','The finishPointData input must have 5 columns of numbers.');
+        end
 
     end
 end
@@ -367,10 +377,29 @@ end
 %                           |___/
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if flag_do_plots
+    axesHandle = gca(figure(figNum)); % the axes in this figure
+    hold(axesHandle,'on');
 
+    % Each obstacle once: the list has one entry per crossing
+    [~,firstOfEach] = unique(intersections(1).obstacles);
+    if ~isempty(firstOfEach)
+        plotFormat.Color = [0 0 1];
+        plotFormat.LineWidth = 2;
+        h_plot = fcn_MapGen_plotPolytopes(allIntersectedPolytopes(firstOfEach),plotFormat,[],figNum);
+        set(h_plot,'DisplayName','Input: crossed obstacles');
+        plot(axesHandle,intersections(1).points(:,1),intersections(1).points(:,2),'ro','LineWidth',2,'DisplayName','Input: crossings');
+    end
+    plot(axesHandle,[startPointData(1) finishPointData(1)],[startPointData(2) finishPointData(2)],'k--','LineWidth',2,'DisplayName','Input: line from start to finish');
+    title(axesHandle,sprintf('Longest length to search: %.4g',bugCrawlDistance));
+    legend(axesHandle,'Interpreter','none','Location','best');
+end % Ends the flag_do_plots if statement
+
+if flag_do_debug
+    fprintf(1,'ENDING function: %s, in file: %s\n\n',st(1).name,st(1).file);
 end
 
-end
+end % Ends main function
+
 %% Functions follow
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   ______                _   _

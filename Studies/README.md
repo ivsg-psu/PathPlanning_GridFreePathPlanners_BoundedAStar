@@ -4,6 +4,8 @@ Research scripts: each explores a question or made results for a paper. They are
 
 Run `script_demo_BoundedAStar` first, which sets the paths. Some studies take minutes, and some save figures or GIFs into the current folder. The scripts that load `..\Test_Fixtures\` must be started from inside a folder of this repo, such as `Studies/`.
 
+`app_gui_cost_function_tuning_front_end.mlapp` is an app for trying out cost functions on a map. It moved here from `Functions/ToAStar/` on 2026-12-26, and was not opened to check it. It still calls the old functions in `Functions/DEPRECATED/`.
+
 "MECC2025" marks the five that are meant for the MECC2025 scripts (Sean, 2025-11-01).
 
 | Study | Planner | Name before | Meant for |

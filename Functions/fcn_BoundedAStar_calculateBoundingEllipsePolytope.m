@@ -69,11 +69,19 @@ function [bound_polytopes,bound_box,bound_pts,all_bound]= fcn_BoundedAStar_calcu
 % 
 % DEPENDENCIES:
 % 
-% fcn_DebugTools_checkInputsToFunctions
+% fcn_MapGen_plotPolytopes (only for the plot)
+%
+% EXAMPLES:
+%
+% See the script:
+% script_test_fcn_BoundedAStar_calculateBoundingEllipsePolytope
+% for a full test suite.
 %
 % This function was written on 2018_12_21 by Seth Tau
-% Questions or comments? sat5340@psu.edu 
+% Questions or comments? sat5340@psu.edu
 %
+% IVSG template: function v1.2 (2026-12-16)
+
 % REVISION HISTORY:
 %
 % 2025_07_17 - K. Hayes, kxh1031@psu.edu
@@ -88,8 +96,13 @@ function [bound_polytopes,bound_box,bound_pts,all_bound]= fcn_BoundedAStar_calcu
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Options can be given by name, such as FigNum=1 (IVSG template). Older calls,
 %   % with the options by position, work as before
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Input checks use MATLAB's own functions, not DebugTools
+% - Every plot command is given its axes
+% - Removed an internal function that nothing called
 %
-% TO DO:
+% TO-DO:
+% - (none)
 
 arguments
     start
@@ -136,9 +149,6 @@ end
 if flag_do_debug
     st = dbstack; %#ok<*UNRCH>
     fprintf(1,'STARTING function: %s, in file: %s\n',st(1).name,st(1).file);
-    debug_fig_num = 999978; %#ok<NASGU>
-else
-    debug_fig_num = []; %#ok<NASGU>
 end
 
 %% check input arguments?
@@ -156,39 +166,24 @@ end
 
 if 0==flag_max_speed
     if flag_check_inputs
-        % Check the start input, make sure it has 5 columns
-        fcn_DebugTools_checkInputsToFunctions(...
-            start, '5column_of_numbers');
-
-        % Check the finish input, make sure it has 5 columns
-        fcn_DebugTools_checkInputsToFunctions(...
-            finish, '5column_of_numbers');
-
-        % Check the all_pts input, make sure it has 5 columns
-        fcn_DebugTools_checkInputsToFunctions(...
-            all_pts, '5column_of_numbers');        
-
-        % Check the bound_pts input, make sure it has 5 columns
-        fcn_DebugTools_checkInputsToFunctions(...
-            bound_pts, '5column_of_numbers');        
-
-        % Check the offsetperp input, make sure it has 5 columns
-        fcn_DebugTools_checkInputsToFunctions(...
-            offsetperp, '2column_of_numbers');        
-
-        % Check the offsetpara input, make sure it has 5 columns
-        fcn_DebugTools_checkInputsToFunctions(...
-            offsetpara, '2column_of_numbers'); 
+        % Check that each input has its number of columns, and holds numbers
+        fcn_INTERNAL_checkColumns(start, 5, 'start');
+        fcn_INTERNAL_checkColumns(finish, 5, 'finish');
+        fcn_INTERNAL_checkColumns(all_pts, 5, 'all_pts');
+        fcn_INTERNAL_checkColumns(bound_pts, 5, 'bound_pts');
+        fcn_INTERNAL_checkColumns(offsetperp, 2, 'offsetperp');
+        fcn_INTERNAL_checkColumns(offsetpara, 2, 'offsetpara');
 
         % Check the polytopes input, make sure it is struct
-        assert(isstruct(polytopes));
+        if ~isstruct(polytopes)
+            error('BoundedAStar:calculateBoundingEllipsePolytope:polytopes','The polytopes input must be a structure array.');
+        end
     end
 end
 
 % Does user want to show the plots?
 flag_do_plots = 0; % Default is to NOT show plots
 if (0==flag_max_speed) && ~isempty(figNum) % Did the user give a figure number?
-    figure(figNum);
     flag_do_plots = 1;
 end
 
@@ -233,17 +228,25 @@ bound_polytopes = polytopes(unique(all_bound(:,4)));
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
 
 if flag_do_plots
+    axesHandle = gca(figure(figNum)); % the axes in this figure
+    hold(axesHandle,'on');
     plotFormat.Color = 'Red';
     plotFormat.LineWidth = 2;
     fcn_MapGen_plotPolytopes(polytopes,plotFormat, [1 1 0 0 1],figNum);
-    plot([start(1) finish(1)],[start(2) finish(2)],'k--','linewidth',2)
+    plot(axesHandle,[start(1) finish(1)],[start(2) finish(2)],'k--','LineWidth',2)
     plotFormat.Color = 'Blue';
-    fcn_MapGen_plotPolytopes(bound_polytopes,plotFormat,[1 0 0 1 1], figNum);
-    plot(bound_box(:,1),bound_box(:,2),'k--','linewidth',2)
-    plot(bound_pts(:,1),bound_pts(:,2),'go','linewidth',1)
-end 
+    if ~isempty(bound_polytopes)
+        fcn_MapGen_plotPolytopes(bound_polytopes,plotFormat,[1 0 0 1 1], figNum);
+    end
+    plot(axesHandle,bound_box([1:end 1],1),bound_box([1:end 1],2),'k--','LineWidth',2)
+    plot(axesHandle,bound_pts(:,1),bound_pts(:,2),'go','LineWidth',1)
+end % Ends the flag_do_plots if statement
 
-end % end function
+if flag_do_debug
+    fprintf(1,'ENDING function: %s, in file: %s\n\n',st(1).name,st(1).file);
+end
+
+end % Ends main function
 
 %% Functions follow
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -256,27 +259,11 @@ end % end function
 %
 % See: https://patorjk.com/software/taag/#p=display&f=Big&t=Functions
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%§
-function fcn_INTERNAL_formatTimespacePlot(axesHandle)
-    % define figure properties
-    % opts.width      = 8.8;
-    % opts.height     = 6;
-    % opts.fontType   = 'Times New Roman';
-    % opts.fontSize   = 14;
-    % fig = gcf;
-    % % scaling
-    % fig.Units               = 'centimeters';
-    % fig.Position(3)         = opts.width;
-    % fig.Position(4)         = opts.height;
-    
-    % % set text properties
-    % set(fig.Children, ...
-    %     'FontName',     'Times New Roman', ...
-    %     'FontSize',     14);
-    
-    % remove unnecessary white space
-    set(axesHandle,'LooseInset',max(get(axesHandle,'TightInset'), 0.02))
-    xlabel(axesHandle,'x [km]')
-    ylabel(axesHandle,'y [km]')
-    zlabel(axesHandle,'t [min]')
-    view(axesHandle,[36 30])
-end % Ends fcn_INTERNAL_formatTimespacePlot
+
+%% fcn_INTERNAL_checkColumns
+function fcn_INTERNAL_checkColumns(value, numColumns, inputName)
+% Stops with an error if an input is not numbers in this many columns
+if ~isnumeric(value) || size(value,2)~=numColumns || any(isnan(value),'all')
+    error('BoundedAStar:calculateBoundingEllipsePolytope:badColumns','The %s input must have %.0f columns of numbers.',inputName,numColumns);
+end
+end % Ends fcn_INTERNAL_checkColumns

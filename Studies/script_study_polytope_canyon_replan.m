@@ -39,6 +39,7 @@
 % 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Uses the PlannerTools library, where these functions live now:
 %   % * fcn_PlannerTools_checkReachability
+% - Calls the graph planners by their new names (IVSG template)
 
 % clear; close all; clc
 % addpath(strcat(pwd,'\..\..\PathPlanning_PathTools_PathClassLibrary\Functions'));
@@ -107,7 +108,7 @@ for mission_idx = 1:size(start_inits,1)
                     hvec = hvec + inv_reach_cost + inv_vis_cost; % makes more sense to combine visibility metrics with heuristic rather then cgraph because there is a visibility/reachability value per node not per edge
                 end
                 % plan initial path
-                [init_cost, init_route] = fcn_BoundedAStar_Astar(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
+                [init_cost, init_route] = fcn_BoundedAStar_planPathOnGraph(vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
 
                 % find init route length
                 route_x = init_route(:,1);
@@ -191,7 +192,7 @@ for mission_idx = 1:size(start_inits,1)
                 % mode = "xyz or xyt";
                 [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, finish, mode);
                 % replan route
-                [replan_cost, replan_route] = fcn_BoundedAStar_Astar(new_vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
+                [replan_cost, replan_route] = fcn_BoundedAStar_planPathOnGraph(new_vgraph, cgraph, hvec, all_pts, start, finish, [], -1);
 
                 % find replan route length
                 route_x = replan_route(:,1);

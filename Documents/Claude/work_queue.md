@@ -1,5 +1,5 @@
 # Work queue: BoundedAStar   (updated 2026-12-26)
-Next IDs: Q051 · S001 · W027 · D019 · T001 · B025 · L002 · R001
+Next IDs: Q054 · S001 · W032 · D020 · T002 · B027 · L002 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -14,27 +14,60 @@ Next IDs: Q051 · S001 · W027 · D019 · T001 · B025 · L002 · R001
 - **VGraph** (draft): the separate repo that now holds the 2D visibility graph functions.
 
 ## Priorities
-*As of: 2026-12-26 02:17*
+*As of: 2026-12-26 04:53*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
-- None open. W026, the last card, is under Finished.
+### #1 The planners staged in the `To…` folders live in repos of their own
+*`Functions/ToAStar/` and `ToPlannerHelpers/` are empty. Three folders are left, with 22 functions: 3 for VGraph, 18 for two repos that do not exist yet, and the straight planner.*
+- **Status:** Now
+- **Goal:** G3
+- **What:** Move the 3D visibility functions to VGraph, and the medial-axis, timespace and straight planners to homes that Sean chooses.
+- **Why:** This repo should hold only bounded A\* work. Each function also gets its final name and the current template form only when it moves.
+- **How:** As with PlannerTools: the receiving repo copies from `main`, renames, tests and releases; this repo then installs the release, compares old and new at every call, and keeps the old names for one release.
+- **Then:** The staging folders go, and Claude asks Sean about a release of BoundedAStar.
+- **Next by:** Sean
+- **Next:** Answer Q051 and Q052
+- **Sean's part:** Light: two clicks, then making the new repos on GitHub (about 5 min each)
+- **Duration:** Claude about 1 hour per move, Sean 15 min
+- **Can start:** now
+- **As of:** 2026-12-26 04:53
+- **W-items:**
+  - W031 (Sean, light): medial axis, timespace and straight planner have a home; next: Q051 and Q052, then a request to the Kit
+  - W030 (Claude, waiting): BoundedAStar uses VGraph's 3D visibility functions; Resumes when: a VGraph release has them (asked by REQ_BoundedAStar_W030)
+
+### #2 The demos look right to a person
+*The main demo opens a menu of three new demos. Code checked that they run and that their numbers are right. Claude saw pictures of the plots, but not the demo window itself.*
+- **Status:** Now
+- **Goal:** G1
+- **What:** Sean plays the three demos once and judges them.
+- **Why:** Pace, text and layout are for a person to judge, and hidden runs cannot show the window.
+- **Next by:** Sean
+- **Next:** T001
+- **Sean's part:** Light: about 5 min
+- **Duration:** Claude 15 min for changes, Sean 5 min
+- **Can start:** now
+- **As of:** 2026-12-26 04:53
+- **W-items:**
+  - T001 (Sean, light): run `script_demo_BoundedAStar`, play demos 1 to 3, and judge pace, texts, colours and layout
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- None.
+- **Q051** Where does the straight planner go, one function that the bounded planner calls? (A) *Recommended:* PlannerTools. (B) A repo of its own, as decided before PlannerTools existed. (C) It stays here for good. (`Documentation_BoundedAStar_functionMoves.md`, Question list)
+- **Q052** What are the new repos for the medial axis (11 functions) and timespace (7) called? (A) *Recommended:* `PathPlanning_GridFreePathPlanners_MedialAxis` and `..._Timespace`. (B) Only MedialAxis now. (C) Not now. (same place)
+- **Q053** What should happen to another university's course files in `Archive/OutsideMaterial/`, among them a zip of 24 MB, in this public repo? (A) *Recommended:* out of the repo, into `LargeData/` on Sean's PC. (B) Only the zip goes. (C) Keep them, with a recorded exception. (`Documentation_BoundedAStar_templateMigration.md`, Question list)
 
 ### Reviews
-- None.
+- `Project_BoundedAStar\delete_ready.txt`: Claude's test copies of 2026-12-26, and four empty folders in the repo. Sean runs the kit's clean-up script when it suits.
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
-- 
+- T001: the three demos (card #2).
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
-- None. (B001 to B024 are closed; see Item notes.)
+- None. (B001 to B026 are closed; see Item notes.)
 
 ## Rules learned (to place into the kit)
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
@@ -42,6 +75,13 @@ Next IDs: Q051 · S001 · W027 · D019 · T001 · B025 · L002 · R001
 
 ## Item notes
 *Longer records of cards, by ID, when a card would grow too long.*
+
+### W027 to W029, with B025 and B026: demos, function template, `ToAStar/`, 2026-12-26
+- **B025 A figure number stopped the planner when there was no route.** `fcn_BoundedAStar_planPath`: no route found. `fcn_BoundedAStar_planPathThroughPolytopes`: the start or finish inside an obstacle. **Expected:** a plot of the map. **Actual:** errors "Index in position 1 exceeds array bounds" and "Unrecognized function or variable 'pointsWithData'". **Guard:** BUG cases 90025 in both tests; they fail with the old code.
+- **B026 `fcn_BoundedAStar_calculateDualPerimeters` was wrong for open outlines,** those that do not repeat the first corner at the end. The planner always passes closed ones, so no route was affected. **Guard:** BUG case 90026; it fails with the old code.
+- **Checked:** 34 test scripts, 477 sections pass, none fail, also in a fresh copy that installs the newest libraries. There the menu ran all three demos. All 27 studies that W026 names were run after the changes (loops shortened, 3D ones on 4 obstacles).
+- **The phantom goal:** `script_study_3d_polytope_multiple` gives the same route without it, on 4 and 6 obstacles. A weak check: that route is a straight one. The stronger one is TEST case 20001 of `planPathOnGraph3D`: 300 random graphs with up to 3 finishes agree with MATLAB's own shortest path.
+- **Not checked:** the tuning app in its new folder; the demo window by eye (T001).
 
 ### W026: the five shared functions come from PlannerTools, 2026-12-26
 Release PlannerTools_2026_12_26. All of it was read before it was run.
@@ -164,6 +204,9 @@ The sections that did not pass, and why, are in this file's version of commit c1
 **The whole suite again, 2026-12-24 14:28** (`scratch\claudeRun_w003FullSuite.m`, in a snapshot, R2025b Update 7): 6 test scripts, 72 sections, 72 pass; at about 14:39, with the new cases, 86 of 86. Its own checks: "1 m-file in root folder" FAILED (2 found, W002), the others pass. It also warns that `polytopeCalculateDualPerimeters` and `polytopePointGapLocation` do not read this repo's own debug flags (`MATLABFLAG_BOUNDEDASTAR_…`); seen, not changed.
 
 ## Finished (newest first)
+- 2026-12-26 W029 `Functions/ToAStar/` is empty: three functions that call the AStar library are in `Functions/`, two of them with new names; two extras, the old demos and outside course files are in `Archive/`, the tuning app in `Studies/`. On branch claude/2026-12-25-after-mrg6.
+- 2026-12-26 W028 The nine functions that stay here follow function template v1.2, and the test suite covers the subfolders too. B025 and B026 repaired. Same branch.
+- 2026-12-26 W027 The main demo has the template's menu, with three demos and their explanations. Same branch.
 - 2026-12-26 W026 The five shared functions come from the PlannerTools library (release PlannerTools_2026_12_26); the old names still work for one release. On branch claude/2026-12-25-after-mrg6.
 - 2026-12-25 W025 The six functions that stay here take options by name, and still by position (Sean, Q050 B). Both forms are tested to agree. At most 0.4 ms slower per call (planner on one box: 4.6 instead of 4.2 ms). The others get the new form when they move.
 - 2026-12-25 W016 Two studies repaired, one archived (Sean, Q044 A). `..._alternate_path_generation` had a second fault: from its second mission on, its plots showed alternate routes of the first. Both run to their end in full. `..._polytope_canyon_replan` still stops when its loops are shortened, not in full (run in full on 2026-12-23).

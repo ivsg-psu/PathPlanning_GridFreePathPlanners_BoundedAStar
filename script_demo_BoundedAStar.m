@@ -10,9 +10,6 @@
 %
 % IVSG template: main demo v1.9 (2026-12-23)
 % IVSG template release: v1.10 (2026-12-24)
-% (Being brought to this release step by step; what is left is listed in
-% Documents/Documentation_BoundedAStar_templateMigration.md. This demo has no
-% demo menu yet: it runs its two demos one after the other.)
 %
 % The purpose of the code is to plan paths through fields of polygon
 % obstacles without a grid: the route goes from corner to corner. The
@@ -781,6 +778,25 @@
 %   % * fcn_BoundedAStar_polytopesNearLine
 %   % * fcn_BoundedAStar_countObstaclesInPath
 %   % * fcn_Visibility_linePolytopeIntersections
+% - In this demo script
+%   % * A menu of three demos, in the folder DemoScripts, as in the IVSG
+%   %   % template. The two older demos are in Archive/OldDemos
+% - Two functions have names that start with a verb, as the IVSG template asks.
+%   % The old names still work for one release, with a warning
+%   % * fcn_BoundedAStar_Astar is now fcn_BoundedAStar_planPathOnGraph
+%   % * fcn_BoundedAStar_Astar3d is now fcn_BoundedAStar_planPathOnGraph3D
+% - The folder Functions/ToAStar is gone. The A* search itself is in the AStar
+%   % library; the functions that call it are in Functions
+%   % * fcn_BoundedAStar_createPhantomGoal and
+%   %   % fcn_BoundedAStar_makePotentialFieldWeightMatrix are in Archive
+%   % * The cost tuning app is in Studies
+% - The nine functions directly in Functions check their inputs with MATLAB's own
+%   % functions, and give every plot command its axes
+% - Fixed bug B025: fcn_BoundedAStar_planPath and
+%   % fcn_BoundedAStar_planPathThroughPolytopes stopped with an error when asked
+%   % to plot a map without a route
+% - Fixed bug B026: fcn_BoundedAStar_calculateDualPerimeters was wrong for
+%   % vertices that do not repeat the first corner
 
 % TO-DO:
 % 2025_07_28 - Sean Brennan
@@ -832,7 +848,7 @@ repoSettings.ExpectedRelease = '2025b';
 
 % Folders of this repo to add to the MATLAB path
 % (the last three hold outside code with its own licenses)
-repoSettings.ProjectFolders = {'Functions','Studies','Data','Test_Fixtures', ...
+repoSettings.ProjectFolders = {'Functions','DemoScripts','Studies','Data','Test_Fixtures', ...
 	'Utilities_gif','Utilities_TriangleRayIntersection','Utilities_streamcolor'};
 
 % Class repos only: set to true to create the Submissions and StudentWork
@@ -905,25 +921,54 @@ end
 % See http://patorjk.com/software/taag/#p=display&f=Big&t=Getting%20Started
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-disp('Welcome to the BoundedAStar library!')
+disp('Welcome to the demo code for the BoundedAStar library!')
 
-%% 2d demo scripts
-% script_demo_fcn_BoundedAStar_Astar.m
-% a basic test of a 2D path planning scenario 
-% Generate an obstacle field and calculate an A-star path through it
-%
-% NOTE: the older test, script_test_fcn_algorithm_Astar, is in Archive.
+%% The demo menu
+% A menu, in its own figure, of the demos in the DemoScripts folder
+% (fcn_BoundedAStar_demoMenu, in Functions): click a demo, or type its
+% number. Each says about how long it takes. Each demo is one script that
+% plays its work as panels in one figure, named with the demo's number
+% (rules: the Templates repo's Documentation_Templates_DemoScripts.md, at
+% https://github.com/ivsg-psu/Errata_MATLAB_Templates). The menu runs
+% it in the base workspace, so its results are there afterward, then
+% prints the one line that runs it outside the menu, so it can be copied.
+% Enter runs the next demo not yet shown; "Play all" runs every demo not
+% yet shown; "Start over" clears the "shown" marks; "Close" (or q) closes
+% the menu. The menu remembers which demos were shown in
+% Data/answersSoFar_BoundedAStar_demo.mat (git-ignored). It needs a person,
+% so it is skipped when MATLAB was started with -batch, unless a test
+% gives it answers in advance (see below).
 
-script_demo_fcn_BoundedAStar_Astar
+% EDIT HERE: false skips the menu (for example, to only install)
+flagShowDemoMenu = true;
 
-%% 3d demo scripts that have been checked
-% Tested on 2025_07_07 - works and produces 5 plots that show avoidance of
-% a moving wall. This script is an update of script_test_3d.m written by S.
-% Harnett. 
-% 
-% NOTE: script_test_3d is in Archive.
+% EDIT HERE: the demos, one row each: the script's name (in DemoScripts),
+% its title, and about how long it takes. This is the only list of demos.
+demoList = {
+	'script_demo_BoundedAStar_boundedSearch', 'Plan around obstacles, searching only near the line', 'about 25 s';
+	'script_demo_BoundedAStar_plannerModes', 'Around, or through? The four planner modes', 'about 25 s';
+	'script_demo_BoundedAStar_movingWall', 'Plan past a moving wall, with time as the third axis', 'about 35 s';
+	};
 
-script_demo_fcn_BoundedAStar_Astar3d;
+if flagShowDemoMenu
+	% Under matlab -batch no one can click, so the menu is skipped, unless
+	% a test has given the answers in MATLABFLAG_BOUNDEDASTAR_DEMO_MENU_RESPONSES
+	% (for example '3|q': run demo 3, then close; '' between two bars is
+	% Enter). Answers given that way never read or write the memory file,
+	% so a test leaves a person's marks as they were.
+	menuResponses = getenv('MATLABFLAG_BOUNDEDASTAR_DEMO_MENU_RESPONSES');
+	if batchStartupOptionUsed && isempty(menuResponses)
+		fprintf(1,'The demo menu is skipped: MATLAB was started with -batch, so no one can answer it.\n');
+	else
+		if isempty(menuResponses)
+			menuMemoryFile = fullfile(filepath, 'Data', 'answersSoFar_BoundedAStar_demo.mat');
+		else
+			menuMemoryFile = '';
+		end
+		fcn_BoundedAStar_demoMenu(demoList, MenuTitle=sprintf('%s demos', repoSettings.RepoShortName), ...
+			MemoryFile=menuMemoryFile, Responses=menuResponses);
+	end
+end
 
 %% Functions follow
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

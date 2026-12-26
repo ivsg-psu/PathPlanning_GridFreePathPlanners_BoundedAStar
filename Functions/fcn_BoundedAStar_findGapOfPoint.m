@@ -31,10 +31,21 @@ function [gap] = fcn_BoundedAStar_findGapOfPoint(point,vertices,fig_num,options)
 %   ex: gap = 1 means vert1 <= point < vert2
 %       gap = 4 means vert4 <= point < vert5
 %
-% This function was written on 2018_12_21 by Seth Tau
-% Questions or comments? sat5340@psu.edu 
+% DEPENDENCIES:
 %
-% Revision History:
+% fcn_VGraph_calculatePointsOnLines
+%
+% EXAMPLES:
+%
+% See the script: script_test_fcn_BoundedAStar_findGapOfPoint
+% for a full test suite.
+%
+% This function was written on 2018_12_21 by Seth Tau
+% Questions or comments? sat5340@psu.edu
+%
+% IVSG template: function v1.2 (2026-12-16)
+
+% REVISION HISTORY:
 % 2025_07_17 - K. Hayes, kxh1031@psu.edu
 % -- copied to new function from
 %    fcn_polytope_calculation_point_gap_location to follow library convention
@@ -52,7 +63,12 @@ function [gap] = fcn_BoundedAStar_findGapOfPoint(point,vertices,fig_num,options)
 %   % so that the name starts with a verb, as the IVSG template asks
 % - Options can be given by name, such as FigNum=1 (IVSG template). Older calls,
 %   % with the options by position, work as before
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Input checks use MATLAB's own functions, not DebugTools
+% - Every plot command is given its axes
 
+% TO-DO:
+% - (none)
 
 arguments
     point
@@ -94,9 +110,6 @@ end
 if flag_do_debug
     st = dbstack; %#ok<*UNRCH>
     fprintf(1,'STARTING function: %s, in file: %s\n',st(1).name,st(1).file);
-    debug_fig_num = 999978; %#ok<NASGU>
-else
-    debug_fig_num = []; %#ok<NASGU>
 end
 
 %% check input arguments?
@@ -115,8 +128,9 @@ end
 if 0==flag_max_speed
     if flag_check_inputs
         % Check the point input, make sure it has 2 columns
-        fcn_DebugTools_checkInputsToFunctions(...
-            point, '2column_of_numbers');
+        if ~isnumeric(point) || size(point,2)~=2 || any(isnan(point),'all')
+            error('BoundedAStar:findGapOfPoint:point','The point input must have 2 columns of numbers.');
+        end
 
     end
 end
@@ -124,7 +138,6 @@ end
 % Does user want to show the plots?
 flag_do_plots = 0; % Default is to NOT show plots
 if (0==flag_max_speed) && ~isempty(fig_num) % Did the user give a figure number?
-    figure(fig_num);
     flag_do_plots = 1;
 end
 
@@ -179,17 +192,21 @@ end
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%  
 
 if flag_do_plots
-    figure(fig_num)
-    hold on;
-    box on;
-    plot(vertices(:,1),vertices(:,2),'k-','linewidth',3, 'DisplayName', 'Polytope')
-    hold on
-    plot(point(1),point(2),'gx','linewidth',1, 'DisplayName', 'Crossing point', 'LineWidth',3)
-    axis square
+    axesHandle = gca(figure(fig_num)); % the axes in this figure
+    hold(axesHandle,'on');
+    box(axesHandle,'on');
+    plot(axesHandle,vertices(:,1),vertices(:,2),'k-','LineWidth',3, 'DisplayName', 'Polytope')
+    plot(axesHandle,point(1),point(2),'gx','LineWidth',3, 'DisplayName', 'Crossing point')
+    axis(axesHandle,'square');
 
+end % Ends the flag_do_plots if statement
+
+if flag_do_debug
+    fprintf(1,'ENDING function: %s, in file: %s\n\n',st(1).name,st(1).file);
 end
 
-end % end function
+end % Ends main function
+
 %% Functions follow
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %   ______                _   _

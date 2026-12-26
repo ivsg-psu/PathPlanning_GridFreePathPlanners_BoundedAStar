@@ -20,7 +20,10 @@ function [cost,route] = fcn_BoundedAStar_planPath(start,finish,polytopes,all_pts
 %     finish: the finish point matrix of all valid finishes where each row
 %     is a single finish point vector (x, y, id, obs_id, beg_end)
 %
-%     polytopes:
+%     polytopes: the obstacles, a structure array with the fields that the
+%     MapGen library makes (vertices, xv, yv, distances, mean, area,
+%     max_radius, cost). The modes that go through obstacles need cost: how
+%     much harder it is to cross than free space (0.2 is 20 percent)
 %
 %     all_pts: the p-by-5 matrix of all the points except start and finish
 %
@@ -72,7 +75,9 @@ function [cost,route] = fcn_BoundedAStar_planPath(start,finish,polytopes,all_pts
 % Cleaned code for Git and rewrote example on 2021_04_28 by Seth Tau
 % Questions or comments? sat5340@psu.edu
 %
-% Revision history
+% IVSG template: function v1.2 (2026-12-16)
+
+% REVISION HISTORY:
 % 2025_07_17 - K. Hayes, kxh1031@psu.edu
 % -- created renamed version of function to match convention from
 %    fcn_algorithm_bound_Astar.m
@@ -106,8 +111,12 @@ function [cost,route] = fcn_BoundedAStar_planPath(start,finish,polytopes,all_pts
 % - Uses the PlannerTools library, where these functions live now:
 %   % * fcn_PlannerTools_polytopesNearLine
 %   % * fcn_PlannerTools_linePolytopeIntersections
+% - Fixed bug B025: a figure number gave an error when no route was found
+% - Every plot command is given its axes, and the start and finish are plotted
+%   % as two points of different color
+% - The polytopes input is described in the header
 
-% TO DO:
+% TO-DO:
 % (none)
 
 arguments
@@ -162,9 +171,6 @@ end
 if flag_do_debug
     st = dbstack; %#ok<*UNRCH>
     fprintf(1,'STARTING function: %s, in file: %s\n',st(1).name,st(1).file);
-    debug_fig_num = 999978; %#ok<NASGU>
-else
-    debug_fig_num = []; %#ok<NASGU>
 end
 %% check input arguments?
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -205,7 +211,6 @@ end
 % Does user want to show the plots?
 flag_do_plots = 0; % Default is to NOT show plots
 if (0==flag_max_speed) && ~isempty(fig_num) % Did the user give a figure number?
-    figure(fig_num);
     flag_do_plots = 1;
 end
 
@@ -508,20 +513,20 @@ end % Ends if statement
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 if flag_do_plots
 
-    figure(fig_num);
-    hold on
+    axesHandle = gca(figure(fig_num)); % the axes in this figure
+    hold(axesHandle,'on');
 
-    allPointsPlotted = all_pts(:,1:2);
+    allPointsPlotted = [all_pts(:,1:2); start(1:2); finish(:,1:2)];
     minX = min(allPointsPlotted(:,1));
     minY = min(allPointsPlotted(:,2));
     maxX = max(allPointsPlotted(:,1));
     maxY = max(allPointsPlotted(:,2));
 
-    scaleX = maxX - minX;
-    scaleY = maxY - minY;
+    scaleX = max(maxX - minX, eps); % never zero, which axis would refuse
+    scaleY = max(maxY - minY, 0.1*scaleX);
     percentLarger = 0.3;
     new_axis = [minX-scaleX*percentLarger maxX+scaleX*percentLarger minY-scaleY*percentLarger maxY+scaleY*percentLarger];
-    axis(new_axis);
+    axis(axesHandle,new_axis);
 
 
     % Plot results
@@ -534,13 +539,16 @@ if flag_do_plots
     fillFormat = [];
     h_plot = fcn_MapGen_plotPolytopes(polytopes, (plotFormat),(fillFormat),(fig_num));
     set(h_plot,'DisplayName','Input: polytopes');
-    plot([start(1) finish(1)],[start(2) finish(2)],'rx','LineWidth',2,'DisplayName','Input: start and end pts')
-    plot(route(:,1),route(:,2),'k-','linewidth',2,'DisplayName','Output: route');
-    box on
-    xlabel('X Position')
-    ylabel('Y Position')
+    plot(axesHandle,start(1),start(2),'gx','LineWidth',2,'DisplayName','Input: start');
+    plot(axesHandle,finish(:,1),finish(:,2),'rx','LineWidth',2,'DisplayName','Input: finish');
+    if ~isempty(route)
+        plot(axesHandle,route(:,1),route(:,2),'k-','LineWidth',2,'DisplayName','Output: route');
+    end
+    box(axesHandle,'on');
+    xlabel(axesHandle,'X Position');
+    ylabel(axesHandle,'Y Position');
 
-    legend('Interpreter','none','Location','best');
+    legend(axesHandle,'Interpreter','none','Location','best');
 
 end % Ends the flag_do_plot if statement
 

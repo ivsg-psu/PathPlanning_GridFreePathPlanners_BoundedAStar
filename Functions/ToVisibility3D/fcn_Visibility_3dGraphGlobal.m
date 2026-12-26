@@ -106,6 +106,9 @@ function vgraph = fcn_Visibility_3dGraphGlobal(verts, start, finish, all_surfels
 %   % debugging, not this repo's
 % - Internal functions are named as in the IVSG template (fcn_INTERNAL_)
 % - The plot formatting is given its axes, so it cannot change another figure
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Progress windows show only for large graphs, and never in fast mode or in
+%   % hidden runs. The graph did not change
 
 
 
@@ -232,12 +235,21 @@ vertexTolerance = 1e-9*max(1,max(abs(all_pts(:,1:3)),[],'all'));
 
 vgraph = ones(num_pts); % initialize vgraph as ones, remove edges when intersection occurs
 intersects_idx = find(intersects);
-h_waitBar = waitbar(0, 'Processing intersections...');
 Nintersects = length(intersects_idx);
-updateInterval = round(Nintersects/100);
+% Show how far along it is only when that takes long, never in fast mode, and
+% hidden when MATLAB runs without its desktop
+flag_show_progress = (0==flag_max_speed) && (Nintersects>5000 || num_pts>200);
+waitBarVisible = 'off';
+if usejava('desktop')
+    waitBarVisible = 'on';
+end
+if flag_show_progress
+    h_waitBar = waitbar(0, 'Processing intersections...','Visible',waitBarVisible);
+end
+updateInterval = ceil(Nintersects/100);
 nextUpdate = updateInterval;
 for kth_intersection = 1:1:Nintersects
-    if kth_intersection>nextUpdate
+    if flag_show_progress && kth_intersection>nextUpdate
         waitbar(kth_intersection / Nintersects, h_waitBar, sprintf('Processing edge %d of %d...', kth_intersection, Nintersects));
         nextUpdate = nextUpdate + updateInterval;
     end
@@ -264,7 +276,9 @@ for kth_intersection = 1:1:Nintersects
         vgraph(end_id,start_id) = 0;
     end
 end
-close(h_waitBar);
+if flag_show_progress
+    close(h_waitBar);
+end
 
 %% discard rays too high in velocity using all pts array
 all_delta_ts = (-all_pts(:,3) + (all_pts(:,3))');
@@ -275,14 +289,16 @@ all_delta_dist = (all_delta_xs.^2 + all_delta_ys.^2).^0.5;
 all_slopes = all_delta_ts./all_delta_dist; % slope above the horizontal plane is time/dist or 1/speed
 
 speed_violation_idx = find(all_slopes <= 1/speed_limit ); % find where slope (1/speed) violates the speed limit
-h_waitBar = waitbar(0, 'Processing edges for speed violations...');
+if flag_show_progress
+    h_waitBar = waitbar(0, 'Processing edges for speed violations...','Visible',waitBarVisible);
+end
 Nviolations = length(speed_violation_idx);
-updateInterval = round(Nintersects/100);
+updateInterval = ceil(Nviolations/100);
 nextUpdate = updateInterval;
 
 for lth_edge = 1:1:Nviolations
 
-    if lth_edge>nextUpdate
+    if flag_show_progress && lth_edge>nextUpdate
         waitbar(lth_edge / Nviolations, h_waitBar, sprintf('Processing edge %d of %d...', lth_edge, Nviolations));
         nextUpdate = nextUpdate + updateInterval;
     end
@@ -296,7 +312,9 @@ for lth_edge = 1:1:Nviolations
     end_id = all_pts(term,4);
     vgraph(start_id,end_id) = 0;
 end
-close(h_waitBar)
+if flag_show_progress
+    close(h_waitBar);
+end
 
 %% discard edges that go through the inside of an obstacle
 % So far, an edge was removed only where it crosses a surface away from the

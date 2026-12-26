@@ -6,8 +6,8 @@ The "Replaced by" column comes from the names and the deprecation messages; it w
 
 | Function | Replaced by | Sean's review |
 |---|---|---|
-| `fcn_BoundedAStar_Astar3dOLD` | `fcn_BoundedAStar_Astar3d` | |
-| `fcn_BoundedAStar_AstarOLD` | `fcn_BoundedAStar_Astar` | |
+| `fcn_BoundedAStar_Astar3dOLD` | `fcn_BoundedAStar_planPathOnGraph3D` | |
+| `fcn_BoundedAStar_AstarOLD` | `fcn_BoundedAStar_planPathOnGraph` | |
 | `fcn_BoundedAStar_convertPolytopetoDedupedPoints` | `fcn_VGraph_convertPolytopetoDedupedPoints` | |
 | `fcn_BoundedAStar_generateDilationRobustnessMatrix` | `fcn_VGraph_generateDilationRobustnessMatrix` | |
 | `fcn_BoundedAStar_loadTestMap` | `fcn_MapGen_loadTestMap` | |
@@ -51,7 +51,7 @@ The old bounded planner with everything that only it used, and two old 3D functi
 | `fcn_polytope_calculation_points_in_polytopes` | `fcn_VGraph_polytopePointsInPolytopes` | | |
 | `fcn_visibility_line_polytope_intersections` | `fcn_PlannerTools_linePolytopeIntersections` | | |
 | `fcn_visibility_self_blocked_pts` | `fcn_VGraph_selfBlockedPoints` | | |
-| `fcn_algorithm_Astar3d` | `fcn_BoundedAStar_Astar3d` | wrong cost with several goals (B015) | |
+| `fcn_algorithm_Astar3d` | `fcn_BoundedAStar_planPathOnGraph3D` | wrong cost with several goals (B015) | |
 | `fcn_visibility_graph_3d_global` | `fcn_Visibility_3dGraphGlobal` | can let an edge into an obstacle through a corner (B014) | |
 
 The old script `script_test_3d.m` calls the last two, so it no longer runs with the normal path.
@@ -96,6 +96,19 @@ BoundaryXP has a repo of its own (Sean, D009). The 27 files left of it here are 
 ## A study: moved on 2026-12-25
 
 `script_study_planning_performed_on_drawn_map.m` calls `script_ui_manuallyDefineMapLayers`, which exists nowhere, so it cannot run (Sean, Q044).
+
+## What was left in `Functions/ToAStar/`: moved on 2026-12-26
+
+The A\* search is in the AStar library since 2026-12-24, so the folder was emptied. The three functions that call that library are in `Functions/`. The rest is here:
+
+| Folder | What | Why it is not needed |
+|---|---|---|
+| `AStarExtras/` | `fcn_BoundedAStar_createPhantomGoal` and its test | the planners take several finishes at once now. The last study that used it gives the same route without it (compared on 4 and 6 obstacles) |
+| `AStarExtras/` | `fcn_BoundedAStar_makePotentialFieldWeightMatrix` and its test | nothing calls it; its field is written into the code, so it is an example more than a tool |
+| `OldDemos/` | `script_demo_fcn_BoundedAStar_Astar` and `..._Astar3d` | the demos in `DemoScripts/` took their place |
+| `OutsideMaterial/` | files of another university's course on planning (a web page, three PDFs, a zip of 24 MB) | reading material, not code |
+
+Two unused pictures and an old test log joined `UnusedData/` the same day.
 
 ## Five shared functions: moved on 2026-12-26
 
