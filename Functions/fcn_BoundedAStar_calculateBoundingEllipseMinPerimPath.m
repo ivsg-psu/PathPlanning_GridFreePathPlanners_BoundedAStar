@@ -102,6 +102,7 @@ function [bugCrawlDistance] = fcn_BoundedAStar_calculateBoundingEllipseMinPerimP
 % - Input checks use MATLAB's own functions, not DebugTools
 % - A figure number shows the line and the obstacles it crosses (before, it
 %   % showed nothing)
+% - The plot has solid lines only
 
 % TO-DO:
 % (none)
@@ -389,7 +390,7 @@ if flag_do_plots
         set(h_plot,'DisplayName','Input: crossed obstacles');
         plot(axesHandle,intersections(1).points(:,1),intersections(1).points(:,2),'ro','LineWidth',2,'DisplayName','Input: crossings');
     end
-    plot(axesHandle,[startPointData(1) finishPointData(1)],[startPointData(2) finishPointData(2)],'k--','LineWidth',2,'DisplayName','Input: line from start to finish');
+    plot(axesHandle,[startPointData(1) finishPointData(1)],[startPointData(2) finishPointData(2)],'k-','LineWidth',2,'DisplayName','Input: line from start to finish');
     title(axesHandle,sprintf('Longest length to search: %.4g',bugCrawlDistance));
     legend(axesHandle,'Interpreter','none','Location','best');
 end % Ends the flag_do_plots if statement

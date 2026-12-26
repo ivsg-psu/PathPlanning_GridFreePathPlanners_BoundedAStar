@@ -35,7 +35,7 @@ Claude has run these only in scratch copies. Before any MATLAB run: skill `matla
 - `Functions/`: the bounded A\* planner, its setup function and its bounding ellipse; the cost graph and two planners on a ready-made graph, which call the AStar library and stay here (Q045); the demo menu's three functions, copied from the template. With their tests.
 - `Functions/ToStraightPlanner/`, `ToMedialPlanner/`, `ToVisibility3D/` (timespace): the other planners, each staged in its folder until it moves to another repo. (Sean, 2026-12-23, D009; the plan: `Documents/Documentation_BoundedAStar_functionMoves.md`, "Review now")
 - `DemoScripts/`: the demos of the main demo's menu, each with an explanation, `Documents/Documentation_BoundedAStar_DemoExplanation_<topic>.md`, and a picture in `Images/`. (W027)
-- `Archive/`: 51 old functions that no current code calls, the last copies of the five functions now in PlannerTools (`PlannerHelpers/`), BoundaryXP's files and unused data, off the path. Kept until the next release; then ask Sean once before removing the functions. (Q049)
+- `Archive/`: 51 old functions that no current code calls, the last copies of the five functions now in PlannerTools (`PlannerHelpers/`), BoundaryXP's files and unused data, off the path. The 51 functions and their old tests are removed right after the release BoundedAStar_2026_12_26. (Sean, Q054; W033)
 - `Functions/DEPRECATED/`: six old functions that only the cost tuning app calls, and eleven old names of current functions; don't build on them. (its README)
 - `Studies/`: 30 research scripts, `script_study_<topic>`, and the cost tuning app; not tests, not demos. (its README; exception in `Documents/Claude/style_exceptions.md`)
 - `Test_Fixtures/`, `Data/`: saved maps and test cases. (`Data/README_DATA.md`)
@@ -51,6 +51,7 @@ Claude has run these only in scratch copies. Before any MATLAB run: skill `matla
 - Points tables have one row per point: `[x y point_id obs_id beg_end]`. (header of `Functions/fcn_BoundedAStar_calculateBoundingEllipsePolytope.m` line 60)
 - Names use `AStar`, not `Astar`; older files still mix them. (`script_demo_BoundedAStar.m` line 558)
 - A figure number of -1 skips input checks and plots, for speed. The functions directly in `Functions/` take options by name (`FigNum=`) and still by position; functions that will move get this form when they move. (Q050)
+- Plots have solid lines only, no dotted or dashed ones. (Sean, 2026-12-26, L002; the medial-axis functions still have dashed lines, to change when they move)
 
 ## Related repos
 - Change requests to any repo go to the shared folder `%USERPROFILE%\Desktop\Claude\Requests\<that repo>\`, never into that repo (skill `change-requests`, KIT-D052).   <!-- kit line: update_repo_kit.ps1 keeps it current -->

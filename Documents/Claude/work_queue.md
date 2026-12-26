@@ -1,5 +1,5 @@
 # Work queue: BoundedAStar   (updated 2026-12-26)
-Next IDs: Q054 · S001 · W033 · D021 · T002 · B028 · L002 · R001
+Next IDs: Q055 · S001 · W034 · D022 · T002 · B028 · L003 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -14,7 +14,7 @@ Next IDs: Q054 · S001 · W033 · D021 · T002 · B028 · L002 · R001
 - **VGraph** (draft): the separate repo that now holds the 2D visibility graph functions.
 
 ## Priorities
-*As of: 2026-12-26 05:29*
+*As of: 2026-12-26 05:38*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The planners staged in the `To…` folders live in repos of their own
@@ -24,7 +24,7 @@ Next IDs: Q054 · S001 · W033 · D021 · T002 · B028 · L002 · R001
 - **What:** Move the 3D visibility functions to VGraph, the straight planner to PlannerTools, and the medial-axis and timespace planners to new repos.
 - **Why:** This repo should hold only bounded A\* work. Each function also gets its final name and the current template form only when it moves.
 - **How:** As with PlannerTools: the receiving repo copies from `main`, renames, tests and releases; this repo then installs the release, compares old and new at every call, and keeps the old names for one release.
-- **Then:** The staging folders go, and Claude asks Sean about a release of BoundedAStar.
+- **Then:** The staging folders go, and Claude asks Sean about the next release of BoundedAStar.
 - **Next by:** Claude
 - **Next:** Do the first move whose release arrives (receipts are listed at session start)
 - **Waits on:** a release of VGraph, PlannerTools, MedialAxis or Timespace that has the functions
@@ -37,20 +37,22 @@ Next IDs: Q054 · S001 · W033 · D021 · T002 · B028 · L002 · R001
   - W032 (Claude, waiting): the straight planner comes from PlannerTools; Resumes when: a PlannerTools release has it (asked by REQ_BoundedAStar_W032)
   - W030 (Claude, waiting): BoundedAStar uses VGraph's 3D visibility functions; Resumes when: a VGraph release has them (asked by REQ_BoundedAStar_W030)
 
-### #2 The demos look right to a person
-*The main demo opens a menu of three new demos. Code checked that they run and that their numbers are right. Claude saw pictures of the plots, but not the demo window itself.*
-- **Status:** Now
+### #2 BoundedAStar has its first release, and old code goes after it
+*The demos look good to Sean (T001). The release is prepared: notes in README.md, tested in a fresh copy. The old functions in Archive/ stay in this release and go right after it.*
+- **Status:** Waiting
 - **Goal:** G1
-- **What:** Sean plays the three demos once and judges them.
-- **Why:** Pace, text and layout are for a person to judge, and hidden runs cannot show the window.
+- **What:** Sean merges MRG8 and publishes the release BoundedAStar_2026_12_26. Claude then removes the 51 old functions.
+- **Why:** Other repos and students get BoundedAStar by its newest release, and there is none yet.
+- **Then:** At the release after this one, the eleven old-name files in Functions/DEPRECATED/ go to Archive/.
 - **Next by:** Sean
-- **Next:** T001
+- **Next:** Merge MRG8, then publish the release (both posted in the chat on 2026-12-26)
+- **Waits on:** the release on GitHub (Claude checks with gh release list)
 - **Sean's part:** Light: about 5 min
-- **Duration:** Claude 15 min for changes, Sean 5 min
+- **Duration:** Claude 15 min, Sean 5 min
 - **Can start:** now
-- **As of:** 2026-12-26 04:53
+- **As of:** 2026-12-26 05:38
 - **W-items:**
-  - T001 (Sean, light): run `script_demo_BoundedAStar`, play demos 1 to 3, and judge pace, texts, colours and layout
+  - W033 (Claude, waiting): remove the 51 old functions and their old tests from Archive/, in one commit (Sean, Q054 A); Resumes when: the release BoundedAStar_2026_12_26 is on GitHub
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
@@ -59,11 +61,12 @@ Next IDs: Q054 · S001 · W033 · D021 · T002 · B028 · L002 · R001
 - None.
 
 ### Reviews
+- The merge request MRG8, then the release BoundedAStar_2026_12_26 (card #2).
 - `Project_BoundedAStar\delete_ready.txt`: Claude's test copies of 2026-12-26, and five empty folders in the repo. Sean runs the kit's clean-up script when it suits.
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
-- T001: the three demos (card #2).
+- None.
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
@@ -72,6 +75,7 @@ Next IDs: Q054 · S001 · W033 · D021 · T002 · B028 · L002 · R001
 ## Rules learned (to place into the kit)
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
 - L001 (Sean, 2026-12-24 14:00) "If it's a small number, say less than 5, let's wait to do a merge until later. Generally, Sean does a merge under one of 3 conditions. If there's a shutdown about to occur, if there's a release, or if there's more than roughly 10 commits." → proposed layer: global (skill git-workflow §1, "Merge or just commit?"). Until then it holds in this repo: Claude counts with `git log --oneline origin/main..HEAD` before asking for a merge, and keeps further work on the same branch.
+- L002 (Sean, 2026-12-26 05:35) "Minor comment: avoid dotted lines please." → proposed layer: global (skill matlab-ivsg-style, and the demo rules of the Templates repo). Claude reads it as no dotted and no dashed lines in plots; it holds in this repo now (CLAUDE.md, Conventions).
 
 ## Item notes
 *Longer records of cards, by ID, when a card would grow too long.*
@@ -210,6 +214,7 @@ The sections that did not pass, and why, are in this file's version of commit c1
 **The whole suite again, 2026-12-24 14:28** (`scratch\claudeRun_w003FullSuite.m`, in a snapshot, R2025b Update 7): 6 test scripts, 72 sections, 72 pass; at about 14:39, with the new cases, 86 of 86. Its own checks: "1 m-file in root folder" FAILED (2 found, W002), the others pass. It also warns that `polytopeCalculateDualPerimeters` and `polytopePointGapLocation` do not read this repo's own debug flags (`MATLABFLAG_BOUNDEDASTAR_…`); seen, not changed.
 
 ## Finished (newest first)
+- 2026-12-26 T001 The three demos: "The demos look good. Minor comment: avoid dotted lines please" (Sean, 05:35). The bounded-search demo and two plots have solid lines now.
 - 2026-12-26 MRG7 merged as f49ea82, with W014, W025 to W029 and B025 to B027. "Branch claude/2026-12-25-after-mrg6" below means this commit.
 - 2026-12-26 W029 `Functions/ToAStar/` is empty: three functions that call the AStar library are in `Functions/`, two of them with new names; two extras, the old demos and outside course files are in `Archive/`, the tuning app in `Studies/`. On branch claude/2026-12-25-after-mrg6.
 - 2026-12-26 W028 The nine functions that stay here follow function template v1.2, and the test suite covers the subfolders too. B025 and B026 repaired. Same branch.

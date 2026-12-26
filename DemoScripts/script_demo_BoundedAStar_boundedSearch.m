@@ -31,6 +31,7 @@
 % 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - First write of the script. It takes the place of
 %   % script_demo_fcn_BoundedAStar_Astar
+% - All lines are solid, none dotted or dashed
 
 % TO-DO:
 %
@@ -195,7 +196,7 @@ end
 % Stage 3: the straight line, and the obstacles it crosses
 if stage == 3 || stage == 4
 	fcn_INTERNAL_drawPolytopes(demoAxes, sceneData.CrossedPolytopes, [1 0.6 0], 'Crossed by the line');
-	plot(demoAxes, [sceneData.Start(1) sceneData.Finish(1)], [sceneData.Start(2) sceneData.Finish(2)], 'k--', 'LineWidth', 1.5, 'DisplayName', 'Straight line');
+	plot(demoAxes, [sceneData.Start(1) sceneData.Finish(1)], [sceneData.Start(2) sceneData.Finish(2)], 'k-', 'LineWidth', 1.5, 'DisplayName', 'Straight line');
 end
 
 % Stage 4: the ellipse, the box around it, and the corners in the box
@@ -204,7 +205,7 @@ if stage == 4 || stage == 5
 	plot(demoAxes, sceneData.CornersInBox(:,1), sceneData.CornersInBox(:,2), '.', 'Color', [0.5 0 0.6], 'MarkerSize', 12, 'DisplayName', 'Corners to search');
 end
 if stage == 4
-	plot(demoAxes, sceneData.Ellipse(:,1), sceneData.Ellipse(:,2), ':', 'Color', [0.5 0 0.6], 'LineWidth', 2, 'DisplayName', 'Ellipse');
+	plot(demoAxes, sceneData.Ellipse(:,1), sceneData.Ellipse(:,2), '-', 'Color', [0.8 0.4 0.9], 'LineWidth', 2, 'DisplayName', 'Ellipse');
 end
 
 % Stage 5: the route

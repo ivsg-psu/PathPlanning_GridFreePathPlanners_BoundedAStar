@@ -143,7 +143,9 @@ Each function has a test script beside it, named `script_test_` and the function
 Distributed under the MIT License; see `LICENSE`. The three folders of outside code named above have their own licenses.
 
 ## Release notes
-### In progress (not released yet)
+### BoundedAStar_2026_12_26
+The first release: planners that go from corner to corner around obstacles, without a grid.
+
 **What's new**
 - The A* functions use the AStar library inside. Where legs cost more than their length, or with several finishes, routes can change: they are the cheapest now.
 - The main script opens a menu of three demos, which play step by step in one figure. Each has an explanation in `Documents/`.
@@ -182,7 +184,10 @@ Distributed under the MIT License; see `LICENSE`. The three folders of outside c
 
 - Most functions whose names begin with `fcn_algorithm_`, `fcn_visibility_`, `fcn_interpolate_` or `fcn_make_` are in `Archive/` and not on the path anymore. `Archive/README.md` names the replacements.
 
-The full history is at the top of `script_demo_BoundedAStar.m`.
+**How to update**
+- Pull or download this release, then run `script_demo_BoundedAStar` once. It installs the libraries' newest releases and sets the paths. Folders have moved, so do this in every open MATLAB.
+
+The full history is in `Documents/Documentation_BoundedAStar_historyOfFirstRelease.md`, and before December 2026 at the top of `script_demo_BoundedAStar.m`.
 
 ## Contact
 Sean Brennan (sbrennan@psu.edu). Project link: https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_BoundedAStar
