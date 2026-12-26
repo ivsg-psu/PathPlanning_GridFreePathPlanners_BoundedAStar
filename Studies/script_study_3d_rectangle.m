@@ -20,6 +20,9 @@
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Moved to Studies and renamed from script_test_3d_rectangle,
 %   % since it is a study, not the test of a function
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the PlannerTools library, where these functions live now:
+%   % * fcn_PlannerTools_checkReachability
 
 % addpath 'C:\Users\sjhar\OneDrive\Desktop\TriangleRayIntersection'
 % addpath 'C:\Users\sjhar\OneDrive\Desktop\gif\gif'
@@ -93,7 +96,7 @@ speed_limit = 1/1.25;
 vgraph = fcn_Visibility_3dGraphGlobal(verts, start, finish, all_surfels, speed_limit, time_space_polytopes, dt);
 
 %% make rgraph
-[is_reachable, num_steps, rgraph] = fcn_BoundedAStar_checkReachability(vgraph, start_with_ids(:,4), finish_with_ids(:,4));
+[is_reachable, num_steps, rgraph] = fcn_PlannerTools_checkReachability(vgraph, start_with_ids(:,4), finish_with_ids(:,4));
 
 %% make cgraph
 mode = 'time or z only';

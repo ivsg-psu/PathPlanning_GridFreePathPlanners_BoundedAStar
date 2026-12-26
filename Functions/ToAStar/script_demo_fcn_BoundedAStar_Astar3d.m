@@ -17,6 +17,9 @@
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Internal functions are named as in the IVSG template (fcn_INTERNAL_)
 % - Calls the current functions instead of deprecated ones
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the PlannerTools library, where these functions live now:
+%   % * fcn_PlannerTools_checkReachability
 
 %% Set up the workspace
 close all
@@ -113,7 +116,7 @@ speed_limit = 100;
 vgraph = fcn_Visibility_3dGraphGlobal(verts, start, finish, all_surfels, speed_limit, time_space_polytopes, dt);
 start = all_pts(num_verts+1,:);
 finish = all_pts(num_verts+2:end,:);
-[is_reachable, num_steps, rgraph] = fcn_BoundedAStar_checkReachability(vgraph,start(:,4),finish(:,4));
+[is_reachable, num_steps, rgraph] = fcn_PlannerTools_checkReachability(vgraph,start(:,4),finish(:,4));
 
 % mode = 'time or z only';
 mode = 'xyz or xyt';

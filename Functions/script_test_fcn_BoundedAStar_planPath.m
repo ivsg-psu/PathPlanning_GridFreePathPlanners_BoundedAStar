@@ -37,6 +37,9 @@
 %   % so that the name starts with a verb, as the IVSG template asks
 % - Added a TEST case: the old name still works and gives the same answer
 % - Added a TEST case: options by name and by position give the same answer
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Added TEST case 20093: the five old names of functions that live in the
+%   % PlannerTools library now still work
 
 
 % TO DO:
@@ -271,6 +274,45 @@ catch ME
     flagWasRefused = strcmp(ME.identifier,'BoundedAStar:planPath:optionGivenTwice');
 end
 assert(flagWasRefused);
+
+%% TEST case: old names of functions in the PlannerTools library still work
+fig_num = 20093;
+fprintf(1,'Figure %.0f: TEST case: old names of functions in the PlannerTools library still work\n',fig_num);
+
+% One box on the straight line from start to finish
+clear box
+box.vertices = [40 45; 60 45; 60 70; 40 70; 40 45];
+box = fcn_MapGen_polytopesFillFieldsFromVertices(box);
+[all_pts, start, finish] = fcn_VGraph_polytopesGenerateAllPtsTable(box, [0 50], [100 50], -1);
+all_pts = all_pts(all_pts(:,4)>0,:); % leave out the start and finish
+[~,route] = fcn_BoundedAStar_planPath(start,finish,box,all_pts,all_pts,'legacy',[],-1);
+[~,~,D,di,~,num_int,xiP,yiP,xiQ,yiQ,xjP,yjP] = fcn_VGraph_clearAndBlockedPoints(box,start,finish);
+
+% Old name, name in PlannerTools, inputs, number of outputs
+cases = {
+    'fcn_BoundedAStar_checkReachability','fcn_PlannerTools_checkReachability',{[1 1 0; 0 1 1; 0 0 1],1,3},3
+    'fcn_BoundedAStar_calculatePointToLineDistSquared','fcn_PlannerTools_calculatePointToLineDistSquared',{[1 3; 2 -2],[0 0],[4 0]},2
+    'fcn_BoundedAStar_polytopesNearLine','fcn_PlannerTools_polytopesNearLine',{start,finish,box},1
+    'fcn_BoundedAStar_countObstaclesInPath','fcn_PlannerTools_countObstaclesInPath',{route},2
+    'fcn_Visibility_linePolytopeIntersections','fcn_PlannerTools_linePolytopeIntersections',{xiP,yiP,xiQ,yiQ,xjP,yjP,D,di,num_int,box},1};
+oldAnswers = cell(size(cases,1),1);
+for ith_case = 1:size(cases,1)
+    oldAnswers{ith_case} = cell(1,cases{ith_case,4}); newAnswers = oldAnswers{ith_case};
+    clear(cases{ith_case,1}) % it warns only at its first use
+    lastwarn('');
+    [oldAnswers{ith_case}{:}] = feval(cases{ith_case,1},cases{ith_case,3}{:});
+    [~,warningName] = lastwarn;
+    [newAnswers{:}] = feval(cases{ith_case,2},cases{ith_case,3}{:});
+    assert(isequaln(newAnswers,oldAnswers{ith_case}));
+    assert(strcmp(warningName,'BoundedAStar:renamedFunction'));
+end
+
+% Known answers
+assert(isequal({1,2},oldAnswers{1}(1:2))); % point 3 is reached, in 2 steps
+assert(max(abs(oldAnswers{2}{1}-[9; 4]))<1e-9); % 3 and 2 away, squared
+assert(isscalar(oldAnswers{3}{1})); % the box is near the line
+assert(isequal({0,1},oldAnswers{4})); % along an edge counts as through
+assert(max(abs(sortrows(oldAnswers{5}{1}.points)-[40 50; 60 50]),[],'all')<1e-9);
 
 %% Fast Mode Tests
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

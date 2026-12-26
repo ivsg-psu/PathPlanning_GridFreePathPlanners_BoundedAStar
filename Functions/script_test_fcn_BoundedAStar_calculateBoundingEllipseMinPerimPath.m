@@ -18,6 +18,9 @@
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Calls functions by their new names (IVSG template)
 % - Added a TEST case: options by name and by position give the same answer
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the PlannerTools library, where these functions live now:
+%   % * fcn_PlannerTools_linePolytopeIntersections
 
 % TO DO:
 % (none)
@@ -67,7 +70,7 @@ finish = [100 50 point_tot+2 -1 0];
 [clear_pts,blocked_pts,D,di,dj,num_int,xiP,yiP,xiQ,yiQ,xjP,yjP,xjQ,yjQ] = fcn_VGraph_clearAndBlockedPoints(shrunk_polytopes,start,finish);
 
 % Determine polytopes that have intersections with the visibility graph (?)
-intersections=fcn_Visibility_linePolytopeIntersections(xiP,yiP,xiQ,yiQ,xjP,yjP,D,di,num_int,shrunk_polytopes);
+intersections=fcn_PlannerTools_linePolytopeIntersections(xiP,yiP,xiQ,yiQ,xjP,yjP,D,di,num_int,shrunk_polytopes);
 intersectedPolytopes = shrunk_polytopes(intersections(end).obstacles);
 
 % Call function to calcluate the minimum perimeter path (?)
@@ -352,7 +355,7 @@ Npoints = length([polytopes.xv]);
 start  = [startXY  Npoints+1  0 0];
 finish = [finishXY Npoints+2 -1 0];
 [~,~,D,di,~,num_int,xiP,yiP,xiQ,yiQ,xjP,yjP] = fcn_VGraph_clearAndBlockedPoints(polytopes,start,finish);
-intersections = fcn_Visibility_linePolytopeIntersections(xiP,yiP,xiQ,yiQ,xjP,yjP,D,di,num_int,polytopes);
+intersections = fcn_PlannerTools_linePolytopeIntersections(xiP,yiP,xiQ,yiQ,xjP,yjP,D,di,num_int,polytopes);
 intersections = intersections(end);
 max_dist = fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath(polytopes(intersections.obstacles),intersections,start,finish);
 end % Ends fcn_INTERNAL_walk

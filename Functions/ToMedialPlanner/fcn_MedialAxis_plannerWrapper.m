@@ -49,7 +49,7 @@ function [route_full, route_length, route_choke] = fcn_MedialAxis_plannerWrapper
 %   fcn_MedialAxis_addCostsToTriangleChains
 %   fcn_MedialAxis_addPointToAdjacencyMatrixAndTriangleChains
 %   fcn_MedialAxis_makeCostGraphAndAllPoints
-%   fcn_BoundedAStar_checkReachability
+%   fcn_PlannerTools_checkReachability
 %   fcn_BoundedAStar_Astar
 %   fcn_MedialAxis_processRoute
 %
@@ -74,6 +74,9 @@ function [route_full, route_length, route_choke] = fcn_MedialAxis_plannerWrapper
 %    % replaced with fcn_MapGen_polytopesFillFieldsFromVertices
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Calls fcn_BoundedAStar_Astar instead of the deprecated fcn_algorithm_Astar
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the PlannerTools library, where these functions live now:
+%   % * fcn_PlannerTools_checkReachability
 %
 % TO DO:
 %
@@ -130,7 +133,7 @@ function [route_full, route_length, route_choke] = fcn_MedialAxis_plannerWrapper
     num_nodes = length(nodes);
     vgraph(1:num_nodes+1:end) = 1;
     % check reachability
-    [is_reachable, num_steps, rgraph] = fcn_BoundedAStar_checkReachability(vgraph,start(3),finish(3));
+    [is_reachable, num_steps, rgraph] = fcn_PlannerTools_checkReachability(vgraph,start(3),finish(3));
     if ~is_reachable
         error('start and finish are not connected in medial axis graph')
     end

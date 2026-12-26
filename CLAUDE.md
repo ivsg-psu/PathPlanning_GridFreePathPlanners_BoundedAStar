@@ -34,9 +34,8 @@ Claude has run these only in scratch copies. Before any MATLAB run: skill `matla
 (Source for this section: file listing, 2026-12-22, unless a line says otherwise.)
 - `Functions/`: the bounded A\* planner, its setup function and its bounding ellipse, with their tests.
 - `Functions/ToAStar/`, `ToStraightPlanner/`, `ToMedialPlanner/`, `ToVisibility3D/` (timespace): the other planners, each staged in its folder until it moves to a repo of its own. (Sean, 2026-12-23, D009)
-- `Functions/ToPlannerHelpers/`: functions that several planners share; they go to a new repo, PlannerTools, once it exists. (Q046, Q048, W026)
-- `Archive/`: 51 old functions that no current code calls, BoundaryXP's files and unused data, off the path. Kept until the next release; then ask Sean once before removing the functions. (Q049)
-- `Functions/DEPRECATED/`: six old functions that only the cost tuning app calls, and four old names of current functions; don't build on them. (its README)
+- `Archive/`: 51 old functions that no current code calls, the last copies of the five functions now in PlannerTools (`PlannerHelpers/`), BoundaryXP's files and unused data, off the path. Kept until the next release; then ask Sean once before removing the functions. (Q049)
+- `Functions/DEPRECATED/`: six old functions that only the cost tuning app calls, and nine old names of current functions; don't build on them. (its README)
 - `Studies/`: 30 research scripts, `script_study_<topic>`; not tests, not demos. (its README; exception in `Documents/Claude/style_exceptions.md`)
 - `Test_Fixtures/`, `Data/`, `BoundedAStarData/`: saved maps and test cases. (`Data/README_DATA.md`)
 - `Utilities/`: libraries the demo installs; git-ignored. (`.gitignore` line 39)
@@ -54,8 +53,9 @@ Claude has run these only in scratch copies. Before any MATLAB run: skill `matla
 
 ## Related repos
 - Change requests to any repo go to the shared folder `%USERPROFILE%\Desktop\Claude\Requests\<that repo>\`, never into that repo (skill `change-requests`, KIT-D052).   <!-- kit line: update_repo_kit.ps1 keeps it current -->
-- `dependencies.json` names DebugTools, MapGen, PathClass, VGraph and AStar; VGraph's and PlotRoad's own lists bring PlotRoad, GeomClass and GPSClass. Folders on each PC: `CLAUDE.local.md`, waiting on Sean (Q008).
+- `dependencies.json` names DebugTools, MapGen, PathClass, VGraph, AStar and PlannerTools; VGraph's and PlotRoad's own lists bring PlotRoad, GeomClass and GPSClass. Folders on each PC: `CLAUDE.local.md`, waiting on Sean (Q008).
 - `PathPlanning_GridFreePathPlanners_AStar`: the A\* search and the cost graph; `fcn_BoundedAStar_Astar`, `..._Astar3d` and `..._generateCostGraph` call it. (`fcn_AStar_` calls in `Functions/ToAStar/`; W022)
+- `PathPlanning_GridFreePathPlanners_PlannerTools`: five small functions that several planners share, taken from this repo; the bounded planner calls two of them. It needs no other library. (`fcn_PlannerTools_` calls; W026)
 - `PathPlanning_GridFreePathPlanners_VGraph`: visibility graphs; the planner calls it directly. (`fcn_VGraph_` calls in `Functions/fcn_BoundedAStar_planPath.m` lines 244–312)
 - `PathPlanning_MapTools_MapGenClassLibrary`: obstacle maps. (demo script revision history, 2025_07_28 and 2025_11_06)
 - `PathPlanning_PathTools_PathClassLibrary`: path tools, used by the replanning scripts. (`fcn_Path_` calls in `Functions/ToAStar/`)
@@ -73,7 +73,7 @@ Claude has run these only in scratch copies. Before any MATLAB run: skill `matla
 
 ## Gotchas
 (Found by reading, 2026-12-22; none tested by running.)
-- Loading maps 1 to 6 needs MapGenClass_v2026_12_24 or newer; older releases find them only from MapGen's own folder. The `cost` of maps 2 to 6 is random at every call. (run, 2026-12-25; W014)
+- Loading maps 1 to 6 needs MapGenClass_v2026_12_24 or newer; older releases find them only from MapGen's own folder. The `cost` of maps 2 to 6 is random at every call. Up to that release, the starts and finishes of maps 4 and 5 and the first pair of map 6 were outside their maps; MapGenClass_v2026_12_25b repairs it, so results of `script_study_polytope_canyon_replan` (map 5) from before 2026-12-26 are wrong. (run, 2026-12-26; W014, W026)
 - The medial-axis planner keeps its graph and the list of blocked corridors in global variables; clear `denylist_route_chain_ids` before planning on another map. (read, 2026-12-23)
 - BoundaryXP lives in its own repo (Sean, D009); what was left of it here is in `Archive/BoundaryXP/`. (Q039)
 - The test suite silently skips a test whose name does not match its function exactly, capitals included. (`Functions/script_test_all_functions.m` line 381; it happened, W003)
@@ -81,4 +81,4 @@ Claude has run these only in scratch copies. Before any MATLAB run: skill `matla
 - `fcn_BoundedAStar_Astar` and `..._Astar3d` give the cheapest route only if the heuristic is never above the real cost still to go: when `cgraph` is scaled, scale `hvec` too. (B021, run 2026-12-24)
 - The points table given to the planner must not hold the start and finish rows (obstacle ID -1). (header of `Functions/fcn_BoundedAStar_planPath.m` line 20; B001)
 - Running things changes tracked files (D005): the installer overwrites its own copy in `Installer/`; the test suite adds its log to `script_test_fcn_BoundedAStar_all_stdout.txt`; `script_study_animate_dilation_replan` and `script_study_polytope_canyon_replan_with_dilation` save figures and folders into the current folder; the timespace animation can replace a `timespace_animation.gif`. Search a script for such calls before running it. (`Installer/fcn_DebugTools_autoInstallRepos.m` line 430; `Functions/script_test_all_functions.m` line 32; each script, read)
-- Four functions got new names on 2026-12-25; short files with the old names stay in `Functions/DEPRECATED/` for one release, then go to `Archive/`. (Q035, Q036)
+- Four functions got new names on 2026-12-25, and five moved to PlannerTools on 2026-12-26; short files with the old names stay in `Functions/DEPRECATED/` for one release, then go to `Archive/`. (Q035, Q036, W026)

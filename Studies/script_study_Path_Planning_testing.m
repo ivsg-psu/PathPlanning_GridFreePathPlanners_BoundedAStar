@@ -46,6 +46,9 @@
 % - Calls functions by their new names (IVSG template)
 % - Moved to Studies and renamed from script_Path_Planning_testing,
 %   % since it is a study, not the test of a function
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the PlannerTools library, where these functions live now:
+%   % * fcn_PlannerTools_linePolytopeIntersections
 
 %% Prep the workspace
 close all
@@ -116,7 +119,7 @@ plot(blocked_pts(:,1),blocked_pts(:,2),'rx','linewidth',1)
 % a straight line from the start point to each potential finish point.
 % xings is a structure of the points intersected, the index of the lines
 % that intersect, and the obstacles intersected.
-xings=fcn_Visibility_linePolytopeIntersections(xiP,yiP,xiQ,yiQ,xjP,yjP,D,di,num_int,shrunk_polytopes, -1);
+xings=fcn_PlannerTools_linePolytopeIntersections(xiP,yiP,xiQ,yiQ,xjP,yjP,D,di,num_int,shrunk_polytopes, FigNum=-1);
 % Here we pull the obstacles intersected on a straigh line between the
 % start and the goal point, since these will be used in the next step.
 xing_polytopes = shrunk_polytopes(xings(1).obstacles);

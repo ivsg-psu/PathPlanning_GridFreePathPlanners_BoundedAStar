@@ -56,9 +56,9 @@ function [cost,route] = fcn_BoundedAStar_planPath(start,finish,polytopes,all_pts
 %
 % fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath
 % fcn_BoundedAStar_calculateBoundingEllipsePolytope
-% fcn_BoundedAStar_polytopesNearLine
+% fcn_PlannerTools_polytopesNearLine
 % fcn_BoundedAStar_straightPlanner
-% fcn_Visibility_linePolytopeIntersections
+% fcn_PlannerTools_linePolytopeIntersections
 % fcn_VGraph_clearAndBlockedPoints
 % fcn_VGraph_selfBlockedPoints
 % fcn_MapGen_plotPolytopes
@@ -102,6 +102,10 @@ function [cost,route] = fcn_BoundedAStar_planPath(start,finish,polytopes,all_pts
 %   % so that the name starts with a verb, as the IVSG template asks
 % - Options can be given by name, such as FigNum=1 (IVSG template). Older calls,
 %   % with the options by position, work as before
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the PlannerTools library, where these functions live now:
+%   % * fcn_PlannerTools_polytopesNearLine
+%   % * fcn_PlannerTools_linePolytopeIntersections
 
 % TO DO:
 % (none)
@@ -271,14 +275,14 @@ else
         %%% Step 1: Find intersections from start to finish and intersection points
 
         % find polytopes that could be intersected
-        close_polytopes  = fcn_BoundedAStar_polytopesNearLine(cur_pt,finish,ellipse_polytopes);
+        close_polytopes  = fcn_PlannerTools_polytopesNearLine(cur_pt,finish,ellipse_polytopes);
         %%%%%%%%%%%%% polytopes changed to ellipse_polytopes
         % TODO @sjharnett put boundary call here instead of in while loop
         % rebrand in new function called fast bounded A*
         % find if finish is blocked and any intersection data
         if ~isempty(close_polytopes) % if there's close obstacles
             [~,blocked_pts,D,di,~,num_int,xiP,yiP,xiQ,yiQ,xjP,yjP] = fcn_VGraph_clearAndBlockedPoints(close_polytopes,cur_pt,finish);
-            xings = fcn_Visibility_linePolytopeIntersections(xiP,yiP,xiQ,yiQ,xjP,yjP,D,di,num_int,close_polytopes);
+            xings = fcn_PlannerTools_linePolytopeIntersections(xiP,yiP,xiQ,yiQ,xjP,yjP,D,di,num_int,close_polytopes);
         else % no close obstacles
             blocked_pts = []; % no blocked points
         end

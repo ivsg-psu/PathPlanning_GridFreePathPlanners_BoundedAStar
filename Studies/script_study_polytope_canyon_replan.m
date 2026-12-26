@@ -36,6 +36,9 @@
 %   % since it is a study, not the test of a function
 % - Loads its map from any folder: MapGen finds its own files since release
 %   % MapGenClass_v2026_12_24, so this script no longer changes folder
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the PlannerTools library, where these functions live now:
+%   % * fcn_PlannerTools_checkReachability
 
 % clear; close all; clc
 % addpath(strcat(pwd,'\..\..\PathPlanning_PathTools_PathClassLibrary\Functions'));
@@ -86,7 +89,7 @@ for mission_idx = 1:size(start_inits,1)
                 [vgraph, visibility_results_all_pts] = fcn_VGraph_clearAndBlockedPointsGlobal(shrunk_polytopes, starts, finishes,1);
                 orig_vgraph = vgraph; % store to compare to the replanning vgrpah
                 % make rgraph
-                [is_reachable, num_steps, rgraph] = fcn_BoundedAStar_checkReachability(vgraph,start(3),finish(3));
+                [is_reachable, num_steps, rgraph] = fcn_PlannerTools_checkReachability(vgraph,start(3),finish(3));
                 if ~is_reachable
                     error('initial mission, prior to edge deletion, is not possible')
                 end
@@ -172,7 +175,7 @@ for mission_idx = 1:size(start_inits,1)
 
                 %% plan the new path
                 % make rgraph again
-                [is_reachable, num_steps, rgraph] = fcn_BoundedAStar_checkReachability(new_vgraph,start(3),finish(3));
+                [is_reachable, num_steps, rgraph] = fcn_PlannerTools_checkReachability(new_vgraph,start(3),finish(3));
                 if ~is_reachable
                     % we don't want to break if replanning is impossible, we want to save the data for what caused this
                     warning('mission replanning is impossible')

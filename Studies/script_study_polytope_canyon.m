@@ -29,6 +29,9 @@
 %   % since it is a study, not the test of a function
 % - Loads its map from any folder: MapGen finds its own files since release
 %   % MapGenClass_v2026_12_24, so this script no longer changes folder
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the PlannerTools library, where these functions live now:
+%   % * fcn_PlannerTools_checkReachability
 
 
 % addpath 'C:\Users\sjhar\OneDrive\Desktop\TriangleRayIntersection'
@@ -84,7 +87,7 @@ finishes = [all_pts; start; finish];
 starts = [all_pts; start; finish];
 [vgraph, visibility_results_all_pts] = fcn_VGraph_clearAndBlockedPointsGlobal(shrunk_polytopes, starts, finishes);
 
-[is_reachable, num_steps, rgraph] = fcn_BoundedAStar_checkReachability(vgraph,start(3),finish(3));
+[is_reachable, num_steps, rgraph] = fcn_PlannerTools_checkReachability(vgraph,start(3),finish(3));
 
 % new experimental cost function prioritizing reachability
 reachable_nodes_from_each_node = sum(rgraph,2);

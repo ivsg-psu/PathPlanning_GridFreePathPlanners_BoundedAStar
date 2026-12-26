@@ -43,13 +43,13 @@ The old bounded planner with everything that only it used, and two old 3D functi
 | `fcn_bounding_ellipse_min_perimeter_path` | `fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath` | the planner can miss a route (B017) | |
 | `fcn_bounding_ellipse_polytope_bounding_box` | `fcn_BoundedAStar_calculateBoundingEllipsePolytope` | | |
 | `fcn_algorithm_straight_planner` | `fcn_BoundedAStar_straightPlanner` | | |
-| `fcn_polytope_calculation_polytopes_near_the_line` | `fcn_BoundedAStar_polytopesNearLine` | | |
-| `fcn_general_calculation_point_to_line_distances_squared` | `fcn_BoundedAStar_calculatePointToLineDistSquared` | | |
+| `fcn_polytope_calculation_polytopes_near_the_line` | `fcn_PlannerTools_polytopesNearLine` | | |
+| `fcn_general_calculation_point_to_line_distances_squared` | `fcn_PlannerTools_calculatePointToLineDistSquared` | | |
 | `fcn_polytope_calculation_dual_perimeters` | `fcn_BoundedAStar_polytopeCalculateDualPerimeters` | | |
 | `fcn_polytope_calculation_point_gap_location` | `fcn_BoundedAStar_polytopePointGapLocation` | | |
 | `fcn_general_calculation_points_on_lines` | `fcn_VGraph_calculatePointsOnLines` | | |
 | `fcn_polytope_calculation_points_in_polytopes` | `fcn_VGraph_polytopePointsInPolytopes` | | |
-| `fcn_visibility_line_polytope_intersections` | `fcn_Visibility_linePolytopeIntersections` | | |
+| `fcn_visibility_line_polytope_intersections` | `fcn_PlannerTools_linePolytopeIntersections` | | |
 | `fcn_visibility_self_blocked_pts` | `fcn_VGraph_selfBlockedPoints` | | |
 | `fcn_algorithm_Astar3d` | `fcn_BoundedAStar_Astar3d` | wrong cost with several goals (B015) | |
 | `fcn_visibility_graph_3d_global` | `fcn_Visibility_3dGraphGlobal` | can let an edge into an obstacle through a corner (B014) | |
@@ -65,7 +65,7 @@ The last old functions that current scripts still called; the scripts call the r
 | `fcn_BoundedAStar_greedyPlanner` | `fcn_Greedy_greedyPlanner` (Greedy repo; other inputs) | not compared | |
 | `fcn_BoundedAStar_polytopePointsInPolytopes` | `fcn_VGraph_polytopePointsInPolytopes` | the old one counts points on an edge as inside even when told not to | |
 | `fcn_algorithm_create_phantom_goal` | `fcn_BoundedAStar_createPhantomGoal` | | |
-| `fcn_general_calculation_count_obs_in_path` | `fcn_BoundedAStar_countObstaclesInPath` | | |
+| `fcn_general_calculation_count_obs_in_path` | `fcn_PlannerTools_countObstaclesInPath` | | |
 | `fcn_interpolate_polytopes_in_time` | `fcn_BoundedAStar_interpolatePolytopesInTime` | | |
 | `fcn_interpolate_route_in_time` | `fcn_BoundedAStar_interpolateRouteInTime` | | |
 | `fcn_interpolate_route_spatially` | `fcn_BoundedAStar_interpolateRouteSpatially` | the new one takes only x and y; the old one ignored other columns | |
@@ -96,3 +96,7 @@ BoundaryXP has a repo of its own (Sean, D009). The 27 files left of it here are 
 ## A study: moved on 2026-12-25
 
 `script_study_planning_performed_on_drawn_map.m` calls `script_ui_manuallyDefineMapLayers`, which exists nowhere, so it cannot run (Sean, Q044).
+
+## Five shared functions: moved on 2026-12-26
+
+In `PlannerHelpers/`, with their tests and one data file. They live in the PlannerTools library now (Sean, Q046 and Q048; W026); its first release has them under the names in the README there. Old and new were run on the same inputs, at every call of the function tests and the studies: each answer that the code here uses was the same.

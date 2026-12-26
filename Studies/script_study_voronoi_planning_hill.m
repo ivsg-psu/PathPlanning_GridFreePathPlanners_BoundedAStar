@@ -17,6 +17,9 @@
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Moved to Studies and renamed from script_test_voronoi_planning_hill,
 %   % since it is a study, not the test of a function
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the PlannerTools library, where these functions live now:
+%   % * fcn_PlannerTools_checkReachability
 
 % clear; close all; clc
 % addpath(strcat(pwd,'\..\..\PathPlanning_PathTools_PathClassLibrary\Functions'));
@@ -780,7 +783,7 @@ finish = [xcc(finish_closest_tri) ycc(finish_closest_tri) finish_closest_node];
 vgraph = adjacency_matrix;
 vgraph(1:num_nodes+1:end) = 1;
 % check reachability
-[is_reachable, num_steps, rgraph] = fcn_BoundedAStar_checkReachability(vgraph,start(3),finish(3));
+[is_reachable, num_steps, rgraph] = fcn_PlannerTools_checkReachability(vgraph,start(3),finish(3));
 if ~is_reachable
     error('initial mission, prior to edge deletion, is not possible')
 end

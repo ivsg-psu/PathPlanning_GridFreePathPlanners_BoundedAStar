@@ -13,6 +13,9 @@
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Moved to Studies and renamed from script_test_3d_polytope_multiple,
 %   % since it is a study, not the test of a function
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the PlannerTools library, where these functions live now:
+%   % * fcn_PlannerTools_checkReachability
 
 clear; close all; clc
 % script_study_3d_polytope_multiple
@@ -114,7 +117,7 @@ for time_sample_iter = 1:number_of_time_samples
     all_pts_with_ids_no_start_and_fin = all_pts(1:num_verts,:);
 
     %% form reachability graph
-    [is_reachable, num_steps, rgraph] = fcn_BoundedAStar_checkReachability(vgraph, start_with_ids(:,4), finish_with_ids(:,4));
+    [is_reachable, num_steps, rgraph] = fcn_PlannerTools_checkReachability(vgraph, start_with_ids(:,4), finish_with_ids(:,4));
 
     %% make cgraph
     % mode = "xy spatial only";

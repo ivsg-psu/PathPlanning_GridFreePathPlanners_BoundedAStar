@@ -771,6 +771,16 @@
 % - Repaired two studies: script_study_voronoi_planning_alt_paths_local and
 %   % script_study_alternate_path_generation
 % - 24 unused data files and one study that cannot run moved to Archive
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Five functions that several planners share are in the PlannerTools library
+%   % now, which is installed too (needs PlannerTools_2026_12_26 or newer). The
+%   % old names still work for one release, with a warning
+%   % * fcn_BoundedAStar_checkReachability. Its number of steps was always the
+%   %   % number of points; it is the fewest steps to a finish now
+%   % * fcn_BoundedAStar_calculatePointToLineDistSquared
+%   % * fcn_BoundedAStar_polytopesNearLine
+%   % * fcn_BoundedAStar_countObstaclesInPath
+%   % * fcn_Visibility_linePolytopeIntersections
 
 % TO-DO:
 % 2025_07_28 - Sean Brennan

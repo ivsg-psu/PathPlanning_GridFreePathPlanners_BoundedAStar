@@ -17,7 +17,7 @@ The repo for grid-free path planning using Bounded A-star algorithm, first start
 
 ### Directories
 
-- `Functions/` - the bounded A* planner and its helpers. Subfolders hold the other planners until they move to repos of their own: `ToAStar/`, `ToStraightPlanner/`, `ToMedialPlanner/` (see `README_MEDIALAXIS.md`), `ToVisibility3D/` (planning in space and time, see `README3D.md`) and `ToPlannerHelpers/`. `DEPRECATED/` holds old names that still work.
+- `Functions/` - the bounded A* planner and its helpers. Subfolders hold the other planners until they move to repos of their own: `ToAStar/`, `ToStraightPlanner/`, `ToMedialPlanner/` (see `README_MEDIALAXIS.md`) and `ToVisibility3D/` (planning in space and time, see `README3D.md`). `DEPRECATED/` holds old names that still work.
 - `Studies/` - research scripts, listed in `Studies/README.md`.
 - `Data/`, `Test_Fixtures/`, `BoundedAStarData/` - saved maps and test cases, described in `Data/README_DATA.md`.
 - `Images/` - the images of the READMEs, listed in `Images/README_IMAGES.md`.
@@ -36,6 +36,7 @@ The main script installs these, and the libraries they need in turn:
 - [PathClass](https://github.com/ivsg-psu/PathPlanning_PathTools_PathClassLibrary) - path tools
 - [VGraph](https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_VGraph) - visibility graphs. Release VGraph_v2026_12_23 or newer: with older ones, routes can go through obstacles.
 - [AStar](https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_AStar) - the A* search. Release AStar_2026_12_24b or newer.
+- [PlannerTools](https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_PlannerTools) - small functions that several planners share, such as which obstacles are near a line
 
 
 ## General Architecture
@@ -137,15 +138,18 @@ Distributed under the MIT License; see `LICENSE`. The three folders of outside c
 - The A* functions use the AStar library inside. Where legs cost more than their length, or with several finishes, routes can change: they are the cheapest now.
 - The research scripts are in `Studies/` and are named `script_study_`.
 - The six functions directly in `Functions/` take options by name, such as `FigNum=1`. Older calls work as before.
+- Five functions that several planners share are in a library of their own, PlannerTools, which the main script installs. The planners get the same answers from them as before.
 
 **Fixed**
 - The bounded planner no longer returns routes straight through obstacles, and finds routes past long walls that it missed before.
 - The 3D visibility functions no longer let an edge pass through a corner of an obstacle.
 - Three corridor-width studies now give the cheapest routes. Their results differ from earlier ones.
 - The study of alternate paths showed routes of its first mission in the plots of all later ones.
+- The reachability check gave the number of points as its number of steps; it gives the fewest steps now.
+- `script_study_polytope_canyon_replan` plans inside its map, with MapGenClass_v2026_12_25b or newer. Before, the start and finish points that MapGen gave it were far outside, so its earlier results should not be used.
 
 **What may break**
-- Four functions have new names. The old names still work for one release, with a warning:
+- Nine functions have new names, five of them in PlannerTools. The old names still work for one release, with a warning:
 
 | Old name | New name |
 |---|---|
@@ -153,6 +157,11 @@ Distributed under the MIT License; see `LICENSE`. The three folders of outside c
 | `fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes` | `fcn_BoundedAStar_planPathThroughPolytopes` |
 | `fcn_BoundedAStar_polytopeCalculateDualPerimeters` | `fcn_BoundedAStar_calculateDualPerimeters` |
 | `fcn_BoundedAStar_polytopePointGapLocation` | `fcn_BoundedAStar_findGapOfPoint` |
+| `fcn_BoundedAStar_checkReachability` | `fcn_PlannerTools_checkReachability` |
+| `fcn_BoundedAStar_calculatePointToLineDistSquared` | `fcn_PlannerTools_calculatePointToLineDistSquared` |
+| `fcn_BoundedAStar_polytopesNearLine` | `fcn_PlannerTools_polytopesNearLine` |
+| `fcn_BoundedAStar_countObstaclesInPath` | `fcn_PlannerTools_countObstaclesInPath` |
+| `fcn_Visibility_linePolytopeIntersections` | `fcn_PlannerTools_linePolytopeIntersections` |
 
 - Most functions whose names begin with `fcn_algorithm_`, `fcn_visibility_`, `fcn_interpolate_` or `fcn_make_` are in `Archive/` and not on the path anymore. `Archive/README.md` names the replacements.
 

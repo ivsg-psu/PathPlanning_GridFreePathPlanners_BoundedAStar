@@ -26,6 +26,9 @@
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Moved to Studies and renamed from script_test_vgraph_compression,
 %   % since it is a study, not the test of a function
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the PlannerTools library, where these functions live now:
+%   % * fcn_PlannerTools_checkReachability
 
 % addpath(strcat(pwd,'\..\..\PathPlanning_PathTools_PathClassLibrary\Functions'));
 % addpath(strcat(pwd,'\..\..\PathPlanning_MapTools_MapGenClassLibrary\Functions'));
@@ -111,7 +114,7 @@ compressed_vgraph(end-1,:) = vgraph(end-1,:);
 % keep cgraph the same as it just contains costs for all  possible node pairs
 compressed_cgraph = cgraph;
 
-[is_reachable, num_steps, rgraph] = fcn_BoundedAStar_checkReachability(compressed_vgraph,start(3),finish(3));
+[is_reachable, num_steps, rgraph] = fcn_PlannerTools_checkReachability(compressed_vgraph,start(3),finish(3));
 if ~is_reachable
     error('compressed map does not contain path from start to goal')
 end

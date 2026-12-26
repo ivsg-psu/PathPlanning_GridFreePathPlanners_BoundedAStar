@@ -38,6 +38,9 @@
 %   % obstacles cannot be enlarged by an infinite distance
 % - Fixed the list of routes: it kept the routes of earlier missions, so from
 %   % the second mission on, the plots showed alternate routes of the first
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the PlannerTools library, where these functions live now:
+%   % * fcn_PlannerTools_checkReachability
 
 
 % clear; close all; clc
@@ -75,7 +78,7 @@ for mission_idx = 1:size(start_inits,1)
     [vgraph, visibility_results_all_pts] = fcn_VGraph_clearAndBlockedPointsGlobal(shrunk_polytopes, starts, finishes,1);
     orig_vgraph = vgraph;
     % make rgraph
-    [is_reachable, num_steps, rgraph] = fcn_BoundedAStar_checkReachability(vgraph,start(3),finish(3));
+    [is_reachable, num_steps, rgraph] = fcn_PlannerTools_checkReachability(vgraph,start(3),finish(3));
     if ~is_reachable
         error('initial mission, prior to edge deletion, is not possible')
     end
@@ -131,7 +134,7 @@ for mission_idx = 1:size(start_inits,1)
         pct_edges_removed = (num_edges_removed)/num_edges_initially*100;
         %% plan alternate route
         % find rgraph again
-        [is_reachable, num_steps, rgraph] = fcn_BoundedAStar_checkReachability(new_vgraph,start(3),finish(3));
+        [is_reachable, num_steps, rgraph] = fcn_PlannerTools_checkReachability(new_vgraph,start(3),finish(3));
         if ~is_reachable
             warning(sprintf('mission planning is impossible with > %3f size corridors',smallest_corridor_in_init_path));
             routes{end+1} = nan;
@@ -210,7 +213,7 @@ for enlarge_idx = 1:(num_paths)
     [new_vgraph, visibility_results_all_pts_new] = fcn_VGraph_clearAndBlockedPointsGlobal(enlarged_polytopes, starts, finishes,1);
     reduced_vgraph = new_vgraph;
     % make rgraph for enlarged map
-    [is_reachable, num_steps, rgraph] = fcn_BoundedAStar_checkReachability(new_vgraph,start(3),finish(3));
+    [is_reachable, num_steps, rgraph] = fcn_PlannerTools_checkReachability(new_vgraph,start(3),finish(3));
     if ~is_reachable
         warning(sprintf('mission planning impossible at enlargement %.3f',smallest_corridors(enlarge_idx)))
         continue

@@ -1,6 +1,6 @@
 # Design: moving BoundedAStar's supporting functions to the method repos
 
-*The plan for W004, answering the Kit's request REQ__Kit_W097. Nothing has moved to another repo. On 2026-12-23 the functions were sorted into staging folders inside this repo (section 6); no name changed.*
+*The plan for W004, answering the Kit's request REQ__Kit_W097. The first five functions moved to PlannerTools on 2026-12-26. On 2026-12-23 the functions were sorted into staging folders inside this repo (section 6); no name changed.*
 
 **Status:** DESIGN, drafted by Claude 2026-12-22; Sean answered its questions on 2026-12-23. The homes in "Review now" are approved (Q045 to Q048, 2026-12-25).
 
@@ -19,17 +19,17 @@ The repo has 38 current functions. "Shared" means that two or more planners use 
 | Medial axis | 11 functions `fcn_MedialAxis_…` | a new repo of their own (Sean, Q015) | all tested; still needs a demo | Q045 |
 | Timespace | 7 functions in `Functions/ToVisibility3D/` | a new repo of their own (Sean, Q015) | all tested; still needs a demo | Q045 |
 | Straight planner | `straightPlanner` | a new repo of its own (Sean, Q015) | tested; still needs a demo | Q045 |
-| **Shared** | `checkReachability`, `linePolytopeIntersections` | **PlannerTools**, a new repo (Q046, Q048) | tested; first to move | Q046 |
-| **Shared** | `calculatePointToLineDistSquared` | **PlannerTools**, a new repo (Q046, Q048) | tested; first to move | Q046 |
-| **Shared** | `polytopesNearLine` | **PlannerTools**, a new repo (Q046, Q048) | tested; first to move | Q046 |
-| **Shared** | `countObstaclesInPath` | **PlannerTools**, a new repo (Q046, Q048) | tested; first to move | Q046 |
+| **Shared** | `checkReachability`, `linePolytopeIntersections` | **PlannerTools**, a new repo (Q046, Q048) | done 2026-12-26 (W026) | Q046 |
+| **Shared** | `calculatePointToLineDistSquared` | **PlannerTools**, a new repo (Q046, Q048) | done 2026-12-26 (W026) | Q046 |
+| **Shared** | `polytopesNearLine` | **PlannerTools**, a new repo (Q046, Q048) | done 2026-12-26 (W026) | Q046 |
+| **Shared** | `countObstaclesInPath` | **PlannerTools**, a new repo (Q046, Q048) | done 2026-12-26 (W026) | Q046 |
 
 - **Q045** Are these homes right? (Sean: A, yes. Each move still needs its own go.)
 - **Q046** Where do the shared functions go? (Sean: B, one new repo for planner helpers.)
 - **Q047** May the first move start? (Sean: A, yes. With Q046 B this became one request to the Kit, REQ_BoundedAStar_W026, for the new repo, instead of three to VGraph, GeomClass and MapGen.)
 - **Q048** Its name? (Sean: B, `PathPlanning_GridFreePathPlanners_PlannerTools`, functions `fcn_PlannerTools_…`.)
 
-**The weakest point:** the new repo must exist, be released and be installed before anything here changes. Until then the five functions stay in `Functions/ToPlannerHelpers/`.
+**The first move is done** (2026-12-26): release PlannerTools_2026_12_26 is in `dependencies.json`, all code here calls it, and the five old names pass their calls on. **The weakest point:** whether code outside this repo uses the old names was not checked; they go after the next release.
 
 ## 1. What it is for
 
@@ -339,3 +339,4 @@ AStar and VGraph now have the kit and an agent of their own (both answered on 20
 - The Kit's request REQ__Kit_W097.
 - The generated map, `Documentation_BoundedAStar_functionMoves_map.md`.
 - The W003 baseline, `Documents/Claude/work_queue.md`, Item notes.
+- 2026-12-26, Claude: the five shared functions are in PlannerTools; "Review now" says so. Sections 2 to 8 were not rewritten.

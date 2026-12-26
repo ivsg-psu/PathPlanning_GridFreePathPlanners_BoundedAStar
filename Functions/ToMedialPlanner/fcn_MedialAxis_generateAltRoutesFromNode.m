@@ -94,7 +94,7 @@ function [alternate_routes, alternate_routes_nodes, alternate_routes_chain_ids, 
 % DEPENDENCIES:
 %
 %   fcn_MedialAxis_makeCostGraphAndAllPoints
-%   fcn_BoundedAStar_checkReachability
+%   fcn_PlannerTools_checkReachability
 %   fcn_BoundedAStar_Astar
 %   fcn_MedialAxis_processRoute
 %
@@ -123,6 +123,9 @@ function [alternate_routes, alternate_routes_nodes, alternate_routes_chain_ids, 
 %    % replaced with fcn_BoundedAStar_checkReachability
 % 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Calls fcn_BoundedAStar_Astar instead of the deprecated fcn_algorithm_Astar
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the PlannerTools library, where these functions live now:
+%   % * fcn_PlannerTools_checkReachability
 
 % TO DO:
 %
@@ -158,7 +161,7 @@ function [alternate_routes, alternate_routes_nodes, alternate_routes_chain_ids, 
         num_nodes = length(nodes);
         vgraph(1:num_nodes+1:end) = 1;
         % check reachability
-        [is_reachable, num_steps, rgraph] = fcn_BoundedAStar_checkReachability(vgraph,start(3),finish(3));
+        [is_reachable, num_steps, rgraph] = fcn_PlannerTools_checkReachability(vgraph,start(3),finish(3));
         if ~is_reachable
             % if this iteration is not possible, issue a warning and try again
             my_warn = sprintf('alternate route %i planning not possible',iterations);

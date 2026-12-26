@@ -46,7 +46,7 @@ function [cost,distance_in_polys,distance_outside_polys,num_polys_traversed] = .
 %       num_polys_traversed: the integer number of polytopes encountered and traversed
 %
 % DEPENDENCIES:
-%   fcn_BoundedAStar_polytopesNearLine
+%   fcn_PlannerTools_polytopesNearLine
 %   fcn_MapGen_plotPolytopes
 %   fcn_Path_findSensorHitOnWall
 %
@@ -75,6 +75,9 @@ function [cost,distance_in_polys,distance_outside_polys,num_polys_traversed] = .
 %   % stops with an error; only paths through the inside are counted
 % - Input checks now use MATLAB's own functions
 % - Debug flags are now this repo's own (they were MapGen's)
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the PlannerTools library, where these functions live now:
+%   % * fcn_PlannerTools_polytopesNearLine
 
 % TO DO
 % (none)
@@ -175,7 +178,7 @@ distance_outside_polys = 0;
 num_polys_traversed = 0;
 a_b = sum((start(1:2) - finish(1:2)).^2,2).^0.5;
 % determine which polys are near the straight path
-close_polytopes = fcn_BoundedAStar_polytopesNearLine(start,finish,polytopes);
+close_polytopes = fcn_PlannerTools_polytopesNearLine(start,finish,polytopes);
 
 % obtain equation for line from a (start) to b (finish)
 % for each poly:

@@ -13,5 +13,8 @@
    "Subfolders": ["Functions", "Data"]},
   {"Name": "AStar",
    "URL": "https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_AStar",
-   "Subfolders": ["Functions", "Data"]}
+   "Subfolders": ["Functions", "Data"]},
+  {"Name": "PlannerTools",
+   "URL": "https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_PlannerTools",
+   "Subfolders": ["Functions"]}
 ]

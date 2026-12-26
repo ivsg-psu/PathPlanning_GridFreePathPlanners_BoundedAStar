@@ -1,5 +1,5 @@
 # README_DATA.md
-Last update:  2026-12-25 by S. Brennan (drafted with Claude)
+Last update:  2026-12-26 by S. Brennan (drafted with Claude)
 
 ## Description
 
@@ -7,9 +7,7 @@ Saved maps and test cases, in three folders. "Used by" comes from a search for e
 
 ### `Data/`
 
-| File | Holds | Used by | Added |
-|---|---|---|---|
-| `DATA_testing_fcn_BoundedAStar_checkReachability.mat` | a visibility graph of 526 points, with the points, one start and five finishes | the test of `fcn_BoundedAStar_checkReachability` | 2025-11-07 |
+Holds only this file. `DATA_testing_fcn_BoundedAStar_checkReachability.mat` (a visibility graph of 526 points) moved to `Archive/PlannerHelpers/` on 2026-12-26, with the test that used it.
 
 ### `Test_Fixtures/`
 

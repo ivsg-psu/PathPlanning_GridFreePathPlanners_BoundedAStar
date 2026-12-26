@@ -26,6 +26,9 @@
 %   % since it is a study, not the test of a function
 % - Loads its map from any folder: MapGen finds its own files since release
 %   % MapGenClass_v2026_12_24, so this script no longer changes folder
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the PlannerTools library, where these functions live now:
+%   % * fcn_PlannerTools_checkReachability
 
 
 % clear; close all; clc
@@ -135,7 +138,7 @@ for w = 0:0.1:1
     num_nodes = length(nodes);
     vgraph(1:num_nodes+1:end) = 1;
     % check reachability
-    [is_reachable, num_steps, rgraph] = fcn_BoundedAStar_checkReachability(vgraph,start(3),finish(3));
+    [is_reachable, num_steps, rgraph] = fcn_PlannerTools_checkReachability(vgraph,start(3),finish(3));
     if ~is_reachable
         error('initial mission, prior to edge deletion, is not possible')
     end

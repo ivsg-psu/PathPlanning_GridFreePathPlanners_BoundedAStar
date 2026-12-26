@@ -1,11 +1,11 @@
-# Handoff — 2026-12-25 23:28 ET
-Was doing: W026. The PlannerTools repo exists; Claude told the Kit that main (dea1b3f) holds the final five functions and tests. Work of D018 is finished on branch claude/2026-12-25-after-mrg6, pushed, not merged (no merge request yet, L001; count with git log --oneline origin/main..HEAD)
+# Handoff — 2026-12-26 02:17 ET
+Was doing: W026, finished: the five shared functions come from the PlannerTools library. On branch claude/2026-12-25-after-mrg6, pushed, not merged (no merge request yet, L001; count with git log --oneline origin/main..HEAD)
 Files touched (uncommitted): none after the push
 Running now: nothing
-Next step: wait for the first PlannerTools release. Until then, keep the five functions in Functions/ToPlannerHelpers/ and their tests unchanged. Then install the release here; the old names call the new ones (W026)
+Next step: nothing is open. The next moves of the plan (medial axis, timespace, straight planner; 3D visibility to VGraph) each need Sean's own go. At the next release: ask once before removing the 51 archived functions; the nine old-name files go to Archive/
 Open questions: none
-Waiting on the user: nothing (Sean ran the clean-up on 2026-12-25 23:24: 159 old test copies to the Recycle Bin)
-Requests: REQ_BoundedAStar_W026 taken by the Kit (its W118); the Kit's W097 Done; REQ_BoundedAStar_W014 Done
-Gotchas found this session: a file on MATLAB's path is found by exist() from any folder; use a full name to test for a file. Keep scratch\w024_fresh_2026_12_25_010554 (libraries for the checks, fcn_INTERNAL_w024Path.m; also the functions from before W025) and w014_explore_2026-12-24_212557049; the other snapshots are gone, w003_copy too, so older claudeRun_ scripts that load it no longer run (use fcn_INTERNAL_w024Path.m). The rest: CLAUDE.md, Gotchas
+Waiting on the user: the clean-up of delete_ready.txt
+Requests: REQ_BoundedAStar_W026: the Kit's receipt says Taken, its Done is still to come; the Kit was told on 2026-12-26 that the release is in use here
+Gotchas found this session: MapGen releases before MapGenClass_v2026_12_25b give wrong starts and finishes for maps 4, 5 and 6 (CLAUDE.md, Gotchas). Keep scratch\w024_fresh_2026_12_26_020135 (libraries for the checks, fcn_INTERNAL_w024Path.m), w026_plannertools and w014_explore_2026-12-24_212557049; older claudeRun_ scripts that load w003_copy or w024_fresh_2026_12_25_010554 no longer run
 Commit message ready: none
 Context not carried over: none

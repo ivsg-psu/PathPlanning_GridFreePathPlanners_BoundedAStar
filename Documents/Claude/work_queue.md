@@ -1,4 +1,4 @@
-# Work queue: BoundedAStar   (updated 2026-12-25)
+# Work queue: BoundedAStar   (updated 2026-12-26)
 Next IDs: Q051 · S001 · W027 · D019 · T001 · B025 · L002 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
@@ -14,25 +14,10 @@ Next IDs: Q051 · S001 · W027 · D019 · T001 · B025 · L002 · R001
 - **VGraph** (draft): the separate repo that now holds the 2D visibility graph functions.
 
 ## Priorities
-*As of: 2026-12-25 15:06*
+*As of: 2026-12-26 02:17*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
-### #1 The shared planner helpers live in a repo of their own, PlannerTools
-*Sean approved the move plan on 2026-12-25 and chose one new repo for the five functions that several planners share.*
-- **Status:** Blocked
-- **Goal:** G3 (draft)
-- **What:** The new repo `PathPlanning_GridFreePathPlanners_PlannerTools` takes the five functions of `Functions/ToPlannerHelpers/` (request REQ_BoundedAStar_W026 to the Kit).
-- **Why:** The other planners can move to repos of their own only when their shared helpers have a home.
-- **How:** Sean makes the repo on GitHub; its own session copies the functions and releases them.
-- **Then:** Claude installs that release here, and the old names call the new ones.
-- **Next by:** PlannerTools
-- **Next:** Copy the five functions, their tests and one data file from `main` (dea1b3f), then make the first release. Until then the five stay unchanged here.
-- **Sean's part:** Light: publish the first PlannerTools release (the repo exists; the Kit took this as its W118)
-- **Duration:** Claude 30 min after the release (estimate)
-- **Can start:** after the first release of PlannerTools
-- **Waits on:** PlannerTools
-- **As of:** 2026-12-25 15:06
-- **ID:** W026
+- None open. W026, the last card, is under Finished.
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
@@ -41,7 +26,7 @@ Next IDs: Q051 · S001 · W027 · D019 · T001 · B025 · L002 · R001
 - None.
 
 ### Reviews
-- None.
+- `Project_BoundedAStar\delete_ready.txt`: Claude's test copies of 2026-12-26. Sean runs the kit's clean-up script when it suits.
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
@@ -57,6 +42,14 @@ Next IDs: Q051 · S001 · W027 · D019 · T001 · B025 · L002 · R001
 
 ## Item notes
 *Longer records of cards, by ID, when a card would grow too long.*
+
+### W026: the five shared functions come from PlannerTools, 2026-12-26
+Release PlannerTools_2026_12_26. All of it was read before it was run.
+- **Old and new on the same inputs,** at every call in the function tests and in 27 studies (loops shortened, the 3D ones on 4 obstacles), before anything was switched: every answer that the code here uses was the same, among them about 2,370 calls each of `polytopesNearLine` and `linePolytopeIntersections` by the planner. (`scratch\claudeRun_w026Part.m`, notes in `scratch\w026_notes_*.txt`)
+- **Different, and right now:** the number of steps of `checkReachability`, which no code here uses; and its table of reachable points in 55 calls on large graphs. Two studies use that table, `..._polytope_canyon` and `..._canyon_replan`; for them it is the same. (`claudeRun_w026Canyon.m`)
+- **After the switch:** 388 test sections pass, none fail, with the libraries of 2026-12-25 and again with the newest ones; the 60 sections of the five moved tests are in PlannerTools now. Demo and suite run from a fresh copy that installs PlannerTools. The same 27 studies run to their end, among them all 21 that changed.
+- **Found on the way:** MapGenClass_v2026_12_25b moved the starts and finishes of maps 4 and 5 and the first pair of map 6 into their maps (its B014). Of the studies, only `..._canyon_replan` used wrong points. It no longer stops with shortened loops. (`claudeRun_w026Maps.m`)
+- **Not checked:** the tuning app; code outside this repo that uses the old names.
 
 ### W024, steps 4 to 6, with B024: 2026-12-25
 - **Step 4, commit 82a97de:** four functions renamed (Q035), folder `ToAStar/`. The old names warn once and call the new ones, for one release (Q036); each test checks that.
@@ -171,6 +164,7 @@ The sections that did not pass, and why, are in this file's version of commit c1
 **The whole suite again, 2026-12-24 14:28** (`scratch\claudeRun_w003FullSuite.m`, in a snapshot, R2025b Update 7): 6 test scripts, 72 sections, 72 pass; at about 14:39, with the new cases, 86 of 86. Its own checks: "1 m-file in root folder" FAILED (2 found, W002), the others pass. It also warns that `polytopeCalculateDualPerimeters` and `polytopePointGapLocation` do not read this repo's own debug flags (`MATLABFLAG_BOUNDEDASTAR_…`); seen, not changed.
 
 ## Finished (newest first)
+- 2026-12-26 W026 The five shared functions come from the PlannerTools library (release PlannerTools_2026_12_26); the old names still work for one release. On branch claude/2026-12-25-after-mrg6.
 - 2026-12-25 W025 The six functions that stay here take options by name, and still by position (Sean, Q050 B). Both forms are tested to agree. At most 0.4 ms slower per call (planner on one box: 4.6 instead of 4.2 ms). The others get the new form when they move.
 - 2026-12-25 W016 Two studies repaired, one archived (Sean, Q044 A). `..._alternate_path_generation` had a second fault: from its second mission on, its plots showed alternate routes of the first. Both run to their end in full. `..._polytope_canyon_replan` still stops when its loops are shortened, not in full (run in full on 2026-12-23).
 - 2026-12-25 W002 The 24 unused data files are in `Archive/UnusedData/` (Sean, Q043 A).
