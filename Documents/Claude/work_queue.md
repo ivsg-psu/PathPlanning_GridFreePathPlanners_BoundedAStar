@@ -14,23 +14,24 @@ Next IDs: Q054 · S001 · W033 · D021 · T002 · B028 · L002 · R001
 - **VGraph** (draft): the separate repo that now holds the 2D visibility graph functions.
 
 ## Priorities
-*As of: 2026-12-26 05:06*
+*As of: 2026-12-26 05:29*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The planners staged in the `To…` folders live in repos of their own
-*`Functions/ToAStar/` and `ToPlannerHelpers/` are empty. Three folders are left, with 22 functions: 3 for VGraph, 1 for PlannerTools, 18 for two repos that do not exist yet. Sean has decided every home, and each receiving repo is asked.*
-- **Status:** Now
+*`Functions/ToAStar/` and `ToPlannerHelpers/` are empty. Three folders are left, with 22 functions: 3 for VGraph, 1 for PlannerTools, 18 for two repos that do not exist yet. Sean has decided every home, each receiving repo is asked, and `main` holds the code to copy (MRG7).*
+- **Status:** Waiting
 - **Goal:** G3
 - **What:** Move the 3D visibility functions to VGraph, the straight planner to PlannerTools, and the medial-axis and timespace planners to new repos.
 - **Why:** This repo should hold only bounded A\* work. Each function also gets its final name and the current template form only when it moves.
 - **How:** As with PlannerTools: the receiving repo copies from `main`, renames, tests and releases; this repo then installs the release, compares old and new at every call, and keeps the old names for one release.
 - **Then:** The staging folders go, and Claude asks Sean about a release of BoundedAStar.
-- **Next by:** Sean
-- **Next:** Merge MRG7, since the receiving repos copy from `main`
-- **Sean's part:** Light: the merge, then making the two new repos on GitHub when the Kit asks (about 5 min each)
+- **Next by:** Claude
+- **Next:** Do the first move whose release arrives (receipts are listed at session start)
+- **Waits on:** a release of VGraph, PlannerTools, MedialAxis or Timespace that has the functions
+- **Sean's part:** Light: making the two new repos on GitHub when the Kit asks (about 5 min each)
 - **Duration:** Claude about 1 hour per move, Sean 15 min
 - **Can start:** now
-- **As of:** 2026-12-26 05:06
+- **As of:** 2026-12-26 05:29
 - **W-items:**
   - W031 (Claude, waiting): the medial-axis and timespace planners come from the new repos MedialAxis and Timespace; Resumes when: the first of them has a release (asked by REQ_BoundedAStar_W031, to the Kit)
   - W032 (Claude, waiting): the straight planner comes from PlannerTools; Resumes when: a PlannerTools release has it (asked by REQ_BoundedAStar_W032)
@@ -58,7 +59,6 @@ Next IDs: Q054 · S001 · W033 · D021 · T002 · B028 · L002 · R001
 - None.
 
 ### Reviews
-- The merge request MRG7, posted in the chat on 2026-12-26: branch claude/2026-12-25-after-mrg6 into `main`.
 - `Project_BoundedAStar\delete_ready.txt`: Claude's test copies of 2026-12-26, and five empty folders in the repo. Sean runs the kit's clean-up script when it suits.
 
 ### Tests to run
@@ -210,6 +210,7 @@ The sections that did not pass, and why, are in this file's version of commit c1
 **The whole suite again, 2026-12-24 14:28** (`scratch\claudeRun_w003FullSuite.m`, in a snapshot, R2025b Update 7): 6 test scripts, 72 sections, 72 pass; at about 14:39, with the new cases, 86 of 86. Its own checks: "1 m-file in root folder" FAILED (2 found, W002), the others pass. It also warns that `polytopeCalculateDualPerimeters` and `polytopePointGapLocation` do not read this repo's own debug flags (`MATLABFLAG_BOUNDEDASTAR_…`); seen, not changed.
 
 ## Finished (newest first)
+- 2026-12-26 MRG7 merged as f49ea82, with W014, W025 to W029 and B025 to B027. "Branch claude/2026-12-25-after-mrg6" below means this commit.
 - 2026-12-26 W029 `Functions/ToAStar/` is empty: three functions that call the AStar library are in `Functions/`, two of them with new names; two extras, the old demos and outside course files are in `Archive/`, the tuning app in `Studies/`. On branch claude/2026-12-25-after-mrg6.
 - 2026-12-26 W028 The nine functions that stay here follow function template v1.2, and the test suite covers the subfolders too. B025 and B026 repaired. Same branch.
 - 2026-12-26 W027 The main demo has the template's menu, with three demos and their explanations. Same branch.
