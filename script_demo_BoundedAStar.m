@@ -626,6 +626,11 @@
 % 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - First release. See README.md, "Release notes", release
 %   % BoundedAStar_2026_12_26
+%
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% (after that release)
+% - Removed 51 old functions and 12 old tests from Archive. Archive/README.md
+%   % names what replaced each function
 
 % TO-DO:
 % 2025_07_28 - Sean Brennan

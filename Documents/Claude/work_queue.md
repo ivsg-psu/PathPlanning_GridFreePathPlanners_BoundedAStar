@@ -14,7 +14,7 @@ Next IDs: Q055 · S001 · W034 · D022 · T002 · B028 · L003 · R001
 - **VGraph** (draft): the separate repo that now holds the 2D visibility graph functions.
 
 ## Priorities
-*As of: 2026-12-26 05:57*
+*As of: 2026-12-26 06:00*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The planners staged in the `To…` folders live in repos of their own
@@ -24,7 +24,7 @@ Next IDs: Q055 · S001 · W034 · D022 · T002 · B028 · L003 · R001
 - **What:** Move the 3D visibility functions to VGraph, the straight planner to PlannerTools, and the medial-axis and timespace planners to new repos.
 - **Why:** This repo should hold only bounded A\* work. Each function also gets its final name and the current template form only when it moves.
 - **How:** As with PlannerTools: the receiving repo copies from `main`, renames, tests and releases; this repo then installs the release, compares old and new at every call, and keeps the old names for one release.
-- **Then:** The staging folders go, and Claude asks Sean about the next release of BoundedAStar.
+- **Then:** The staging folders go, the eleven old-name files in Functions/DEPRECATED/ go to Archive/ at the next release, and Claude asks Sean about that release.
 - **Next by:** Claude
 - **Next:** Do the first move whose release arrives (receipts are listed at session start)
 - **Waits on:** a release of VGraph, PlannerTools, MedialAxis or Timespace that has the functions
@@ -36,23 +36,6 @@ Next IDs: Q055 · S001 · W034 · D022 · T002 · B028 · L003 · R001
   - W031 (Claude, waiting): the medial-axis and timespace planners come from the new repos MedialAxis and Timespace; Resumes when: the first of them has a release (asked by REQ_BoundedAStar_W031; the Kit took it as W121: MedialAxis first, Timespace once MedialAxis works)
   - W032 (Claude, waiting): the straight planner comes from PlannerTools; Resumes when: a PlannerTools release has it (asked by REQ_BoundedAStar_W032)
   - W030 (Claude, waiting): BoundedAStar uses VGraph's 3D visibility functions; Resumes when: a VGraph release has them (asked by REQ_BoundedAStar_W030)
-
-### #2 The old functions are gone from Archive/
-*The first release, BoundedAStar_2026_12_26, is on GitHub and still holds the 51 old functions. Sean decided that they go right after it.*
-- **Status:** Now
-- **Goal:** G3
-- **What:** Remove the 51 old functions and their old tests from Archive/, in one commit.
-- **Why:** No current code calls them, each has a named replacement, and the release and git's history keep them.
-- **How:** git rm of the files that the three tables of Archive/README.md name, and of their old tests; then shorten that README. Not PlannerHelpers/, AStarExtras/, OldDemos/, UnusedData/ or BoundaryXP/. Look again for callers first, and run the test suite after.
-- **Then:** At the next release, the eleven old-name files in Functions/DEPRECATED/ go to Archive/.
-- **Next by:** Claude
-- **Next:** List the files to remove and search for callers
-- **Sean's part:** Unattended: approved (Q054 A)
-- **Duration:** Claude 15 min
-- **Can start:** now
-- **As of:** 2026-12-26 05:57
-- **W-items:**
-  - W033 (Claude, now): the 51 old functions and their old tests are removed; next: list the files and search for callers
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
@@ -213,6 +196,7 @@ The sections that did not pass, and why, are in this file's version of commit c1
 **The whole suite again, 2026-12-24 14:28** (`scratch\claudeRun_w003FullSuite.m`, in a snapshot, R2025b Update 7): 6 test scripts, 72 sections, 72 pass; at about 14:39, with the new cases, 86 of 86. Its own checks: "1 m-file in root folder" FAILED (2 found, W002), the others pass. It also warns that `polytopeCalculateDualPerimeters` and `polytopePointGapLocation` do not read this repo's own debug flags (`MATLABFLAG_BOUNDEDASTAR_…`); seen, not changed.
 
 ## Finished (newest first)
+- 2026-12-26 W033 The 51 old functions and 12 old tests are gone from `Archive/` (Sean, Q054 A). Searched first: no code calls them; the tuning app names two of them, only in its history. The release BoundedAStar_2026_12_26 holds them. On branch claude/2026-12-26-after-release.
 - 2026-12-26 The first release, BoundedAStar_2026_12_26, is on GitHub (published 05:56). It holds MRG8, merged as 5454e92.
 - 2026-12-26 T001 The three demos: "The demos look good. Minor comment: avoid dotted lines please" (Sean, 05:35). The bounded-search demo and two plots have solid lines now.
 - 2026-12-26 MRG7 merged as f49ea82, with W014, W025 to W029 and B025 to B027. "Branch claude/2026-12-25-after-mrg6" below means this commit.

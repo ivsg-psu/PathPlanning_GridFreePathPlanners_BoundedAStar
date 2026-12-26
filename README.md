@@ -143,6 +143,9 @@ Each function has a test script beside it, named `script_test_` and the function
 Distributed under the MIT License; see `LICENSE`. The three folders of outside code named above have their own licenses.
 
 ## Release notes
+### In progress (not released yet)
+- 51 old functions are gone from `Archive/`. Nothing here called them; `Archive/README.md` names what replaced each.
+
 ### BoundedAStar_2026_12_26
 The first release: planners that go from corner to corner around obstacles, without a grid.
 

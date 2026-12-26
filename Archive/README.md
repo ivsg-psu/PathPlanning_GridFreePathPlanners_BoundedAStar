@@ -1,6 +1,6 @@
-# Archive: old functions waiting for review
+# Archive: old code and data, and what replaced the old functions
 
-These 51 functions were in `Functions/`, nearly all in `Functions/DEPRECATED/`: 23 moved on 2026-12-23, 15 on 2026-12-24 (second table), and 13 more that night (third table). No current code in this repo calls them. They are kept here, off MATLAB's path. **Reviewed by Sean on 2026-12-25 (Q049):** they are in the release BoundedAStar_2026_12_26, and are removed right after it (Sean, Q054). Their old tests are beside them.
+**The 51 old functions in the three tables below are not here anymore.** They were removed on 2026-12-26, with their 12 old tests, right after the release BoundedAStar_2026_12_26, which still has them, as does git's history (Sean, Q054; W033). No code in this repo called them. The tables stay, so that older code can find what to use instead.
 
 The "Replaced by" column comes from the names and the deprecation messages; it was not tested. Every replacement named `fcn_VGraph_` or `fcn_MapGen_` exists in the releases installed on 2026-12-25.
 
@@ -30,31 +30,27 @@ The "Replaced by" column comes from the names and the deprecation messages; it w
 | `fcn_visibility_graph_add_obstacle` | `fcn_VGraph_addObstacle` | |
 | `fcn_visibility_graph_remove_obstacle` | `fcn_VGraph_removeObstacle` | |
 
-The old test `script_test_fcn_algorithm_Astar.m` (here too) calls one of these (`fcn_general_calculation_euclidean_point_to_point_distance`), so it no longer runs with the normal path.
-
 ## Moved on 2026-12-24
 
 The old bounded planner with everything that only it used, and two old 3D functions. "Known fault" says what the current function repaired and the old one still has.
 
 | Function | Replaced by | Known fault | Sean's review |
 |---|---|---|---|
-| `fcn_algorithm_setup_bound_Astar_for_tiled_polytopes` | `fcn_BoundedAStar_AStarBoundedSetupForTiledPolytopes` (start and finish as [x y]; gives no route from inside an obstacle) | through the next two | |
-| `fcn_algorithm_bound_Astar` | `fcn_BoundedAStar_AStarBounded` | through the next one | |
+| `fcn_algorithm_setup_bound_Astar_for_tiled_polytopes` | `fcn_BoundedAStar_planPathThroughPolytopes` (start and finish as [x y]; gives no route from inside an obstacle) | through the next two | |
+| `fcn_algorithm_bound_Astar` | `fcn_BoundedAStar_planPath` | through the next one | |
 | `fcn_bounding_ellipse_min_perimeter_path` | `fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath` | the planner can miss a route (B017) | |
 | `fcn_bounding_ellipse_polytope_bounding_box` | `fcn_BoundedAStar_calculateBoundingEllipsePolytope` | | |
 | `fcn_algorithm_straight_planner` | `fcn_BoundedAStar_straightPlanner` | | |
 | `fcn_polytope_calculation_polytopes_near_the_line` | `fcn_PlannerTools_polytopesNearLine` | | |
 | `fcn_general_calculation_point_to_line_distances_squared` | `fcn_PlannerTools_calculatePointToLineDistSquared` | | |
-| `fcn_polytope_calculation_dual_perimeters` | `fcn_BoundedAStar_polytopeCalculateDualPerimeters` | | |
-| `fcn_polytope_calculation_point_gap_location` | `fcn_BoundedAStar_polytopePointGapLocation` | | |
+| `fcn_polytope_calculation_dual_perimeters` | `fcn_BoundedAStar_calculateDualPerimeters` | | |
+| `fcn_polytope_calculation_point_gap_location` | `fcn_BoundedAStar_findGapOfPoint` | | |
 | `fcn_general_calculation_points_on_lines` | `fcn_VGraph_calculatePointsOnLines` | | |
 | `fcn_polytope_calculation_points_in_polytopes` | `fcn_VGraph_polytopePointsInPolytopes` | | |
 | `fcn_visibility_line_polytope_intersections` | `fcn_PlannerTools_linePolytopeIntersections` | | |
 | `fcn_visibility_self_blocked_pts` | `fcn_VGraph_selfBlockedPoints` | | |
 | `fcn_algorithm_Astar3d` | `fcn_BoundedAStar_planPathOnGraph3D` | wrong cost with several goals (B015) | |
 | `fcn_visibility_graph_3d_global` | `fcn_Visibility_3dGraphGlobal` | can let an edge into an obstacle through a corner (B014) | |
-
-The old script `script_test_3d.m` calls the last two, so it no longer runs with the normal path.
 
 ## Moved in the night of 2026-12-24
 
@@ -76,7 +72,7 @@ The last old functions that current scripts still called; the scripts call the r
 | `fcn_plot_polytopes` | `fcn_MapGen_plotPolytopes` (other inputs) | the same picture; the new one also writes axis labels | |
 | `fcn_animate_timespace_path_plan` | `fcn_BoundedAStar_animateTimespacePathPlan` | compared by reading only: the same steps | |
 
-With them came the two scripts of `Functions/OLD_code/` and three old tests. Six old functions stay in `Functions/DEPRECATED/`, because an app needs them; the README there says which.
+Six old functions stay in `Functions/DEPRECATED/`, because an app needs them; the README there says which.
 
 ## BoundaryXP: moved on 2026-12-25
 
