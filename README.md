@@ -25,7 +25,7 @@ Each demo has an explanation in `Documents/`, named `Documentation_BoundedAStar_
 
 ### Directories
 
-- `Functions/` - the bounded A* planner and its helpers, and planning on a ready-made graph with the AStar library. Subfolders hold other planners until they move to other repos: `ToStraightPlanner/` and `ToVisibility3D/` (planning in space and time, see `README3D.md`). `DEPRECATED/` holds old names that still work.
+- `Functions/` - the bounded A* planner and its helpers, and planning on a ready-made graph with the AStar library. Subfolders hold other planners until they move to other repos; one is left, `ToVisibility3D/` (planning in space and time, see `README3D.md`). `DEPRECATED/` holds old names that still work.
 - `DemoScripts/` - the demos of the menu.
 - `Studies/` - research scripts and the cost tuning app, listed in `Studies/README.md`.
 - `Data/`, `Test_Fixtures/` - saved maps and test cases, described in `Data/README_DATA.md`.
@@ -43,9 +43,9 @@ The main script installs these, and the libraries they need in turn:
 - [DebugTools](https://github.com/ivsg-psu/Errata_Tutorials_DebugTools) - input checks and the installer
 - [MapGenClass](https://github.com/ivsg-psu/PathPlanning_MapTools_MapGenClassLibrary) - obstacle maps
 - [PathClass](https://github.com/ivsg-psu/PathPlanning_PathTools_PathClassLibrary) - path tools
-- [VGraph](https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_VGraph) - visibility graphs. Release VGraph_v2026_12_23 or newer: with older ones, routes can go through obstacles.
+- [VGraph](https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_VGraph) - visibility graphs, also with moving obstacles. Release VGraph_v2026_12_26 or newer: older ones lack the functions for moving obstacles, and before VGraph_v2026_12_23, routes can go through obstacles.
 - [AStar](https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_AStar) - the A* search. Release AStar_2026_12_24b or newer.
-- [PlannerTools](https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_PlannerTools) - small functions that several planners share, such as which obstacles are near a line
+- [PlannerTools](https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_PlannerTools) - small functions that several planners share, such as which obstacles are near a line, and the straight planner. Release PlannerTools_2026_12_27 or newer.
 - [MedialAxis](https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_MedialAxis) - the planner that stays in the middle of the corridors; the `script_study_voronoi_` studies use it (see `README_MEDIALAXIS.md`)
 
 
@@ -53,7 +53,7 @@ The main script installs these, and the libraries they need in turn:
 
 - `fcn_BoundedAStar_planPath.m` – core planning algorithm
 - `fcn_BoundedAStar_planPathOnGraph.m` and `fcn_BoundedAStar_planPathOnGraph3D.m` – plan on a map whose visibility graph is already known, in x and y, or in x, y and time.  The A* search in them is the AStar library's.  `fcn_BoundedAStar_generateCostGraph.m` makes the costs for them.
-- `fcn_BoundedAStar_straightPlanner.m` – alternative planner that only plans a straight path without diverting around obstacles
+- `fcn_PlannerTools_planStraightPath.m` (PlannerTools library) – alternative planner that only plans a straight path without diverting around obstacles
 - `fcn_BoundedAStar_planPathThroughPolytopes.m` – wraps and calls planning algorithms.  This is generally the entry point for calling the planner stack.  One purpose of this code is to find the search space boundary which will be explained later.
 - `fcn_VGraph_clearAndBlockedPoints.m` (VGraph library) – creates the visibility graph for the polytope field from the given location.  An optional `isConcave` argument  allows for performing self-visibility checks between points on the same polytope which, for convex polytopes, were typically not checked.
 - `fcn_VGraph_selfBlockedPoints.m` (VGraph library) – determines points blocked by the current obstacle (i.e. points that would be visible if the current obstacle was transparent)
@@ -148,6 +148,18 @@ Distributed under the MIT License; see `LICENSE`. The three folders of outside c
 - 51 old functions are gone from `Archive/`. Nothing here called them; `Archive/README.md` names what replaced each.
 - The medial-axis planner comes from a library of its own, MedialAxis, which the main script installs. Names and positional inputs are the same, and seven faults of the copies here are gone, most of them in replanning. Routes from replanning more than once with the old copies may be wrong.
 - With the finish inside the blocked corridor, `fcn_MedialAxis_replanWrapper` now returns an empty route unless its option `FinishInBlockedCorridor` says otherwise.
+- The straight planner comes from the PlannerTools library, and the three functions for visibility with moving obstacles from the VGraph library. On all calls here the answers are the same, up to rounding. VGraph also repairs faults on maps with small numbers, where edges could go through an obstacle.
+- Four more old names work for one release, with a warning:
+
+| Old name | New name |
+|---|---|
+| `fcn_BoundedAStar_straightPlanner` | `fcn_PlannerTools_planStraightPath` |
+| `fcn_Visibility_3dGraphGlobal` | `fcn_VGraph_3dGraphGlobal` (other inputs: see its help) |
+| `fcn_Visibility_3dGraphAddPoints` | `fcn_VGraph_3dGraphAddPoints` (other inputs: see its help) |
+| `fcn_Visibility_3dEdgesThroughObstacles` | `fcn_VGraph_3dEdgesThroughObstacles` |
+
+- `fcn_Visibility_3dGraphAddPoints` without the obstacles is an error now. It gave a graph that was not safe, with a warning.
+- The planner modes that go through obstacles stop with an error when an obstacle has no valid `cost`.
 - Run `script_demo_BoundedAStar` in every open MATLAB after updating. Until then the old copies can still be on the path and hide the library's.
 
 ### BoundedAStar_2026_12_26

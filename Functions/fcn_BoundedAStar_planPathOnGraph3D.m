@@ -60,7 +60,7 @@ function [cost, route] = fcn_BoundedAStar_planPathOnGraph3D(vgraph, cgraph, hvec
 %
 %    fcn_AStar_planPath (AStar library, AStar_2026_12_24b or newer)
 %
-%    fcn_Visibility_3dGraphGlobal makes vgraph, and
+%    fcn_VGraph_3dGraphGlobal makes vgraph, and
 %    fcn_BoundedAStar_generateCostGraph makes cgraph and hvec
 %
 % EXAMPLES:
@@ -114,6 +114,9 @@ function [cost, route] = fcn_BoundedAStar_planPathOnGraph3D(vgraph, cgraph, hvec
 % - Input checks use MATLAB's own functions, not DebugTools
 % - Every plot command is given its axes. The start and finishes are plotted
 %   % too. The labels no longer name units (they were km and minutes)
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - The header names fcn_VGraph_3dGraphGlobal, where the visibility graph comes
+%   % from now
 
 % TO-DO:
 % - (none)

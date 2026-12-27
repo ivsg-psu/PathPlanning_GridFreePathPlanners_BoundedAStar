@@ -633,6 +633,10 @@
 %   % names what replaced each function
 % - The medial-axis planner comes from the MedialAxis library, now listed in
 %   % dependencies.json. The last copies here are in Archive/MedialPlanner
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - The straight planner comes from the PlannerTools library and the three 3D
+%   % visibility functions from the VGraph library. The old names work for one
+%   % release. The last copies here are in Archive
 
 % TO-DO:
 % 2025_07_28 - Sean Brennan

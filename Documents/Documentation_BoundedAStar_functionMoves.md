@@ -14,10 +14,10 @@ Nothing waits for review. The table is the plan that Sean approved on 2026-12-25
 |---|---|---|---|
 | `ToAStar/` | nothing: emptied on 2026-12-26 | | done |
 | `ToPlannerHelpers/` | nothing: emptied on 2026-12-26 (W026) | | done |
-| `ToVisibility3D/` | 3 functions `fcn_Visibility_3d…` | VGraph | VGraph's release; asked for by REQ_BoundedAStar_W030 |
+| `ToVisibility3D/` | the 3 functions `fcn_Visibility_3d…` are gone since 2026-12-27 (W030) | VGraph | done |
 | `ToVisibility3D/` | 7 timespace functions | `PathPlanning_GridFreePathPlanners_Timespace` | the new repo and its first release; asked for by REQ_BoundedAStar_W031 |
 | `ToMedialPlanner/` | nothing: gone since 2026-12-26 (W031) | | done |
-| `ToStraightPlanner/` | 1 function | PlannerTools | PlannerTools' release; asked for by REQ_BoundedAStar_W032 |
+| `ToStraightPlanner/` | nothing: gone since 2026-12-27 (W032) | | done |
 
 The repo had 38 functions of its own when this table was made. "Shared" means that two or more planners use them.
 
@@ -26,10 +26,10 @@ The repo had 38 functions of its own when this table was made. "Shared" means th
 | Bounded A\* | `planPath`, `planPathThroughPolytopes`, `calculateDualPerimeters`, `findGapOfPoint`, `calculateBoundingEllipseMinPerimPath`, `calculateBoundingEllipsePolytope` | stay here | in place | Q045 |
 | A\* | `planPathOnGraph` (was `Astar`), `planPathOnGraph3D` (was `Astar3d`), `generateCostGraph` | the AStar repo does the work; these stay here and call it | done; in `Functions/` since 2026-12-26 | Q045 |
 | A\* extras | `createPhantomGoal`, `makePotentialFieldWeightMatrix` | nowhere: in `Archive/AStarExtras/` | done 2026-12-26 (W029) | Q045 |
-| Visibility in 3D | `3dGraphGlobal`, `3dGraphAddPoints`, `3dEdgesThroughObstacles` | VGraph | can go now: since B013 they need no timespace function (checked 2026-12-26). VGraph is asked (W030) | Q045 |
+| Visibility in 3D | `3dGraphGlobal`, `3dGraphAddPoints`, `3dEdgesThroughObstacles` | VGraph | done 2026-12-27 (W030), release VGraph_v2026_12_26; now `fcn_VGraph_3d…` | Q045 |
 | Medial axis | 11 functions `fcn_MedialAxis_…` | the new repo MedialAxis | done 2026-12-26 (W031), release MedialAxis_2026_12_26. The names did not change, so no old-name files are left here: they would hide the library's functions | Q045, Q052 |
 | Timespace | 7 functions in `Functions/ToVisibility3D/` | the new repo Timespace | all tested; the Kit is asked (W031) | Q045, Q052 |
-| Straight planner | `straightPlanner` | PlannerTools | tested; no longer needs PathClass (B027); PlannerTools is asked (W032) | Q051 |
+| Straight planner | `straightPlanner` | PlannerTools | done 2026-12-27 (W032), release PlannerTools_2026_12_27; now `fcn_PlannerTools_planStraightPath` | Q051 |
 | **Shared** | `checkReachability`, `linePolytopeIntersections` | **PlannerTools**, a new repo (Q046, Q048) | done 2026-12-26 (W026) | Q046 |
 | **Shared** | `calculatePointToLineDistSquared` | **PlannerTools**, a new repo (Q046, Q048) | done 2026-12-26 (W026) | Q046 |
 | **Shared** | `polytopesNearLine` | **PlannerTools**, a new repo (Q046, Q048) | done 2026-12-26 (W026) | Q046 |
@@ -365,3 +365,4 @@ AStar and VGraph now have the kit and an agent of their own (both answered on 20
 - The generated map, `Documentation_BoundedAStar_functionMoves_map.md`.
 - The W003 baseline, `Documents/Claude/work_queue.md`, Item notes.
 - 2026-12-26, Claude: the five shared functions are in PlannerTools; "Review now" says so. Sections 2 to 8 were not rewritten.
+- 2026-12-27, Claude: the medial axis is in MedialAxis (2026-12-26), the straight planner in PlannerTools and the 3D visibility functions in VGraph; "Review now" says so. The map is made again.

@@ -175,3 +175,15 @@ Affects: T001, L002, W033, README.md, CLAUDE.md.
 - Claude's own choices, not confirmed by Sean: (1) no old-name files for the 11 functions, which W031 had planned, because the names are the same in the library and a file here would hide it; the last copies are in `Archive/MedialPlanner/`. (2) `script_study_voronoi_planning_interface` asks for `'go around'` if the finish is in the blocked corridor, since the study looks for a way around it; with its present points the routes are the same with all three choices.
 Why: not stated.
 Affects: W031, dependencies.json, Archive/MedialPlanner/, Studies/script_study_voronoi_planning_interface.m.
+
+## D023 · 2026-12-27 01:41 ET · Sean Brennan (sbrennan@psu.edu)
+"Planner tools might be ready for you now. vgraph is also ready. Timespace is almost ready."
+- Claude read it as the go for the moves to PlannerTools (W032) and VGraph (W030), with the download of their releases. Timespace waits for its release.
+Why: not stated.
+Affects: W030, W031, W032.
+
+## D024 · 2026-12-27 02:00 ET (when Claude read the click) · Sean Brennan (sbrennan@psu.edu)
+Clicked "(A) Yes, they leave".  ← Q055
+- Four 3D studies (`script_study_3d_polytope`, `..._multiple`, `..._multiple_goal_sorting_heuristic`, `..._multiple_threadpulling`) leave this repo when it moves to the Timespace release. Timespace has them.
+Why: not stated.
+Affects: W031, Studies/.

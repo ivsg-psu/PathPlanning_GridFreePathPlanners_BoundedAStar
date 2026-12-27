@@ -26,7 +26,7 @@ The "Replaced by" column comes from the names and the deprecation messages; it w
 | `fcn_polytope_generation_halton_voronoi_tiling` | `fcn_MapGen_haltonVoronoiTiling` | |
 | `fcn_polytopes_generate_all_pts_table` | `fcn_VGraph_polytopesGenerateAllPtsTable` | |
 | `fcn_util_load_test_map` | `fcn_MapGen_loadTestMap` | |
-| `fcn_visibility_graph_3d_add_points` | `fcn_Visibility_3dGraphAddPoints` | |
+| `fcn_visibility_graph_3d_add_points` | `fcn_VGraph_3dGraphAddPoints` (other inputs) | |
 | `fcn_visibility_graph_add_obstacle` | `fcn_VGraph_addObstacle` | |
 | `fcn_visibility_graph_remove_obstacle` | `fcn_VGraph_removeObstacle` | |
 
@@ -40,7 +40,7 @@ The old bounded planner with everything that only it used, and two old 3D functi
 | `fcn_algorithm_bound_Astar` | `fcn_BoundedAStar_planPath` | through the next one | |
 | `fcn_bounding_ellipse_min_perimeter_path` | `fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath` | the planner can miss a route (B017) | |
 | `fcn_bounding_ellipse_polytope_bounding_box` | `fcn_BoundedAStar_calculateBoundingEllipsePolytope` | | |
-| `fcn_algorithm_straight_planner` | `fcn_BoundedAStar_straightPlanner` | | |
+| `fcn_algorithm_straight_planner` | `fcn_PlannerTools_planStraightPath` | | |
 | `fcn_polytope_calculation_polytopes_near_the_line` | `fcn_PlannerTools_polytopesNearLine` | | |
 | `fcn_general_calculation_point_to_line_distances_squared` | `fcn_PlannerTools_calculatePointToLineDistSquared` | | |
 | `fcn_polytope_calculation_dual_perimeters` | `fcn_BoundedAStar_calculateDualPerimeters` | | |
@@ -50,7 +50,7 @@ The old bounded planner with everything that only it used, and two old 3D functi
 | `fcn_visibility_line_polytope_intersections` | `fcn_PlannerTools_linePolytopeIntersections` | | |
 | `fcn_visibility_self_blocked_pts` | `fcn_VGraph_selfBlockedPoints` | | |
 | `fcn_algorithm_Astar3d` | `fcn_BoundedAStar_planPathOnGraph3D` | wrong cost with several goals (B015) | |
-| `fcn_visibility_graph_3d_global` | `fcn_Visibility_3dGraphGlobal` | can let an edge into an obstacle through a corner (B014) | |
+| `fcn_visibility_graph_3d_global` | `fcn_VGraph_3dGraphGlobal` (other inputs) | can let an edge into an obstacle through a corner (B014) | |
 
 ## Moved in the night of 2026-12-24
 
@@ -114,3 +114,7 @@ In `PlannerHelpers/`, with their tests and one data file. They live in the Plann
 ## The medial-axis planner: moved on 2026-12-26
 
 In `MedialPlanner/`: 11 functions with their tests. They live in the MedialAxis library now, under the same names (Sean, Q045 and Q052; W031). Old and new were run on the same inputs at all 120 calls of the function tests and the studies: 118 gave the same, and two replans leave out one point, just ahead of the vehicle in the corridor reported blocked. The README there says what the old copies still get wrong.
+
+## The straight planner and the 3D visibility functions: moved on 2026-12-27
+
+In `StraightPlanner/`, one function that is in the PlannerTools library now (Sean, Q051; W032). In `Visibility3D/`, three that are in the VGraph library now (Sean, Q045; W030). Both with their tests, and a README each that says what the old copies still get wrong. Old and new were run on the same inputs at all 586 calls of the function tests, demos and studies: 585 gave the same, up to rounding; one is an error now, on purpose.

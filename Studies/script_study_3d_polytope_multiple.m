@@ -19,6 +19,9 @@
 % - Gives all finishes to the planner at once. The phantom goal, which joined
 %   % them into one, is not needed anymore
 % - Calls the graph planners by their new names (IVSG template)
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the VGraph library, where this function lives now:
+%   % * fcn_VGraph_3dGraphGlobal (it does not need the time step dt)
 
 clear; close all; clc
 % script_study_3d_polytope_multiple
@@ -108,7 +111,7 @@ for time_sample_iter = 1:number_of_time_samples
 
     %% set speed limit and form visibility graph
     speed_limit = 0.12;
-    vgraph = fcn_Visibility_3dGraphGlobal(verts, start, finish, all_surfels, speed_limit, time_space_polytopes, dt);
+    vgraph = fcn_VGraph_3dGraphGlobal(verts, start, finish, all_surfels, speed_limit, time_space_polytopes);
 
     num_starts = size(start,1);
     num_finishes = size(finish,1);

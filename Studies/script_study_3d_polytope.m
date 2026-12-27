@@ -14,6 +14,9 @@
 % - Uses the PlannerTools library, where these functions live now:
 %   % * fcn_PlannerTools_checkReachability
 % - Calls the graph planners by their new names (IVSG template)
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the VGraph library, where this function lives now:
+%   % * fcn_VGraph_3dGraphGlobal (it does not need the time step dt)
 
 % addpath 'C:\Users\sjhar\OneDrive\Desktop\TriangleRayIntersection'
 % addpath 'C:\Users\sjhar\OneDrive\Desktop\gif\gif'
@@ -84,7 +87,7 @@ finish_with_ids = all_pts(num_verts+num_starts+1:num_verts+num_starts+num_finish
 
 %% make vgraph
 speed_limit = 1/1.25;
-vgraph = fcn_Visibility_3dGraphGlobal(verts, start, finish, all_surfels, speed_limit, time_space_polytopes, dt);
+vgraph = fcn_VGraph_3dGraphGlobal(verts, start, finish, all_surfels, speed_limit, time_space_polytopes);
 
 %% make rgraph
 [is_reachable, num_steps, rgraph] = fcn_PlannerTools_checkReachability(vgraph, start_with_ids(:,4), finish_with_ids(:,4));

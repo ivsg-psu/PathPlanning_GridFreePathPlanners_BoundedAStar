@@ -21,6 +21,10 @@
 %   % wrong inputs are refused
 % - BUG case 90016 makes its phantom goal itself, since the function that made
 %   % it is in Archive now
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses fcn_VGraph_3dGraphGlobal, from the VGraph library
+% - Added TEST case 20093: the three old names of functions that live in the
+%   % VGraph library now still work
 
 %% Set up the workspace
 close all
@@ -80,7 +84,7 @@ verts = verts(:,1:3);
 
 % create vgraph
 speed_limit = 20;
-vgraph = fcn_Visibility_3dGraphGlobal(verts, start, finish, all_surfels, speed_limit, time_space_polytopes, dt, (-1));
+vgraph = fcn_VGraph_3dGraphGlobal(verts, start, finish, all_surfels, speed_limit, time_space_polytopes, FigNum=-1);
 
 % add the point IDs: vertices first, then start, then finish points
 num_verts = size(verts,1);
@@ -198,6 +202,43 @@ lastwarn('');
 assert(abs(newAnswers{1}-10)<1e-9);
 assert(isequaln(newAnswers,oldAnswers));
 assert(strcmp(warningName,'BoundedAStar:renamedFunction'));
+
+%% TEST case: the old names of the 3D functions in the VGraph library still work, and warn
+fig_num = 20093;
+fprintf(1,'Figure %.0f: TEST case: old names of functions in the VGraph library still work\n',fig_num);
+
+% A wall from (4,-1) to (4,1) that stands still from time 0 to 10, between the
+% start and the finish. The old names take the inputs in the old order
+clear wall
+wall.vertices = [4 -1 0 1; 4 1 0 2; 4 1 10 2; 4 -1 10 1];
+corners = wall.vertices(:,1:3);
+surfels = [corners(1,:) corners(2,:) corners(3,:); corners(1,:) corners(3,:) corners(4,:)];
+start = [0 0 0]; finish = [8 0 10]; newPoints = [0 5 1; 8 5 9];
+oldGraph = fcn_VGraph_3dGraphGlobal(corners, start, finish, surfels, 100, wall);
+cases = {
+    'fcn_Visibility_3dGraphGlobal',{corners,start,finish,surfels,100,wall,5,-1},oldGraph
+    'fcn_Visibility_3dGraphAddPoints',{corners,start,finish,surfels,100,newPoints,oldGraph,-1,wall},fcn_VGraph_3dGraphAddPoints(corners,start,finish,surfels,100,wall,newPoints,oldGraph)
+    'fcn_Visibility_3dEdgesThroughObstacles',{[0 0 0; 0 5 0],[8 0 10; 8 5 10],surfels,wall},fcn_VGraph_3dEdgesThroughObstacles([0 0 0; 0 5 0],[8 0 10; 8 5 10],surfels,wall)};
+for ith_case = 1:size(cases,1)
+    clear(cases{ith_case,1}) % it warns only at its first use
+    lastwarn('');
+    oldAnswer = feval(cases{ith_case,1},cases{ith_case,2}{:});
+    [~,warningName] = lastwarn;
+    assert(isequal(oldAnswer,cases{ith_case,3}));
+    assert(strcmp(warningName,'BoundedAStar:renamedFunction'));
+end
+assert(oldGraph(5,6)==0);                % the wall is in the way from start to finish
+assert(all(cases{2,3}([5 7 8],[7 8])==[1 1; 1 1; 0 1],'all')); % the way around it, forward in time only
+
+% Without the obstacles, the old function gave a graph that is not safe. Now
+% that is an error
+foundName = 'no error';
+try
+    fcn_Visibility_3dGraphAddPoints(corners,start,finish,surfels,100,newPoints,oldGraph,-1);
+catch ME
+    foundName = ME.identifier;
+end
+assert(strcmp(foundName,'VGraph:Visibility3dEdgesThroughObstacles:noTimeSpacePolytopes'));
 
 %% TEST case: the figure number by name and by position, and wrong inputs
 fig_num = 20092;

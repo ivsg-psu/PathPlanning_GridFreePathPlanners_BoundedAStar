@@ -1,9 +1,9 @@
 %% script_demo_BoundedAStar_movingWall
 % Demo: get past a wall that moves. The trick is to make time a third axis:
 % the moving wall then stands still, and planning is again a search for a way
-% between points that can see each other. It uses these functions of this repo:
+% between points that can see each other. It uses these functions of this repo and VGraph:
 %       fcn_BoundedAStar_interpolatePolytopesInTime
-%       fcn_Visibility_3dGraphGlobal
+%       fcn_VGraph_3dGraphGlobal
 %       fcn_BoundedAStar_generateCostGraph
 %       fcn_BoundedAStar_planPathOnGraph3D
 %
@@ -31,6 +31,9 @@
 % 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - First write of the script, after an idea of S. Harnett's (script_test_3d).
 %   % It takes the place of script_demo_fcn_BoundedAStar_Astar3d
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the VGraph library, where this function lives now:
+%   % * fcn_VGraph_3dGraphGlobal (it does not need the time step dt)
 
 % TO-DO:
 %
@@ -88,7 +91,7 @@ finish = [repmat([1.5 2],lastTime,1) (1:lastTime)'];
 
 % Which points can be reached from which: forward in time, not faster than
 % the speed limit, and not through the wall
-visibilityGraph = fcn_Visibility_3dGraphGlobal(wallPoints, start, finish, wallTriangles, speedLimit, wall, 1, -1);
+visibilityGraph = fcn_VGraph_3dGraphGlobal(wallPoints, start, finish, wallTriangles, speedLimit, wall, FigNum=-1);
 
 % The earliest arrival: here a leg costs the time it takes
 numWallPoints = size(wallPoints,1);

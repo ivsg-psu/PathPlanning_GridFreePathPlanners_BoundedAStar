@@ -18,6 +18,9 @@
 %   % since it is a study, not the test of a function
 % 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Calls the graph planners by their new names (IVSG template)
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the VGraph library, where this function lives now:
+%   % * fcn_VGraph_3dGraphGlobal (it does not need the time step dt)
 
 % clear; close all; clc
 % addpath 'C:\Users\sjhar\OneDrive\Desktop\TriangleRayIntersection'
@@ -89,7 +92,7 @@ finish_with_ids = all_pts(num_verts+num_starts+1:num_verts+num_starts+num_finish
 
 %% make vgraph
 speed_limit = 1/1.25;
-vgraph = fcn_Visibility_3dGraphGlobal(verts, start, finish, all_surfels, speed_limit, time_space_polytopes, dt);
+vgraph = fcn_VGraph_3dGraphGlobal(verts, start, finish, all_surfels, speed_limit, time_space_polytopes);
 
 %% make cgraph
 % x-y distance is the cost that the planner itself used when this script was written

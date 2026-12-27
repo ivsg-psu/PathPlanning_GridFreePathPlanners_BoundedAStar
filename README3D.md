@@ -147,7 +147,7 @@ The following are the core algorithms that make 3D planning possible:
 
 `fcn_BoundedAStar_planPathOnGraph.m` : A 2D implementation of the above.
 
-`fcn_Visibility_3dGraphGlobal` : Forms the 3D visibility graph, the edges of which connect nodes that are connected by straight, collision-free path segments.  This leverages the Moller-Trumbore algorithm to check potential graph edges for intersections with the 3D obstacles.  The visibility graph can also take in a speed limit, which in the case of XYT rather than XYZ is useful for pruning edges that would go backwards in time or traverse too much distance in too short of a time.
+`fcn_VGraph_3dGraphGlobal` (VGraph library) : Forms the 3D visibility graph, the edges of which connect nodes that are connected by straight, collision-free path segments.  This leverages the Moller-Trumbore algorithm to check potential graph edges for intersections with the 3D obstacles.  The visibility graph can also take in a speed limit, which in the case of XYT rather than XYZ is useful for pruning edges that would go backwards in time or traverse too much distance in too short of a time.
 
 <pre align="center">
 <img src=".\Images\intersection_check.png">

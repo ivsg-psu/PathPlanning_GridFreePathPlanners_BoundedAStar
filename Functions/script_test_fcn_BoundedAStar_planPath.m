@@ -41,6 +41,8 @@
 % - Added TEST case 20093: the five old names of functions that live in the
 %   % PlannerTools library now still work
 % - Added BUG case 90025 (a plot when there is no route, bug B025)
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - TEST case 20093 tests the old name of the straight planner, too
 
 
 % TO DO:
@@ -295,7 +297,8 @@ cases = {
     'fcn_BoundedAStar_calculatePointToLineDistSquared','fcn_PlannerTools_calculatePointToLineDistSquared',{[1 3; 2 -2],[0 0],[4 0]},2
     'fcn_BoundedAStar_polytopesNearLine','fcn_PlannerTools_polytopesNearLine',{start,finish,box},1
     'fcn_BoundedAStar_countObstaclesInPath','fcn_PlannerTools_countObstaclesInPath',{route},2
-    'fcn_Visibility_linePolytopeIntersections','fcn_PlannerTools_linePolytopeIntersections',{xiP,yiP,xiQ,yiQ,xjP,yjP,D,di,num_int,box},1};
+    'fcn_Visibility_linePolytopeIntersections','fcn_PlannerTools_linePolytopeIntersections',{xiP,yiP,xiQ,yiQ,xjP,yjP,D,di,num_int,box},1
+    'fcn_BoundedAStar_straightPlanner','fcn_PlannerTools_planStraightPath',{start,finish,all_pts,setfield(box,'cost',0.5),-1},4}; %#ok<SFLD>
 oldAnswers = cell(size(cases,1),1);
 for ith_case = 1:size(cases,1)
     oldAnswers{ith_case} = cell(1,cases{ith_case,4}); newAnswers = oldAnswers{ith_case};
@@ -314,6 +317,7 @@ assert(max(abs(oldAnswers{2}{1}-[9; 4]))<1e-9); % 3 and 2 away, squared
 assert(isscalar(oldAnswers{3}{1})); % the box is near the line
 assert(isequal({0,1},oldAnswers{4})); % along an edge counts as through
 assert(max(abs(sortrows(oldAnswers{5}{1}.points)-[40 50; 60 50]),[],'all')<1e-9);
+assert(max(abs([oldAnswers{6}{:}]-[110 20 80 1]))<1e-9); % 20 of 100 inside, at 1.5 times the cost
 
 %% Fast Mode Tests
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
