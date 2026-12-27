@@ -16,6 +16,12 @@
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Moved to Studies and renamed from script_test_voronoi_planning_interface,
 %   % since it is a study, not the test of a function
+% 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the MedialAxis library, where these functions live now:
+%   % * fcn_MedialAxis_plannerWrapper
+%   % * fcn_MedialAxis_replanWrapper
+% - Says what to do if the finish is in the blocked corridor: go around. With
+%   % the points used here it is not, so the routes do not depend on it
 
 %% polytopes for testing
 n_polys = 16; % number of polytopes
@@ -57,12 +63,16 @@ ylabel('y [m]')
 title(sprintf('path length: %.2f [m]\n narrowest corridor: %.2f [m]',route_length, route_choke));
 
 %% replan wrapper called here
+% This study looks for a way around the blocked corridor, so if the finish is
+% in that corridor, the route must come to it from the other end. Without this
+% option the library would give no route there
+finish_choice = 'go around'; % or 'stop' (the library's default), or 'drive on'
 replan_point = [2, 2.5];
-[new_route,~ ,~] = fcn_MedialAxis_replanWrapper(replan_point, finish, min_corridor_width, length_cost_weight);
+[new_route,~ ,~] = fcn_MedialAxis_replanWrapper(replan_point, finish, min_corridor_width, length_cost_weight, FinishInBlockedCorridor=finish_choice);
 plot(replan_point(1), replan_point(2), 'dm','MarkerFaceColor','m','MarkerSize',6)
 plot(new_route(:,1), new_route(:,2), '--g','LineWidth',2.5)
 
 replan_point = [1.5, 3];
-[new_route,~ ,~] = fcn_MedialAxis_replanWrapper(replan_point, finish, min_corridor_width, length_cost_weight);
+[new_route,~ ,~] = fcn_MedialAxis_replanWrapper(replan_point, finish, min_corridor_width, length_cost_weight, FinishInBlockedCorridor=finish_choice);
 plot(replan_point(1), replan_point(2), 'dr','MarkerFaceColor','r','MarkerSize',6)
 plot(new_route(:,1), new_route(:,2), '--r','LineWidth',2.5)

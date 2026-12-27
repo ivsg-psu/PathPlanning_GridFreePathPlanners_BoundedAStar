@@ -16,5 +16,8 @@
    "Subfolders": ["Functions", "Data"]},
   {"Name": "PlannerTools",
    "URL": "https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_PlannerTools",
+   "Subfolders": ["Functions"]},
+  {"Name": "MedialAxis",
+   "URL": "https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_MedialAxis",
    "Subfolders": ["Functions"]}
 ]

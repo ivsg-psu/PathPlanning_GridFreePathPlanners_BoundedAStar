@@ -631,6 +631,8 @@
 % (after that release)
 % - Removed 51 old functions and 12 old tests from Archive. Archive/README.md
 %   % names what replaced each function
+% - The medial-axis planner comes from the MedialAxis library, now listed in
+%   % dependencies.json. The last copies here are in Archive/MedialPlanner
 
 % TO-DO:
 % 2025_07_28 - Sean Brennan

@@ -1,5 +1,5 @@
 # Work queue: BoundedAStar   (updated 2026-12-26)
-Next IDs: Q055 · S001 · W034 · D022 · T002 · B028 · L003 · R001
+Next IDs: Q055 · S001 · W034 · D023 · T002 · B028 · L003 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -14,26 +14,26 @@ Next IDs: Q055 · S001 · W034 · D022 · T002 · B028 · L003 · R001
 - **VGraph** (draft): the separate repo that now holds the 2D visibility graph functions.
 
 ## Priorities
-*As of: 2026-12-26 06:00*
+*As of: 2026-12-26 21:47*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The planners staged in the `To…` folders live in repos of their own
-*`Functions/ToAStar/` and `ToPlannerHelpers/` are empty. Three folders are left, with 22 functions: 3 for VGraph, 1 for PlannerTools, 18 for two repos that do not exist yet. Sean has decided every home, each receiving repo is asked, and `main` holds the code to copy (MRG7).*
+*The medial-axis planner comes from the MedialAxis library since 2026-12-26. Two folders are left, with 11 functions: 3 for VGraph, 1 for PlannerTools, 7 for Timespace, a repo that does not exist yet. Sean has decided every home, each receiving repo is asked, and `main` holds the code to copy (MRG7).*
 - **Status:** Waiting
 - **Goal:** G3
-- **What:** Move the 3D visibility functions to VGraph, the straight planner to PlannerTools, and the medial-axis and timespace planners to new repos.
+- **What:** Move the 3D visibility functions to VGraph, the straight planner to PlannerTools, and the timespace planner to a new repo.
 - **Why:** This repo should hold only bounded A\* work. Each function also gets its final name and the current template form only when it moves.
-- **How:** As with PlannerTools: the receiving repo copies from `main`, renames, tests and releases; this repo then installs the release, compares old and new at every call, and keeps the old names for one release.
+- **How:** As with PlannerTools: the receiving repo copies from `main`, renames, tests and releases; this repo then installs the release, compares old and new at every call, and keeps the old names for one release, but only where the names change (a file with the library's own name would hide the library's).
 - **Then:** The staging folders go, the eleven old-name files in Functions/DEPRECATED/ go to Archive/ at the next release, and Claude asks Sean about that release.
 - **Next by:** Claude
 - **Next:** Do the first move whose release arrives (receipts are listed at session start)
-- **Waits on:** a release of VGraph, PlannerTools, MedialAxis or Timespace that has the functions
-- **Sean's part:** Light: making the two new repos on GitHub when the Kit asks (about 5 min each)
+- **Waits on:** a release of VGraph, PlannerTools or Timespace that has the functions
+- **Sean's part:** Light: making the Timespace repo on GitHub when the Kit asks (about 5 min)
 - **Duration:** Claude about 1 hour per move, Sean 15 min
 - **Can start:** now
-- **As of:** 2026-12-26 05:57
+- **As of:** 2026-12-26 21:47
 - **W-items:**
-  - W031 (Claude, waiting): the medial-axis and timespace planners come from the new repos MedialAxis and Timespace; Resumes when: the first of them has a release (asked by REQ_BoundedAStar_W031; the Kit took it as W121: MedialAxis first, Timespace once MedialAxis works)
+  - W031 (Claude, waiting): the timespace planner comes from the new repo Timespace; Resumes when: Timespace has a release (asked by REQ_BoundedAStar_W031; the Kit took it as W121). Its first half, MedialAxis, is done (Item notes). Until then the 7 functions in `Functions/ToVisibility3D/` stay unchanged, since Timespace copies them
   - W032 (Claude, waiting): the straight planner comes from PlannerTools; Resumes when: a PlannerTools release has it (asked by REQ_BoundedAStar_W032)
   - W030 (Claude, waiting): BoundedAStar uses VGraph's 3D visibility functions; Resumes when: a VGraph release has them (asked by REQ_BoundedAStar_W030)
 
@@ -61,6 +61,16 @@ Next IDs: Q055 · S001 · W034 · D022 · T002 · B028 · L003 · R001
 
 ## Item notes
 *Longer records of cards, by ID, when a card would grow too long.*
+
+### W031, first half: the medial-axis planner comes from MedialAxis, 2026-12-26
+Release MedialAxis_2026_12_26, answering its requests REQ_MedialAxis_W001, W005, W007 and W009. The planner's two wrappers were read before they were run, and all its functions were searched for commands that delete, download or run other code.
+- **Old and new on the same inputs, before anything was switched:** 120 calls, 31 in the function tests and 89 in the studies; every output compared, with no tolerance. 118 are identical, two of them the same error. (`scratch\claudeRun_w031Compare.m`, notes in `scratch\w031_notes_*.txt`)
+- **Different: the two replans of `script_study_voronoi_planning_interface`,** each by one point. Same corridors, same triangles, same narrowest width; the new route leaves out the center of the triangle just ahead of the vehicle, where the corridor is reported blocked. Lengths 5.7167 → 5.6982 and 7.0733 → 7.0438. The library's code does this on purpose; its release notes do not mention it. (`claudeRun_w031Interface.m`)
+- **What these calls do not show:** none of them meets one of the seven faults that MedialAxis repaired; those rest on MedialAxis' own tests.
+- **Finish in the blocked corridor:** only that study calls the replanner, and its finish is outside. It asks for `'go around'` now; the routes are the same with all three choices.
+- **After the switch:** 380 test sections of this repo pass, none fail; the 99 sections of the 11 archived tests pass with the library; all seven medial-axis studies run to their end. From the main demo's own path, `which -all` finds one copy of each of the 11 functions, the library's, also when the libraries were installed before MedialAxis existed.
+- **No old-name files:** the names are the same in the library, so a file here would hide it.
+- **Not checked:** the plots by eye; the other studies, which call none of these functions, with the newer MapGen (v2026_12_26) and PathClass (v2026_12_26b) that the installer brings now; code outside this repo.
 
 ### B027: the straight planner beside slanted sides, 2026-12-26
 Found about 05:01 while checking, for W032, whether `fcn_BoundedAStar_straightPlanner` can do without PathClass.
@@ -196,6 +206,7 @@ The sections that did not pass, and why, are in this file's version of commit c1
 **The whole suite again, 2026-12-24 14:28** (`scratch\claudeRun_w003FullSuite.m`, in a snapshot, R2025b Update 7): 6 test scripts, 72 sections, 72 pass; at about 14:39, with the new cases, 86 of 86. Its own checks: "1 m-file in root folder" FAILED (2 found, W002), the others pass. It also warns that `polytopeCalculateDualPerimeters` and `polytopePointGapLocation` do not read this repo's own debug flags (`MATLABFLAG_BOUNDEDASTAR_…`); seen, not changed.
 
 ## Finished (newest first)
+- 2026-12-26 W031, first half: the medial-axis planner comes from the MedialAxis library (release MedialAxis_2026_12_26); the last copies here are in `Archive/MedialPlanner/`. On branch claude/2026-12-26-after-release. Its second half, Timespace, is on card #1.
 - 2026-12-26 W033 The 51 old functions and 12 old tests are gone from `Archive/` (Sean, Q054 A). Searched first: no code calls them; the tuning app names two of them, only in its history. The release BoundedAStar_2026_12_26 holds them. On branch claude/2026-12-26-after-release.
 - 2026-12-26 The first release, BoundedAStar_2026_12_26, is on GitHub (published 05:56). It holds MRG8, merged as 5454e92.
 - 2026-12-26 T001 The three demos: "The demos look good. Minor comment: avoid dotted lines please" (Sean, 05:35). The bounded-search demo and two plots have solid lines now.

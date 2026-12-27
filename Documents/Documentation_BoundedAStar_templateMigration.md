@@ -12,7 +12,7 @@ Compared again with the Templates repo on 2026-12-26: its release is still v1.10
 
 | # | Difference | Where | Why it is left |
 |---|---|---|---|
-| R1 | Old form of options and input checks; the medial-axis functions have no switches for checks (D13, D14, D16) | the 22 functions in the three `To…` folders | they get the new form in the repo they move to (Q050) |
+| R1 | Old form of options and input checks (D13, D14, D16) | the 11 functions in the two `To…` folders | they get the new form in the repo they move to (Q050) |
 | R2 | Names without this repo's name, or not verb first (D5) | the same | the same (Q040) |
 | R3 | No template version line in the older tests (D12), and some tests have no fast-mode cases | 31 test scripts | low value; each is brought up when its function changes |
 | R4 | Variable names with underscores (D15) | nearly all functions | the template asks it of new code only |

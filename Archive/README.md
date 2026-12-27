@@ -110,3 +110,7 @@ Two unused pictures and an old test log joined `UnusedData/` the same day.
 ## Five shared functions: moved on 2026-12-26
 
 In `PlannerHelpers/`, with their tests and one data file. They live in the PlannerTools library now (Sean, Q046 and Q048; W026); its first release has them under the names in the README there. Old and new were run on the same inputs, at every call of the function tests and the studies: each answer that the code here uses was the same.
+
+## The medial-axis planner: moved on 2026-12-26
+
+In `MedialPlanner/`: 11 functions with their tests. They live in the MedialAxis library now, under the same names (Sean, Q045 and Q052; W031). Old and new were run on the same inputs at all 120 calls of the function tests and the studies: 118 gave the same, and two replans leave out one point, just ahead of the vehicle in the corridor reported blocked. The README there says what the old copies still get wrong.

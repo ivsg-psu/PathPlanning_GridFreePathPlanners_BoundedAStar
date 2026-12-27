@@ -168,3 +168,10 @@ Then clicked: Q054 "(A) Remove after release".  ← Q054
 - The 51 old functions in Archive/ stay in this release and are removed in the first commit after it. This answers what Q049 left open.
 Why: not stated.
 Affects: T001, L002, W033, README.md, CLAUDE.md.
+
+## D022 · 2026-12-26 21:32 ET · Sean Brennan (sbrennan@psu.edu), in the Kit's chat, as the Kit's session passed it on
+"Yes, GO on BoundedAStar restart"  ← the Kit's Q352 A
+- BoundedAStar moves to the release MedialAxis_2026_12_26. The go covers its download, with the lab libraries that the installer brings.
+- Claude's own choices, not confirmed by Sean: (1) no old-name files for the 11 functions, which W031 had planned, because the names are the same in the library and a file here would hide it; the last copies are in `Archive/MedialPlanner/`. (2) `script_study_voronoi_planning_interface` asks for `'go around'` if the finish is in the blocked corridor, since the study looks for a way around it; with its present points the routes are the same with all three choices.
+Why: not stated.
+Affects: W031, dependencies.json, Archive/MedialPlanner/, Studies/script_study_voronoi_planning_interface.m.

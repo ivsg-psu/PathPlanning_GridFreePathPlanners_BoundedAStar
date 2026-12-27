@@ -33,9 +33,9 @@ Claude has run these only in scratch copies. Before any MATLAB run: skill `matla
 ## Layout (only what differs from the profile's standard)
 (Source for this section: file listing, 2026-12-22, unless a line says otherwise.)
 - `Functions/`: the bounded A\* planner, its setup function and its bounding ellipse; the cost graph and two planners on a ready-made graph, which call the AStar library and stay here (Q045); the demo menu's three functions, copied from the template. With their tests.
-- `Functions/ToStraightPlanner/`, `ToMedialPlanner/`, `ToVisibility3D/` (timespace): the other planners, each staged in its folder until it moves to another repo. (Sean, 2026-12-23, D009; the plan: `Documents/Documentation_BoundedAStar_functionMoves.md`, "Review now")
+- `Functions/ToStraightPlanner/`, `ToVisibility3D/` (timespace): the other planners, each staged in its folder until it moves to another repo. (Sean, 2026-12-23, D009; the plan: `Documents/Documentation_BoundedAStar_functionMoves.md`, "Review now")
 - `DemoScripts/`: the demos of the main demo's menu, each with an explanation, `Documents/Documentation_BoundedAStar_DemoExplanation_<topic>.md`, and a picture in `Images/`. (W027)
-- `Archive/`: the last copies of the five functions now in PlannerTools (`PlannerHelpers/`), old demos, BoundaryXP's files and unused data, off the path. Its README still names what replaced 51 old functions, which only the release BoundedAStar_2026_12_26 and git's history hold. (Sean, Q054; W033)
+- `Archive/`: the last copies of the five functions now in PlannerTools (`PlannerHelpers/`) and of the eleven now in MedialAxis (`MedialPlanner/`; same names as the library's, so never put it on the path), old demos, BoundaryXP's files and unused data, off the path. Its README still names what replaced 51 old functions, which only the release BoundedAStar_2026_12_26 and git's history hold. (Sean, Q054; W033)
 - `Functions/DEPRECATED/`: six old functions that only the cost tuning app calls, and eleven old names of current functions; don't build on them. (its README)
 - `Studies/`: 30 research scripts, `script_study_<topic>`, and the cost tuning app; not tests, not demos. (its README; exception in `Documents/Claude/style_exceptions.md`)
 - `Test_Fixtures/`, `Data/`: saved maps and test cases. (`Data/README_DATA.md`)
@@ -51,13 +51,14 @@ Claude has run these only in scratch copies. Before any MATLAB run: skill `matla
 - Points tables have one row per point: `[x y point_id obs_id beg_end]`. (header of `Functions/fcn_BoundedAStar_calculateBoundingEllipsePolytope.m` line 60)
 - Names use `AStar`, not `Astar`; older files still mix them. (`script_demo_BoundedAStar.m` line 558)
 - A figure number of -1 skips input checks and plots, for speed. The functions directly in `Functions/` take options by name (`FigNum=`) and still by position; functions that will move get this form when they move. (Q050)
-- Plots have solid lines only, no dotted or dashed ones. (Sean, 2026-12-26, L002; the medial-axis functions still have dashed lines, to change when they move)
+- Plots have solid lines only, no dotted or dashed ones. (Sean, 2026-12-26, L002; the medial-axis studies still have dashed lines)
 
 ## Related repos
 - Change requests to any repo go to the shared folder `%USERPROFILE%\Desktop\Claude\Requests\<that repo>\`, never into that repo (skill `change-requests`, KIT-D052).   <!-- kit line: update_repo_kit.ps1 keeps it current -->
-- `dependencies.json` names DebugTools, MapGen, PathClass, VGraph, AStar and PlannerTools; VGraph's and PlotRoad's own lists bring PlotRoad, GeomClass and GPSClass. Folders on each PC: `CLAUDE.local.md`, waiting on Sean (Q008).
+- `dependencies.json` names DebugTools, MapGen, PathClass, VGraph, AStar, PlannerTools and MedialAxis; VGraph's and PlotRoad's own lists bring PlotRoad, GeomClass and GPSClass. Folders on each PC: `CLAUDE.local.md`, waiting on Sean (Q008).
 - `PathPlanning_GridFreePathPlanners_AStar`: the A\* search and the cost graph; `fcn_BoundedAStar_planPathOnGraph`, `..._planPathOnGraph3D` and `..._generateCostGraph` call it. (`fcn_AStar_` calls in `Functions/`; W022)
 - `PathPlanning_GridFreePathPlanners_PlannerTools`: five small functions that several planners share, taken from this repo; the bounded planner calls two of them. It needs no other library. (`fcn_PlannerTools_` calls; W026)
+- `PathPlanning_GridFreePathPlanners_MedialAxis`: the medial-axis planner, taken from this repo; only the `script_study_voronoi_` studies call it. (`fcn_MedialAxis_` calls; W031)
 - `PathPlanning_GridFreePathPlanners_VGraph`: visibility graphs; the planner calls it directly. (`fcn_VGraph_` calls in `Functions/fcn_BoundedAStar_planPath.m` lines 244–312)
 - `PathPlanning_MapTools_MapGenClassLibrary`: obstacle maps. (demo script revision history, 2025_07_28 and 2025_11_06)
 - `PathPlanning_PathTools_PathClassLibrary`: path tools, used by three replanning studies. (`fcn_Path_` calls)
@@ -75,7 +76,7 @@ Claude has run these only in scratch copies. Before any MATLAB run: skill `matla
 ## Gotchas
 (Found by reading, 2026-12-22; none tested by running.)
 - Loading maps 1 to 6 needs MapGenClass_v2026_12_24 or newer; older releases find them only from MapGen's own folder. The `cost` of maps 2 to 6 is random at every call. Up to that release, the starts and finishes of maps 4 and 5 and the first pair of map 6 were outside their maps; MapGenClass_v2026_12_25b repairs it, so results of `script_study_polytope_canyon_replan` (map 5) from before 2026-12-26 are wrong. (run, 2026-12-26; W014, W026)
-- The medial-axis planner keeps its graph and the list of blocked corridors in global variables; clear `denylist_route_chain_ids` before planning on another map. (read, 2026-12-23)
+- The medial-axis planner keeps its graph and the list of blocked corridors in global variables; a new plan clears the list since MedialAxis_2026_12_26, and only one map can be used at a time. With the finish in the blocked corridor, a replan gives an empty route unless `FinishInBlockedCorridor` says otherwise. (read, 2026-12-26; W031)
 - BoundaryXP lives in its own repo (Sean, D009); what was left of it here is in `Archive/BoundaryXP/`. (Q039)
 - The test suite silently skips a test whose name does not match its function exactly, capitals included. (`Functions/script_test_all_functions.m` line 381; it happened, W003)
 - B001: correct planner routes need VGraph_v2026_12_23 or newer; with older releases, routes go straight through obstacles. (tested 2026-12-23)

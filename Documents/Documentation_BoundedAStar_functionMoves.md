@@ -16,7 +16,7 @@ Nothing waits for review. The table is the plan that Sean approved on 2026-12-25
 | `ToPlannerHelpers/` | nothing: emptied on 2026-12-26 (W026) | | done |
 | `ToVisibility3D/` | 3 functions `fcn_Visibility_3d…` | VGraph | VGraph's release; asked for by REQ_BoundedAStar_W030 |
 | `ToVisibility3D/` | 7 timespace functions | `PathPlanning_GridFreePathPlanners_Timespace` | the new repo and its first release; asked for by REQ_BoundedAStar_W031 |
-| `ToMedialPlanner/` | 11 functions | `PathPlanning_GridFreePathPlanners_MedialAxis` | the same (W031) |
+| `ToMedialPlanner/` | nothing: gone since 2026-12-26 (W031) | | done |
 | `ToStraightPlanner/` | 1 function | PlannerTools | PlannerTools' release; asked for by REQ_BoundedAStar_W032 |
 
 The repo had 38 functions of its own when this table was made. "Shared" means that two or more planners use them.
@@ -27,7 +27,7 @@ The repo had 38 functions of its own when this table was made. "Shared" means th
 | A\* | `planPathOnGraph` (was `Astar`), `planPathOnGraph3D` (was `Astar3d`), `generateCostGraph` | the AStar repo does the work; these stay here and call it | done; in `Functions/` since 2026-12-26 | Q045 |
 | A\* extras | `createPhantomGoal`, `makePotentialFieldWeightMatrix` | nowhere: in `Archive/AStarExtras/` | done 2026-12-26 (W029) | Q045 |
 | Visibility in 3D | `3dGraphGlobal`, `3dGraphAddPoints`, `3dEdgesThroughObstacles` | VGraph | can go now: since B013 they need no timespace function (checked 2026-12-26). VGraph is asked (W030) | Q045 |
-| Medial axis | 11 functions `fcn_MedialAxis_…` | the new repo MedialAxis | all tested; the Kit is asked (W031) | Q045, Q052 |
+| Medial axis | 11 functions `fcn_MedialAxis_…` | the new repo MedialAxis | done 2026-12-26 (W031), release MedialAxis_2026_12_26. The names did not change, so no old-name files are left here: they would hide the library's functions | Q045, Q052 |
 | Timespace | 7 functions in `Functions/ToVisibility3D/` | the new repo Timespace | all tested; the Kit is asked (W031) | Q045, Q052 |
 | Straight planner | `straightPlanner` | PlannerTools | tested; no longer needs PathClass (B027); PlannerTools is asked (W032) | Q051 |
 | **Shared** | `checkReachability`, `linePolytopeIntersections` | **PlannerTools**, a new repo (Q046, Q048) | done 2026-12-26 (W026) | Q046 |
