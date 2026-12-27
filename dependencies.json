@@ -3,9 +3,11 @@
    "URL": "https://github.com/ivsg-psu/Errata_Tutorials_DebugTools",
    "Subfolders": ["Functions", "Data"]},
   {"Name": "MapGenClass",
+   "Prefix": "MapGen",
    "URL": "https://github.com/ivsg-psu/PathPlanning_MapTools_MapGenClassLibrary",
    "Subfolders": ["Functions", "testFixtures", "GridMapGen"]},
   {"Name": "PathClass",
+   "Prefix": "Path",
    "URL": "https://github.com/ivsg-psu/PathPlanning_PathTools_PathClassLibrary",
    "Subfolders": ["Functions", "Data"]},
   {"Name": "VGraph",
@@ -16,5 +18,11 @@
    "Subfolders": ["Functions", "Data"]},
   {"Name": "PlannerTools",
    "URL": "https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_PlannerTools",
+   "Subfolders": ["Functions"]},
+  {"Name": "MedialAxis",
+   "URL": "https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_MedialAxis",
+   "Subfolders": ["Functions"]},
+  {"Name": "Timespace",
+   "URL": "https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_Timespace",
    "Subfolders": ["Functions"]}
 ]

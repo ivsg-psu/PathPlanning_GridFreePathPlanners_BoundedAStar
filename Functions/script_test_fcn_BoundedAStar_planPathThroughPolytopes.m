@@ -31,6 +31,8 @@
 % 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Added BUG case 90025 (a plot without a route, bug B025), and a TEST case
 %   % where wrong inputs are refused
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Added TEST case 20094: a box with its corners listed clockwise
 
 % TO DO:
 % (none)
@@ -218,6 +220,30 @@ catch ME
     flagWasRefused = strcmp(ME.identifier,'BoundedAStar:planPathThroughPolytopes:optionGivenTwice');
 end
 assert(flagWasRefused);
+
+%% TEST case: the order in which a box lists its corners changes nothing
+fig_num = 20094;
+fprintf(1,'Figure %.0f: TEST case: the order in which a box lists its corners changes nothing\n',fig_num);
+
+% MapGen turns a clockwise list around when it fills in the fields. Here the
+% corners are given both ways, also without MapGen's turning
+corners = [40 45; 60 45; 60 70; 40 70; 40 45];
+counterClockwise = fcn_MapGen_polytopesFillFieldsFromVertices(struct('vertices',corners));
+turned = fcn_MapGen_polytopesFillFieldsFromVertices(struct('vertices',flipud(corners)));
+clockwise = counterClockwise;
+clockwise.vertices = flipud(corners);
+clockwise.xv = clockwise.vertices(1:4,1)';
+clockwise.yv = clockwise.vertices(1:4,2)';
+clockwise.distances = vecnorm(diff(clockwise.vertices),2,2);
+for box = {counterClockwise, turned, clockwise}
+    [route, cost] = fcn_BoundedAStar_planPathThroughPolytopes(box{1},[0 50],[100 50],'legacy',[],-1);
+    assert(abs(cost-(20+2*sqrt(40^2+5^2)))<1e-9); % along the lower side
+    assert(isequal(route(:,1:2),[0 50; 40 45; 60 45; 100 50]));
+
+    % A start on a side counts as inside the box, so there is no route
+    [route, cost, err] = fcn_BoundedAStar_planPathThroughPolytopes(box{1},[40 50],[100 50],'legacy',[],-1);
+    assert(isempty(route) && isempty(cost) && 1==err);
+end
 
 %% Fast Mode Tests
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

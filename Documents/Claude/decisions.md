@@ -168,3 +168,40 @@ Then clicked: Q054 "(A) Remove after release".  ← Q054
 - The 51 old functions in Archive/ stay in this release and are removed in the first commit after it. This answers what Q049 left open.
 Why: not stated.
 Affects: T001, L002, W033, README.md, CLAUDE.md.
+
+## D022 · 2026-12-26 21:32 ET · Sean Brennan (sbrennan@psu.edu), in the Kit's chat, as the Kit's session passed it on
+"Yes, GO on BoundedAStar restart"  ← the Kit's Q352 A
+- BoundedAStar moves to the release MedialAxis_2026_12_26. The go covers its download, with the lab libraries that the installer brings.
+- Claude's own choices, not confirmed by Sean: (1) no old-name files for the 11 functions, which W031 had planned, because the names are the same in the library and a file here would hide it; the last copies are in `Archive/MedialPlanner/`. (2) `script_study_voronoi_planning_interface` asks for `'go around'` if the finish is in the blocked corridor, since the study looks for a way around it; with its present points the routes are the same with all three choices.
+Why: not stated.
+Affects: W031, dependencies.json, Archive/MedialPlanner/, Studies/script_study_voronoi_planning_interface.m.
+
+## D023 · 2026-12-27 01:41 ET · Sean Brennan (sbrennan@psu.edu)
+"Planner tools might be ready for you now. vgraph is also ready. Timespace is almost ready."
+- Claude read it as the go for the moves to PlannerTools (W032) and VGraph (W030), with the download of their releases. Timespace waits for its release.
+Why: not stated.
+Affects: W030, W031, W032.
+
+## D024 · 2026-12-27 02:00 ET (when Claude read the click) · Sean Brennan (sbrennan@psu.edu)
+Clicked "(A) Yes, they leave".  ← Q055
+- Four 3D studies (`script_study_3d_polytope`, `..._multiple`, `..._multiple_goal_sorting_heuristic`, `..._multiple_threadpulling`) leave this repo when it moves to the Timespace release. Timespace has them.
+Why: not stated.
+Affects: W031, Studies/.
+
+## D025 · 2026-12-27, about 2:04 AM ET · Sean Brennan (sbrennan@psu.edu)
+Clicked "(A) Yes, download it".  ← Q056
+- The release Timespace_2026_12_27, through the lab's installer, which may also bring newer releases of the other lab libraries.
+Why: not stated.
+Affects: W031.
+
+## D026 · 2026-12-27, about 2:04 AM ET · Sean Brennan (sbrennan@psu.edu)
+Clicked "(A) Keep one more release".  ← Q057
+- The eleven old names of the release BoundedAStar_2026_12_26 stay in the next one, BoundedAStar_2026_12_27, and go at the one after it, together with the eleven names of 2026-12-27.
+Why: not stated; the question named time for other repos.
+Affects: W034, Functions/DEPRECATED/.
+
+## D027 · 2026-12-27, about 2:18 AM ET · Sean Brennan (sbrennan@psu.edu)
+Clicked "(A) Yes, download".  ← Q058
+- All libraries once more, about 380 MB, for a clean-install test before the release.
+Why: not stated.
+Affects: the release BoundedAStar_2026_12_27.

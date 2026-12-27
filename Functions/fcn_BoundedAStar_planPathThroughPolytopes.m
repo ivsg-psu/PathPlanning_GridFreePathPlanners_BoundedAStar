@@ -52,8 +52,8 @@ function [path,cost,flagsAtLeastOnePointIsInPoly] = fcn_BoundedAStar_planPathThr
 %
 %    cost: the total cost of the selected route
 %    
-%    err: 1 if the start or the finish is inside an obstacle; path and cost
-%    are then empty. 0 otherwise
+%    err: 1 if the start or the finish is inside an obstacle, or on its side or
+%    corner; path and cost are then empty. 0 otherwise
 %
 % DEPENDENCIES:
 %
@@ -129,9 +129,14 @@ function [path,cost,flagsAtLeastOnePointIsInPoly] = fcn_BoundedAStar_planPathThr
 % - Every plot command is given its axes, and the start and finish are plotted
 %   % as two points of different color
 % - The header describes polytopes, the start and the finish as they are
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - The header says that a start or finish on an obstacle's side counts as
+%   % inside, as it did before. No change to the code
 
 % TO-DO:
-% - (none)
+% - The part "add points for start and finish if on an edge" is never reached,
+%   % since such a start or finish counts as inside. Remove it, or let a route
+%   % start on a side
 
 arguments
     polytopes

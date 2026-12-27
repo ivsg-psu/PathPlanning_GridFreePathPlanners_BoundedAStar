@@ -60,7 +60,7 @@ function [cost,route] = fcn_BoundedAStar_planPath(start,finish,polytopes,all_pts
 % fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath
 % fcn_BoundedAStar_calculateBoundingEllipsePolytope
 % fcn_PlannerTools_polytopesNearLine
-% fcn_BoundedAStar_straightPlanner
+% fcn_PlannerTools_planStraightPath
 % fcn_PlannerTools_linePolytopeIntersections
 % fcn_VGraph_clearAndBlockedPoints
 % fcn_VGraph_selfBlockedPoints
@@ -115,6 +115,9 @@ function [cost,route] = fcn_BoundedAStar_planPath(start,finish,polytopes,all_pts
 % - Every plot command is given its axes, and the start and finish are plotted
 %   % as two points of different color
 % - The polytopes input is described in the header
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the PlannerTools library for the straight planner, too:
+%   % * fcn_PlannerTools_planStraightPath
 
 % TO-DO:
 % (none)
@@ -231,7 +234,7 @@ route = [];
 
 if planner_mode == "straight through"
     [through_cost, distance_in_polys, distance_outside_polys, num_polys_traversed] = ...
-        fcn_BoundedAStar_straightPlanner(start,finish,all_pts,polytopes); %#ok<ASGLU>
+        fcn_PlannerTools_planStraightPath(start,finish,all_pts,polytopes); %#ok<ASGLU>
     cost = through_cost;
     route = [start; finish];
 else
@@ -492,7 +495,7 @@ else
     % The route around the obstacles is now complete. Go straight through
     % instead if that costs less, or if there is no route around
     if planner_mode == "through or around"
-        through_cost = fcn_BoundedAStar_straightPlanner(start,finish,all_pts,polytopes);
+        through_cost = fcn_PlannerTools_planStraightPath(start,finish,all_pts,polytopes);
         if isempty(route) || through_cost <= cost
             cost = through_cost;
             route = [start; finish];

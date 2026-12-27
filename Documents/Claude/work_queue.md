@@ -1,58 +1,40 @@
-# Work queue: BoundedAStar   (updated 2026-12-26)
-Next IDs: Q055 · S001 · W034 · D022 · T002 · B028 · L003 · R001
+# Work queue: BoundedAStar   (updated 2026-12-27)
+Next IDs: Q059 · S001 · W036 · D028 · T002 · B029 · L003 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
 *Two to five goals: what will be true, for whom, and what shows it is reached. Every card names one. Claude drafts them marked (draft); the user confirms.*
 - **G1 A new group member can find, run and understand the current planners from the READMEs.** Done when: every function and file the READMEs name exists in this repo or in a repo they name, and the demo runs from a fresh clone.
 - **G2 The current planner functions can be trusted, because their tests really run.** Done when: `script_test_all_functions` finds a matching test for every function directly in `Functions/`, and all of them pass.
-- **G3 (draft) The repo holds only bounded A\* work and the planners Sean wants kept with it.** Done when: Sean has decided where each `Functions/To…` folder and the BoundaryXP leftovers belong, and they are there.
+- **G3 (draft) The repo holds only bounded A\* work and the planners Sean wants kept with it.** Done when: Sean has decided where each `Functions/To…` folder and the BoundaryXP leftovers belong, and they are there. Reached with the release BoundedAStar_2026_12_27.
 
 ## Names
 *Names a cold reader (who knows the user's projects but not this session) would not know.*
 - **BoundaryXP** (draft): wind and reachability functions, removed from this repo by Kaelea Hayes in commit 0240cdc (2026-06-23); they have their own repo now (Sean, D009).
-- **VGraph** (draft): the separate repo that now holds the 2D visibility graph functions.
+- **VGraph** (draft): the separate repo that holds the visibility graph functions, since 2026-12-26 also those for moving obstacles.
 
 ## Priorities
-*As of: 2026-12-26 05:38*
+*As of: 2026-12-27 02:21*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
-### #1 The planners staged in the `To…` folders live in repos of their own
-*`Functions/ToAStar/` and `ToPlannerHelpers/` are empty. Three folders are left, with 22 functions: 3 for VGraph, 1 for PlannerTools, 18 for two repos that do not exist yet. Sean has decided every home, each receiving repo is asked, and `main` holds the code to copy (MRG7).*
-- **Status:** Waiting
-- **Goal:** G3
-- **What:** Move the 3D visibility functions to VGraph, the straight planner to PlannerTools, and the medial-axis and timespace planners to new repos.
-- **Why:** This repo should hold only bounded A\* work. Each function also gets its final name and the current template form only when it moves.
-- **How:** As with PlannerTools: the receiving repo copies from `main`, renames, tests and releases; this repo then installs the release, compares old and new at every call, and keeps the old names for one release.
-- **Then:** The staging folders go, and Claude asks Sean about the next release of BoundedAStar.
-- **Next by:** Claude
-- **Next:** Do the first move whose release arrives (receipts are listed at session start)
-- **Waits on:** a release of VGraph, PlannerTools, MedialAxis or Timespace that has the functions
-- **Sean's part:** Light: making the two new repos on GitHub when the Kit asks (about 5 min each)
-- **Duration:** Claude about 1 hour per move, Sean 15 min
-- **Can start:** now
-- **As of:** 2026-12-26 05:29
-- **W-items:**
-  - W031 (Claude, waiting): the medial-axis and timespace planners come from the new repos MedialAxis and Timespace; Resumes when: the first of them has a release (asked by REQ_BoundedAStar_W031, to the Kit)
-  - W032 (Claude, waiting): the straight planner comes from PlannerTools; Resumes when: a PlannerTools release has it (asked by REQ_BoundedAStar_W032)
-  - W030 (Claude, waiting): BoundedAStar uses VGraph's 3D visibility functions; Resumes when: a VGraph release has them (asked by REQ_BoundedAStar_W030)
-
-### #2 BoundedAStar has its first release, and old code goes after it
-*The demos look good to Sean (T001). The release is prepared: notes in README.md, tested in a fresh copy. The old functions in Archive/ stay in this release and go right after it.*
+### #1 The next release has no old names and no leftovers
+*All functions that belong elsewhere are in their libraries. 22 short files keep the old names working, and a few small things in old code wait for a quiet hour.*
 - **Status:** Waiting
 - **Goal:** G1
-- **What:** Sean merges MRG8 and publishes the release BoundedAStar_2026_12_26. Claude then removes the 51 old functions.
-- **Why:** Other repos and students get BoundedAStar by its newest release, and there is none yet.
-- **Then:** At the release after this one, the eleven old-name files in Functions/DEPRECATED/ go to Archive/.
-- **Next by:** Sean
-- **Next:** Merge MRG8, then publish the release (both posted in the chat on 2026-12-26)
-- **Waits on:** the release on GitHub (Claude checks with gh release list)
-- **Sean's part:** Light: about 5 min
-- **Duration:** Claude 15 min, Sean 5 min
-- **Can start:** now
-- **As of:** 2026-12-26 05:38
+- **What:** Take the 22 old names off the path, and clear the small leftovers.
+- **Why:** The old names were promised for a limited time only, and hide which function is meant. Sean kept the first eleven for one more release, to give other repos time (Q057).
+- **How:** Search first for code that still calls an old name; then move the files to Archive/ and say so in the release notes.
+- **Then:** That release has something that may break, so its notes name every old name.
+- **Next by:** Claude
+- **Next:** Do W034 when a next release of this repo is planned
+- **Waits on:** a reason for a next release
+- **Sean's part:** Light: the go for that release
+- **Duration:** Claude 1 hour, Sean 10 min
+- **Can start:** when a next release is planned
+- **As of:** 2026-12-27 02:21
 - **W-items:**
-  - W033 (Claude, waiting): remove the 51 old functions and their old tests from Archive/, in one commit (Sean, Q054 A); Resumes when: the release BoundedAStar_2026_12_26 is on GitHub
+  - W034 (Claude, waiting): the 22 old names in `Functions/DEPRECATED/` go to `Archive/`; Resumes when: a release after BoundedAStar_2026_12_27 is planned
+  - W035 (Claude, waiting): small leftovers. A part of `fcn_BoundedAStar_planPathThroughPolytopes` is never reached (its TO-DO); 4 TODO marks in two planner functions, 16 in studies; dashed lines in older studies (L002); the tuning app calls six old functions, and only a person can change it, in App Designer. Resumes when: the same
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
@@ -61,8 +43,7 @@ Next IDs: Q055 · S001 · W034 · D022 · T002 · B028 · L003 · R001
 - None.
 
 ### Reviews
-- The merge request MRG8, then the release BoundedAStar_2026_12_26 (card #2).
-- `Project_BoundedAStar\delete_ready.txt`: Claude's test copies of 2026-12-26, and five empty folders in the repo. Sean runs the kit's clean-up script when it suits.
+- `Project_BoundedAStar\delete_ready.txt`: Claude's test copies from 2026-12-27. Sean runs the kit's clean-up script when it suits.
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
@@ -70,7 +51,7 @@ Next IDs: Q055 · S001 · W034 · D022 · T002 · B028 · L003 · R001
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
-- None. (B001 to B027 are closed; see Item notes.)
+- None. (B001 to B028 are closed; see Item notes.)
 
 ## Rules learned (to place into the kit)
 *`L### (<who>, YYYY-MM-DD HH:MM) "<their words>" → proposed layer: global / skill / project`*
@@ -79,6 +60,37 @@ Next IDs: Q055 · S001 · W034 · D022 · T002 · B028 · L003 · R001
 
 ## Item notes
 *Longer records of cards, by ID, when a card would grow too long.*
+
+### W031, second half, with B028: the timespace functions come from Timespace, 2026-12-27
+Release Timespace_2026_12_27, answering REQ_Timespace_W003 and the Kit's REQ__Kit_W121. All seven functions were read before they were run.
+- **Old and new on the same inputs, before anything was switched:** 76 calls in the function tests and studies. 62 the same. 14 differ, each as Timespace announced: 9 of `makeTimespacePolyhedrafromPolygons` (motions no longer longer than the limit), 5 of `interpolateRouteSpatially` (gaps no wider than asked for). (`scratch\claudeRun_w031tsSummary.m`)
+- **After the switch:** 253 test sections pass, none fail. All 26 studies that stay run to their end (loops shortened, the 3D ones on 4 obstacles) and end as before, except two. `..._potential_field_hybrid`: other random motions, the same route. `..._animate_dilation_replan`: more points along the same routes, so more frames.
+- **B028 On maps with small numbers, edges and routes with moving obstacles went through an obstacle.** Reported by the Kit and VGraph, confirmed here with a separate calculation (`scratch\claudeRun_w031tsSmall.m`). **Repro:** a moving box on a map shrunk from 100 to 0.05 units, time shrunk alike. **Expected:** no edge through it. **Actual, with the old code:** 372 of 3517 edges, and a leg of the route. Also for a moving wall on a map of 0.024 units. On maps of 0.098 units and more, none in these cases. **Fix:** VGraph's functions (W030). **Guard:** BUG case 90028 in the test of `planPathOnGraph3D`.
+- **Corners picked by their number:** MapGen turns clockwise corner lists around since MapGenClass_v2026_12_25. In 2825 calls it turned 2106 of 9676 obstacles, all while a map was made, loaded or enlarged. By reading: the planner looks up corner numbers in the list it uses, and the studies that enlarge obstacles make their point tables afterwards. **Guard:** TEST case 20094 in the test of `planPathThroughPolytopes`: one box listed three ways, the same route.
+- **Seen on the way:** a start or finish on an obstacle's side counts as inside, so there is no route. Old behavior, now in the function's header.
+- **Clean install** into an empty folder: 30 s, 380.1 MB of libraries; the three demos of the menu and the test suite ran there. The release check (`fcn_DebugTools_testRepoForRelease`) passes; its warnings are in the merge request.
+- **The 2025 entries** of the main demo's history are in `Documents/Documentation_BoundedAStar_historyOfFirstRelease.md`, word for word, since the release check asks for short summaries.
+- **Not checked:** the plots by eye; the 3D studies at full size; the tuning app; code outside this repo that uses the old names.
+
+### W030 and W032: the 3D visibility functions from VGraph, the straight planner from PlannerTools, 2026-12-27
+Releases VGraph_v2026_12_26 and PlannerTools_2026_12_27. All four functions were read before they were run.
+- **Old and new on the same inputs, before anything was switched:** 586 calls in the function tests, demos and studies (loops shortened, the 3D studies on 4 obstacles). 537 of the straight planner: the same, to 3e-14, one of them an error in both. 49 in 3D: 48 exactly the same; one is an error now, on purpose: `3dGraphAddPoints` without the obstacles. (`scratch\claudeRun_w030Studies.m`, `claudeRun_w030Tests.m`, summed up by `claudeRun_w030Summary.m`)
+- **All 30 studies, from the old state to the new one:** everything each study ends with was compared, old code and libraries against new ones. Only timings, texts and rounding (below 1e-14) differ.
+- **After the switch:** 329 test sections pass, none fail. The 52 sections of the four moved tests are in the archive; two of them expect what changed on purpose (an error's name, and the call without obstacles). The main demo runs, and `which -all` finds the libraries' functions.
+- **What these calls do not show:** none of them meets the faults that the two libraries repaired (small numbers, overlapping obstacles, a cost of Inf); those rest on the libraries' own tests.
+- **Old names:** four files in `Functions/DEPRECATED/`; those of the two graph functions take the inputs in the old order. New TEST case 20093 in the test of `planPathOnGraph3D`, and one more row in the one of `planPath`. The test of `animateTimespacePathPlan` still uses an old name: its folder waits for Timespace.
+- **`TriangleRayIntersection`** is in VGraph too, with the same content. The copy here stays, since `script_study_3d_intersection_checking_multiple_facets` calls it.
+- **Not checked:** the plots by eye; the 3D studies at full size; the tuning app; code outside this repo that uses the old names.
+
+### W031, first half: the medial-axis planner comes from MedialAxis, 2026-12-26
+Release MedialAxis_2026_12_26, answering its requests REQ_MedialAxis_W001, W005, W007 and W009. The planner's two wrappers were read before they were run, and all its functions were searched for commands that delete, download or run other code.
+- **Old and new on the same inputs, before anything was switched:** 120 calls, 31 in the function tests and 89 in the studies; every output compared, with no tolerance. 118 are identical, two of them the same error. (`scratch\claudeRun_w031Compare.m`, notes in `scratch\w031_notes_*.txt`)
+- **Different: the two replans of `script_study_voronoi_planning_interface`,** each by one point. Same corridors, same triangles, same narrowest width; the new route leaves out the center of the triangle just ahead of the vehicle, where the corridor is reported blocked. Lengths 5.7167 → 5.6982 and 7.0733 → 7.0438. The library's code does this on purpose; its release notes do not mention it. (`claudeRun_w031Interface.m`)
+- **What these calls do not show:** none of them meets one of the seven faults that MedialAxis repaired; those rest on MedialAxis' own tests.
+- **Finish in the blocked corridor:** only that study calls the replanner, and its finish is outside. It asks for `'go around'` now; the routes are the same with all three choices.
+- **After the switch:** 380 test sections of this repo pass, none fail; the 99 sections of the 11 archived tests pass with the library; all seven medial-axis studies run to their end. From the main demo's own path, `which -all` finds one copy of each of the 11 functions, the library's, also when the libraries were installed before MedialAxis existed.
+- **No old-name files:** the names are the same in the library, so a file here would hide it.
+- **Not checked:** the plots by eye; the other studies, which call none of these functions, with the newer MapGen (v2026_12_26) and PathClass (v2026_12_26b) that the installer brings now; code outside this repo.
 
 ### B027: the straight planner beside slanted sides, 2026-12-26
 Found about 05:01 while checking, for W032, whether `fcn_BoundedAStar_straightPlanner` can do without PathClass.
@@ -214,6 +226,12 @@ The sections that did not pass, and why, are in this file's version of commit c1
 **The whole suite again, 2026-12-24 14:28** (`scratch\claudeRun_w003FullSuite.m`, in a snapshot, R2025b Update 7): 6 test scripts, 72 sections, 72 pass; at about 14:39, with the new cases, 86 of 86. Its own checks: "1 m-file in root folder" FAILED (2 found, W002), the others pass. It also warns that `polytopeCalculateDualPerimeters` and `polytopePointGapLocation` do not read this repo's own debug flags (`MATLABFLAG_BOUNDEDASTAR_…`); seen, not changed.
 
 ## Finished (newest first)
+- 2026-12-27 W031 The seven timespace functions come from the Timespace library (`fcn_Timespace_…`, release Timespace_2026_12_27), and four 3D studies went there (Sean, Q055). B028 closed. Closed by the release BoundedAStar_2026_12_27, with W030, W032 and W033.
+- 2026-12-27 W032 The straight planner comes from the PlannerTools library (`fcn_PlannerTools_planStraightPath`, release PlannerTools_2026_12_27). On branch claude/2026-12-26-after-release.
+- 2026-12-27 W030 The three 3D visibility functions come from the VGraph library (`fcn_VGraph_3d…`, release VGraph_v2026_12_26). Same branch.
+- 2026-12-26 W031, first half: the medial-axis planner comes from the MedialAxis library (release MedialAxis_2026_12_26); the last copies here are in `Archive/MedialPlanner/`. On branch claude/2026-12-26-after-release. Its second half, Timespace, is the entry above.
+- 2026-12-26 W033 The 51 old functions and 12 old tests are gone from `Archive/` (Sean, Q054 A). Searched first: no code calls them; the tuning app names two of them, only in its history. The release BoundedAStar_2026_12_26 holds them. On branch claude/2026-12-26-after-release.
+- 2026-12-26 The first release, BoundedAStar_2026_12_26, is on GitHub (published 05:56). It holds MRG8, merged as 5454e92.
 - 2026-12-26 T001 The three demos: "The demos look good. Minor comment: avoid dotted lines please" (Sean, 05:35). The bounded-search demo and two plots have solid lines now.
 - 2026-12-26 MRG7 merged as f49ea82, with W014, W025 to W029 and B025 to B027. "Branch claude/2026-12-25-after-mrg6" below means this commit.
 - 2026-12-26 W029 `Functions/ToAStar/` is empty: three functions that call the AStar library are in `Functions/`, two of them with new names; two extras, the old demos and outside course files are in `Archive/`, the tuning app in `Studies/`. On branch claude/2026-12-25-after-mrg6.

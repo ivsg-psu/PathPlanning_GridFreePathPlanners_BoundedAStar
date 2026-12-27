@@ -3,6 +3,8 @@
 ## Introduction
 This documents features and demonstrations for planning along the Voronoi diagram edges (the Medial Axis) as a graph rather than planning along the visibility graph.  This creates a graph with one edge per corridor.  This is particularly helpful for generating alternate paths that use different corridors to avoid impassable corridors.  This behavior is demonstrated in test scripts.  For documentation, please see [Documentation/medial_axis_planning.pptx](https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_BoundedAStar/blob/main/Documentation/medial_axis_planning.pptx)
 
+Since 2026-12-26 the planner's functions are in a library of their own, [MedialAxis](https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_MedialAxis), which `script_demo_BoundedAStar` installs. Its README describes their present options. The research scripts below stay here, in `Studies/`.
+
 ### Scripts Demonstrating Applications
 The main scripts demonstrating this behavior are:
 - `script_study_voronoi_planning` - the base example case of planning along a Voronoi diagram's edges (the medial axis graph)

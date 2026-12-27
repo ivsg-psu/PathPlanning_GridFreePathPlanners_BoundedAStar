@@ -1,7 +1,7 @@
 function [dilation_robustness_matrix] = fcn_algorithm_generate_dilation_robustness_matrix(all_pts, start, finish, vgraph, mode, polytopes)
 
 warning(['fcn_algorithm_generate_dilation_robustness_matrix is being deprecated.' ...
-    ' Use fcn_BoundedAStar_generateDilationRobustnessMatrix instead.']);
+    ' Use fcn_VGraph_generateDilationRobustnessMatrix (VGraph library) instead.']);
 
 % fcn_algorithm_generate_dilation_robustness_matrix
 %

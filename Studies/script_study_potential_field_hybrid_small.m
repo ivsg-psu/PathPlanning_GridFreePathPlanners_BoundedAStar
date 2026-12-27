@@ -1,4 +1,4 @@
-% script_study_3d_polytope
+% script_study_potential_field_hybrid_small
 % a basic test of a 3D path planning scenario in timespace
 % there is are three basic manually defined polytopes between the start and the goal that the planner routes around
 
@@ -18,6 +18,13 @@
 %   % since it is a study, not the test of a function
 % 2026_12_26 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 % - Calls the graph planners by their new names (IVSG template)
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the VGraph library, where this function lives now:
+%   % * fcn_VGraph_3dGraphGlobal (it does not need the time step dt)
+% - Uses the Timespace library, where the functions for moving obstacles and for
+%   % adding points to routes live now (fcn_Timespace_)
+% - The animation, if switched on, is saved as script_study_potential_field_hybrid_small.gif in
+%   % the current folder, and replaces the one of an earlier run
 
 % clear; close all; clc
 % addpath 'C:\Users\sjhar\OneDrive\Desktop\TriangleRayIntersection'
@@ -40,10 +47,10 @@ verts = [2 4 0 1; 2 5 0 2; 2.5 5 0 3; 2 6 20 1; 2 7 20 2; 2.5 7 20 3; 2 4 30 1; 
 time_space_polytopes(3).vertices = verts;
 
 %% turn polytopes from vertices into facets
-time_space_polytopes = fcn_BoundedAStar_makeFacetsFromVerts(time_space_polytopes);
+time_space_polytopes = fcn_Timespace_makeFacetsFromVerts(time_space_polytopes);
 
 %% turn polytopes into triangular surfels for intersection checking
-all_surfels = fcn_BoundedAStar_makeTriangularSurfelsFromFacets(time_space_polytopes);
+all_surfels = fcn_Timespace_makeSurfelsFromFacets(time_space_polytopes);
 if flag_do_plot
     figure; hold on; box on; title('triangular surfels of polytopes in timespace')
     fig = gcf;
@@ -58,12 +65,12 @@ start = [2.5 7 0];
 % finish = [1.5*ones(6,1) -1*ones(6,1) (21:2:31)']; % multiple time static finish
 finish = [1.5 -1 21; 2 -1 31]; % moving finish
 dt = 1;
-finish = fcn_BoundedAStar_interpolateRouteInTime(finish,dt);
+finish = fcn_Timespace_interpolateRouteInTime(finish,dt);
 num_finish_pts = size(finish,1);
 starts = [2*ones(num_finish_pts,1) 2*ones(num_finish_pts,1) zeros(num_finish_pts,1)];
 
 %% interpolate polytopes in time
-[verts, time_space_polytopes] = fcn_BoundedAStar_interpolatePolytopesInTime(time_space_polytopes,dt);
+[verts, time_space_polytopes] = fcn_Timespace_interpolatePolytopesInTime(time_space_polytopes,dt);
 
 %% make all_pts matrix
 verts = verts(:,1:3);
@@ -89,7 +96,7 @@ finish_with_ids = all_pts(num_verts+num_starts+1:num_verts+num_starts+num_finish
 
 %% make vgraph
 speed_limit = 1/1.25;
-vgraph = fcn_Visibility_3dGraphGlobal(verts, start, finish, all_surfels, speed_limit, time_space_polytopes, dt);
+vgraph = fcn_VGraph_3dGraphGlobal(verts, start, finish, all_surfels, speed_limit, time_space_polytopes);
 
 %% make cgraph
 % x-y distance is the cost that the planner itself used when this script was written
@@ -200,11 +207,11 @@ if flag_do_plot
     view([1 0 0])
 end
 
-route_dense = fcn_BoundedAStar_interpolateRouteInTime(route,dt);
+route_dense = fcn_Timespace_interpolateRouteInTime(route,dt);
 toc
 
 if flag_do_animation
-    fcn_BoundedAStar_animateTimespacePathPlan(start, finish, time_space_polytopes, route_dense, dt, [1 3], [-2 8]);
+    fcn_Timespace_animatePathPlan(start, finish, time_space_polytopes, route_dense, dt, [1 3], [-2 8], FileName='script_study_potential_field_hybrid_small.gif', Overwrite=true);
 end
 
 function fcn_INTERNAL_formatTimespacePlot()

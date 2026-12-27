@@ -45,4 +45,4 @@ mud = fcn_MapGen_polytopesSetCosts(mud, 0.3, -1);
 
 ## Where it is tested
 
-`Functions/script_test_fcn_BoundedAStar_planPath.m` and, for the straight planner, `script_test_fcn_BoundedAStar_straightPlanner.m`.
+`Functions/script_test_fcn_BoundedAStar_planPath.m` and, for the straight planner, `script_test_fcn_PlannerTools_planStraightPath.m` in the PlannerTools library.

@@ -1,6 +1,6 @@
 # Demo: plan past a moving wall, with time as the third axis
 
-*Script `DemoScripts/script_demo_BoundedAStar_movingWall.m`; it shows `fcn_Visibility_3dGraphGlobal` and `fcn_BoundedAStar_planPathOnGraph3D`. Menu option 3 of `script_demo_BoundedAStar`.*
+*Script `DemoScripts/script_demo_BoundedAStar_movingWall.m`; it shows `fcn_VGraph_3dGraphGlobal` (VGraph library) and `fcn_BoundedAStar_planPathOnGraph3D`. Menu option 3 of `script_demo_BoundedAStar`.*
 
 ## How to run it
 
@@ -30,7 +30,7 @@ demoStartPanel = 3; script_demo_BoundedAStar_movingWall
 For a planner, "the wall is here now and there later" is hard. "This sheet is in the way" is easy. So each point gets a third number, its time. Two points are joined if the way between them goes forward in time, needs no more than the speed limit, and does not go through the sheet. What is left is a plain search for the cheapest way through a graph.
 
 ```
-visibilityGraph = fcn_Visibility_3dGraphGlobal(wallPoints, start, finish, wallTriangles, speedLimit, wall, 1, -1);
+visibilityGraph = fcn_VGraph_3dGraphGlobal(wallPoints, start, finish, wallTriangles, speedLimit, wall, FigNum=-1);
 [arrivalTime, route] = fcn_BoundedAStar_planPathOnGraph3D(visibilityGraph, costGraph, heuristicCosts, wallRows, startRow, finishRows, FigNum=-1);
 ```
 
@@ -49,4 +49,4 @@ All times here are whole numbers, so the arrival is the earliest one *on that gr
 
 ## Where it is tested
 
-`Functions/ToVisibility3D/script_test_fcn_Visibility_3dGraphGlobal.m` and `Functions/script_test_fcn_BoundedAStar_planPathOnGraph3D.m`.
+`Functions/script_test_fcn_BoundedAStar_planPathOnGraph3D.m` and, for the visibility graph, `script_test_fcn_VGraph_3dGraphGlobal.m` in the VGraph library.

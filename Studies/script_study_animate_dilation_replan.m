@@ -41,6 +41,11 @@
 % - Uses the PlannerTools library, where these functions live now:
 %   % * fcn_PlannerTools_checkReachability
 % - Calls the graph planners by their new names (IVSG template)
+% 2026_12_27 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - Uses the Timespace library, where the functions for moving obstacles and for
+%   % adding points to routes live now (fcn_Timespace_)
+% - The routes in the animation have more points: the gaps between them are no
+%   % longer wider than asked for
 
 
 % clear; close all; clc
@@ -334,11 +339,11 @@ for nominal_or_width_based = [1, 2]
 
     spacing = 0.25;
     dt = spacing;
-    init_route_dense = fcn_BoundedAStar_interpolateRouteSpatially(init_route(:,1:2), spacing);
+    init_route_dense = fcn_Timespace_interpolateRouteSpatially(init_route(:,1:2), spacing);
     % find closest route point to midpoint
     [~, midway_idx] = min((start_midway(1)-init_route_dense(:,1)).^2+(start_midway(2)-init_route_dense(:,2)).^2);
     init_route_dense_to_midway = init_route_dense(1:midway_idx,:);
-    replan_route_dense = fcn_BoundedAStar_interpolateRouteSpatially(replan_route(:,1:2), spacing);
+    replan_route_dense = fcn_Timespace_interpolateRouteSpatially(replan_route(:,1:2), spacing);
     actual_route_dense = [init_route_dense_to_midway; replan_route_dense];
     num_frames = size(init_route_dense_to_midway,1) + size(replan_route_dense,1);
     num_frames_before_replan = size(init_route_dense_to_midway,1);
