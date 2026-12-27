@@ -154,7 +154,7 @@ The planners share their code with the other path planning libraries now: the me
 - The straight planner comes from the PlannerTools library, and the three functions for visibility with moving obstacles from the VGraph library.
 
 **Fixed**
-- With moving obstacles, on maps with small numbers (a wall 0.02 units long, for example), edges and routes could go straight through an obstacle. VGraph's functions keep out of it. Routes from such maps made with earlier releases may be wrong.
+- With moving obstacles, on maps with small numbers (about 0.05 units wide or less, in the cases tested), edges and routes could go straight through an obstacle. VGraph's functions keep out of it. Routes from such maps made with earlier releases may be wrong.
 - Seven faults of the medial-axis planner, most of them in replanning. Earlier routes from replanning more than once may be wrong.
 - Random motions of obstacles no longer go up to 1.41 times farther than the limit.
 - Points added to a route in x and y are no farther apart than asked for, and the start point is kept.
