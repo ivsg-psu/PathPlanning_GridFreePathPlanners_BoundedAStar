@@ -2,6 +2,8 @@
 
 Research scripts: each explores a question or made results for a paper. They are not function tests, and most check nothing by themselves. They moved here on 2026-12-25 with their code unchanged; two were repaired later that day (`..._voronoi_planning_alt_paths_local` and `..._alternate_path_generation`).
 
+Four studies of moving obstacles are in the Timespace library since 2026-12-27 (Sean, Q055): `script_study_3d_polytope` is now `script_study_Timespace_threePolytopes`, `..._multiple` is `..._obstacleField`, `..._multiple_goal_sorting_heuristic` is `..._goalSortingHeuristic`, and `..._multiple_threadpulling` is `..._threadpulling`.
+
 Run `script_demo_BoundedAStar` first, which sets the paths. Some studies take minutes, and some save figures or GIFs into the current folder. The scripts that load `..\Test_Fixtures\` must be started from inside a folder of this repo, such as `Studies/`.
 
 `app_gui_cost_function_tuning_front_end.mlapp` is an app for trying out cost functions on a map. It moved here from `Functions/ToAStar/` on 2026-12-26, and was not opened to check it. It still calls the old functions in `Functions/DEPRECATED/`.
@@ -11,10 +13,6 @@ Run `script_demo_BoundedAStar` first, which sets the paths. Some studies take mi
 | Study | Planner | Name before | Meant for |
 |---|---|---|---|
 | `script_study_3d_intersection_checking_multiple_facets` | timespace | `script_test_3d_intersection_checking_multiple_facets` |  |
-| `script_study_3d_polytope` | timespace | `script_test_3d_polytope` |  |
-| `script_study_3d_polytope_multiple` | timespace | `script_test_3d_polytope_multiple` |  |
-| `script_study_3d_polytope_multiple_goal_sorting_heuristic` | timespace | `script_test_3d_polytope_multiple_goal_sorting_heuristic` |  |
-| `script_study_3d_polytope_multiple_threadpulling` | timespace | `script_test_3d_polytope_multiple_threadpulling` |  |
 | `script_study_3d_rectangle` | timespace | `script_test_3d_rectangle` |  |
 | `script_study_Path_Planning_testing` | bounded A\* | `script_Path_Planning_testing` |  |
 | `script_study_alternate_path_generation` | A\* | `script_test_alternate_path_generation` | MECC2025 |

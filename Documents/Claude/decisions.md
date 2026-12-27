@@ -187,3 +187,21 @@ Clicked "(A) Yes, they leave".  ← Q055
 - Four 3D studies (`script_study_3d_polytope`, `..._multiple`, `..._multiple_goal_sorting_heuristic`, `..._multiple_threadpulling`) leave this repo when it moves to the Timespace release. Timespace has them.
 Why: not stated.
 Affects: W031, Studies/.
+
+## D025 · 2026-12-27, about 2:04 AM ET · Sean Brennan (sbrennan@psu.edu)
+Clicked "(A) Yes, download it".  ← Q056
+- The release Timespace_2026_12_27, through the lab's installer, which may also bring newer releases of the other lab libraries.
+Why: not stated.
+Affects: W031.
+
+## D026 · 2026-12-27, about 2:04 AM ET · Sean Brennan (sbrennan@psu.edu)
+Clicked "(A) Keep one more release".  ← Q057
+- The eleven old names of the release BoundedAStar_2026_12_26 stay in the next one, BoundedAStar_2026_12_27, and go at the one after it, together with the eleven names of 2026-12-27.
+Why: not stated; the question named time for other repos.
+Affects: W034, Functions/DEPRECATED/.
+
+## D027 · 2026-12-27, about 2:18 AM ET · Sean Brennan (sbrennan@psu.edu)
+Clicked "(A) Yes, download".  ← Q058
+- All libraries once more, about 380 MB, for a clean-install test before the release.
+Why: not stated.
+Affects: the release BoundedAStar_2026_12_27.

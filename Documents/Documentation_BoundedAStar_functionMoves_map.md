@@ -2,7 +2,7 @@
 
 Made from the code by `claudeRun_w004DependencyMap.m`; how it works is in `Documentation_BoundedAStar_functionMoves.md`, section 2. Run it again after a move and compare with git.
 
-Files read: 112. Caller-callee pairs: 502. "(text)" marks a name found only inside quotes, such as a warning. "missing" means neither this repo nor the installed libraries have it.
+Files read: 101. Caller-callee pairs: 434. "(text)" marks a name found only inside quotes, such as a warning. "missing" means neither this repo nor the installed libraries have it.
 
 ## Functions
 
@@ -36,7 +36,7 @@ Files read: 112. Caller-callee pairs: 502. "(text)" marks a name found only insi
 
 **`fcn_BoundedAStar_generateCostGraph`**
 - calls: `fcn_AStar_generateCostGraph`
-- called by: `script_demo_BoundedAStar_boundedSearch`, `script_demo_BoundedAStar_movingWall`, `script_demo_fcn_BoundedAStar_Astar`, `script_demo_fcn_BoundedAStar_Astar3d`, `script_study_3d_polytope`, `script_study_3d_polytope_multiple`, `script_study_3d_polytope_multiple_goal_sorting_heuristic`, `script_study_3d_polytope_multiple_threadpulling`, `script_study_3d_rectangle`, `script_study_alternate_path_generation`, `script_study_animate_dilation_replan`, `script_study_polytope_canyon`, `script_study_polytope_canyon_corridor_width_incentive_weighting`, `script_study_polytope_canyon_replan`, `script_study_polytope_canyon_replan_with_dilation`, `script_study_potential_field_hybrid`, `script_study_potential_field_hybrid_small`, `script_study_vgraph_compression`, `script_test_fcn_BoundedAStar_animateTimespacePathPlan`, `script_test_fcn_BoundedAStar_createPhantomGoal`, `script_test_fcn_BoundedAStar_generateCostGraph`, `script_test_fcn_BoundedAStar_planPathOnGraph`, `script_test_fcn_BoundedAStar_planPathOnGraph3D`
+- called by: `script_demo_BoundedAStar_boundedSearch`, `script_demo_BoundedAStar_movingWall`, `script_demo_fcn_BoundedAStar_Astar`, `script_demo_fcn_BoundedAStar_Astar3d`, `script_study_3d_rectangle`, `script_study_alternate_path_generation`, `script_study_animate_dilation_replan`, `script_study_polytope_canyon`, `script_study_polytope_canyon_corridor_width_incentive_weighting`, `script_study_polytope_canyon_replan`, `script_study_polytope_canyon_replan_with_dilation`, `script_study_potential_field_hybrid`, `script_study_potential_field_hybrid_small`, `script_study_vgraph_compression`, `script_test_fcn_BoundedAStar_createPhantomGoal`, `script_test_fcn_BoundedAStar_generateCostGraph`, `script_test_fcn_BoundedAStar_planPathOnGraph`, `script_test_fcn_BoundedAStar_planPathOnGraph3D`
 
 **`fcn_BoundedAStar_planPath`**
 - calls: `fcn_BoundedAStar_calculateBoundingEllipseMinPerimPath`, `fcn_BoundedAStar_calculateBoundingEllipsePolytope`, `fcn_MapGen_plotPolytopes`, `fcn_PlannerTools_linePolytopeIntersections`, `fcn_PlannerTools_planStraightPath`, `fcn_PlannerTools_polytopesNearLine`, `fcn_VGraph_clearAndBlockedPoints`, `fcn_VGraph_selfBlockedPoints`
@@ -48,7 +48,7 @@ Files read: 112. Caller-callee pairs: 502. "(text)" marks a name found only insi
 
 **`fcn_BoundedAStar_planPathOnGraph3D`**
 - calls: `fcn_AStar_planPath`
-- called by: `fcn_BoundedAStar_Astar3d`, `script_demo_BoundedAStar_movingWall`, `script_study_3d_polytope`, `script_study_3d_polytope_multiple`, `script_study_3d_polytope_multiple_goal_sorting_heuristic`, `script_study_3d_polytope_multiple_threadpulling`, `script_study_3d_rectangle`, `script_study_potential_field_hybrid`, `script_study_potential_field_hybrid_small`, `script_test_fcn_BoundedAStar_animateTimespacePathPlan`, `script_test_fcn_BoundedAStar_planPathOnGraph3D`
+- called by: `fcn_BoundedAStar_Astar3d`, `script_demo_BoundedAStar_movingWall`, `script_study_3d_rectangle`, `script_study_potential_field_hybrid`, `script_study_potential_field_hybrid_small`, `script_test_fcn_BoundedAStar_planPathOnGraph3D`
 
 **`fcn_BoundedAStar_planPathThroughPolytopes`**
 - calls: `fcn_BoundedAStar_findGapOfPoint`, `fcn_BoundedAStar_planPath`, `fcn_MapGen_plotPolytopes`, `fcn_VGraph_polytopePointsInPolytopes`, `fcn_VGraph_polytopesGenerateAllPtsTable`
@@ -72,6 +72,10 @@ Files read: 112. Caller-callee pairs: 502. "(text)" marks a name found only insi
 - calls: `fcn_BoundedAStar_planPathOnGraph3D`
 - called by: `script_demo_fcn_BoundedAStar_Astar3d`, `script_test_fcn_BoundedAStar_planPathOnGraph3D`
 
+**`fcn_BoundedAStar_animateTimespacePathPlan`**
+- calls: `fcn_Timespace_animatePathPlan`
+- called by: `script_demo_fcn_BoundedAStar_Astar3d`, `script_test_fcn_BoundedAStar_planPathOnGraph3D`
+
 **`fcn_BoundedAStar_calculatePointToLineDistSquared`**
 - calls: `fcn_PlannerTools_calculatePointToLineDistSquared`
 - called by: `script_test_fcn_BoundedAStar_planPath` (text)
@@ -83,6 +87,30 @@ Files read: 112. Caller-callee pairs: 502. "(text)" marks a name found only insi
 **`fcn_BoundedAStar_countObstaclesInPath`**
 - calls: `fcn_PlannerTools_countObstaclesInPath`
 - called by: `script_test_fcn_BoundedAStar_planPath` (text)
+
+**`fcn_BoundedAStar_interpolatePolytopesInTime`**
+- calls: `fcn_Timespace_interpolatePolytopesInTime`
+- called by: `script_demo_fcn_BoundedAStar_Astar3d`, `script_test_fcn_BoundedAStar_createPhantomGoal`, `script_test_fcn_BoundedAStar_planPathOnGraph3D` (text)
+
+**`fcn_BoundedAStar_interpolateRouteInTime`**
+- calls: `fcn_Timespace_interpolateRouteInTime`
+- called by: `script_demo_fcn_BoundedAStar_Astar3d`, `script_test_fcn_BoundedAStar_createPhantomGoal`, `script_test_fcn_BoundedAStar_planPathOnGraph3D` (text)
+
+**`fcn_BoundedAStar_interpolateRouteSpatially`**
+- calls: `fcn_Timespace_interpolateRouteSpatially`
+- called by: `script_test_fcn_BoundedAStar_planPathOnGraph3D` (text)
+
+**`fcn_BoundedAStar_makeFacetsFromVerts`**
+- calls: `fcn_Timespace_makeFacetsFromVerts`
+- called by: `script_test_fcn_BoundedAStar_createPhantomGoal`, `script_test_fcn_BoundedAStar_planPathOnGraph3D` (text)
+
+**`fcn_BoundedAStar_makeTimespacePolyhedrafromPolygons`**
+- calls: `fcn_Timespace_makePolyhedraFromPolygons`
+- called by: `script_test_fcn_BoundedAStar_createPhantomGoal`, `script_test_fcn_BoundedAStar_planPathOnGraph3D` (text)
+
+**`fcn_BoundedAStar_makeTriangularSurfelsFromFacets`**
+- calls: `fcn_Timespace_makeSurfelsFromFacets`
+- called by: `script_test_fcn_BoundedAStar_createPhantomGoal`, `script_test_fcn_BoundedAStar_planPathOnGraph3D` (text)
 
 **`fcn_BoundedAStar_polytopeCalculateDualPerimeters`**
 - calls: `fcn_BoundedAStar_calculateDualPerimeters`
@@ -110,7 +138,7 @@ Files read: 112. Caller-callee pairs: 502. "(text)" marks a name found only insi
 
 **`fcn_Visibility_3dGraphGlobal`**
 - calls: `fcn_VGraph_3dGraphGlobal`
-- called by: `script_demo_fcn_BoundedAStar_Astar3d`, `script_test_fcn_BoundedAStar_animateTimespacePathPlan`, `script_test_fcn_BoundedAStar_createPhantomGoal`, `script_test_fcn_BoundedAStar_planPathOnGraph3D` (text)
+- called by: `script_demo_fcn_BoundedAStar_Astar3d`, `script_test_fcn_BoundedAStar_createPhantomGoal`, `script_test_fcn_BoundedAStar_planPathOnGraph3D` (text)
 
 **`fcn_Visibility_linePolytopeIntersections`**
 - calls: `fcn_PlannerTools_linePolytopeIntersections`
@@ -139,33 +167,3 @@ Files read: 112. Caller-callee pairs: 502. "(text)" marks a name found only insi
 **`fcn_visibility_clear_and_blocked_points_global`**
 - calls: `fcn_visibility_clear_and_blocked_points`
 - called by: `app_gui_cost_function_tuning_front_end.mlapp`
-
-## Functions/ToVisibility3D
-
-**`fcn_BoundedAStar_animateTimespacePathPlan`**
-- calls: `gif`
-- called by: `script_demo_fcn_BoundedAStar_Astar3d`, `script_study_3d_polytope`, `script_study_3d_polytope_multiple`, `script_study_3d_polytope_multiple_goal_sorting_heuristic`, `script_study_3d_polytope_multiple_threadpulling`, `script_study_3d_rectangle`, `script_study_potential_field_hybrid`, `script_study_potential_field_hybrid_small`, `script_test_fcn_BoundedAStar_animateTimespacePathPlan`
-
-**`fcn_BoundedAStar_interpolatePolytopesInTime`**
-- calls: `fcn_BoundedAStar_makeTriangularSurfelsFromFacets`
-- called by: `script_demo_BoundedAStar_movingWall`, `script_demo_fcn_BoundedAStar_Astar3d`, `script_study_3d_polytope`, `script_study_3d_polytope_multiple`, `script_study_3d_polytope_multiple_goal_sorting_heuristic`, `script_study_3d_polytope_multiple_threadpulling`, `script_study_3d_rectangle`, `script_study_potential_field_hybrid`, `script_study_potential_field_hybrid_small`, `script_test_fcn_BoundedAStar_animateTimespacePathPlan`, `script_test_fcn_BoundedAStar_createPhantomGoal`, `script_test_fcn_BoundedAStar_interpolatePolytopesInTime`, `script_test_fcn_BoundedAStar_planPathOnGraph3D`
-
-**`fcn_BoundedAStar_interpolateRouteInTime`**
-- calls: nothing
-- called by: `script_demo_fcn_BoundedAStar_Astar3d`, `script_study_3d_polytope`, `script_study_3d_polytope_multiple`, `script_study_3d_polytope_multiple_goal_sorting_heuristic`, `script_study_3d_polytope_multiple_threadpulling`, `script_study_3d_rectangle`, `script_study_potential_field_hybrid`, `script_study_potential_field_hybrid_small`, `script_test_fcn_BoundedAStar_animateTimespacePathPlan`, `script_test_fcn_BoundedAStar_createPhantomGoal`, `script_test_fcn_BoundedAStar_interpolatePolytopesInTime`, `script_test_fcn_BoundedAStar_interpolateRouteInTime`, `script_test_fcn_BoundedAStar_planPathOnGraph3D`
-
-**`fcn_BoundedAStar_interpolateRouteSpatially`**
-- calls: `fcn_DebugTools_checkInputsToFunctions`
-- called by: `script_study_animate_dilation_replan`, `script_test_fcn_BoundedAStar_interpolateRouteSpatially`
-
-**`fcn_BoundedAStar_makeFacetsFromVerts`**
-- calls: `fcn_BoundedAStar_makeTriangularSurfelsFromFacets`
-- called by: `script_study_3d_polytope`, `script_study_3d_polytope_multiple`, `script_study_3d_polytope_multiple_goal_sorting_heuristic`, `script_study_3d_rectangle`, `script_study_potential_field_hybrid`, `script_study_potential_field_hybrid_small`, `script_test_fcn_BoundedAStar_animateTimespacePathPlan`, `script_test_fcn_BoundedAStar_createPhantomGoal`, `script_test_fcn_BoundedAStar_interpolatePolytopesInTime`, `script_test_fcn_BoundedAStar_interpolateRouteInTime`, `script_test_fcn_BoundedAStar_makeFacetsFromVerts`, `script_test_fcn_BoundedAStar_makeTriangularSurfelsFromFacets`, `script_test_fcn_BoundedAStar_planPathOnGraph3D`
-
-**`fcn_BoundedAStar_makeTimespacePolyhedrafromPolygons`**
-- calls: `fcn_MapGen_plotPolytopes`
-- called by: `script_study_3d_polytope_multiple`, `script_study_3d_polytope_multiple_goal_sorting_heuristic`, `script_study_potential_field_hybrid`, `script_test_fcn_BoundedAStar_createPhantomGoal`, `script_test_fcn_BoundedAStar_interpolatePolytopesInTime`, `script_test_fcn_BoundedAStar_interpolateRouteInTime`, `script_test_fcn_BoundedAStar_makeFacetsFromVerts`, `script_test_fcn_BoundedAStar_makeTimespacePolyhedrafromPolygons`, `script_test_fcn_BoundedAStar_makeTriangularSurfelsFromFacets`, `script_test_fcn_BoundedAStar_planPathOnGraph3D`
-
-**`fcn_BoundedAStar_makeTriangularSurfelsFromFacets`**
-- calls: nothing
-- called by: `fcn_BoundedAStar_interpolatePolytopesInTime`, `fcn_BoundedAStar_makeFacetsFromVerts`, `script_study_3d_polytope`, `script_study_3d_polytope_multiple`, `script_study_3d_polytope_multiple_goal_sorting_heuristic`, `script_study_3d_polytope_multiple_threadpulling`, `script_study_3d_rectangle`, `script_study_potential_field_hybrid`, `script_study_potential_field_hybrid_small`, `script_test_fcn_BoundedAStar_animateTimespacePathPlan`, `script_test_fcn_BoundedAStar_createPhantomGoal`, `script_test_fcn_BoundedAStar_interpolatePolytopesInTime`, `script_test_fcn_BoundedAStar_interpolateRouteInTime`, `script_test_fcn_BoundedAStar_makeTriangularSurfelsFromFacets`, `script_test_fcn_BoundedAStar_planPathOnGraph3D`

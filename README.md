@@ -12,7 +12,7 @@ The repo for grid-free path planning using Bounded A-star algorithm, first start
    git clone https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_BoundedAStar
    ```
 
-3. Run `script_demo_BoundedAStar` in the root folder. The first run downloads the libraries listed in `dependencies.json` from GitHub into a `Utilities` folder (about 370 MB), so it needs the internet once. It then puts everything on the MATLAB path and opens a menu of demos.
+3. Run `script_demo_BoundedAStar` in the root folder. The first run downloads the libraries listed in `dependencies.json` from GitHub into a `Utilities` folder (about 380 MB), so it needs the internet once. It then puts everything on the MATLAB path and opens a menu of demos.
 4. If no error appears and the menu opens, it works. Click a demo, or type its number:
 
 | Demo | What it shows |
@@ -25,7 +25,7 @@ Each demo has an explanation in `Documents/`, named `Documentation_BoundedAStar_
 
 ### Directories
 
-- `Functions/` - the bounded A* planner and its helpers, and planning on a ready-made graph with the AStar library. Subfolders hold other planners until they move to other repos; one is left, `ToVisibility3D/` (planning in space and time, see `README3D.md`). `DEPRECATED/` holds old names that still work.
+- `Functions/` - the bounded A* planner and its helpers, and planning on a ready-made graph with the AStar library. Planning in space and time is described in `README3D.md`. `DEPRECATED/` holds old names that still work.
 - `DemoScripts/` - the demos of the menu.
 - `Studies/` - research scripts and the cost tuning app, listed in `Studies/README.md`.
 - `Data/`, `Test_Fixtures/` - saved maps and test cases, described in `Data/README_DATA.md`.
@@ -46,6 +46,7 @@ The main script installs these, and the libraries they need in turn:
 - [VGraph](https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_VGraph) - visibility graphs, also with moving obstacles. Release VGraph_v2026_12_26 or newer: older ones lack the functions for moving obstacles, and before VGraph_v2026_12_23, routes can go through obstacles.
 - [AStar](https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_AStar) - the A* search. Release AStar_2026_12_24b or newer.
 - [PlannerTools](https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_PlannerTools) - small functions that several planners share, such as which obstacles are near a line, and the straight planner. Release PlannerTools_2026_12_27 or newer.
+- [Timespace](https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_Timespace) - moving obstacles as solid shapes in x, y and time, and animations of them
 - [MedialAxis](https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_MedialAxis) - the planner that stays in the middle of the corridors; the `script_study_voronoi_` studies use it (see `README_MEDIALAXIS.md`)
 
 
@@ -144,12 +145,32 @@ Each function has a test script beside it, named `script_test_` and the function
 Distributed under the MIT License; see `LICENSE`. The three folders of outside code named above have their own licenses.
 
 ## Release notes
-### In progress (not released yet)
+### BoundedAStar_2026_12_27
+The planners share their code with the other path planning libraries now: the medial-axis planner, the straight planner and the functions for moving obstacles come from libraries that the main script installs.
+
+**What's new**
+- The functions for moving obstacles come from a library of their own, Timespace, under new names (table below). Inputs and their order are the same.
+- The medial-axis planner comes from a library of its own, MedialAxis. Names and positional inputs are the same.
+- The straight planner comes from the PlannerTools library, and the three functions for visibility with moving obstacles from the VGraph library.
+
+**Fixed**
+- With moving obstacles, on maps with small numbers (a wall 0.02 units long, for example), edges and routes could go straight through an obstacle. VGraph's functions keep out of it. Routes from such maps made with earlier releases may be wrong.
+- Seven faults of the medial-axis planner, most of them in replanning. Earlier routes from replanning more than once may be wrong.
+- Random motions of obstacles no longer go up to 1.41 times farther than the limit.
+- Points added to a route in x and y are no farther apart than asked for, and the start point is kept.
+- Making an animation no longer closes other figures.
+
+**Known issues**
+- `fcn_BoundedAStar_planPathThroughPolytopes` gives no route when the start or the finish lies exactly on an obstacle's side or corner: it counts as inside, as before.
+- The cost tuning app still calls old functions, in `Functions/DEPRECATED/`.
+
+**What may break**
+- Four studies are in the Timespace library now, under new names: `script_study_3d_polytope` is `script_study_Timespace_threePolytopes`, `..._multiple` is `script_study_Timespace_obstacleField`, `..._multiple_goal_sorting_heuristic` is `script_study_Timespace_goalSortingHeuristic`, and `..._multiple_threadpulling` is `script_study_Timespace_threadpulling`.
+- `fcn_Timespace_animatePathPlan` does not ask before it replaces a GIF. It stops with an error if the file is there, unless `Overwrite=true`.
 - 51 old functions are gone from `Archive/`. Nothing here called them; `Archive/README.md` names what replaced each.
-- The medial-axis planner comes from a library of its own, MedialAxis, which the main script installs. Names and positional inputs are the same, and seven faults of the copies here are gone, most of them in replanning. Routes from replanning more than once with the old copies may be wrong.
 - With the finish inside the blocked corridor, `fcn_MedialAxis_replanWrapper` now returns an empty route unless its option `FinishInBlockedCorridor` says otherwise.
-- The straight planner comes from the PlannerTools library, and the three functions for visibility with moving obstacles from the VGraph library. On all calls here the answers are the same, up to rounding. VGraph also repairs faults on maps with small numbers, where edges could go through an obstacle.
-- Four more old names work for one release, with a warning:
+
+- Eleven more old names work through this release, with a warning, as do the eleven of the release before. All of them go at the next release:
 
 | Old name | New name |
 |---|---|
@@ -157,10 +178,19 @@ Distributed under the MIT License; see `LICENSE`. The three folders of outside c
 | `fcn_Visibility_3dGraphGlobal` | `fcn_VGraph_3dGraphGlobal` (other inputs: see its help) |
 | `fcn_Visibility_3dGraphAddPoints` | `fcn_VGraph_3dGraphAddPoints` (other inputs: see its help) |
 | `fcn_Visibility_3dEdgesThroughObstacles` | `fcn_VGraph_3dEdgesThroughObstacles` |
+| `fcn_BoundedAStar_makeTimespacePolyhedrafromPolygons` | `fcn_Timespace_makePolyhedraFromPolygons` |
+| `fcn_BoundedAStar_makeFacetsFromVerts` | `fcn_Timespace_makeFacetsFromVerts` |
+| `fcn_BoundedAStar_makeTriangularSurfelsFromFacets` | `fcn_Timespace_makeSurfelsFromFacets` |
+| `fcn_BoundedAStar_interpolatePolytopesInTime` | `fcn_Timespace_interpolatePolytopesInTime` |
+| `fcn_BoundedAStar_interpolateRouteInTime` | `fcn_Timespace_interpolateRouteInTime` |
+| `fcn_BoundedAStar_interpolateRouteSpatially` | `fcn_Timespace_interpolateRouteSpatially` |
+| `fcn_BoundedAStar_animateTimespacePathPlan` | `fcn_Timespace_animatePathPlan` |
 
 - `fcn_Visibility_3dGraphAddPoints` without the obstacles is an error now. It gave a graph that was not safe, with a warning.
 - The planner modes that go through obstacles stop with an error when an obstacle has no valid `cost`.
-- Run `script_demo_BoundedAStar` in every open MATLAB after updating. Until then the old copies can still be on the path and hide the library's.
+
+**How to update**
+- Pull or download this release, then run `script_demo_BoundedAStar` once in every open MATLAB. It installs the libraries' newest releases and sets the paths. Until then the old copies can still be on the path and hide the library's.
 
 ### BoundedAStar_2026_12_26
 The first release: planners that go from corner to corner around obstacles, without a grid.
@@ -206,7 +236,7 @@ The first release: planners that go from corner to corner around obstacles, with
 **How to update**
 - Pull or download this release, then run `script_demo_BoundedAStar` once. It installs the libraries' newest releases and sets the paths. Folders have moved, so do this in every open MATLAB.
 
-The full history is in `Documents/Documentation_BoundedAStar_historyOfFirstRelease.md`, and before December 2026 at the top of `script_demo_BoundedAStar.m`.
+The full history is in `Documents/Documentation_BoundedAStar_historyOfFirstRelease.md`.
 
 ## Contact
 Sean Brennan (sbrennan@psu.edu). Project link: https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_BoundedAStar

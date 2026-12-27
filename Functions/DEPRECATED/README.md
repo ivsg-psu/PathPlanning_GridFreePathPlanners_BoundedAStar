@@ -15,9 +15,9 @@ Don't use these in new code. Only the app `Studies/app_gui_cost_function_tuning_
 
 When the app calls the functions on the right, this folder can move to `Archive/`, where the other old functions are.
 
-## Fifteen old names of current functions
+## Twenty-two old names of current functions
 
-These fifteen files only warn once and call the function under its new name, so that code outside this repo still works. They stay for one release (Sean, 2026-12-25). Nine of the functions are in other libraries: five in PlannerTools since 2026-12-26 (W026), and since 2026-12-27 one more there (W032) and three in VGraph (W030). The old names of two of these three still take the inputs in the old order.
+These 22 files only warn once and call the function under its new name, so that code outside this repo still works. All of them stay in the release BoundedAStar_2026_12_27 and go to `Archive/` at the one after it (Sean, Q057). Sixteen of the functions are in other libraries: five in PlannerTools since 2026-12-26 (W026), and since 2026-12-27 one more there (W032), three in VGraph (W030) and seven in Timespace (W031). The old names of two of these three still take the inputs in the old order.
 
 | Old name | New name |
 |---|---|
@@ -36,3 +36,10 @@ These fifteen files only warn once and call the function under its new name, so 
 | `fcn_Visibility_3dGraphGlobal` | `fcn_VGraph_3dGraphGlobal` |
 | `fcn_Visibility_3dGraphAddPoints` | `fcn_VGraph_3dGraphAddPoints` |
 | `fcn_Visibility_3dEdgesThroughObstacles` | `fcn_VGraph_3dEdgesThroughObstacles` |
+| `fcn_BoundedAStar_makeTimespacePolyhedrafromPolygons` | `fcn_Timespace_makePolyhedraFromPolygons` |
+| `fcn_BoundedAStar_makeFacetsFromVerts` | `fcn_Timespace_makeFacetsFromVerts` |
+| `fcn_BoundedAStar_makeTriangularSurfelsFromFacets` | `fcn_Timespace_makeSurfelsFromFacets` |
+| `fcn_BoundedAStar_interpolatePolytopesInTime` | `fcn_Timespace_interpolatePolytopesInTime` |
+| `fcn_BoundedAStar_interpolateRouteInTime` | `fcn_Timespace_interpolateRouteInTime` |
+| `fcn_BoundedAStar_interpolateRouteSpatially` | `fcn_Timespace_interpolateRouteSpatially` |
+| `fcn_BoundedAStar_animateTimespacePathPlan` | `fcn_Timespace_animatePathPlan` |

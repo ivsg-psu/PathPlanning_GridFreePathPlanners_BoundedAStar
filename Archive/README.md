@@ -54,7 +54,7 @@ The old bounded planner with everything that only it used, and two old 3D functi
 
 ## Moved in the night of 2026-12-24
 
-The last old functions that current scripts still called; the scripts call the replacements now. Here "Replaced by" was tested: the old and the new function gave the same results on the same inputs, except where a note says otherwise.
+The last old functions that current scripts still called; the scripts call the replacements now. Here "Replaced by" was tested with the names of that day; those with `fcn_Timespace_` had the names in `Timespace/README.md`. The old and the new function gave the same results on the same inputs, except where a note says otherwise.
 
 | Function | Replaced by | Note | Sean's review |
 |---|---|---|---|
@@ -62,15 +62,15 @@ The last old functions that current scripts still called; the scripts call the r
 | `fcn_BoundedAStar_polytopePointsInPolytopes` | `fcn_VGraph_polytopePointsInPolytopes` | the old one counts points on an edge as inside even when told not to | |
 | `fcn_algorithm_create_phantom_goal` | `fcn_BoundedAStar_createPhantomGoal` | | |
 | `fcn_general_calculation_count_obs_in_path` | `fcn_PlannerTools_countObstaclesInPath` | | |
-| `fcn_interpolate_polytopes_in_time` | `fcn_BoundedAStar_interpolatePolytopesInTime` | | |
-| `fcn_interpolate_route_in_time` | `fcn_BoundedAStar_interpolateRouteInTime` | | |
-| `fcn_interpolate_route_spatially` | `fcn_BoundedAStar_interpolateRouteSpatially` | the new one takes only x and y; the old one ignored other columns | |
-| `fcn_make_facets_from_verts` | `fcn_BoundedAStar_makeFacetsFromVerts` | | |
+| `fcn_interpolate_polytopes_in_time` | `fcn_Timespace_interpolatePolytopesInTime` | | |
+| `fcn_interpolate_route_in_time` | `fcn_Timespace_interpolateRouteInTime` | | |
+| `fcn_interpolate_route_spatially` | `fcn_Timespace_interpolateRouteSpatially` | the new one takes only x and y; the old one ignored other columns | |
+| `fcn_make_facets_from_verts` | `fcn_Timespace_makeFacetsFromVerts` | | |
 | `fcn_make_potential_field_weight_matrix` | `fcn_BoundedAStar_makePotentialFieldWeightMatrix` | | |
-| `fcn_make_timespace_polyhedra_from_polygons` | `fcn_BoundedAStar_makeTimespacePolyhedrafromPolygons` | | |
-| `fcn_make_triangular_surfels_from_facets` | `fcn_BoundedAStar_makeTriangularSurfelsFromFacets` | | |
+| `fcn_make_timespace_polyhedra_from_polygons` | `fcn_Timespace_makePolyhedraFromPolygons` | | |
+| `fcn_make_triangular_surfels_from_facets` | `fcn_Timespace_makeSurfelsFromFacets` | | |
 | `fcn_plot_polytopes` | `fcn_MapGen_plotPolytopes` (other inputs) | the same picture; the new one also writes axis labels | |
-| `fcn_animate_timespace_path_plan` | `fcn_BoundedAStar_animateTimespacePathPlan` | compared by reading only: the same steps | |
+| `fcn_animate_timespace_path_plan` | `fcn_Timespace_animatePathPlan` | compared by reading only: the same steps | |
 
 Six old functions stay in `Functions/DEPRECATED/`, because an app needs them; the README there says which.
 
@@ -105,7 +105,7 @@ The A\* search is in the AStar library since 2026-12-24, so the folder was empti
 
 Files of another university's planning course were in that folder too (a web page, three PDFs, a zip of 24 MB). They are not in the repo anymore, except in its history; Sean Brennan has them (Q053).
 
-Two unused pictures and an old test log joined `UnusedData/` the same day.
+Two unused pictures and an old test log joined `UnusedData/` the same day, and `threadpulling_polytopes.mat` on 2026-12-27.
 
 ## Five shared functions: moved on 2026-12-26
 
@@ -118,3 +118,7 @@ In `MedialPlanner/`: 11 functions with their tests. They live in the MedialAxis 
 ## The straight planner and the 3D visibility functions: moved on 2026-12-27
 
 In `StraightPlanner/`, one function that is in the PlannerTools library now (Sean, Q051; W032). In `Visibility3D/`, three that are in the VGraph library now (Sean, Q045; W030). Both with their tests, and a README each that says what the old copies still get wrong. Old and new were run on the same inputs at all 586 calls of the function tests, demos and studies: 585 gave the same, up to rounding; one is an error now, on purpose.
+
+## The timespace functions: moved on 2026-12-27
+
+In `Timespace/`: seven functions with their tests. They live in the Timespace library now, under new names (Sean, Q045 and Q052; W031). Old and new were run on the same inputs at all 76 calls of the function tests and the studies: 62 gave the same, and 14 differ where Timespace repaired a fault. The README there says what the old copies still get wrong.

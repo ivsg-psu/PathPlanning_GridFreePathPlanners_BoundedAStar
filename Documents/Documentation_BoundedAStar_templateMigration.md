@@ -12,8 +12,8 @@ Compared again with the Templates repo on 2026-12-26: its release is still v1.10
 
 | # | Difference | Where | Why it is left |
 |---|---|---|---|
-| R1 | Old form of options and input checks (D13, D14, D16) | the 7 timespace functions in `ToVisibility3D/` | they get the new form in the repo they move to (Q050) |
-| R2 | Names without this repo's name, or not verb first (D5) | the same | the same (Q040) |
+| R1 | **Done 2026-12-27:** old form of options and input checks (D13, D14, D16) | the last 7 functions that had it are in the Timespace library | (W031) |
+| R2 | **Done 2026-12-27:** names without this repo's name, or not verb first (D5) | the same | (Q040) |
 | R3 | No template version line in the older tests (D12), and some tests have no fast-mode cases | 31 test scripts | low value; each is brought up when its function changes |
 | R4 | Variable names with underscores (D15) | nearly all functions | the template asks it of new code only |
 | R5 | Six old functions on the path, for the tuning app (D10) | `Functions/DEPRECATED/` | the app can be changed only in App Designer, by a person |

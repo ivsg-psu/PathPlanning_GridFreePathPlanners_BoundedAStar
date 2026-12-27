@@ -87,17 +87,13 @@ To get a local copy up and running follow these simple steps.
 
 1. Make sure to run MATLAB 2023b or higher. Why? The "combinations" function is used to vectorize intersection checking.
 
-2. Install dependencies from MATLAB File Exchange and add to path:
-
-    2.1 The <a href="https://www.mathworks.com/matlabcentral/fileexchange/63239-gif">gif</a> function for creating animations.
-
-    2.2 The <a href="https://www.mathworks.com/matlabcentral/fileexchange/33073-triangle-ray-intersection">triangle ray intersection</a> function for performing the Moller-Trumbore intersection checking method, necessary for forming the visibliity graph.
-
 2. Clone the repo
 
    ```sh
    git clone https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_BoundedAStar
    ```
+
+3. Run `script_demo_BoundedAStar` in the root folder. It installs the libraries and sets the paths.
 
 <a href="#3d_(xyt)_grid_free_path_planning">Back to top</a>
 
@@ -112,7 +108,7 @@ The following are the top level directories within the repository:
 <ul>
     <li>/Documents folder: Descriptions of the functionality and usage of the various MATLAB functions and scripts in the repository.</li>
     <li>/Functions folder: The majority of the code functionalities are implemented in this directory. All functions as well as test scripts are provided.</li>
-    <!--TODO uncomment this when dependency management is added to this repo: <li>/Utilities folder: Dependencies that are utilized but not implemented in this repository are placed in the Utilities directory. These can be single files but are most often folders containing other cloned repositories.</li>-->
+    <li>/Utilities folder: The libraries that <code>script_demo_BoundedAStar</code> installs. It is made by the first run and is not part of the repository.</li>
   <li>/Test_Fixtures folder: This includes .mat workspace files that some test scripts use as inputs so that they can opperate on a known workspace without having to run numerous preprocessing steps and other functions.  This saves time and prevents test flaking.</li>
 </ul>
 
@@ -120,13 +116,9 @@ The following are the top level directories within the repository:
 
 ### Dependencies
 
-* <a href="https://www.mathworks.com/matlabcentral/fileexchange/63239-gif">gif</a> function for creating animations.
+* `script_demo_BoundedAStar` installs all IVSG libraries that are needed, among them Timespace (moving obstacles and their animation), VGraph and AStar.
 
 * The <a href="https://www.mathworks.com/matlabcentral/fileexchange/33073-triangle-ray-intersection">triangle ray intersection</a> function for performing the Moller-Trumbore intersection checking method, necessary for forming the visibliity graph.
-
-    <!--TODO uncomment this when dependency management is added to this repo: Each should be installed in a folder called "Utilities" under the root folder, namely `./Utilities/DebugTools/`. If you wish to put this code in different directories, the main call stack in `script_demo_MapGenLibrary` can be easily modified with strings specifying the different location, but the user will have to make these edits directly. -->
-
-    <!--TODO uncomment this when dependency management is added to this repo: For ease of getting started, the zip files of the directories used - without the .git repo information, to keep them small - are included in this repo.-->
 
 <a href="#3d_(xyt)_grid_free_path_planning">Back to top</a>
 
@@ -179,23 +171,23 @@ Phantom goal: earlier versions connected all finishes to a single "phantom goal"
 
 The following are more basic functions that support the above functions:
 
-`fcn_BoundedAStar_makeTimespacePolyhedrafromPolygons` : Takes an array of polytopes as an input and gives them random, bounded velocities, thus forming dynamic polytopes in timespace.
+`fcn_Timespace_makePolyhedraFromPolygons` (Timespace library) : Takes an array of polytopes as an input and gives them random, bounded velocities, thus forming dynamic polytopes in timespace.
 
-`fcn_BoundedAStar_makeFacetsFromVerts` : Takes a timespace or 3D polytope, defined by its vertices, and associates these vertices into facets (the 2D faces of the 3D shape) so it is clear how the vertices should be connected by plane segments.
+`fcn_Timespace_makeFacetsFromVerts` (Timespace library) : Takes a timespace or 3D polytope, defined by its vertices, and associates these vertices into facets (the 2D faces of the 3D shape) so it is clear how the vertices should be connected by plane segments.
 
 <pre align="center">
 <img src=".\Images\facets.png">
 <figcaption>An example of a triangular polytope moving in time, shown as individual facets which can be "flat" representing the triangular polytope at different times or "side walls" representing the translation of the polytope in time.</figcaption>
 </pre>
 
-`fcn_BoundedAStar_makeTriangularSurfelsFromFacets` : Decomposes timespace polytopes into triangular surface elements (surfels) which are necessary for performing intersection checking between possible visibity graph edges and polytope obstacles.
+`fcn_Timespace_makeSurfelsFromFacets` (Timespace library) : Decomposes timespace polytopes into triangular surface elements (surfels) which are necessary for performing intersection checking between possible visibity graph edges and polytope obstacles.
 
 <pre align="center">
 <img src=".\Images\surfels.png">
 <figcaption>An example of the flat and side wall facets shown for the timespace obstacle above, now broken down into triangular surface elements.</figcaption>
 </pre>
 
-`fcn_BoundedAStar_interpolatePolytopesInTime.m` : Adds nodes to the input polytopes to increase the density of nodes in the time (z) dimension so that the planner has more options of where to route.
+`fcn_Timespace_interpolatePolytopesInTime` (Timespace library) : Adds nodes to the input polytopes to increase the density of nodes in the time (z) dimension so that the planner has more options of where to route.
 
 <pre align="center">
 <img src=".\Images\interpolated.png">
@@ -208,9 +200,9 @@ The following are more basic functions that support the above functions:
 </pre>
 
 
-`fcn_BoundedAStar_interpolateRouteInTime.m` : Adds waypoints to the input route to increase the density of points according to the input time step.  This is useful prior to crafting an animation to get the route and polytopes to have the same time step.
+`fcn_Timespace_interpolateRouteInTime` (Timespace library) : Adds waypoints to the input route to increase the density of points according to the input time step.  This is useful prior to crafting an animation to get the route and polytopes to have the same time step.
 
-`fcn_BoundedAStar_animateTimespacePathPlan.m` : Uses the `gif` library to plot the vehicle position, route progress, and polytope positions at each time step, then creating a gif frame from this plot, and saving all plotted frames as a gif for animating timespace (XYZ) routes and obstalces as a series of 2D (XY) plots.  See examples below.
+`fcn_Timespace_animatePathPlan` (Timespace library) : Plots the vehicle position, route progress, and polytope positions at each time step, then creates a gif frame from this plot, and saves all frames as a gif for animating timespace (XYZ) routes and obstalces as a series of 2D (XY) plots.  See examples below.
 
 Additionally, each of the functions includes a docstring that explains inputs and outputs. These are supported by MATLAB's help style so that one can type:
 
@@ -246,7 +238,7 @@ This demo sets up a timespace map consisting of a two point moving wall in betwe
 <figcaption>Route around a two point moving wall shown in 2D space as an animation.</figcaption>
 </pre>
 
-#### script_study_3d_polytope
+#### script_study_Timespace_threePolytopes (in the Timespace library; before, script_study_3d_polytope)
 
 This script sets up a timespace map consisting of a three point moving polytope in between the start and the goal.  It runs the planner on this map and plots the results.
 
@@ -260,7 +252,7 @@ This script sets up a timespace map consisting of a three point moving polytope 
 <figcaption>Route around a three point moving polytope shown in 2D space as an animation.</figcaption>
 </pre>
 
-#### script_study_3d_polytope_multiple
+#### script_study_Timespace_obstacleField (in the Timespace library; before, script_study_3d_polytope_multiple)
 
 This script sets up a timespace map consisting of a many moving polytopes with random bounded velocities in between the start and the goal.  It runs the planner on this map and plots the results.
 

@@ -25,6 +25,9 @@
 % - Uses fcn_VGraph_3dGraphGlobal, from the VGraph library
 % - Added TEST case 20093: the three old names of functions that live in the
 %   % VGraph library now still work
+% - Uses the Timespace library for the moving obstacles, and added TEST case
+%   % 20094: the old names of those functions still work
+% - Added BUG case 90028 (a moving box on a small map, bug B028)
 
 %% Set up the workspace
 close all
@@ -64,22 +67,22 @@ shrunk_polytopes = fcn_MapGen_polytopesShrinkEvenly(trim_polytopes, 2.5, (-1));
 
 max_translation_distance = 0.15;
 final_time = 20;
-time_space_polytopes = fcn_BoundedAStar_makeTimespacePolyhedrafromPolygons(shrunk_polytopes, max_translation_distance, final_time);
+time_space_polytopes = fcn_Timespace_makePolyhedraFromPolygons(shrunk_polytopes, max_translation_distance, final_time);
 
-time_space_polytopes = fcn_BoundedAStar_makeFacetsFromVerts(time_space_polytopes);
+time_space_polytopes = fcn_Timespace_makeFacetsFromVerts(time_space_polytopes);
 
-all_surfels = fcn_BoundedAStar_makeTriangularSurfelsFromFacets(time_space_polytopes);
+all_surfels = fcn_Timespace_makeSurfelsFromFacets(time_space_polytopes);
 
 
 % define start and finish: cross the map, and arrive at any time from 10 to 20
 start = [0 50 0];
 finish = [100 50 10; 100 50 20];
 dt = 5;
-finish = fcn_BoundedAStar_interpolateRouteInTime(finish,dt);
+finish = fcn_Timespace_interpolateRouteInTime(finish,dt);
 num_finish_pts = size(finish,1);
 
 % interpolate vertices in time
-[verts, time_space_polytopes] = fcn_BoundedAStar_interpolatePolytopesInTime(time_space_polytopes,dt);
+[verts, time_space_polytopes] = fcn_Timespace_interpolatePolytopesInTime(time_space_polytopes,dt);
 verts = verts(:,1:3);
 
 % create vgraph
@@ -240,6 +243,43 @@ catch ME
 end
 assert(strcmp(foundName,'VGraph:Visibility3dEdgesThroughObstacles:noTimeSpacePolytopes'));
 
+%% TEST case: the old names of the functions in the Timespace library still work, and warn
+fig_num = 20094;
+fprintf(1,'Figure %.0f: TEST case: old names of functions in the Timespace library still work\n',fig_num);
+
+clear square
+square.xv = [1 2 2 1];
+square.yv = [1 1 2 2];
+rng(1); moving = fcn_Timespace_makePolyhedraFromPolygons(square,0.5,10);
+facets = fcn_Timespace_makeFacetsFromVerts(moving);
+cases = {
+    'fcn_BoundedAStar_makeTimespacePolyhedrafromPolygons',{square,0.5,10},moving
+    'fcn_BoundedAStar_makeFacetsFromVerts',{moving},facets
+    'fcn_BoundedAStar_makeTriangularSurfelsFromFacets',{facets,-1},fcn_Timespace_makeSurfelsFromFacets(facets)
+    'fcn_BoundedAStar_interpolatePolytopesInTime',{moving,5},fcn_Timespace_interpolatePolytopesInTime(moving,5)
+    'fcn_BoundedAStar_interpolateRouteInTime',{[0 0 0; 10 0 10],3},[0 0 0; 3 0 3; 6 0 6; 9 0 9; 10 0 10]
+    'fcn_BoundedAStar_interpolateRouteSpatially',{[0 0; 1 0],0.25},[0 0; 0.25 0; 0.5 0; 0.75 0; 1 0]};
+for ith_case = 1:size(cases,1)
+    clear(cases{ith_case,1}) % it warns only at its first use
+    lastwarn('');
+    rng(1);
+    oldAnswer = feval(cases{ith_case,1},cases{ith_case,2}{:});
+    [~,warningName] = lastwarn;
+    assert(isequal(oldAnswer,cases{ith_case,3}));
+    assert(strcmp(warningName,'BoundedAStar:renamedFunction'));
+end
+
+% The animation is written into a temporary folder, for automatic testing only
+startFolder = pwd;
+testFolder = tempname;
+mkdir(testFolder);
+goBack = onCleanup(@() cd(startFolder));
+cd(testFolder);
+fcn_BoundedAStar_animateTimespacePathPlan([0 0 0],[3 0 2],moving,[0 0 0; 1.5 0 1; 3 0 2],1,[0 4],[0 4]);
+assert(isscalar(dir('timespace_animation.gif')));
+assert(3==numel(imfinfo('timespace_animation.gif')));
+clear goBack
+
 %% TEST case: the figure number by name and by position, and wrong inputs
 fig_num = 20092;
 fprintf(1,'Figure %.0f: TEST case: the figure number by name and by position, and wrong inputs\n',fig_num);
@@ -390,6 +430,42 @@ catch ME
     flagWasRefused = strcmp(ME.identifier,'BoundedAStar:planPathOnGraph3D:finish');
 end
 assert(flagWasRefused);
+
+%% BUG case: on a small map, the route goes around a moving box, as on a large one (B028)
+fig_num = 90028;
+fprintf(1,'Figure: %.0f: BUG case, a moving box on a small map\n',fig_num);
+
+% Below a map of about 0.05 units, the visibility graph once had edges through
+% the box, and the route went through it. A factor of a power of 2 changes no digit
+mapSizes = 100*[1 2^-11 2^-20];
+graphs = cell(1,3);
+for ith_size = 1:3
+    s = mapSizes(ith_size)/2;
+    lastTime = mapSizes(ith_size)/5;
+    corners = s*[0.7 0.7; 1.3 0.7; 1.3 1.3; 0.7 1.3];
+    clear box
+    box.vertices = [corners zeros(4,1) (1:4)'; corners+[0.5*s 0] lastTime*ones(4,1) (1:4)'];
+    box = fcn_Timespace_makeFacetsFromVerts(box,-1);
+    surfels = fcn_Timespace_makeSurfelsFromFacets(box,-1);
+    [points, box] = fcn_Timespace_interpolatePolytopesInTime(box,lastTime/20,-1);
+    start  = [s 0 0];
+    finish = [repmat([s 2*s],20,1) (1:20)'*lastTime/20];
+    graphs{ith_size} = fcn_VGraph_3dGraphGlobal(points(:,1:3),start,finish,surfels,5*s/lastTime,box);
+
+    all_pts = [points(:,1:3) (1:size(points,1))'];
+    start  = [start size(points,1)+1]; %#ok<AGROW>
+    finish = [finish size(points,1)+1+(1:20)']; %#ok<AGROW>
+    [cgraph, hvec] = fcn_BoundedAStar_generateCostGraph(all_pts, start, finish, 'time or z only', -1);
+    [cost, route] = fcn_BoundedAStar_planPathOnGraph3D(graphs{ith_size}, cgraph, hvec, all_pts, start, finish, -1);
+    assert(abs(cost/lastTime-9/20)<1e-9); % it arrives at time step 9 of 20
+
+    % Follow the route in small steps, seen from the box: it is never inside
+    times = linspace(0,route(end,3),5001)';
+    seenFromBox = interp1(route(:,3),route(:,1:2),times) - times/lastTime.*[0.5*s 0];
+    assert(~any(all(seenFromBox>0.7*s*(1+1e-6) & seenFromBox<1.3*s*(1-1e-6),2)));
+end
+assert(isequal(graphs{1},graphs{2}));
+assert(isequal(graphs{1},graphs{3}));
 
 %% Fail conditions
 if 1==0
